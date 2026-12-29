@@ -126,6 +126,7 @@ footer p{margin:4px 0}
 .lang-note b{color:var(--ink)} .lang-note [dir="rtl"]{font-weight:700;color:var(--ink);unicode-bidi:isolate}
 @media(max-width:560px){.brand{display:none}.stat{padding:5px 9px}.lang-toggle button{padding:5px 9px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.trace path{animation:none;stroke-dashoffset:0}}
+[tabindex="-1"]:focus{outline:none}
 </style>
 </head>
 <body>
@@ -226,7 +227,7 @@ var PICK_STAGES=[
  sub:"Choose 4 of these 8 investigations. Results return immediately.",
  options:[
   {id:"hba1c",title:"HbA1c",hint:"Confirms chronic hyperglycemia.",pts:4,kind:"clue",
-   result:"HbA1c <span class=\"val\">8.4%</span> — above the diagnostic threshold of <span class=\"val\">≥6.5%</span>"+STD+".",
+   result:"HbA1c <span class=\"val\">8.4%</span> — above the diagnostic threshold of <span class=\"val\">≥6.5%</span>"+MAL+".",
    why:"HbA1c both diagnoses and baselines control. In a symptomatic patient it confirms what the history already shouted."},
   {id:"glucose",title:"Fasting / random plasma glucose",hint:"Bedside or laboratory glucose.",pts:4,kind:"clue",
    result:"Random glucose <span class=\"val\">264</span> <span class=\"unit\">mg/dL</span> — above <span class=\"val\">≥200</span> <span class=\"unit\">mg/dL</span>"+MAL+" with classic symptoms.",
@@ -282,7 +283,7 @@ var VIVA=[
  {q:"Examiner: “What HbA1c value diagnoses diabetes, and what else can diagnose it?”",
   options:[
    {id:"a",title:"HbA1c ≥6.5%; or fasting glucose ≥126 mg/dL, random ≥200 mg/dL with symptoms, or 2-hour OGTT ≥200 mg/dL",pts:5,kind:"clue",
-    why:"Correct. HbA1c <span class=\"val\">≥6.5%</span>"+STD+", fasting <span class=\"val\">≥126</span> <span class=\"unit\">mg/dL</span>"+STD+", random <span class=\"val\">≥200</span> <span class=\"unit\">mg/dL</span>"+MAL+" with classic symptoms."},
+    why:"Correct. HbA1c <span class=\"val\">≥6.5%</span>"+MAL+", fasting <span class=\"val\">≥126</span> <span class=\"unit\">mg/dL</span>"+MAL+", random <span class=\"val\">≥200</span> <span class=\"unit\">mg/dL</span>"+MAL+" with classic symptoms."},
    {id:"b",title:"HbA1c ≥7.0% is the diagnostic cut-off",pts:0,kind:"wrong",why:"7.0% is a common treatment target, not the diagnostic threshold — confusing target with diagnosis is a classic viva trap."},
    {id:"c",title:"Any single bedside glucose above 140 mg/dL",pts:0,kind:"wrong",why:"A mildly raised random value without symptoms or confirmation does not diagnose diabetes."},
    {id:"d",title:"HbA1c ≥6.0% diagnoses diabetes",pts:0,kind:"wrong",why:"Below 6.5% sits in the prediabetes range, not diabetes."}]},
