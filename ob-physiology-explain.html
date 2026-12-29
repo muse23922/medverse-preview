@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="dark"/>
+<link rel="icon" href="data:,"/>
+<title>MedVerse Explain the Impossible — OB/GYN: Embryology &amp; Physiological Changes in Pregnancy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c1116; --bg2:#10171f; --panel:#141d26; --panel2:#18232e;
+    --line:#263442; --line-soft:#1d2936;
+    --ink:#edf3f6; --muted:#b4c2cc; --faint:#93a7b5;
+    --teal:#4fb3a9; --teal-dim:#17332f; --amber:#d9a45b; --amber-dim:#352a18;
+    --rose:#d97b7b; --rose-dim:#372022; --blue:#7fa8c9;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;color:var(--ink);
+    background:
+      radial-gradient(900px 480px at 85% -120px, rgba(79,179,169,.14), transparent 60%),
+      radial-gradient(700px 420px at 0% 240px, rgba(127,168,201,.08), transparent 60%),
+      var(--bg);
+    font-family:"Manrope",system-ui,sans-serif;font-size:16px;line-height:1.7;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),0px)}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 18px 56px}
+  button{font:inherit;cursor:pointer;min-height:44px}
+  button:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+
+  .chip{display:inline-flex;align-items:center;gap:5px;vertical-align:middle;
+    font-size:.72rem;font-weight:700;line-height:1;padding:4px 8px;border-radius:999px;
+    border:1px solid;white-space:nowrap;margin-inline-start:6px}
+  .chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+  .chip.malzama{color:var(--teal);background:var(--teal-dim);border-color:rgba(79,179,169,.4)}
+  .chip.standard{color:var(--amber);background:var(--amber-dim);border-color:rgba(217,164,91,.4)}
+
+  /* HUD — brand never wraps at 390 (Wabi seq507) */
+  .hud{position:sticky;top:0;z-index:20;margin:0 -18px;padding:12px 18px 10px;
+    background:rgba(12,17,22,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
+  .hud-row{display:flex;flex-wrap:nowrap;gap:10px;align-items:center;justify-content:space-between}
+  .hud .brand{color:var(--faint);font-size:.85rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hud .brand b{color:var(--teal)}
+  .hud-stats{display:flex;gap:8px;flex-wrap:nowrap;flex:0 0 auto}
+  .stat{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;
+    border:1px solid var(--line);background:var(--panel);font-size:.88rem;color:var(--muted);font-weight:600;white-space:nowrap}
+  .stat b{color:var(--ink);font-weight:800}
+  .stat .dot{width:8px;height:8px;border-radius:50%;background:var(--amber)}
+  .stat.score .dot{background:var(--teal)}
+  .progress{display:flex;gap:6px;margin-top:10px}
+  .progress span{flex:1;height:6px;border-radius:999px;background:var(--line)}
+  .progress span.done{background:var(--teal)}
+  .progress span.now{background:var(--amber)}
+  /* sticky one-line section index, horizontal scroll on mobile (Wabi seq498) */
+  .index{display:flex;gap:8px;margin-top:10px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .index::-webkit-scrollbar{display:none}
+  .index a{flex:0 0 auto;color:var(--muted);text-decoration:none;font-size:.84rem;font-weight:700;
+    border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--panel)}
+  .index a:hover{color:var(--ink);border-color:var(--teal)}
+
+  .hero{padding:30px 0 6px}
+  .crumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--faint);font-size:.85rem;margin-bottom:12px}
+  .crumb .dot{width:4px;height:4px;border-radius:50%;background:var(--faint)}
+  .crumb .here{color:var(--teal);font-weight:700}
+  h1{font-size:clamp(1.9rem,5.6vw,3.1rem);line-height:1.2;margin:0 0 8px;font-weight:800}
+  .lede{color:var(--muted);max-width:44rem;margin:0;font-size:1.02rem}
+  .legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:16px;padding:14px 16px;
+    background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;font-size:.9rem;color:var(--muted)}
+  .legend b{color:var(--ink)}
+
+  .card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line-soft);
+    border-radius:var(--radius);padding:18px}
+  .tag{display:inline-block;font-size:.78rem;font-weight:800;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+  .tag.rose{color:var(--rose);background:var(--rose-dim)}
+  .tag.amber{color:var(--amber);background:var(--amber-dim)}
+  .tag.teal{color:var(--teal);background:var(--teal-dim)}
+  .tag.blue{color:var(--blue);background:rgba(127,168,201,.12)}
+  .how{margin-top:16px}
+  .how ol{margin:8px 0 0;padding-inline-start:22px;color:var(--muted)}
+  .how li{margin:5px 0}.how b{color:var(--ink)}
+
+  .chapter{margin-top:34px;scroll-margin-top:162px}
+  .chapter-head .no{color:var(--teal);font-weight:800;font-size:.9rem}
+  h2{font-size:1.5rem;margin:2px 0 4px;line-height:1.35}
+  .impossible{color:var(--muted);margin:0;max-width:46rem}
+  .impossible b{color:var(--ink)}
+  .predict{margin-top:16px}
+  .predict h3{margin:0 0 4px;font-size:1.05rem}
+  .predict .sub{color:var(--faint);font-size:.9rem;margin:0}
+  .grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+  .opt{text-align:start;width:100%;color:var(--ink);
+    background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);border-radius:var(--radius);padding:15px 17px;
+    display:flex;gap:12px;align-items:flex-start;line-height:1.55}
+  .opt:hover:not(:disabled){border-color:var(--teal)}
+  .opt .box{flex:0 0 auto;width:26px;height:26px;border-radius:8px;margin-top:2px;
+    border:1.5px solid var(--faint);display:grid;place-items:center;
+    font-weight:800;font-size:.85rem;color:var(--teal);background:var(--bg2)}
+  .opt:disabled{cursor:default;opacity:1}
+  .opt.picked{border-color:var(--amber)}
+  .opt.right{border-color:rgba(79,179,169,.65);background:linear-gradient(180deg,#1a2b30,var(--panel))}
+  .opt.right .box{background:var(--teal-dim);border-color:var(--teal)}
+  .opt.wrong{border-color:rgba(217,123,123,.6)}
+  .opt.wrong .box{color:var(--rose);border-color:var(--rose)}
+  .verdict{margin-top:14px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);
+    background:var(--panel);color:var(--muted)}
+  .verdict b{color:var(--ink)}
+  .verdict .vtag{font-weight:800;font-size:.85rem}
+  .verdict.good .vtag{color:var(--teal)} .verdict.miss .vtag{color:var(--amber)}
+
+  .reveal{margin-top:14px;display:none}
+  .reveal.open{display:block;animation:fade .45s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .analogy{border-color:rgba(217,164,91,.4)}
+  .analogy h3,.mechanism h3{margin:0 0 8px;font-size:1.08rem}
+  .analogy p,.mechanism p{margin:0 0 10px;color:var(--muted)}
+  .analogy p:last-child,.mechanism p:last-child{margin-bottom:0}
+  .analogy b,.mechanism b{color:var(--ink)}
+  .mechanism{margin-top:14px;border-color:rgba(79,179,169,.4)}
+  .chain{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+  .chain li{display:flex;gap:12px;align-items:flex-start;color:var(--muted);
+    border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--panel)}
+  .chain .n{flex:0 0 auto;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+    background:var(--teal-dim);color:var(--teal);font-weight:800;border:1px solid rgba(79,179,169,.45)}
+  .chain b{color:var(--ink)}
+  .say-it{margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--bg2);
+    border:1px dashed var(--line);color:var(--muted)}
+  .say-it b{color:var(--teal)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:12px 22px;border-radius:14px;border:1px solid rgba(79,179,169,.5);
+    background:var(--teal-dim);color:var(--ink);font-weight:800;font-size:1rem}
+  .btn:hover{border-color:var(--teal)}
+  .btn.ghost{background:transparent;border-color:var(--line);color:var(--muted);font-weight:700}
+  .btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+
+  .finale{margin-top:38px;text-align:center;padding:28px 18px;border-color:rgba(79,179,169,.4)}
+  .finale .big{font-size:clamp(1.5rem,5vw,2.1rem);font-weight:800;line-height:1.35}
+  .finale .big span{color:var(--teal)}
+  .finale p{color:var(--muted);max-width:40rem;margin:12px auto 0}
+  footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line-soft);color:var(--faint);font-size:.9rem}
+  footer p{margin:4px 0}
+
+
+  /* EN/Mix toggle + per-concept audio */
+  .hud-tools{display:flex;gap:8px;align-items:center;margin-top:10px}
+  .hud-tools .index{margin-top:0;flex:1;min-width:0}
+  .lang-toggle{display:flex;flex:0 0 auto;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--panel)}
+  .lang-btn{min-height:38px;padding:6px 14px;background:transparent;border:0;color:var(--muted);font-weight:800;font-size:.88rem;white-space:nowrap}
+  .lang-btn.active{background:var(--teal-dim);color:var(--ink)}
+  .audio-box{margin-top:14px;padding:12px 14px;border:1px solid rgba(79,179,169,.4);border-radius:14px;background:var(--panel)}
+  .audio-label{display:block;font-size:.88rem;font-weight:700;color:var(--muted);margin-bottom:8px}
+  .audio-box audio{width:100%;height:40px;display:block}
+  .term{unicode-bidi:isolate;font-weight:700}
+  .voice-note{color:var(--faint)}
+  body.mix{font-family:"Manrope","Noto Naskh Arabic",system-ui,sans-serif}
+  body.mix .chip{direction:ltr}
+  body.mix .opt,body.mix .chain li{direction:rtl}
+  body.mix .audio-label{direction:rtl;text-align:right}
+  @media (min-width:760px){
+    .wrap{padding:0 28px 64px}
+    .hud{margin-inline:-28px;padding-inline:28px}
+    .grid{grid-template-columns:1fr 1fr} /* iPad: choice cards 2 columns from 760 (Wabi seq507) */
+    .grid .opt:last-child:nth-child(odd){grid-column:1/-1}
+    .chain{grid-template-columns:1fr 1fr}
+    .chapter{scroll-margin-top:140px}
+  }
+  @media (max-width:430px){
+    .hud .brand{font-size:.8rem}
+    .hud .brand .long{display:none}
+    .stat{padding:5px 9px;font-size:.82rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal.open{animation:none}
+  }
+
+  .crosslinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .crosslinks a{color:var(--teal);font-weight:700;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:var(--panel)}
+  .crosslinks a:hover{border-color:var(--teal)}
+  audio{width:100%;max-width:560px}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="hud" role="region" aria-label="Progress">
+    <div class="hud-row">
+      <span class="brand"><b>MedVerse</b> · Explain the Impossible<span class="long"> · OB/GYN</span></span>
+      <span class="hud-stats">
+        <span class="stat score"><span class="dot"></span><span class="stat-label" data-mix="predicted">Predicted</span> <b id="hud-score">0 / 3</b></span>
+      </span>
+    </div>
+    <div class="progress" aria-hidden="true"><span id="p1"></span><span id="p2"></span><span id="p3"></span></div>
+    <div class="hud-tools"><div class="lang-toggle" role="group" aria-label="Language"><button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button><button type="button" class="lang-btn" data-lang="mix" aria-pressed="false">Mix · عربي</button></div><nav class="index" aria-label="Chapters"><a href="#ch1"><span data-mix="nav0">1 · Diluted soup</span></a><a href="#ch2"><span data-mix="nav1">2 · The kinked hose</span></a><a href="#ch3"><span data-mix="nav2">3 · The busy filter</span></a></nav></div>
+  </div>
+  <header class="hero">
+    <div class="crumb" data-mix="crumb"><span>MedVerse</span><span class="dot"></span><span>OB/GYN</span><span class="dot"></span><span class="here">Explain the Impossible — Embryology &amp; Physiological Changes in Pregnancy</span></div>
+    <h1 data-mix="h1">Explain it like I&rsquo;m not a doctor.</h1>
+    <p class="lede" data-mix="lede">Three things about a healthy pregnancy that sound impossible — a falling blood count that is good news, fainting from lying flat, and sugar in the urine with normal blood sugar. Predict first, then the analogy, then the real mechanism.</p>
+    <div class="legend" aria-label="Source legend" data-mix="legend"><span><b>Sources:</b> every medical claim is labelled.</span><span><span class="chip malzama">Malzama</span> from the course material</span><span><span class="chip standard">Standard external</span> standard knowledge beyond it</span></div>
+    <div class="audio-box"><span class="audio-label" data-mix="audiolabel">Listen — the whole topic in about a minute</span><audio controls preload="metadata" src="audio/ob-physiology-en.mp3" data-en="audio/ob-physiology-en.mp3" data-mix="audio/ob-physiology-mix.mp3" aria-label="Audio explanation: Embryology &amp; Physiological Changes in Pregnancy"></audio></div>
+    <div class="card how">
+      <span class="tag teal" data-mix="howtag">How this works</span>
+      <ol>
+        <li data-mix="how1"><b>Predict</b> — pick the explanation that makes sense to you. Guessing is the point.</li>
+        <li data-mix="how2"><b>Analogy</b> — the same idea as something from everyday life.</li>
+        <li data-mix="how3"><b>Real mechanism</b> — step by step, in plain words, with the medical terms named once you already get it.</li>
+      </ol>
+    </div>
+  </header>
+  
+  <section class="chapter" id="ch1">
+    <div class="chapter-head">
+      <span class="no" data-mix="c0_chno">Chapter 1 of 3</span>
+      <h2 data-mix="c0_title">Why does her blood count fall when she is healthier than ever?</h2>
+      <p class="impossible" data-mix="c0_imp">The impossible part: in pregnancy the <b>haemoglobin number drops</b> — the same drop that would mean anaemia in anyone else — yet her blood is actually carrying <b>more</b> oxygen than before. How can less be more?</p>
+    </div>
+    <div class="card predict" data-chapter="1">
+      <h3 data-mix="c0_pq">Predict: why does the number fall?</h3>
+      <p class="sub" data-mix="c0_psub">Think about soup, not hospitals.</p>
+      <div class="grid" role="group" aria-label="Prediction options"><button class="opt" data-correct="false"><span class="box">A</span><span data-mix="c0_opt0">Her body destroys red cells to feed the baby.</span></button><button class="opt" data-correct="true"><span class="box">B</span><span data-mix="c0_opt1">The liquid part of blood grows faster than the red cells, so each spoonful looks more diluted — even though there is more of everything.</span></button><button class="opt" data-correct="false"><span class="box">C</span><span data-mix="c0_opt2">The placenta filters haemoglobin out of her blood.</span></button></div>
+      <div class="verdict" hidden></div>
+    </div>
+    <div class="reveal analogy-reveal">
+      <div class="card analogy">
+        <span class="tag amber" data-mix="c0_atag">The analogy — a bigger pot of soup</span>
+        <h3 data-mix="c0_atitle">Same cook, much bigger pot</h3>
+        <p data-mix="c0_ana0">Picture a pot of tomato soup. Now add a lot more water and a good amount of extra tomato. Every spoonful tastes <b>more diluted</b> — but the pot as a whole contains <b>more tomato than before</b>. Judging the pot by one spoonful misleads you.</p><p data-mix="c0_ana1">Pregnancy does exactly this to blood: the liquid part expands a lot, the red cells expand less, and the lab — which only ever tastes one spoonful — reports a lower concentration.<span class="chip malzama">Malzama</span></p>
+      </div>
+    </div>
+    <div class="reveal mechanism-reveal">
+      <div class="card mechanism">
+        <span class="tag teal" data-mix="c0_mechbtn">Now the real mechanism</span>
+        <h3 data-mix="c0_mtitle">The real mechanism — dilutional fall in haemoglobin</h3>
+        <p class="sub" data-mix="c0_msub">More plasma than red cells, on purpose</p>
+        <ol class="chain"><li><span class="n">1</span><span data-mix="c0_step0">Plasma volume increases by up to <b>50%</b>, with the maximum increase by about 30 weeks, and even more with multiple fetuses.<span class="chip malzama">Malzama</span></span></li><li><span class="n">2</span><span data-mix="c0_step1">Red blood cell mass also rises, by about <b>30%</b>, so total oxygen-carrying capacity increases.<span class="chip malzama">Malzama</span></span></li><li><span class="n">3</span><span data-mix="c0_step2">Because plasma rises more, measured haemoglobin and haematocrit fall by about <b>15%</b>, reaching their lowest at 28–30 weeks.<span class="chip malzama">Malzama</span></span></li><li><span class="n">4</span><span data-mix="c0_step3">This is a <b>physiologic dilutional effect, not anaemia</b> — the trap is treating the spoonful instead of the pot.<span class="chip malzama">Malzama</span></span></li></ol>
+        <p class="say-it" data-mix="c0_say"><b>Say it in one line:</b> pregnancy adds more water than tomato — the spoonful looks weaker while the pot got richer.</p>
+      </div>
+    </div>
+  </section>
+  <section class="chapter" id="ch2">
+    <div class="chapter-head">
+      <span class="no" data-mix="c1_chno">Chapter 2 of 3</span>
+      <h2 data-mix="c1_title">Why can lying flat make her faint?</h2>
+      <p class="impossible" data-mix="c1_imp">The impossible part: a healthy pregnant woman lies flat on her back for an examination and feels <b>faint and sick</b> — then rolls onto her left side and feels fine within moments. Nothing changed except position.</p>
+    </div>
+    <div class="card predict" data-chapter="2">
+      <h3 data-mix="c1_pq">Predict: what does lying flat do?</h3>
+      <p class="sub" data-mix="c1_psub">Think about a garden hose.</p>
+      <div class="grid" role="group" aria-label="Prediction options"><button class="opt" data-correct="true"><span class="box">A</span><span data-mix="c1_opt0">The heavy uterus presses on the big vein returning blood to the heart, so less blood comes back and output falls.</span></button><button class="opt" data-correct="false"><span class="box">B</span><span data-mix="c1_opt1">The baby kicks the diaphragm and stops her breathing.</span></button><button class="opt" data-correct="false"><span class="box">C</span><span data-mix="c1_opt2">Lying flat always drops blood pressure in everyone.</span></button></div>
+      <div class="verdict" hidden></div>
+    </div>
+    <div class="reveal analogy-reveal">
+      <div class="card analogy">
+        <span class="tag amber" data-mix="c1_atag">The analogy — standing on the hose</span>
+        <h3 data-mix="c1_atitle">Kink the return pipe and the pump starves</h3>
+        <p data-mix="c1_ana0">A pump can only push out what flows back into it. Stand on the return hose of a garden pump and the jet weakens — not because the pump broke, but because <b>its supply was squeezed</b>.</p><p data-mix="c1_ana1">Lying flat, the gravid uterus rests on the inferior vena cava, the main return vein. Roll to the left side and the weight shifts off the hose.<span class="chip malzama">Malzama</span></p>
+      </div>
+    </div>
+    <div class="reveal mechanism-reveal">
+      <div class="card mechanism">
+        <span class="tag teal" data-mix="c1_mechbtn">Now the real mechanism</span>
+        <h3 data-mix="c1_mtitle">The real mechanism — position and cardiac output</h3>
+        <p class="sub" data-mix="c1_msub">Output depends on return</p>
+        <ol class="chain"><li><span class="n">1</span><span data-mix="c1_step0">Cardiac output rises by up to <b>50%</b> in pregnancy, through increases in both heart rate and stroke volume.<span class="chip malzama">Malzama</span></span></li><li><span class="n">2</span><span data-mix="c1_step1">But output is <b>position-dependent</b>: lowest in the supine position because of inferior vena cava compression reducing cardiac return.<span class="chip malzama">Malzama</span></span></li><li><span class="n">3</span><span data-mix="c1_step2">Output is <b>highest in the left lateral position</b> — which is why the left side fixes the faintness.<span class="chip malzama">Malzama</span></span></li><li><span class="n">4</span><span data-mix="c1_step3">Systemic vascular resistance falls by about <b>30%</b>, enhancing uteroplacental perfusion — the whole system is re-plumbed for flow to the placenta.<span class="chip malzama">Malzama</span></span></li></ol>
+        <p class="say-it" data-mix="c1_say"><b>Say it in one line:</b> flat on her back she is standing on her own return hose; on her left side, she steps off it.</p>
+      </div>
+    </div>
+  </section>
+  <section class="chapter" id="ch3">
+    <div class="chapter-head">
+      <span class="no" data-mix="c2_chno">Chapter 3 of 3</span>
+      <h2 data-mix="c2_title">Sugar in the urine, normal sugar in the blood?</h2>
+      <p class="impossible" data-mix="c2_imp">The impossible part: her urine test shows <b>glucose</b>, the classic diabetes clue — yet her blood glucose is normal. Is the test lying, or is the kidney?</p>
+    </div>
+    <div class="card predict" data-chapter="3">
+      <h3 data-mix="c2_pq">Predict: where did the urine sugar come from?</h3>
+      <p class="sub" data-mix="c2_psub">Think about a coffee filter under pressure.</p>
+      <div class="grid" role="group" aria-label="Prediction options"><button class="opt" data-correct="false"><span class="box">A</span><span data-mix="c2_opt0">The baby is making sugar and sending it to her urine.</span></button><button class="opt" data-correct="false"><span class="box">B</span><span data-mix="c2_opt1">Her blood sugar must secretly be high at night.</span></button><button class="opt" data-correct="true"><span class="box">C</span><span data-mix="c2_opt2">Her kidneys filter much more blood and reclaim sugar less completely, so some spills into urine even at normal blood levels.</span></button></div>
+      <div class="verdict" hidden></div>
+    </div>
+    <div class="reveal analogy-reveal">
+      <div class="card analogy">
+        <span class="tag amber" data-mix="c2_atag">The analogy — a filter running faster</span>
+        <h3 data-mix="c2_atitle">Push more through, catch a little less</h3>
+        <p data-mix="c2_ana0">Imagine a sieve that normally catches every grain. Pour much faster, and lower the rim a little, and a few grains slip through — <b>not because there are more grains, but because the catching changed</b>.</p><p data-mix="c2_ana1">In pregnancy the kidney filters far more, and the threshold for reclaiming glucose drops, so a little sugar in urine can be plumbing, not diabetes.<span class="chip malzama">Malzama</span></p>
+      </div>
+    </div>
+    <div class="reveal mechanism-reveal">
+      <div class="card mechanism">
+        <span class="tag teal" data-mix="c2_mechbtn">Now the real mechanism</span>
+        <h3 data-mix="c2_mtitle">The real mechanism — GFR and the glucose threshold</h3>
+        <p class="sub" data-mix="c2_msub">More filtration, lower reclaim threshold</p>
+        <ol class="chain"><li><span class="n">1</span><span data-mix="c2_step0">GFR, renal plasma flow and creatinine clearance all increase by about <b>50%</b> as early as the end of the first trimester.<span class="chip malzama">Malzama</span></span></li><li><span class="n">2</span><span data-mix="c2_step1">The tubular reabsorption threshold for glucose falls from <b>195 to 155 mg/dL</b>, so urine glucose normally increases.<span class="chip malzama">Malzama</span></span></li><li><span class="n">3</span><span data-mix="c2_step2">The same hyperfiltration lowers serum BUN, creatinine and uric acid by about <b>25%</b>.<span class="chip malzama">Malzama</span></span></li><li><span class="n">4</span><span data-mix="c2_step3"><b>Urine protein remains unchanged</b> in normal pregnancy — protein, unlike glucose, is never explained away as physiology.<span class="chip malzama">Malzama</span></span></li></ol>
+        <p class="say-it" data-mix="c2_say"><b>Say it in one line:</b> the filter runs faster with a lower rim — sugar slips through, protein must not.</p>
+      </div>
+    </div>
+  </section>
+  <section class="card finale" id="finale" hidden>
+    <div class="big" data-mix="finale_h">Now you can explain pregnancy&rsquo;s &lsquo;abnormal&rsquo; results<br/>without a single <span>medical word</span>.</div>
+    <p id="finale-text"></p>
+    <div class="audio-box"><span class="audio-label" data-mix="audiolabel">Listen — the whole topic in about a minute</span><audio controls preload="metadata" src="audio/ob-physiology-en.mp3" data-en="audio/ob-physiology-en.mp3" data-mix="audio/ob-physiology-mix.mp3" aria-label="Audio explanation: Embryology &amp; Physiological Changes in Pregnancy"></audio></div>
+    <div class="btn-row" style="justify-content:center"><button class="btn ghost" id="reset" type="button" data-mix="restart">Start again</button></div>
+    <nav class="crosslinks" aria-label="Other modes for this topic"><a href="ob-physiology-mystery.html">Clinical Mystery — OB Physiology</a><a href="ob-physiology-osce.html">AI OSCE — OB Physiology</a><a href="index.html">MedVerse home</a></nav>
+  </section>
+  <footer>
+    <p data-mix="foot1"><b>MedVerse · Explain the Impossible — OB/GYN: Embryology &amp; Physiological Changes.</b> An educational explainer, not medical advice. Analogies simplify; the mechanism under each one is the part to trust.</p>
+    <p data-mix="foot2">Sources: <span class="chip malzama">Malzama</span> OB/GYN course handouts — <i>Physiological changes during pregnancy</i> and <i>Embryology &amp; genetics</i> (handouts-old archive). Every number below is taken from those handouts; the patient&rsquo;s own readings are part of the fictional case.</p>
+    <p class="voice-note" id="voice-note">Audio narration: Aria voice — Vanessa was unavailable for this render.</p>
+  </footer>
+</div>
+<script>
+(function(){
+ var total=3, answered={}, correct=0, lang="en";
+ var MIX={"nav0": "1 · شوربة مخففة", "nav1": "2 · الخرطوم المضغوط", "nav2": "3 · الفلتر المشغول", "c0_opt0": "جسمها بيكسّر كرات دم حمرا عشان يغذّي البيبي.", "c0_opt1": "الجزء السائل من الدم بيكبر أسرع من الكرات الحمرا، فكل معلقة شكلها مخففة أكتر — رغم إن الكمية الكلية من كل حاجة زادت.", "c0_opt2": "المشيمة بتصفّي الـ<span class=\"term\">haemoglobin</span> من دمها.", "c0_step0": "حجم الـ<span class=\"term\">plasma</span> بيزيد لحد <b>50%</b>، وأقصى زيادة حوالين الأسبوع 30، وأكتر من كده مع التوائم.<span class=\"chip malzama\">Malzama</span>", "c0_step1": "كتلة الكرات الحمرا بتزيد هي كمان بحوالي <b>30%</b>، فقدرة الدم الكلية على حمل الأكسجين بتزيد.<span class=\"chip malzama\">Malzama</span>", "c0_step2": "عشان البلازما زادت أكتر، الـ<span class=\"term\">haemoglobin</span> والـ<span class=\"term\">haematocrit</span> المقاسين بينزلوا بحوالي <b>15%</b>، وأقل نقطة عند 28–30 أسبوع.<span class=\"chip malzama\">Malzama</span>", "c0_step3": "ده <b>تأثير تخفيف فسيولوجي، مش <span class=\"term\">anaemia</span></b> — والفخ إنك تعالج المعلقة بدل الحلة.<span class=\"chip malzama\">Malzama</span>", "c0_ana0": "تخيّل حلة شوربة طماطم. زوّد عليها مية كتير وكمية طماطم زيادة محترمة. كل معلقة طعمها هيبقى <b>مخفف أكتر</b> — بس الحلة كلها فيها <b>طماطم أكتر من الأول</b>. الحكم على الحلة من معلقة واحدة بيضلّلك.", "c0_ana1": "الحمل بيعمل كده بالظبط في الدم: الجزء السائل بيزيد كتير، والكرات الحمرا بتزيد أقل، والمعمل — اللي بيدوق معلقة واحدة بس — بيطلّع تركيز أقل.<span class=\"chip malzama\">Malzama</span>", "c0_title": "ليه صورة دمها بتنزل وهي أصح من أي وقت؟", "c0_imp": "الجزء المستحيل: في الحمل <b>رقم الـ<span class=\"term\">haemoglobin</span> بينزل</b> — نفس النزول اللي معناه <span class=\"term\">anaemia</span> عند أي حد تاني — ومع ذلك دمها شايل <b>أكسجين أكتر</b> من قبل. إزاي الأقل يبقى أكتر؟", "c0_pq": "توقّع: ليه الرقم بينزل؟", "c0_psub": "فكّر في شوربة، مش في مستشفى.", "c0_atag": "التشبيه — حلة شوربة أكبر", "c0_atitle": "نفس الطباخ، حلة أكبر بكتير", "c0_mtitle": "الميكانيزم الحقيقي — نزول الـ<span class=\"term\">haemoglobin</span> بالتخفيف", "c0_msub": "بلازما أكتر من كرات حمرا، وده مقصود", "c0_say": "<b>قولها في سطر:</b> الحمل بيزوّد مية أكتر ما بيزوّد طماطم — المعلقة شكلها أضعف والحلة بقت أغنى.", "c0_chno": "الفصل 1 من 3", "c0_mechbtn": "دلوقتي الميكانيزم الحقيقي ←", "c1_opt0": "الرحم التقيل بيضغط على الوريد الكبير اللي بيرجّع الدم للقلب، فالدم الراجع يقلّ والناتج يقع.", "c1_opt1": "البيبي بيرفس الحجاب الحاجز وبيوقف نفسها.", "c1_opt2": "النوم على الضهر بينزّل الضغط عند كل الناس دايمًا.", "c1_step0": "ناتج القلب بيزيد لحد <b>50%</b> في الحمل، بزيادة ضربات القلب وحجم الضربة مع بعض.<span class=\"chip malzama\">Malzama</span>", "c1_step1": "بس الناتج <b>بيعتمد على الوضع</b>: أقل حاجة وهي على ضهرها عشان ضغط الـ<span class=\"term\">inferior vena cava</span> بيقلّل رجوع الدم للقلب.<span class=\"chip malzama\">Malzama</span>", "c1_step2": "الناتج <b>أعلى حاجة على الجنب الشمال</b> — وعشان كده الجنب الشمال بيصلّح الدوخة.<span class=\"chip malzama\">Malzama</span>", "c1_step3": "مقاومة الأوعية الجهازية بتنزل بحوالي <b>30%</b>، فبتحسّن تروية الرحم والمشيمة — المنظومة كلها اتعاد توصيلها عشان الدم يوصل للمشيمة.<span class=\"chip malzama\">Malzama</span>", "c1_ana0": "المضخة ما تقدرش تطلّع غير اللي بيرجعلها. اقف على خرطوم الرجوع بتاع مضخة جنينة والميه هتضعف — مش عشان المضخة باظت، لكن عشان <b>إمدادها اتضغط</b>.", "c1_ana1": "وهي نايمة على ضهرها، الرحم الحامل بيرتاح على الـ<span class=\"term\">inferior vena cava</span>، وريد الرجوع الرئيسي. تتقلب على الشمال والوزن يتشال من على الخرطوم.<span class=\"chip malzama\">Malzama</span>", "c1_title": "ليه النوم على الضهر ممكن يدوّخها؟", "c1_imp": "الجزء المستحيل: ست حامل سليمة بتنام على ضهرها للكشف فتحس <b>بدوخة وغثيان</b> — وبعدين تتقلب على جنبها الشمال فتحس إنها كويسة في لحظات. مفيش حاجة اتغيرت غير الوضع.", "c1_pq": "توقّع: النوم على الضهر بيعمل إيه؟", "c1_psub": "فكّر في خرطوم جنينة.", "c1_atag": "التشبيه — الوقوف على الخرطوم", "c1_atitle": "اضغط ماسورة الرجوع والمضخة تجوع", "c1_mtitle": "الميكانيزم الحقيقي — الوضع وناتج القلب", "c1_msub": "الناتج بيعتمد على الرجوع", "c1_say": "<b>قولها في سطر:</b> على ضهرها هي واقفة على خرطوم الرجوع بتاعها؛ على جنبها الشمال بتنزل من عليه.", "c1_chno": "الفصل 2 من 3", "c1_mechbtn": "دلوقتي الميكانيزم الحقيقي ←", "c2_opt0": "البيبي بيصنع سكر وبيبعته لبولها.", "c2_opt1": "سكر دمها أكيد عالي سرًا بالليل.", "c2_opt2": "كليتها بتفلتر دم أكتر بكتير وبتسترجع السكر بشكل أقل اكتمالًا، فشوية بيهربوا للبول حتى ومستوى الدم طبيعي.", "c2_step0": "الـ<span class=\"term\">GFR</span> وتدفق البلازما الكلوي وتصفية الـ<span class=\"term\">creatinine</span> كلهم بيزيدوا بحوالي <b>50%</b> من آخر التلت الأول.<span class=\"chip malzama\">Malzama</span>", "c2_step1": "حد إعادة امتصاص الـ<span class=\"term\">glucose</span> في الأنابيب بينزل من <b>195 لـ155 mg/dL</b>، فسكر البول بيزيد طبيعيًا.<span class=\"chip malzama\">Malzama</span>", "c2_step2": "نفس فرط الفلترة بينزّل الـ<span class=\"term\">BUN</span> والـ<span class=\"term\">creatinine</span> وحمض اليوريك في الدم بحوالي <b>25%</b>.<span class=\"chip malzama\">Malzama</span>", "c2_step3": "<b>بروتين البول بيفضل ثابت</b> في الحمل الطبيعي — البروتين، عكس السكر، عمره ما يتفسّر كفسيولوجيا.<span class=\"chip malzama\">Malzama</span>", "c2_ana0": "تخيّل مصفاة بتمسك كل حبة عادة. صبّ أسرع بكتير، ونزّل الحافة شوية، وحبات قليلة هتفلت — <b>مش عشان الحبات زادت، لكن عشان المسك اتغير</b>.", "c2_ana1": "في الحمل الكلى بتفلتر أكتر بكتير، وحد استرجاع الـ<span class=\"term\">glucose</span> بينزل، فشوية سكر في البول ممكن يبقوا سباكة مش سكر.<span class=\"chip malzama\">Malzama</span>", "c2_title": "سكر في البول وسكر الدم طبيعي؟", "c2_imp": "الجزء المستحيل: تحليل البول بيطلّع <b><span class=\"term\">glucose</span></b>، العلامة الكلاسيكية للسكر — ومع ذلك سكر دمها طبيعي. التحليل بيكدب ولا الكلى؟", "c2_pq": "توقّع: سكر البول جه منين؟", "c2_psub": "فكّر في فلتر قهوة تحت ضغط.", "c2_atag": "التشبيه — فلتر شغال أسرع", "c2_atitle": "عدّي أكتر، وامسك أقل شوية", "c2_mtitle": "الميكانيزم الحقيقي — الـ<span class=\"term\">GFR</span> وحد السكر", "c2_msub": "فلترة أكتر وحد استرجاع أوطى", "c2_say": "<b>قولها في سطر:</b> الفلتر شغال أسرع وحافته أوطى — السكر يفلت، والبروتين لأ.", "c2_chno": "الفصل 3 من 3", "c2_mechbtn": "دلوقتي الميكانيزم الحقيقي ←", "crumb": "<span>MedVerse</span><span class=\"dot\"></span><span>نسا وتوليد</span><span class=\"dot\"></span><span class=\"here\">اشرح المستحيل — <span class=\"term\">Physiological Changes in Pregnancy</span></span>", "h1": "اشرحها كأني مش دكتور.", "lede": "تلات حاجات عن الحمل الطبيعي شكلها مستحيل — صورة دم نازلة وهي خبر كويس، ودوخة من النوم على الضهر، وسكر في البول وسكر الدم طبيعي. توقّع الأول، وبعدين التشبيه، وبعدين الميكانيزم الحقيقي.", "legend": "<span><b>المصادر:</b> كل معلومة طبية متعلّمة بمصدرها.</span> <span><span class=\"chip malzama\">Malzama</span> من مادة الكورس</span> <span><span class=\"chip standard\">Standard external</span> معرفة قياسية برّه المادة</span>", "howtag": "إزاي الصفحة دي شغالة", "how1": "<b>توقّع</b> — اختار التفسير اللي شكله منطقي بالنسبالك. التخمين هو المقصود أصلًا.", "how2": "<b>التشبيه</b> — نفس الفكرة على شكل حاجة من الحياة اليومية.", "how3": "<b>الميكانيزم الحقيقي</b> — خطوة خطوة، بكلام بسيط، والمصطلحات الطبية بالإنجليزي بعد ما الفكرة توصلك.", "predicted": "توقّعت", "audiolabel": "اسمع — الموضوع كله في حوالي دقيقة", "finale_h": "دلوقتي تقدر تشرح نتائج الحمل «الغريبة»<br/>من غير ولا <span>كلمة طبية واحدة</span>.", "restart": "ابدأ من الأول", "foot1": "<b>MedVerse · اشرح المستحيل — نسا وتوليد: <span class=\"term\">Physiological Changes in Pregnancy</span>.</b> شرح تعليمي، مش نصيحة طبية. التشبيهات بتبسّط؛ والميكانيزم اللي تحت كل تشبيه هو الجزء اللي تثق فيه.", "foot2": "المصادر: <span class=\"chip malzama\">Malzama</span> هاندأوتات النسا والتوليد — التغيّرات الفسيولوجية في الحمل وعلم الأجنة. كل الأرقام من الهاندأوتات دي."};
+ var hud=document.getElementById("hud-score");
+ function shuffleOpts(card){
+   var grid=card.querySelector(".grid"), opts=Array.prototype.slice.call(grid.children);
+   for(var i=opts.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=opts[i];opts[i]=opts[j];opts[j]=x}
+   opts.forEach(function(o,k){o.querySelector(".box").textContent=["A","B","C"][k];grid.appendChild(o)});
+ }
+ document.querySelectorAll(".predict").forEach(function(card){
+   shuffleOpts(card);
+   var ch=card.getAttribute("data-chapter");
+   card.querySelectorAll(".opt").forEach(function(btn){
+     btn.addEventListener("click",function(){
+       if(answered[ch])return; answered[ch]=true;
+       var right=btn.getAttribute("data-correct")==="true";
+       if(right)correct++;
+       card.querySelectorAll(".opt").forEach(function(b){
+         b.disabled=true;
+         if(b.getAttribute("data-correct")==="true")b.classList.add("right");
+         else if(b===btn)b.classList.add("wrong");
+         if(b===btn)b.classList.add("picked");
+       });
+       var v=card.querySelector(".verdict"); v.hidden=false;
+       v.textContent=right?(lang==="mix"?"صح — ده بالظبط اللي التشبيه هيوضّحه.":"Exactly — that is what the analogy is about to show.")
+                          :(lang==="mix"?"مش دي — وده سبب إن الفصل ده موجود. شوف التشبيه.":"Not that one — which is why this chapter exists. See the analogy.");
+       var reveal=card.parentElement.querySelectorAll(".reveal");
+       reveal.forEach(function(r){r.classList.add("open")});
+       hud.textContent=Object.keys(answered).length+" / "+total;
+       var bar=document.getElementById("p"+ch); if(bar)bar.className="done";
+       if(Object.keys(answered).length===total){
+         var f=document.getElementById("finale"); f.hidden=false;
+         document.getElementById("finale-text").textContent=
+           (lang==="mix"?"توقّعت صح في ":"You predicted ")+correct+(lang==="mix"?" من "+total+". دلوقتي تقدر تشرح الموضوع من غير ولا كلمة طبية واحدة.":" of "+total+" correctly. Now you can explain this topic without a single medical word.");
+       }
+     });
+   });
+ });
+ function setLang(l){
+   lang=l;
+   document.querySelectorAll(".lang-btn").forEach(function(b){
+     b.classList.toggle("active",b.getAttribute("data-lang")===l);
+     b.setAttribute("aria-pressed",b.getAttribute("data-lang")===l);});
+   document.body.classList.toggle("mix",l==="mix");
+   document.documentElement.lang=l==="mix"?"ar":"en";
+   document.documentElement.dir=l==="mix"?"rtl":"ltr";
+   document.querySelectorAll("[data-mix]").forEach(function(el){
+     var k=el.getAttribute("data-mix");
+     if(el.getAttribute("data-en-html")===null)el.setAttribute("data-en-html",el.innerHTML);
+     el.innerHTML=(l==="mix"&&MIX[k]!==undefined)?MIX[k]:el.getAttribute("data-en-html");
+   });
+   document.querySelectorAll("audio[data-en]").forEach(function(a){
+     var wasPlaying=!a.paused, t=a.currentTime;
+     a.src=l==="mix"?a.getAttribute("data-mix"):a.getAttribute("data-en");
+     a.addEventListener("loadedmetadata",function h(){a.removeEventListener("loadedmetadata",h);
+       try{a.currentTime=Math.min(t,a.duration||t)}catch(e){} if(wasPlaying)a.play();});
+   });
+   var vn=document.getElementById("voice-note");
+   if(vn)vn.textContent=l==="mix"?"التعليق الصوتي: صوت Aria — صوت Vanessa ماكانش متاح في التسجيل ده.":"Audio narration: Aria voice — Vanessa was unavailable for this render.";
+ }
+ document.querySelectorAll(".lang-btn").forEach(function(b){
+   b.addEventListener("click",function(){setLang(b.getAttribute("data-lang"))});});
+ var reset=document.getElementById("reset");
+ if(reset)reset.addEventListener("click",function(){location.reload()});
+})();
+</script>
+</body>
+</html>

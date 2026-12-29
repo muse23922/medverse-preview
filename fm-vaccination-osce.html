@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="dark"/>
+<link rel="icon" href="data:,"/>
+<title>MedVerse AI OSCE Examiner — Family Medicine: Vaccination in Primary Health Care</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c1116;--bg2:#10171f;--panel:#141d26;--panel2:#18232e;--line:#263442;--line-soft:#1d2936;--ink:#edf3f6;--muted:#a7b6c1;--faint:#7e919f;--teal:#4fb3a9;--teal-dim:#17332f;--amber:#d9a45b;--amber-dim:#352a18;--rose:#d97b7b;--rose-dim:#372022;--blue:#7fa8c9;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:radial-gradient(900px 480px at 85% -120px,rgba(79,179,169,.14),transparent 60%),radial-gradient(700px 420px at 0% 240px,rgba(127,168,201,.08),transparent 60%),var(--bg);font-family:"Manrope",system-ui,sans-serif;font-size:16px;line-height:1.65;padding-bottom:max(env(safe-area-inset-bottom,0px),0px)}
+.wrap{max-width:1020px;margin:0 auto;padding:0 18px 56px}
+button{font:inherit;cursor:pointer;min-height:44px}button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.chip{display:inline-flex;align-items:center;gap:5px;vertical-align:middle;font-size:.72rem;font-weight:700;line-height:1;padding:4px 8px;border-radius:999px;border:1px solid;white-space:nowrap;margin-inline-start:6px}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.chip.malzama{color:var(--teal);background:var(--teal-dim);border-color:rgba(79,179,169,.4)}
+.chip.standard{color:var(--amber);background:var(--amber-dim);border-color:rgba(217,164,91,.4)}
+.val{font-weight:800;white-space:nowrap}.unit{color:var(--faint);font-size:.85em}
+/* HUD — Wabi tweak 1: short brand on mobile so the sticky bar never wraps to two rows */
+.hud{position:sticky;top:0;z-index:20;margin:0 -18px;padding:12px 18px 10px;background:rgba(12,17,22,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
+.hud-row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:nowrap}
+.brand{color:var(--faint);font-size:.85rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand b{color:var(--teal)}.brand .long{display:none}
+.hud-stats{display:flex;gap:8px;flex-wrap:nowrap}
+.stat{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:.88rem;color:var(--muted);font-weight:600;white-space:nowrap}
+.stat b{color:var(--ink)}.stat .dot{width:8px;height:8px;border-radius:50%;background:var(--amber)}
+.progress{display:flex;gap:6px;margin-top:10px}.progress span{flex:1;height:6px;border-radius:999px;background:var(--line-soft)}
+.progress span.done{background:var(--teal)}.progress span.now{background:var(--amber)}
+.hud-stage{color:var(--faint);font-size:.8rem;margin-top:6px;font-weight:600}
+.hero{padding:30px 0 6px}.crumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--faint);font-size:.85rem;margin-bottom:12px}
+.crumb .dot{width:4px;height:4px;border-radius:50%;background:var(--faint)}.crumb .here{color:var(--teal);font-weight:700}
+h1{font-size:clamp(1.9rem,5.6vw,3.1rem);line-height:1.2;margin:0 0 8px;font-weight:800}
+.lede{color:var(--muted);max-width:44rem;margin:0}
+.trace{display:block;width:100%;height:64px;margin-top:18px}.trace path{stroke:var(--teal);stroke-width:2.5;fill:none;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 3.2s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:14px;padding:14px 16px;background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;font-size:.9rem;color:var(--muted)}
+.legend b{color:var(--ink)}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line-soft);border-radius:var(--radius);padding:18px}
+.card h3{margin:0 0 8px}.card p{margin:0;color:var(--muted)}
+.tag{display:inline-block;font-size:.78rem;font-weight:800;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+.tag.rose{color:var(--rose);background:var(--rose-dim)}.tag.amber{color:var(--amber);background:var(--amber-dim)}
+.tag.teal{color:var(--teal);background:var(--teal-dim)}.tag.blue{color:var(--blue);background:rgba(127,168,201,.12)}
+.case-card{margin-top:22px;border-color:rgba(79,179,169,.35)}
+.present{font-size:1.12rem;line-height:1.65}
+.vitals-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.vitals-strip span{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.88rem;color:var(--muted)}
+.how{margin-top:14px}.how ol{margin:8px 0 0;padding-inline-start:22px;color:var(--muted)}.how li{margin:5px 0}.how b{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:14px;border:1px solid rgba(79,179,169,.5);background:var(--teal-dim);color:var(--ink);font-weight:800}
+.btn:hover:not(:disabled){border-color:var(--teal)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--muted);font-weight:700}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
+.pick-count{color:var(--faint);font-size:.92rem;font-weight:600}
+.stage-head{margin-top:28px}.stage-head .no{color:var(--teal);font-weight:800;font-size:.9rem}
+h2{font-size:1.5rem;margin:2px 0 4px;line-height:1.35}.stage-sub{color:var(--muted);margin:0 0 6px;max-width:46rem}
+.diff{font-size:.82rem;color:var(--amber);font-weight:700}
+/* Wabi tweak 3: two-column option cards on iPad from 760px */
+.grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px}
+.opt{text-align:start;width:100%;color:var(--ink);background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line-soft);border-radius:var(--radius);padding:16px 18px;display:flex;gap:12px;align-items:flex-start;line-height:1.55}
+.opt:hover:not(:disabled){border-color:var(--line)}
+.opt .box{flex:0 0 auto;width:26px;height:26px;border-radius:8px;margin-top:2px;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:.85rem;color:var(--teal);background:var(--bg2)}
+.opt-title{font-weight:700;display:block}.opt-hint{color:var(--faint);font-size:.9rem;display:block;margin-top:2px}
+.opt[aria-pressed="true"]{border-color:var(--teal);background:linear-gradient(180deg,#1a2b30,var(--panel))}
+.opt[aria-pressed="true"] .box{background:var(--teal-dim);border-color:var(--teal)}
+.opt:disabled{cursor:default;opacity:1}
+.opt.revealed-clue{border-color:rgba(79,179,169,.55)}.opt.revealed-useful{border-color:rgba(127,168,201,.5)}
+.opt.revealed-low{border-color:rgba(217,164,91,.45)}.opt.revealed-wrong{border-color:rgba(217,123,123,.55)}
+.opt .result{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line-soft);color:var(--muted);display:block}
+.opt .result b{color:var(--ink)}
+.verdict-line{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.pts{font-weight:800;font-size:.85rem;padding:3px 10px;border-radius:999px}
+.pts.good{color:var(--teal);background:var(--teal-dim)}.pts.mid{color:var(--blue);background:rgba(127,168,201,.12)}.pts.zero{color:var(--amber);background:var(--amber-dim)}
+.clue-badge{font-weight:800;font-size:.8rem;color:var(--amber)}
+/* virtual patient */
+.patient{display:flex;gap:14px;align-items:flex-start;margin-top:16px}
+.avatar{flex:0 0 auto;width:52px;height:52px;border-radius:16px;background:var(--teal-dim);border:1px solid rgba(79,179,169,.45);display:grid;place-items:center;font-weight:800;color:var(--teal);font-size:1.05rem}
+.bubble{flex:1;background:var(--panel);border:1px solid var(--line-soft);border-radius:4px 16px 16px 16px;padding:14px 16px;color:var(--muted)}
+.bubble b{color:var(--ink)}.bubble .who{color:var(--teal);font-weight:800;font-size:.8rem;display:block;margin-bottom:2px}
+.examiner{border-color:rgba(217,164,91,.4)}.examiner .avatar{background:var(--amber-dim);border-color:rgba(217,164,91,.45);color:var(--amber)}
+.examiner .who{color:var(--amber)}
+.missed{margin-top:16px;border-color:rgba(217,164,91,.4)}.missed ul{margin:8px 0 0;padding-inline-start:20px;color:var(--muted)}.missed b{color:var(--ink)}
+.stage-score{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:14px 16px;background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;color:var(--muted)}
+.stage-score b{color:var(--ink)}
+/* ranking — Wabi tweak 2: empty slots clearly visible, not faint */
+.rank-list{display:grid;gap:10px;margin-top:16px}
+.rank-slot{display:flex;gap:12px;align-items:center;padding:12px 16px;border-radius:14px;border:1.5px dashed #3d5468;color:var(--muted);min-height:52px;font-weight:600;background:rgba(24,35,46,.55)}
+.rank-slot .empty-label{color:var(--muted)}
+.rank-slot.filled{border-style:solid;border-color:rgba(79,179,169,.55);color:var(--ink);background:var(--panel)}
+.rank-slot .rn{flex:0 0 auto;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--teal-dim);color:var(--teal);font-weight:800}
+/* verdict */
+.score-hero{text-align:center;padding:30px 18px;margin-top:24px;border-color:rgba(79,179,169,.4)}
+.score-big{font-size:clamp(3rem,10vw,4.6rem);font-weight:800;line-height:1;color:var(--teal)}
+.score-big small{font-size:1.3rem;color:var(--faint)}
+.grade{font-size:1.15rem;font-weight:800;margin-top:8px}
+.dx{font-size:1.15rem;font-weight:800;line-height:1.5;margin-top:14px}.dx span{color:var(--teal)}
+.domains{margin-top:16px;display:grid;gap:12px}
+.domain{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center}
+.domain .dname{font-weight:700}.domain .dscore{color:var(--muted);font-weight:700}
+.domain .bar{grid-column:1/-1;height:8px;border-radius:999px;background:var(--line-soft);overflow:hidden}
+.domain .bar i{display:block;height:100%;background:var(--teal);border-radius:999px}
+.domain.weak .bar i{background:var(--amber)}.domain.poor .bar i{background:var(--rose)}
+.review{margin-top:14px}
+.review-item{display:flex;gap:12px;align-items:flex-start;padding:13px 2px;border-top:1px solid var(--line-soft)}
+.review-item:first-child{border-top:0}.review-item .body{flex:1;min-width:0}
+.review-item .where{color:var(--faint);font-size:.8rem;font-weight:700}
+.review-item .what{font-weight:700}.review-item .why{color:var(--muted);font-size:.93rem}
+.review-item .pts{flex:0 0 auto;margin-top:2px}
+.section-title{margin-top:34px}
+footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line-soft);color:var(--faint);font-size:.9rem}
+footer p{margin:4px 0}
+@media(min-width:760px){
+ .wrap{padding:0 28px 64px}.hud{margin-inline:-28px;padding-inline:28px}
+ .brand .long{display:inline}.brand .short{display:none}
+ .grid.two{grid-template-columns:1fr 1fr}
+ .domains{grid-template-columns:1fr 1fr}
+}
+
+.lang-toggle{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--panel)}
+.lang-toggle button{min-height:36px;padding:5px 12px;border:0;background:transparent;color:var(--muted);font-weight:800;font-size:.85rem}
+.lang-toggle button[aria-pressed="true"]{background:var(--teal-dim);color:var(--ink)}
+.ar-q{display:block;direction:rtl;text-align:right;font-size:1.05rem;font-weight:800;color:var(--ink);margin-top:6px;line-height:1.7}
+.en-q{display:block;color:var(--faint);font-size:.88rem;margin-top:2px}
+.lang-note{margin-top:12px;padding:12px 14px;border:1px solid rgba(79,179,169,.35);border-radius:14px;background:var(--teal-dim);color:var(--muted)}
+.lang-note b{color:var(--ink)} .lang-note [dir="rtl"]{font-weight:700;color:var(--ink);unicode-bidi:isolate}
+@media(max-width:560px){.brand{display:none}.stat{padding:5px 9px}.lang-toggle button{padding:5px 9px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.trace path{animation:none;stroke-dashoffset:0}}
+[tabindex="-1"]:focus{outline:none}
+
+  .crosslinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .crosslinks a{color:var(--teal);font-weight:700;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:var(--panel)}
+  .crosslinks a:hover{border-color:var(--teal)}
+  audio{width:100%;max-width:560px}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+ <div class="hud" role="region" aria-label="Station progress">
+  <div class="hud-row">
+   <span class="brand"><b>MedVerse</b><span class="short"> · OSCE</span><span class="long"> · AI OSCE Examiner · Family Medicine</span></span>
+   <span class="hud-stats"><span class="lang-toggle" role="group" aria-label="Patient question language"><button type="button" id="lang-ar" aria-pressed="true">أسئلة بالعربي</button><button type="button" id="lang-en" aria-pressed="false">English</button></span><span class="stat"><span class="dot"></span>Score <b id="hud-score">0 / 100</b></span></span>
+  </div>
+  <div class="progress" id="hud-progress" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="hud-stage" id="hud-stage"></div>
+ </div>
+ <main id="app"></main>
+ <footer>
+  <p><b>MedVerse · AI OSCE Examiner — Vaccination in Primary Health Care.</b> A fictional patient, built for education only; real decisions follow the patient&rsquo;s case and current guidelines.</p>
+  <p>Sources: <span class="chip malzama">Malzama</span> Family Medicine course handout — <i>Vaccination program in primary health care</i>, including the Egypt schedule table (handouts-old archive). Every age and number below is from that handout; the child&rsquo;s own details are part of the fictional case.</p>
+ </footer>
+</div>
+<script>
+"use strict";
+var MAL='<span class="chip malzama">Malzama</span>', STD='<span class="chip standard">Standard external</span>';
+var DATA={"subject": "Family Medicine", "title": "Vaccination in Primary Health Care", "stemTitle": "The Station: Late for Vaccines, Full of Myths", "lede": "Catch up without restarting, separate true contraindications from myths, and counsel a frightened mother in her own language.", "stem": "A mother brings her infant to the family medicine clinic late for vaccination. Doses were missed, the baby has a mild cold, and she believes the series must restart and that egg allergy in the family forbids MMR later. She asks what Egypt&rsquo;s program gives. Take a focused history, assess, then counsel and plan catch-up.", "vitals": ["Fictional case", "Infant, missed doses", "Mild cold", "Myths to address"], "legend": "<div class=\"legend\" aria-label=\"Source legend\"><span><b>Sources:</b> every medical claim is labelled.</span><span><span class=\"chip malzama\">Malzama</span> from the course material</span><span><span class=\"chip standard\">Standard external</span> standard knowledge beyond it</span></div>", "cross": "<nav class=\"crosslinks\" aria-label=\"Other modes for this topic\"><a href=\"fm-vaccination-mystery.html\">Clinical Mystery — Vaccination</a><a href=\"fm-vaccination-explain.html\">Explain the Impossible — Vaccination</a><a href=\"index.html\">MedVerse home</a></nav>", "verdict": "Myths retired, series continued: <span>documented, due, and given today</span>.", "stages": [{"title": "History — ask the patient", "max": 24, "history": true, "sub": "Choose the 4 questions that decide what can be given today.", "items": [{"ar": "معاكي كارت التطعيمات؟ وإيه آخر جرعة خدها وامتى؟", "en": "Do you have the vaccination card? What was the last dose and when?", "good": true, "why": "Only documented doses count; the card decides catch-up.", "chip": "mal"}, {"ar": "حصل حساسية شديدة أو صدمة بعد أي تطعيم قبل كده؟", "en": "Any severe allergy or collapse after a previous vaccine?", "good": true, "why": "Anaphylaxis to a previous dose is the true contraindication for all vaccines.", "chip": "mal"}, {"ar": "البيبي عنده سخونية عالية أو تعب شديد، ولا برد خفيف بس؟", "en": "High fever or severe illness, or only a mild cold?", "good": true, "why": "Mild illness is not a contraindication; moderate/severe illness is a precaution.", "chip": "mal"}, {"ar": "فيه حد في البيت مناعته ضعيفة أو بياخد علاج كيماوي؟ والبيبي نفسه مناعته كويسة؟", "en": "Anyone at home immunocompromised or on chemotherapy? Is the baby&rsquo;s immunity normal?", "good": true, "why": "Live vaccines depend on immune status of child and, for OPV, household contacts.", "chip": "mal"}, {"ar": "بيحب البيض ولا لأ؟", "en": "Does he like eggs?", "good": false, "why": "Egg preference is irrelevant; even egg allergy is not a true MMR contraindication in the handout table.", "chip": "mal"}, {"ar": "تحبي نأجل كل حاجة لحد ما يكبر شوية؟", "en": "Would you like to postpone everything until he is older?", "good": false, "why": "Offering delay endorses the myth and leaves the child susceptible.", "chip": "mal"}]}, {"title": "Examination & investigations", "max": 24, "history": false, "sub": "Choose the 4 assessment steps that earn marks.", "items": [{"title": "Check the formal immunisation record and reconstruct exactly which documented doses count", "good": true, "why": "Undocumented doses do not count; uncertain status means consider susceptible and start without delay.", "chip": "mal"}, {"title": "Assess illness severity today: mild cold vs moderate/severe illness", "good": true, "why": "Severity, not presence of a cold, decides precaution vs proceed.", "chip": "mal"}, {"title": "Screen for true contraindications: prior anaphylaxis, immunodeficiency, and live-vaccine issues", "good": true, "why": "Separates the short true list from the long myth list.", "chip": "mal"}, {"title": "Plot catch-up by continuing the series, giving due vaccines simultaneously where appropriate", "good": true, "why": "Lapse does not restart; most vaccines can be safely and effectively given simultaneously.", "chip": "mal"}, {"title": "Order allergy testing for egg before any future MMR", "good": false, "why": "Egg allergy is listed as not a true contraindication to MMR.", "chip": "mal"}, {"title": "Halve doses because the baby was small at birth", "good": false, "why": "Dose must not be reduced or divided for premature/low-birth-weight babies.", "chip": "mal"}]}, {"title": "Management & counselling", "max": 24, "history": false, "sub": "Choose the 4 counselling/management steps.", "items": [{"title": "Reassure: missed doses do not restart the series; we continue from where he stopped, today despite the mild cold", "good": true, "why": "The two rules this mother most needs, stated plainly.", "chip": "mal"}, {"title": "Explain Egypt&rsquo;s program simply: birth doses, then 2, 4 and 6 months, OPV at 9 and 12 months with MMR at 12, boosters at 18 months", "good": true, "why": "Accurate schedule counselling from the handout table.", "chip": "mal"}, {"title": "Explain expected reactions: fever/tenderness after DPT-type vaccines, BCG papule-ulcer-scar as normal, and when to seek care", "good": true, "why": "Reaction counselling prevents panic and false contraindication labels later.", "chip": "mal"}, {"title": "Document every dose given on the formal record and give the next appointment date before she leaves", "good": true, "why": "Documentation is what makes doses count; arranged follow-up prevents the next lapse.", "chip": "mal"}, {"title": "Tell her to stop breastfeeding around OPV because it blocks the vaccine", "good": false, "why": "Breastfeeding is listed as not a contraindication for OPV.", "chip": "mal"}, {"title": "Promise vaccines never cause fever or local swelling", "good": false, "why": "Local reactions and mild fever are common after DPT-type vaccines; false promises destroy trust.", "chip": "mal"}]}], "viva": [{"q": "Examiner: &lsquo;Which children must not receive live attenuated vaccines?&rsquo;", "options": ["All children with a mild cold", "Those with significant immunodeficiency — and live vaccines are contraindicated in pregnancy; specific rules apply after chemotherapy and in HIV by CD4%", "Premature babies", "Children on antibiotics"], "correct": 1, "why": "Live vaccines replicate in the body; immune status governs use — chemotherapy intervals, HIV CD4% thresholds and primary immunodeficiencies are detailed in the handout.", "chip": "mal"}, {"q": "Examiner: &lsquo;Active vs passive immunisation?&rsquo;", "options": ["They are the same thing", "Active: vaccine induces the body&rsquo;s own cellular/humoral response. Passive: preformed antibodies given, e.g. maternal antibodies or immunoglobulin, rapid but temporary", "Passive lasts longer than active", "Active means injection, passive means oral"], "correct": 1, "why": "Definitions from the handout: vaccination induces an active immune reaction; passive immunisation is injection of preformed antibodies.", "chip": "mal"}]};
+var patientLang="ar";
+try{var q=new URLSearchParams(location.search).get("lang");if(q==="en"||q==="ar")patientLang=q;
+ else if(localStorage.getItem("medverse-osce-lang")==="en")patientLang="en";}catch(e){}
+var state;
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffled(arr){var o=arr.slice();for(var i=o.length-1;i>0;i--){var j=Math.floor(state.rng()*(i+1));var x=o[i];o[i]=o[j];o[j]=x}return o}
+function reset(){var seed=(Date.now()^Math.floor(Math.random()*0xFFFFFFFF))>>>0;
+ state={stage:0,score:0,phase:"intro",sel:{},review:[],viva:0,rng:mulberry32(seed),orders:[],vivaOrders:[]};
+ state.orders=DATA.stages.map(function(s){return shuffled(s.items.map(function(_,k){return k}))});
+ state.vivaOrders=DATA.viva.map(function(v){return shuffled(v.options.map(function(_,k){return k}))});}
+var app=document.getElementById("app");
+var LABELS=["Station door closed — read the stem.","Part 1 of 4 · History — ask the patient","Part 2 of 4 · Examination & investigations","Part 3 of 4 · Management & counselling","Part 4 of 4 · Examiner viva","Structured evaluation"];
+function hud(){document.getElementById("hud-score").textContent=state.score+" / 100";
+ var bars=document.getElementById("hud-progress").children;
+ var cur=state.phase==="intro"?0:state.phase==="verdict"?5:state.stage+1;
+ for(var i=0;i<4;i++)bars[i].className=(state.phase==="verdict"||i<cur-1)?"done":(i===cur-1?"now":"");
+ document.getElementById("hud-stage").textContent=LABELS[cur];
+ document.getElementById("lang-ar").setAttribute("aria-pressed",patientLang==="ar");
+ document.getElementById("lang-en").setAttribute("aria-pressed",patientLang==="en");}
+function setLang(l){patientLang=l;try{localStorage.setItem("medverse-osce-lang",l)}catch(e){}render()}
+document.getElementById("lang-ar").addEventListener("click",function(){setLang("ar")});
+document.getElementById("lang-en").addEventListener("click",function(){setLang("en")});
+function goTop(){window.scrollTo({top:0,behavior:"smooth"});var h=app.querySelector("[data-focus]");if(h){h.setAttribute("tabindex","-1");h.focus({preventScroll:true})}}
+function grade(s){return s>=90?"Distinction-level station":s>=75?"Clear pass":s>=60?"Borderline pass — fix the misses":"Below the bar — rerun after review"}
+function itemTitle(stage,it){
+ if(stage.history){return patientLang==="ar"
+   ?'<span class="ar-q" dir="rtl" lang="ar">'+it.ar+'</span>'
+   :'<span class="en-q">'+it.en+'</span>';}
+ return it.title;}
+function render(){
+ hud();
+ if(state.phase==="intro"){
+  app.innerHTML='<header class="hero"><div class="crumb"><span>MedVerse</span><span class="dot"></span><span>'+DATA.subject+'</span><span class="dot"></span><span class="here">AI OSCE Examiner — '+DATA.title+'</span></div>'
+  +'<h1 data-focus>'+DATA.stemTitle+'</h1><p class="lede">'+DATA.lede+'</p>'
+  +'<svg class="trace" viewBox="0 0 900 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 H180 L205 14 L232 52 L258 34 H470 L495 10 L525 56 L550 34 H900"/></svg>'
+  +DATA.legend
+  +'<div class="card case-card"><span class="tag rose">Station stem</span><p class="present">'+DATA.stem+'</p><div class="vitals-strip">'
+  +DATA.vitals.map(function(v){return '<span>'+v+'</span>'}).join("")+'</div></div>'
+  +'<div class="card how"><span class="tag teal">How the station runs — 100 marks</span><ol>'
+  +'<li><b>History (24):</b> questions are written as you would ask the patient, in Egyptian Arabic. Toggle <b>English</b> at the top to see the examiner phrasing of the same question.</li>'
+  +'<li><b>Examination &amp; investigations (24)</b> and <b>management &amp; counselling (24):</b> choose the best 4 of 6 each time — two options are traps.</li>'
+  +'<li><b>Examiner viva (28):</b> two questions, options shuffled every run.</li></ol>'
+  +'<div class="btn-row"><button class="btn" id="start-btn" type="button">Enter the station</button></div></div>'+DATA.cross+'</header>';
+  document.getElementById("start-btn").addEventListener("click",function(){state.phase="stage";render();goTop()});
+  return;
+ }
+ if(state.phase==="verdict"){
+  var rows=state.review.map(function(r){
+   return '<div class="review-item"><div class="body"><div class="where">'+r.where+'</div><div class="what">'+r.what+'</div><div class="why">'+r.why+'</div></div>'
+   +'<span class="pts '+(r.pts===r.max?"good":r.pts>0?"mid":"zero")+'">+'+r.pts+' / '+r.max+'</span></div>'}).join("");
+  app.innerHTML='<div class="card score-hero"><div class="score-big" data-focus>'+state.score+'<small> / 100</small></div>'
+  +'<div class="grade">'+grade(state.score)+'</div><p class="dx">'+DATA.verdict+'</p>'
+  +'<div class="btn-row" style="justify-content:center"><button class="btn" id="again-btn" type="button">Rerun the station</button></div></div>'
+  +'<h2 class="section-title">Full reasoning review</h2><div class="card review">'+rows+'</div>'+DATA.cross;
+  document.getElementById("again-btn").addEventListener("click",function(){reset();state.phase="stage";render();goTop()});
+  return;
+ }
+ if(state.stage<3){
+  var st=DATA.stages[state.stage], ord=state.orders[state.stage];
+  app.innerHTML='<div class="stage-head"><span class="no">Part '+(state.stage+1)+' of 4 · '+st.max+' marks</span>'
+  +'<h2 data-focus>'+st.title+'</h2><p class="stage-sub">'+st.sub+'</p>'
+  +(st.history?'<p class="lang-note">'+(patientLang==="ar"?'الأسئلة مكتوبة زي ما هتسأل المريض بالعربي — بدّل لـ English فوق عشان تشوف صياغة الممتحن.':'Showing the examiner phrasing in English — toggle أسئلة بالعربي above for how you ask the patient.')+'</p>':"")
+  +'<span class="diff">Choose the best 4 of 6.</span></div>'
+  +'<div class="grid" id="opts" role="group" aria-label="Options">'
+  +ord.map(function(oi){var it=st.items[oi];
+    return '<button class="opt" type="button" data-oi="'+oi+'" aria-pressed="'+(!!state.sel[oi])+'"><span class="box">'+(state.sel[oi]?"✓":"")+'</span><span><span class="opt-title">'+itemTitle(st,it)+'</span><span class="result" hidden></span></span></button>'}).join("")
+  +'</div><div class="btn-row"><button class="btn" id="commit-btn" type="button">Commit these 4</button>'
+  +'<span class="pick-count" id="pick-count"></span></div><div id="after"></div>';
+  var btns=app.querySelectorAll("#opts .opt");
+  function count(){return Object.keys(state.sel).filter(function(k){return state.sel[k]}).length}
+  function sync(){document.getElementById("pick-count").textContent=count()+" / 4 chosen";
+    document.getElementById("commit-btn").disabled=count()!==4;}
+  btns.forEach(function(b){b.addEventListener("click",function(){
+    var oi=b.getAttribute("data-oi");
+    if(state.sel[oi]){state.sel[oi]=false}else{if(count()>=4)return;state.sel[oi]=true}
+    b.setAttribute("aria-pressed",state.sel[oi]);b.querySelector(".box").textContent=state.sel[oi]?"✓":"";sync();})});
+  sync();
+  document.getElementById("commit-btn").addEventListener("click",function(){
+    var gained=0, missed=[];
+    btns.forEach(function(b){b.disabled=true;var oi=parseInt(b.getAttribute("data-oi"),10),it=st.items[oi],picked=!!state.sel[oi];
+      var pts=(picked&&it.good)?6:0; gained+=pts;
+      if(picked&&it.good)b.classList.add("revealed-clue");
+      if(picked&&!it.good)b.classList.add("revealed-wrong");
+      if(!picked&&it.good){b.classList.add("revealed-low");missed.push(it)}
+      var r=b.querySelector(".result");r.hidden=false;
+      r.innerHTML='<b>'+(picked?(it.good?"✓ Mark earned.":"✗ Trap."):(it.good?"Missed mark.":"Correctly left out."))+'</b> '+it.why+(it.chip==="std"?STD:MAL)
+        +(st.history?'<br><span dir="'+(patientLang==="ar"?"ltr":"rtl")+'"'+(patientLang==="ar"?'':' lang="ar"')+'>'+(patientLang==="ar"?it.en:it.ar)+'</span>':"");
+      state.review.push({where:st.title,what:(st.history?it.en:it.title),why:(picked?(it.good?"Chosen — ":"Chosen, but a trap — "):(it.good?"Missed — ":"Left out — "))+it.why,pts:pts,max:6});
+    });
+    state.score+=gained; this.disabled=true; hud();
+    document.getElementById("pick-count").textContent="+"+gained+" / "+st.max+" marks";
+    document.getElementById("after").innerHTML='<div class="stage-score"><span>Score so far <b>'+state.score+' / 100</b></span>'
+     +'<button class="btn" id="next-btn" type="button" style="margin-inline-start:auto">Next part</button></div>';
+    document.getElementById("next-btn").addEventListener("click",function(){state.stage++;state.sel={};render();goTop()});
+    document.getElementById("next-btn").focus();
+  });
+  return;
+ }
+ // viva
+ var v=DATA.viva[state.viva], ord2=state.vivaOrders[state.viva], letters=["A","B","C","D"];
+ app.innerHTML='<div class="stage-head"><span class="no">Part 4 of 4 · Examiner viva '+(state.viva+1)+' of '+DATA.viva.length+' · 14 marks</span>'
+  +'<h2 data-focus>'+v.q+'</h2><p class="stage-sub">Answer as you would to the examiner, in English.</p></div>'
+  +'<div class="grid" id="opts" role="group" aria-label="Viva options">'
+  +ord2.map(function(oi,pos){return '<button class="opt" type="button" data-oi="'+oi+'" aria-pressed="false"><span class="box">'+letters[pos]+'</span><span><span class="opt-title">'+v.options[oi]+'</span><span class="result" hidden></span></span></button>'}).join("")
+  +'</div><div class="btn-row"><button class="btn" id="commit-btn" type="button" disabled>Answer the examiner</button></div><div id="after"></div>';
+ var sel=null, vbtns=app.querySelectorAll("#opts .opt");
+ vbtns.forEach(function(b){b.addEventListener("click",function(){sel=parseInt(b.getAttribute("data-oi"),10);
+   vbtns.forEach(function(x){x.setAttribute("aria-pressed",x===b)});document.getElementById("commit-btn").disabled=false;})});
+ document.getElementById("commit-btn").addEventListener("click",function(){
+   var ok=sel===v.correct, pts=ok?14:0; state.score+=pts;
+   state.review.push({where:"Examiner viva",what:v.q,why:(ok?"Correct — ":"Wrong — ")+v.why,pts:pts,max:14});
+   vbtns.forEach(function(b){b.disabled=true;var oi=parseInt(b.getAttribute("data-oi"),10);
+     if(oi===v.correct){b.classList.add("revealed-clue");var r=b.querySelector(".result");r.hidden=false;r.innerHTML="<b>Correct.</b> "+v.why+(v.chip==="std"?STD:MAL)}
+     if(oi===sel&&!ok)b.classList.add("revealed-wrong");});
+   this.disabled=true;hud();
+   var last=state.viva===DATA.viva.length-1;
+   document.getElementById("after").innerHTML='<div class="stage-score"><span>Score so far <b>'+state.score+' / 100</b></span>'
+    +'<button class="btn" id="next-btn" type="button" style="margin-inline-start:auto">'+(last?"See structured evaluation":"Next viva question")+'</button></div>';
+   document.getElementById("next-btn").addEventListener("click",function(){
+     if(last){state.phase="verdict"}else{state.viva++} render();goTop()});
+   document.getElementById("next-btn").focus();
+ });
+}
+reset();render();
+</script>
+</body>
+</html>

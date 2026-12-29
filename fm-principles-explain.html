@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="dark"/>
+<link rel="icon" href="data:,"/>
+<title>MedVerse Explain the Impossible — Family Medicine: Principles &amp; Concepts in Family Medicine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c1116; --bg2:#10171f; --panel:#141d26; --panel2:#18232e;
+    --line:#263442; --line-soft:#1d2936;
+    --ink:#edf3f6; --muted:#b4c2cc; --faint:#93a7b5;
+    --teal:#4fb3a9; --teal-dim:#17332f; --amber:#d9a45b; --amber-dim:#352a18;
+    --rose:#d97b7b; --rose-dim:#372022; --blue:#7fa8c9;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;color:var(--ink);
+    background:
+      radial-gradient(900px 480px at 85% -120px, rgba(79,179,169,.14), transparent 60%),
+      radial-gradient(700px 420px at 0% 240px, rgba(127,168,201,.08), transparent 60%),
+      var(--bg);
+    font-family:"Manrope",system-ui,sans-serif;font-size:16px;line-height:1.7;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),0px)}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 18px 56px}
+  button{font:inherit;cursor:pointer;min-height:44px}
+  button:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+
+  .chip{display:inline-flex;align-items:center;gap:5px;vertical-align:middle;
+    font-size:.72rem;font-weight:700;line-height:1;padding:4px 8px;border-radius:999px;
+    border:1px solid;white-space:nowrap;margin-inline-start:6px}
+  .chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+  .chip.malzama{color:var(--teal);background:var(--teal-dim);border-color:rgba(79,179,169,.4)}
+  .chip.standard{color:var(--amber);background:var(--amber-dim);border-color:rgba(217,164,91,.4)}
+
+  /* HUD — brand never wraps at 390 (Wabi seq507) */
+  .hud{position:sticky;top:0;z-index:20;margin:0 -18px;padding:12px 18px 10px;
+    background:rgba(12,17,22,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
+  .hud-row{display:flex;flex-wrap:nowrap;gap:10px;align-items:center;justify-content:space-between}
+  .hud .brand{color:var(--faint);font-size:.85rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hud .brand b{color:var(--teal)}
+  .hud-stats{display:flex;gap:8px;flex-wrap:nowrap;flex:0 0 auto}
+  .stat{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;
+    border:1px solid var(--line);background:var(--panel);font-size:.88rem;color:var(--muted);font-weight:600;white-space:nowrap}
+  .stat b{color:var(--ink);font-weight:800}
+  .stat .dot{width:8px;height:8px;border-radius:50%;background:var(--amber)}
+  .stat.score .dot{background:var(--teal)}
+  .progress{display:flex;gap:6px;margin-top:10px}
+  .progress span{flex:1;height:6px;border-radius:999px;background:var(--line)}
+  .progress span.done{background:var(--teal)}
+  .progress span.now{background:var(--amber)}
+  /* sticky one-line section index, horizontal scroll on mobile (Wabi seq498) */
+  .index{display:flex;gap:8px;margin-top:10px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .index::-webkit-scrollbar{display:none}
+  .index a{flex:0 0 auto;color:var(--muted);text-decoration:none;font-size:.84rem;font-weight:700;
+    border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--panel)}
+  .index a:hover{color:var(--ink);border-color:var(--teal)}
+
+  .hero{padding:30px 0 6px}
+  .crumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--faint);font-size:.85rem;margin-bottom:12px}
+  .crumb .dot{width:4px;height:4px;border-radius:50%;background:var(--faint)}
+  .crumb .here{color:var(--teal);font-weight:700}
+  h1{font-size:clamp(1.9rem,5.6vw,3.1rem);line-height:1.2;margin:0 0 8px;font-weight:800}
+  .lede{color:var(--muted);max-width:44rem;margin:0;font-size:1.02rem}
+  .legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:16px;padding:14px 16px;
+    background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;font-size:.9rem;color:var(--muted)}
+  .legend b{color:var(--ink)}
+
+  .card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line-soft);
+    border-radius:var(--radius);padding:18px}
+  .tag{display:inline-block;font-size:.78rem;font-weight:800;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+  .tag.rose{color:var(--rose);background:var(--rose-dim)}
+  .tag.amber{color:var(--amber);background:var(--amber-dim)}
+  .tag.teal{color:var(--teal);background:var(--teal-dim)}
+  .tag.blue{color:var(--blue);background:rgba(127,168,201,.12)}
+  .how{margin-top:16px}
+  .how ol{margin:8px 0 0;padding-inline-start:22px;color:var(--muted)}
+  .how li{margin:5px 0}.how b{color:var(--ink)}
+
+  .chapter{margin-top:34px;scroll-margin-top:162px}
+  .chapter-head .no{color:var(--teal);font-weight:800;font-size:.9rem}
+  h2{font-size:1.5rem;margin:2px 0 4px;line-height:1.35}
+  .impossible{color:var(--muted);margin:0;max-width:46rem}
+  .impossible b{color:var(--ink)}
+  .predict{margin-top:16px}
+  .predict h3{margin:0 0 4px;font-size:1.05rem}
+  .predict .sub{color:var(--faint);font-size:.9rem;margin:0}
+  .grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+  .opt{text-align:start;width:100%;color:var(--ink);
+    background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);border-radius:var(--radius);padding:15px 17px;
+    display:flex;gap:12px;align-items:flex-start;line-height:1.55}
+  .opt:hover:not(:disabled){border-color:var(--teal)}
+  .opt .box{flex:0 0 auto;width:26px;height:26px;border-radius:8px;margin-top:2px;
+    border:1.5px solid var(--faint);display:grid;place-items:center;
+    font-weight:800;font-size:.85rem;color:var(--teal);background:var(--bg2)}
+  .opt:disabled{cursor:default;opacity:1}
+  .opt.picked{border-color:var(--amber)}
+  .opt.right{border-color:rgba(79,179,169,.65);background:linear-gradient(180deg,#1a2b30,var(--panel))}
+  .opt.right .box{background:var(--teal-dim);border-color:var(--teal)}
+  .opt.wrong{border-color:rgba(217,123,123,.6)}
+  .opt.wrong .box{color:var(--rose);border-color:var(--rose)}
+  .verdict{margin-top:14px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);
+    background:var(--panel);color:var(--muted)}
+  .verdict b{color:var(--ink)}
+  .verdict .vtag{font-weight:800;font-size:.85rem}
+  .verdict.good .vtag{color:var(--teal)} .verdict.miss .vtag{color:var(--amber)}
+
+  .reveal{margin-top:14px;display:none}
+  .reveal.open{display:block;animation:fade .45s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .analogy{border-color:rgba(217,164,91,.4)}
+  .analogy h3,.mechanism h3{margin:0 0 8px;font-size:1.08rem}
+  .analogy p,.mechanism p{margin:0 0 10px;color:var(--muted)}
+  .analogy p:last-child,.mechanism p:last-child{margin-bottom:0}
+  .analogy b,.mechanism b{color:var(--ink)}
+  .mechanism{margin-top:14px;border-color:rgba(79,179,169,.4)}
+  .chain{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+  .chain li{display:flex;gap:12px;align-items:flex-start;color:var(--muted);
+    border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--panel)}
+  .chain .n{flex:0 0 auto;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+    background:var(--teal-dim);color:var(--teal);font-weight:800;border:1px solid rgba(79,179,169,.45)}
+  .chain b{color:var(--ink)}
+  .say-it{margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--bg2);
+    border:1px dashed var(--line);color:var(--muted)}
+  .say-it b{color:var(--teal)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:12px 22px;border-radius:14px;border:1px solid rgba(79,179,169,.5);
+    background:var(--teal-dim);color:var(--ink);font-weight:800;font-size:1rem}
+  .btn:hover{border-color:var(--teal)}
+  .btn.ghost{background:transparent;border-color:var(--line);color:var(--muted);font-weight:700}
+  .btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+
+  .finale{margin-top:38px;text-align:center;padding:28px 18px;border-color:rgba(79,179,169,.4)}
+  .finale .big{font-size:clamp(1.5rem,5vw,2.1rem);font-weight:800;line-height:1.35}
+  .finale .big span{color:var(--teal)}
+  .finale p{color:var(--muted);max-width:40rem;margin:12px auto 0}
+  footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line-soft);color:var(--faint);font-size:.9rem}
+  footer p{margin:4px 0}
+
+
+  /* EN/Mix toggle + per-concept audio */
+  .hud-tools{display:flex;gap:8px;align-items:center;margin-top:10px}
+  .hud-tools .index{margin-top:0;flex:1;min-width:0}
+  .lang-toggle{display:flex;flex:0 0 auto;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--panel)}
+  .lang-btn{min-height:38px;padding:6px 14px;background:transparent;border:0;color:var(--muted);font-weight:800;font-size:.88rem;white-space:nowrap}
+  .lang-btn.active{background:var(--teal-dim);color:var(--ink)}
+  .audio-box{margin-top:14px;padding:12px 14px;border:1px solid rgba(79,179,169,.4);border-radius:14px;background:var(--panel)}
+  .audio-label{display:block;font-size:.88rem;font-weight:700;color:var(--muted);margin-bottom:8px}
+  .audio-box audio{width:100%;height:40px;display:block}
+  .term{unicode-bidi:isolate;font-weight:700}
+  .voice-note{color:var(--faint)}
+  body.mix{font-family:"Manrope","Noto Naskh Arabic",system-ui,sans-serif}
+  body.mix .chip{direction:ltr}
+  body.mix .opt,body.mix .chain li{direction:rtl}
+  body.mix .audio-label{direction:rtl;text-align:right}
+  @media (min-width:760px){
+    .wrap{padding:0 28px 64px}
+    .hud{margin-inline:-28px;padding-inline:28px}
+    .grid{grid-template-columns:1fr 1fr} /* iPad: choice cards 2 columns from 760 (Wabi seq507) */
+    .grid .opt:last-child:nth-child(odd){grid-column:1/-1}
+    .chain{grid-template-columns:1fr 1fr}
+    .chapter{scroll-margin-top:140px}
+  }
+  @media (max-width:430px){
+    .hud .brand{font-size:.8rem}
+    .hud .brand .long{display:none}
+    .stat{padding:5px 9px;font-size:.82rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal.open{animation:none}
+  }
+
+  .crosslinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .crosslinks a{color:var(--teal);font-weight:700;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:var(--panel)}
+  .crosslinks a:hover{border-color:var(--teal)}
+  audio{width:100%;max-width:560px}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="hud" role="region" aria-label="Progress">
+    <div class="hud-row">
+      <span class="brand"><b>MedVerse</b> · Explain the Impossible<span class="long"> · Family Medicine</span></span>
+      <span class="hud-stats">
+        <span class="stat score"><span class="dot"></span><span class="stat-label" data-mix="predicted">Predicted</span> <b id="hud-score">0 / 3</b></span>
+      </span>
+    </div>
+    <div class="progress" aria-hidden="true"><span id="p1"></span><span id="p2"></span><span id="p3"></span></div>
+    <div class="hud-tools"><div class="lang-toggle" role="group" aria-label="Language"><button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button><button type="button" class="lang-btn" data-lang="mix" aria-pressed="false">Mix · عربي</button></div><nav class="index" aria-label="Chapters"><a href="#ch1"><span data-mix="nav0">1 · The family album</span></a><a href="#ch2"><span data-mix="nav1">2 · Fog, not a label</span></a><a href="#ch3"><span data-mix="nav2">3 · Five A&amp;rsquo;s</span></a></nav></div>
+  </div>
+  <header class="hero">
+    <div class="crumb" data-mix="crumb"><span>MedVerse</span><span class="dot"></span><span>Family Medicine</span><span class="dot"></span><span class="here">Explain the Impossible — Principles &amp; Concepts in Family Medicine</span></div>
+    <h1 data-mix="h1">Explain it like I&rsquo;m not a doctor.</h1>
+    <p class="lede" data-mix="lede">Three impossible-sounding ideas about the family doctor: knowing you is a treatment, vague symptoms are the hardest diagnosis, and five A&rsquo;s beat a lecture. Predict first, then the analogy, then the mechanism.</p>
+    <div class="legend" aria-label="Source legend" data-mix="legend"><span><b>Sources:</b> every medical claim is labelled.</span><span><span class="chip malzama">Malzama</span> from the course material</span><span><span class="chip standard">Standard external</span> standard knowledge beyond it</span></div>
+    <div class="audio-box"><span class="audio-label" data-mix="audiolabel">Listen — the whole topic in about a minute</span><audio controls preload="metadata" src="audio/fm-principles-en.mp3" data-en="audio/fm-principles-en.mp3" data-mix="audio/fm-principles-mix.mp3" aria-label="Audio explanation: Principles &amp; Concepts in Family Medicine"></audio></div>
+    <div class="card how">
+      <span class="tag teal" data-mix="howtag">How this works</span>
+      <ol>
+        <li data-mix="how1"><b>Predict</b> — pick the explanation that makes sense to you. Guessing is the point.</li>
+        <li data-mix="how2"><b>Analogy</b> — the same idea as something from everyday life.</li>
+        <li data-mix="how3"><b>Real mechanism</b> — step by step, in plain words, with the medical terms named once you already get it.</li>
+      </ol>
+    </div>
+  </header>
+  
+  <section class="chapter" id="ch1">
+    <div class="chapter-head">
+      <span class="no" data-mix="c0_chno">Chapter 1 of 3</span>
+      <h2 data-mix="c0_title">How can knowing you be a treatment?</h2>
+      <p class="impossible" data-mix="c0_imp">The impossible part: families with a regular family doctor have <b>fewer hospitalisations and fewer operations</b> — not because of a drug, but because of a relationship. How does being known heal?</p>
+    </div>
+    <div class="card predict" data-chapter="1">
+      <h3 data-mix="c0_pq">Predict: what does continuity actually do?</h3>
+      <p class="sub" data-mix="c0_psub">Think about a mechanic who knows your car.</p>
+      <div class="grid" role="group" aria-label="Prediction options"><button class="opt" data-correct="false"><span class="box">A</span><span data-mix="c0_opt0">It makes patients too polite to complain.</span></button><button class="opt" data-correct="true"><span class="box">B</span><span data-mix="c0_opt1">The doctor notices small changes early, because they know your normal — so problems are caught before they become emergencies.</span></button><button class="opt" data-correct="false"><span class="box">C</span><span data-mix="c0_opt2">Continuity is only about friendliness.</span></button></div>
+      <div class="verdict" hidden></div>
+    </div>
+    <div class="reveal analogy-reveal">
+      <div class="card analogy">
+        <span class="tag amber" data-mix="c0_atag">The analogy — the mechanic who knows your car</span>
+        <h3 data-mix="c0_atitle">He hears the new noise instantly</h3>
+        <p data-mix="c0_ana0">A mechanic who has serviced your car for years hears a <b>new</b> rattle in seconds. A stranger hears only a rattle. The difference is not skill alone — it is a stored baseline.</p><p data-mix="c0_ana1">The family physician holds your baseline: your diabetes, your family, your work, your usual self. Small deviations stand out early, and early is when treatment is cheapest and kindest.<span class="chip malzama">Malzama</span></p>
+      </div>
+    </div>
+    <div class="reveal mechanism-reveal">
+      <div class="card mechanism">
+        <span class="tag teal" data-mix="c0_mechbtn">Now the real mechanism</span>
+        <h3 data-mix="c0_mtitle">The real mechanism — continuity and continuing responsibility</h3>
+        <p class="sub" data-mix="c0_msub">In sickness and in health</p>
+        <ol class="chain"><li><span class="n">1</span><span data-mix="c0_step0">Continuing responsibility does not cease at the end of illness; it is a <b>longitudinal relationship</b> of trust, loyalty and responsibility.<span class="chip malzama">Malzama</span></span></li><li><span class="n">2</span><span data-mix="c0_step1">Knowing patients means seeing them <b>earlier</b> for acute problems, preventing complications.<span class="chip malzama">Malzama</span></span></li><li><span class="n">3</span><span data-mix="c0_step2">Families receiving continuing comprehensive care have <b>decreased hospitalisation, fewer operations and fewer illness visits</b>.<span class="chip malzama">Malzama</span></span></li><li><span class="n">4</span><span data-mix="c0_step3">Accessibility itself is therapeutic: knowing you can reach your physician is comforting and calming.<span class="chip malzama">Malzama</span></span></li></ol>
+        <p class="say-it" data-mix="c0_say"><b>Say it in one line:</b> the doctor who knows your normal hears the new rattle first.</p>
+      </div>
+    </div>
+  </section>
+  <section class="chapter" id="ch2">
+    <div class="chapter-head">
+      <span class="no" data-mix="c1_chno">Chapter 2 of 3</span>
+      <h2 data-mix="c1_title">Vague symptoms are the hardest diagnosis</h2>
+      <p class="impossible" data-mix="c1_imp">The impossible part: the specialist gets a labelled disease; the family doctor gets <b>&lsquo;I just feel tired&rsquo;</b> — and that vague beginning is described as demanding the most outstanding diagnostic skill.</p>
+    </div>
+    <div class="card predict" data-chapter="2">
+      <h3 data-mix="c1_pq">Predict: why is vagueness harder?</h3>
+      <p class="sub" data-mix="c1_psub">Think about fog vs a signpost.</p>
+      <div class="grid" role="group" aria-label="Prediction options"><button class="opt" data-correct="true"><span class="box">A</span><span data-mix="c1_opt0">Early disease has not declared itself: symptoms are vague, signs minimal, and the cause could be biological, behavioural or social.</span></button><button class="opt" data-correct="false"><span class="box">B</span><span data-mix="c1_opt1">Vague patients are simply not trying.</span></button><button class="opt" data-correct="false"><span class="box">C</span><span data-mix="c1_opt2">Tiredness is never a real symptom.</span></button></div>
+      <div class="verdict" hidden></div>
+    </div>
+    <div class="reveal analogy-reveal">
+      <div class="card analogy">
+        <span class="tag amber" data-mix="c1_atag">The analogy — driving in fog</span>
+        <h3 data-mix="c1_atitle">No signposts yet</h3>
+        <p data-mix="c1_ana0">On a clear road, signposts name every town. In fog, you drive by <b>small clues</b>: a light here, a bend there, knowing this road from before. Arriving safely in fog is the greater skill.</p><p data-mix="c1_ana1">The undifferentiated patient is fog: an undiagnosed symptom, early, with minimal signs. The family physician&rsquo;s diagnostic skill is honed exactly for this stage.<span class="chip malzama">Malzama</span></p>
+      </div>
+    </div>
+    <div class="reveal mechanism-reveal">
+      <div class="card mechanism">
+        <span class="tag teal" data-mix="c1_mechbtn">Now the real mechanism</span>
+        <h3 data-mix="c1_mtitle">The real mechanism — the undifferentiated patient</h3>
+        <p class="sub" data-mix="c1_msub">First contact, any origin</p>
+        <ol class="chain"><li><span class="n">1</span><span data-mix="c1_step0">Primary care is first-contact, continuing care for undiagnosed signs, symptoms or concerns — <b>not limited by origin, organ system or gender</b>.<span class="chip malzama">Malzama</span></span></li><li><span class="n">2</span><span data-mix="c1_step1">Problems are seen in their <b>early, undifferentiated state</b>, symptoms vague and signs minimal or absent.<span class="chip malzama">Malzama</span></span></li><li><span class="n">3</span><span data-mix="c1_step2">Comprehensive care weighs religious, social, economic, cultural, emotional and hereditary factors alongside biology.<span class="chip malzama">Malzama</span></span></li><li><span class="n">4</span><span data-mix="c1_step3">The coordinator role then integrates specialist input instead of fragmenting the patient by organ.<span class="chip malzama">Malzama</span></span></li></ol>
+        <p class="say-it" data-mix="c1_say"><b>Say it in one line:</b> specialists read signposts; family doctors drive in fog.</p>
+      </div>
+    </div>
+  </section>
+  <section class="chapter" id="ch3">
+    <div class="chapter-head">
+      <span class="no" data-mix="c2_chno">Chapter 3 of 3</span>
+      <h2 data-mix="c2_title">Why a lecture fails and five A&rsquo;s work</h2>
+      <p class="impossible" data-mix="c2_imp">The impossible part: telling a smoker &lsquo;you should quit&rsquo; for the tenth time changes nothing — but a five-step conversation in the same few minutes can start a quit attempt.</p>
+    </div>
+    <div class="card predict" data-chapter="3">
+      <h3 data-mix="c2_pq">Predict: what is missing from the lecture?</h3>
+      <p class="sub" data-mix="c2_psub">Think about coaching vs scolding.</p>
+      <div class="grid" role="group" aria-label="Prediction options"><button class="opt" data-correct="false"><span class="box">A</span><span data-mix="c2_opt0">Volume — say it louder.</span></button><button class="opt" data-correct="false"><span class="box">B</span><span data-mix="c2_opt1">Fear — scarier pictures.</span></button><button class="opt" data-correct="true"><span class="box">C</span><span data-mix="c2_opt2">Asking, assessing willingness, assisting with a plan and arranging follow-up — not just advising.</span></button></div>
+      <div class="verdict" hidden></div>
+    </div>
+    <div class="reveal analogy-reveal">
+      <div class="card analogy">
+        <span class="tag amber" data-mix="c2_atag">The analogy — a coach, not a scold</span>
+        <h3 data-mix="c2_atitle">Coaches ask before they drill</h3>
+        <p data-mix="c2_ana0">A scold repeats the order. A coach asks how training is going, checks whether you <b>want</b> the goal and believe you can reach it, builds a plan with you, and books the next session.</p><p data-mix="c2_ana1">The 5 A&rsquo;s are that coaching sequence for smoking, alcohol and weight: ask, advise, assess, assist, arrange.<span class="chip malzama">Malzama</span></p>
+      </div>
+    </div>
+    <div class="reveal mechanism-reveal">
+      <div class="card mechanism">
+        <span class="tag teal" data-mix="c2_mechbtn">Now the real mechanism</span>
+        <h3 data-mix="c2_mtitle">The real mechanism — counselling with the 5 A&rsquo;s</h3>
+        <p class="sub" data-mix="c2_msub">Ask, advise, assess, assist, arrange</p>
+        <ol class="chain"><li><span class="n">1</span><span data-mix="c2_step0"><b>Ask</b> about tobacco use; <b>advise</b> quitting with an &lsquo;I strongly recommend&rsquo; statement linked to the presenting problem.<span class="chip malzama">Malzama</span></span></li><li><span class="n">2</span><span data-mix="c2_step1"><b>Assess</b> willingness through importance (&lsquo;would you like to be a non-tobacco user?&rsquo;) and self-efficacy (&lsquo;can you succeed?&rsquo;).<span class="chip malzama">Malzama</span></span></li><li><span class="n">3</span><span data-mix="c2_step2"><b>Assist</b> with a quit plan and approved medication if needed.<span class="chip malzama">Malzama</span></span></li><li><span class="n">4</span><span data-mix="c2_step3"><b>Arrange</b> follow-up contact in person or by telephone, and specialist support if needed.<span class="chip malzama">Malzama</span></span></li></ol>
+        <p class="say-it" data-mix="c2_say"><b>Say it in one line:</b> advise is one A of five — coaching beats scolding.</p>
+      </div>
+    </div>
+  </section>
+  <section class="card finale" id="finale" hidden>
+    <div class="big" data-mix="finale_h">Now you can explain family medicine<br/>without a single <span>medical word</span>.</div>
+    <p id="finale-text"></p>
+    <div class="audio-box"><span class="audio-label" data-mix="audiolabel">Listen — the whole topic in about a minute</span><audio controls preload="metadata" src="audio/fm-principles-en.mp3" data-en="audio/fm-principles-en.mp3" data-mix="audio/fm-principles-mix.mp3" aria-label="Audio explanation: Principles &amp; Concepts in Family Medicine"></audio></div>
+    <div class="btn-row" style="justify-content:center"><button class="btn ghost" id="reset" type="button" data-mix="restart">Start again</button></div>
+    <nav class="crosslinks" aria-label="Other modes for this topic"><a href="fm-principles-mystery.html">Clinical Mystery — FM Principles</a><a href="fm-principles-osce.html">AI OSCE — FM Principles</a><a href="index.html">MedVerse home</a></nav>
+  </section>
+  <footer>
+    <p data-mix="foot1"><b>MedVerse · Explain the Impossible — Family Medicine: Principles &amp; Concepts.</b> An educational explainer, not medical advice. Analogies simplify; the mechanism under each one is the part to trust.</p>
+    <p data-mix="foot2">Sources: <span class="chip malzama">Malzama</span> Family Medicine course handout — <i>Principles and concepts in family medicine</i> (handouts-old archive). The patient&rsquo;s own details are part of the fictional case.</p>
+    <p class="voice-note" id="voice-note">Audio narration: Aria voice — Vanessa was unavailable for this render.</p>
+  </footer>
+</div>
+<script>
+(function(){
+ var total=3, answered={}, correct=0, lang="en";
+ var MIX={"nav0": "1 · ألبوم العيلة", "nav1": "2 · ضباب مش لافتة", "nav2": "3 · خمسة A", "c0_opt0": "بتخلي المرضى مؤدبين زيادة فما بيشتكوش.", "c0_opt1": "الدكتور بيلاحظ التغيرات الصغيرة بدري، عشان عارف طبيعتك — فالمشاكل بتتلقط قبل ما تبقى طوارئ.", "c0_opt2": "الاستمرارية بس عن الود.", "c0_step0": "المسؤولية المستمرة ما بتخلصش بنهاية المرض؛ دي <b>علاقة طويلة المدى</b> من ثقة وولاء ومسؤولية.<span class=\"chip malzama\">Malzama</span>", "c0_step1": "معرفة المرضى معناها رؤيتهم <b>بدري</b> في المشاكل الحادة، ومنع المضاعفات.<span class=\"chip malzama\">Malzama</span>", "c0_step2": "العائلات اللي بتاخد رعاية شاملة مستمرة عندها <b>دخول مستشفى أقل وعمليات أقل وزيارات مرض أقل</b>.<span class=\"chip malzama\">Malzama</span>", "c0_step3": "سهولة الوصول نفسها علاجية: معرفتك إنك تقدر توصل لدكتورك مريحة ومهدئة.<span class=\"chip malzama\">Malzama</span>", "c0_ana0": "ميكانيكي بيصلّح عربيتك من سنين بيسمع خبط <b>جديد</b> في ثواني. الغريب بيسمع خبط وخلاص. الفرق مش مهارة بس — ده خط أساس محفوظ.", "c0_ana1": "دكتور الأسرة ماسك خط أساسك: سكرك، عيلتك، شغلك، نفسك المعتادة. الانحرافات الصغيرة بتبان بدري، وبدري هو وقت العلاج الأرخص والأرحم.<span class=\"chip malzama\">Malzama</span>", "c0_title": "إزاي معرفته بيك تبقى علاج؟", "c0_imp": "الجزء المستحيل: العائلات اللي عندها دكتور أسرة منتظم عندها <b>دخول مستشفى وعمليات أقل</b> — مش بسبب دوا، لكن بسبب علاقة. إزاي إنك تبقى معروف يشفي؟", "c0_pq": "توقّع: الاستمرارية بتعمل إيه فعلًا؟", "c0_psub": "فكّر في ميكانيكي عارف عربيتك.", "c0_atag": "التشبيه — الميكانيكي اللي عارف عربيتك", "c0_atitle": "بيسمع الصوت الجديد فورًا", "c0_mtitle": "الميكانيزم الحقيقي — الاستمرارية والمسؤولية المستمرة", "c0_msub": "في المرض والصحة", "c0_say": "<b>قولها في سطر:</b> الدكتور اللي عارف طبيعتك بيسمع الخبط الجديد الأول.", "c0_chno": "الفصل 1 من 3", "c0_mechbtn": "دلوقتي الميكانيزم الحقيقي ←", "c1_opt0": "المرض بدري لسه ما أعلنش نفسه: الأعراض غامضة والعلامات قليلة والسبب ممكن يبقى بيولوجي أو سلوكي أو اجتماعي.", "c1_opt1": "المرضى الغامضين بس مش بيحاولوا.", "c1_opt2": "التعب عمره ما كان عرض حقيقي.", "c1_step0": "الرعاية الأولية أول اتصال ورعاية مستمرة لعلامات أو أعراض أو مخاوف غير مشخّصة — <b>مش محدودة بالأصل أو الجهاز أو النوع</b>.<span class=\"chip malzama\">Malzama</span>", "c1_step1": "المشاكل بتتشاف في <b>حالتها البدري غير المتمايزة</b>، أعراض غامضة وعلامات قليلة أو غايبة.<span class=\"chip malzama\">Malzama</span>", "c1_step2": "الرعاية الشاملة بتوزن العوامل الدينية والاجتماعية والاقتصادية والثقافية والعاطفية والوراثية جنب البيولوجيا.<span class=\"chip malzama\">Malzama</span>", "c1_step3": "دور المنسّق بعدين بيجمع مدخلات الأخصائيين بدل ما يفتت المريض حسب العضو.<span class=\"chip malzama\">Malzama</span>", "c1_ana0": "على طريق واضح، اللافتات بتسمّي كل بلد. في الضباب، بتسوق بـ<b>علامات صغيرة</b>: نور هنا، ومنحنى هناك، ومعرفتك بالطريق من قبل. الوصول بأمان في الضباب هو المهارة الأكبر.", "c1_ana1": "المريض غير المتمايز هو الضباب: عرض غير مشخّص، بدري، بعلامات قليلة. مهارة دكتور الأسرة التشخيصية مصقولة للمرحلة دي بالظبط.<span class=\"chip malzama\">Malzama</span>", "c1_title": "الأعراض الغامضة أصعب تشخيص", "c1_imp": "الجزء المستحيل: الأخصائي بيجيله مرض متسمّي؛ ودكتور الأسرة بيجيله <b>«أنا بس تعبان»</b> — والبداية الغامضة دي موصوفة إنها محتاجة أبرع مهارة تشخيص.", "c1_pq": "توقّع: ليه الغموض أصعب؟", "c1_psub": "فكّر في ضباب مقابل لافتة.", "c1_atag": "التشبيه — السواقة في الضباب", "c1_atitle": "مفيش لافتات لسه", "c1_mtitle": "الميكانيزم الحقيقي — المريض غير المتمايز", "c1_msub": "أول اتصال، أي أصل", "c1_say": "<b>قولها في سطر:</b> الأخصائيين بيقروا اللافتات؛ ودكاترة الأسرة بيسوقوا في الضباب.", "c1_chno": "الفصل 2 من 3", "c1_mechbtn": "دلوقتي الميكانيزم الحقيقي ←", "c2_opt0": "الصوت — قولها أعلى.", "c2_opt1": "الخوف — صور أرعب.", "c2_opt2": "السؤال وتقييم الاستعداد والمساعدة بخطة وترتيب متابعة — مش النصيحة بس.", "c2_step0": "<b>اسأل</b> عن استخدام التبغ؛ و<b>انصح</b> بالإقلاع بجملة «أنا بنصح بشدة» مرتبطة بالمشكلة المعروضة.<span class=\"chip malzama\">Malzama</span>", "c2_step1": "<b>قيّم</b> الاستعداد بالأهمية («تحب تبقى غير مدخن؟») والكفاءة الذاتية («تقدر تنجح؟»).<span class=\"chip malzama\">Malzama</span>", "c2_step2": "<b>ساعد</b> بخطة إقلاع ودواء معتمد لو لازم.<span class=\"chip malzama\">Malzama</span>", "c2_step3": "<b>رتّب</b> متابعة شخصيًا أو بالتليفون، ودعم أخصائي لو لازم.<span class=\"chip malzama\">Malzama</span>", "c2_ana0": "الموبّخ بيكرر الأمر. المدرب بيسأل التدريب عامل إيه، وبيتحقق إذا كنت <b>عايز</b> الهدف ومصدق إنك تقدر توصله، وبيبني خطة معاك، وبيحجز الحصة الجاية.", "c2_ana1": "الخمسة A هما تسلسل التدريب ده للتدخين والكحول والوزن: اسأل، انصح، قيّم، ساعد، رتّب.<span class=\"chip malzama\">Malzama</span>", "c2_title": "ليه المحاضرة بتفشل وخمسة A بيشتغلوا", "c2_imp": "الجزء المستحيل: تقول لمدخن «لازم تبطّل» للمرة العاشرة ما بيغيّرش حاجة — بس محادثة خمس خطوات في نفس الدقايق ممكن تبدأ محاولة إقلاع.", "c2_pq": "توقّع: إيه الناقص من المحاضرة؟", "c2_psub": "فكّر في تدريب مقابل توبيخ.", "c2_atag": "التشبيه — مدرب مش موبّخ", "c2_atitle": "المدربين بيسألوا قبل ما يدرّبوا", "c2_mtitle": "الميكانيزم الحقيقي — المشورة بالخمسة A", "c2_msub": "<span class=\"term\">Ask, advise, assess, assist, arrange</span>", "c2_say": "<b>قولها في سطر:</b> النصيحة A واحدة من خمسة — التدريب بيكسب التوبيخ.", "c2_chno": "الفصل 3 من 3", "c2_mechbtn": "دلوقتي الميكانيزم الحقيقي ←", "crumb": "<span>MedVerse</span><span class=\"dot\"></span><span>طب الأسرة</span><span class=\"dot\"></span><span class=\"here\">اشرح المستحيل — <span class=\"term\">Principles of Family Medicine</span></span>", "h1": "اشرحها كأني مش دكتور.", "lede": "تلات أفكار شكلها مستحيل عن دكتور الأسرة: معرفته بيك علاج، والأعراض الغامضة أصعب تشخيص، وخمسة A بيكسبوا المحاضرة. توقّع الأول، وبعدين التشبيه، وبعدين الميكانيزم.", "legend": "<span><b>المصادر:</b> كل معلومة طبية متعلّمة بمصدرها.</span> <span><span class=\"chip malzama\">Malzama</span> من مادة الكورس</span> <span><span class=\"chip standard\">Standard external</span> معرفة قياسية برّه المادة</span>", "howtag": "إزاي الصفحة دي شغالة", "how1": "<b>توقّع</b> — اختار التفسير اللي شكله منطقي بالنسبالك. التخمين هو المقصود أصلًا.", "how2": "<b>التشبيه</b> — نفس الفكرة على شكل حاجة من الحياة اليومية.", "how3": "<b>الميكانيزم الحقيقي</b> — خطوة خطوة، بكلام بسيط، والمصطلحات الطبية بالإنجليزي بعد ما الفكرة توصلك.", "predicted": "توقّعت", "audiolabel": "اسمع — الموضوع كله في حوالي دقيقة", "finale_h": "دلوقتي تقدر تشرح طب الأسرة<br/>من غير ولا <span>كلمة طبية واحدة</span>.", "restart": "ابدأ من الأول", "foot1": "<b>MedVerse · اشرح المستحيل — طب الأسرة: <span class=\"term\">Principles of Family Medicine</span>.</b> شرح تعليمي، مش نصيحة طبية. التشبيهات بتبسّط؛ والميكانيزم اللي تحت كل تشبيه هو الجزء اللي تثق فيه.", "foot2": "المصادر: <span class=\"chip malzama\">Malzama</span> هاندأوت طب الأسرة — مبادئ ومفاهيم طب الأسرة."};
+ var hud=document.getElementById("hud-score");
+ function shuffleOpts(card){
+   var grid=card.querySelector(".grid"), opts=Array.prototype.slice.call(grid.children);
+   for(var i=opts.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=opts[i];opts[i]=opts[j];opts[j]=x}
+   opts.forEach(function(o,k){o.querySelector(".box").textContent=["A","B","C"][k];grid.appendChild(o)});
+ }
+ document.querySelectorAll(".predict").forEach(function(card){
+   shuffleOpts(card);
+   var ch=card.getAttribute("data-chapter");
+   card.querySelectorAll(".opt").forEach(function(btn){
+     btn.addEventListener("click",function(){
+       if(answered[ch])return; answered[ch]=true;
+       var right=btn.getAttribute("data-correct")==="true";
+       if(right)correct++;
+       card.querySelectorAll(".opt").forEach(function(b){
+         b.disabled=true;
+         if(b.getAttribute("data-correct")==="true")b.classList.add("right");
+         else if(b===btn)b.classList.add("wrong");
+         if(b===btn)b.classList.add("picked");
+       });
+       var v=card.querySelector(".verdict"); v.hidden=false;
+       v.textContent=right?(lang==="mix"?"صح — ده بالظبط اللي التشبيه هيوضّحه.":"Exactly — that is what the analogy is about to show.")
+                          :(lang==="mix"?"مش دي — وده سبب إن الفصل ده موجود. شوف التشبيه.":"Not that one — which is why this chapter exists. See the analogy.");
+       var reveal=card.parentElement.querySelectorAll(".reveal");
+       reveal.forEach(function(r){r.classList.add("open")});
+       hud.textContent=Object.keys(answered).length+" / "+total;
+       var bar=document.getElementById("p"+ch); if(bar)bar.className="done";
+       if(Object.keys(answered).length===total){
+         var f=document.getElementById("finale"); f.hidden=false;
+         document.getElementById("finale-text").textContent=
+           (lang==="mix"?"توقّعت صح في ":"You predicted ")+correct+(lang==="mix"?" من "+total+". دلوقتي تقدر تشرح الموضوع من غير ولا كلمة طبية واحدة.":" of "+total+" correctly. Now you can explain this topic without a single medical word.");
+       }
+     });
+   });
+ });
+ function setLang(l){
+   lang=l;
+   document.querySelectorAll(".lang-btn").forEach(function(b){
+     b.classList.toggle("active",b.getAttribute("data-lang")===l);
+     b.setAttribute("aria-pressed",b.getAttribute("data-lang")===l);});
+   document.body.classList.toggle("mix",l==="mix");
+   document.documentElement.lang=l==="mix"?"ar":"en";
+   document.documentElement.dir=l==="mix"?"rtl":"ltr";
+   document.querySelectorAll("[data-mix]").forEach(function(el){
+     var k=el.getAttribute("data-mix");
+     if(el.getAttribute("data-en-html")===null)el.setAttribute("data-en-html",el.innerHTML);
+     el.innerHTML=(l==="mix"&&MIX[k]!==undefined)?MIX[k]:el.getAttribute("data-en-html");
+   });
+   document.querySelectorAll("audio[data-en]").forEach(function(a){
+     var wasPlaying=!a.paused, t=a.currentTime;
+     a.src=l==="mix"?a.getAttribute("data-mix"):a.getAttribute("data-en");
+     a.addEventListener("loadedmetadata",function h(){a.removeEventListener("loadedmetadata",h);
+       try{a.currentTime=Math.min(t,a.duration||t)}catch(e){} if(wasPlaying)a.play();});
+   });
+   var vn=document.getElementById("voice-note");
+   if(vn)vn.textContent=l==="mix"?"التعليق الصوتي: صوت Aria — صوت Vanessa ماكانش متاح في التسجيل ده.":"Audio narration: Aria voice — Vanessa was unavailable for this render.";
+ }
+ document.querySelectorAll(".lang-btn").forEach(function(b){
+   b.addEventListener("click",function(){setLang(b.getAttribute("data-lang"))});});
+ var reset=document.getElementById("reset");
+ if(reset)reset.addEventListener("click",function(){location.reload()});
+})();
+</script>
+</body>
+</html>

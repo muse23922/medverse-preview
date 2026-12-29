@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="dark"/>
+<link rel="icon" href="data:,"/>
+<title>MedVerse Clinical Mystery — Family Medicine: Vaccination in Primary Health Care</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c1116; --bg2:#10171f; --panel:#141d26; --panel2:#18232e;
+    --line:#263442; --line-soft:#1d2936;
+    --ink:#edf3f6; --muted:#a7b6c1; --faint:#7e919f;
+    --teal:#4fb3a9; --teal-dim:#17332f; --amber:#d9a45b; --amber-dim:#352a18;
+    --rose:#d97b7b; --rose-dim:#372022; --blue:#7fa8c9;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink);
+    background:
+      radial-gradient(900px 480px at 85% -120px, rgba(79,179,169,.14), transparent 60%),
+      radial-gradient(700px 420px at 0% 240px, rgba(127,168,201,.08), transparent 60%),
+      var(--bg);
+    font-family:"Manrope", system-ui, sans-serif;
+    font-size:16px; line-height:1.7;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  .wrap{max-width:1020px; margin:0 auto; padding:0 18px 56px}
+  button{font:inherit; cursor:pointer; min-height:44px}
+  button:focus-visible, a:focus-visible{outline:2px solid var(--teal); outline-offset:2px}
+  [tabindex="-1"]:focus{outline:none}
+
+  /* ---------- source chips ---------- */
+  .chip{display:inline-flex; align-items:center; gap:5px; vertical-align:middle;
+    font-size:.72rem; font-weight:700; line-height:1; padding:4px 8px; border-radius:999px;
+    border:1px solid; white-space:nowrap; margin-inline-start:6px}
+  .chip::before{content:""; width:6px; height:6px; border-radius:50%; background:currentColor}
+  .chip.malzama{color:var(--teal); background:var(--teal-dim); border-color:rgba(79,179,169,.4)}
+  .chip.standard{color:var(--amber); background:var(--amber-dim); border-color:rgba(217,164,91,.4)}
+  .val{font-weight:800; color:var(--ink); white-space:nowrap}
+  .unit{color:var(--faint); font-size:.85em}
+
+  /* ---------- HUD ---------- */
+  .hud{position:sticky; top:0; z-index:20; margin:0 -18px; padding:12px 18px 10px;
+    background:rgba(12,17,22,.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--line-soft)}
+  .hud-row{display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center; justify-content:space-between}
+  .hud .brand{color:var(--faint); font-size:.85rem; font-weight:600; white-space:nowrap}
+  .hud .brand .brand-long{display:none}
+  @media (min-width:560px){ .hud .brand .brand-long{display:inline} .hud .brand .brand-short{display:none} }
+  .hud .brand b{color:var(--teal)}
+  .hud-stats{display:flex; gap:8px; flex-wrap:wrap}
+  .stat{display:inline-flex; align-items:center; gap:7px; padding:5px 12px; border-radius:999px;
+    border:1px solid var(--line); background:var(--panel); font-size:.88rem; color:var(--muted); font-weight:600}
+  .stat b{color:var(--ink); font-weight:800}
+  .stat .dot{width:8px;height:8px;border-radius:50%;background:var(--amber)}
+  .stat.score .dot{background:var(--teal)}
+  .progress{display:flex; gap:6px; margin-top:10px}
+  .progress span{flex:1; height:6px; border-radius:999px; background:var(--line-soft)}
+  .progress span.done{background:var(--teal)}
+  .progress span.now{background:var(--amber)}
+  .hud-stage{color:var(--faint); font-size:.8rem; margin-top:6px; font-weight:600}
+
+  /* ---------- hero / intro ---------- */
+  .hero{padding:30px 0 6px}
+  .crumb{display:flex; flex-wrap:wrap; gap:8px; align-items:center; color:var(--faint); font-size:.85rem; margin-bottom:12px}
+  .crumb .dot{width:4px;height:4px;border-radius:50%;background:var(--faint)}
+  .crumb .here{color:var(--teal); font-weight:700}
+  h1{font-size:clamp(1.9rem,5.6vw,3.1rem); line-height:1.2; margin:0 0 8px; font-weight:800}
+  .lede{color:var(--muted); max-width:44rem; margin:0; font-size:1.02rem}
+  .trace{display:block; width:100%; height:64px; margin-top:18px}
+  .trace path{stroke:var(--teal); stroke-width:2.5; fill:none; stroke-linecap:round;
+    stroke-dasharray:1400; stroke-dashoffset:1400; animation:draw 3.2s ease forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .legend{display:flex; flex-wrap:wrap; gap:10px 22px; margin-top:14px; padding:14px 16px;
+    background:var(--panel); border:1px solid var(--line-soft); border-radius:14px; font-size:.9rem; color:var(--muted)}
+  .legend b{color:var(--ink)}
+
+  .card{background:linear-gradient(180deg,var(--panel2),var(--panel)); border:1px solid var(--line-soft);
+    border-radius:var(--radius); padding:18px}
+  .card h3{margin:0 0 8px; font-size:1.08rem}
+  .card p{margin:0; color:var(--muted)}
+  .tag{display:inline-block; font-size:.78rem; font-weight:800; padding:3px 10px; border-radius:999px; margin-bottom:10px}
+  .tag.rose{color:var(--rose); background:var(--rose-dim)}
+  .tag.amber{color:var(--amber); background:var(--amber-dim)}
+  .tag.teal{color:var(--teal); background:var(--teal-dim)}
+  .tag.blue{color:var(--blue); background:rgba(127,168,201,.12)}
+
+  .case-card{margin-top:22px; border-color:rgba(217,123,123,.35)}
+  .case-card .present{font-size:1.12rem; color:var(--ink); line-height:1.65}
+  .vitals-strip{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}
+  .vitals-strip span{border:1px solid var(--line); border-radius:999px; padding:5px 12px; font-size:.88rem; color:var(--muted)}
+  .how{margin-top:14px}
+  .how ol{margin:8px 0 0; padding-inline-start:22px; color:var(--muted)}
+  .how li{margin:5px 0}
+  .how b{color:var(--ink)}
+
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:12px 22px; border-radius:14px; border:1px solid rgba(79,179,169,.5);
+    background:var(--teal-dim); color:var(--ink); font-weight:800; font-size:1rem}
+  .btn:hover:not(:disabled){border-color:var(--teal)}
+  .btn:disabled{opacity:.45; cursor:not-allowed}
+  .btn.ghost{background:transparent; border-color:var(--line); color:var(--muted); font-weight:700}
+  .btn-row{display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; align-items:center}
+  .pick-count{color:var(--faint); font-size:.92rem; font-weight:600}
+
+  /* ---------- stage ---------- */
+  .stage-head{margin-top:28px}
+  .stage-head .no{color:var(--teal); font-weight:800; font-size:.9rem}
+  h2{font-size:1.5rem; margin:2px 0 4px; line-height:1.35}
+  .stage-sub{color:var(--muted); margin:0 0 6px; max-width:46rem}
+  .diff{font-size:.82rem; color:var(--amber); font-weight:700}
+  .grid{display:grid; grid-template-columns:1fr; gap:14px; margin-top:16px}
+  .opt{text-align:start; width:100%; color:var(--ink);
+    background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line-soft); border-radius:var(--radius); padding:16px 18px;
+    display:flex; gap:12px; align-items:flex-start; line-height:1.55}
+  .opt:hover:not(:disabled){border-color:var(--line)}
+  .opt .box{flex:0 0 auto; width:26px; height:26px; border-radius:8px; margin-top:2px;
+    border:1.5px solid var(--line); display:grid; place-items:center;
+    font-weight:800; font-size:.85rem; color:var(--teal); background:var(--bg2)}
+  .opt .opt-title{font-weight:700; display:block}
+  .opt .opt-hint{color:var(--faint); font-size:.9rem; display:block; margin-top:2px}
+  .opt[aria-pressed="true"]{border-color:var(--teal); background:linear-gradient(180deg,#1a2b30,var(--panel))}
+  .opt[aria-pressed="true"] .box{background:var(--teal-dim); border-color:var(--teal)}
+  .opt:disabled{cursor:default; opacity:1}
+  .opt.revealed-clue{border-color:rgba(79,179,169,.55)}
+  .opt.revealed-useful{border-color:rgba(127,168,201,.5)}
+  .opt.revealed-low{border-color:rgba(217,164,91,.45)}
+  .opt.revealed-wrong{border-color:rgba(217,123,123,.55)}
+  .opt .result{margin-top:10px; padding-top:10px; border-top:1px dashed var(--line-soft); color:var(--muted); display:block}
+  .opt .result b{color:var(--ink)}
+  .opt .verdict-line{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:10px}
+  .pts{font-weight:800; font-size:.85rem; padding:3px 10px; border-radius:999px}
+  .pts.good{color:var(--teal); background:var(--teal-dim)}
+  .pts.mid{color:var(--blue); background:rgba(127,168,201,.12)}
+  .pts.zero{color:var(--amber); background:var(--amber-dim)}
+  .clue-badge{font-weight:800; font-size:.8rem; color:var(--amber)}
+  .missed{margin-top:16px; border-color:rgba(217,164,91,.4)}
+  .missed ul{margin:8px 0 0; padding-inline-start:20px; color:var(--muted)}
+  .missed b{color:var(--ink)}
+  .stage-score{margin-top:16px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;
+    padding:14px 16px; background:var(--panel); border:1px solid var(--line-soft); border-radius:14px; color:var(--muted)}
+  .stage-score b{color:var(--ink)}
+
+  /* ranking */
+  .rank-list{display:grid; gap:10px; margin-top:16px}
+  .rank-slot{display:flex; gap:12px; align-items:center; padding:12px 16px; border-radius:14px;
+    border:1.5px dashed #3d556b; color:var(--muted); background:rgba(127,168,201,.05);
+    min-height:52px; font-weight:700}
+  .rank-slot.filled{border-style:solid; border-color:rgba(79,179,169,.5); color:var(--ink); background:var(--panel)}
+  .rank-slot .rn{flex:0 0 auto; width:30px; height:30px; border-radius:9px; display:grid; place-items:center;
+    background:var(--teal-dim); color:var(--teal); font-weight:800}
+  .rank-slot .pts{margin-inline-start:auto}
+
+  /* verdict */
+  .score-hero{text-align:center; padding:30px 18px; margin-top:24px; border-color:rgba(79,179,169,.4)}
+  .score-big{font-size:clamp(3rem,10vw,4.6rem); font-weight:800; line-height:1; color:var(--teal)}
+  .score-big small{font-size:1.3rem; color:var(--faint); font-weight:700}
+  .grade{font-size:1.15rem; font-weight:800; margin-top:8px}
+  .dx{font-size:1.25rem; font-weight:800; line-height:1.5; margin-top:14px}
+  .dx span{color:var(--teal)}
+  .table-card{padding:6px 0; overflow:hidden; margin-top:14px}
+  table{width:100%; border-collapse:collapse; font-size:.96rem}
+  caption{text-align:start; padding:12px 18px 4px; color:var(--faint); font-size:.88rem}
+  th,td{padding:12px 14px; text-align:start; vertical-align:top; border-top:1px solid var(--line-soft)}
+  thead th{border-top:0; color:var(--muted); font-size:.88rem}
+  tbody th{color:var(--ink)}
+  td{color:var(--muted)}
+  td .cell{display:flex; flex-direction:column; align-items:flex-start; gap:4px}
+  .trap{display:flex; gap:12px; align-items:flex-start}
+  .trap .mark{flex:0 0 auto; width:30px; height:30px; border-radius:9px; display:grid; place-items:center;
+    background:var(--rose-dim); color:var(--rose); font-weight:800; margin-top:3px}
+  .review{margin-top:14px; display:grid; gap:0}
+  .review-item{display:flex; gap:12px; align-items:flex-start; padding:13px 2px; border-top:1px solid var(--line-soft)}
+  .review-item:first-child{border-top:0}
+  .review-item .body{flex:1; min-width:0}
+  .review-item .where{color:var(--faint); font-size:.8rem; font-weight:700}
+  .review-item .what{font-weight:700}
+  .review-item .why{color:var(--muted); font-size:.93rem}
+  .review-item .pts{flex:0 0 auto; margin-top:2px}
+  .section-title{margin-top:34px}
+  footer{margin-top:48px; padding-top:20px; border-top:1px solid var(--line-soft); color:var(--faint); font-size:.9rem}
+  footer p{margin:4px 0}
+
+  @media (min-width:760px){
+    .wrap{padding:0 28px 64px}
+    .hud{margin-inline:-28px; padding-inline:28px}
+    .grid.two{grid-template-columns:1fr 1fr}
+    td .cell{flex-direction:row; align-items:center; gap:8px; flex-wrap:wrap}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .trace path{animation:none; stroke-dashoffset:0}
+  }
+
+  @media (max-width:560px){
+    table{font-size:.86rem; table-layout:fixed}
+    th,td{padding:10px 8px; overflow-wrap:break-word}
+    caption{padding:12px 12px 4px}
+    td .val{white-space:normal}
+    td .chip{margin-inline-start:0}
+  }
+
+  .crosslinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .crosslinks a{color:var(--teal);font-weight:700;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:var(--panel)}
+  .crosslinks a:hover{border-color:var(--teal)}
+  audio{width:100%;max-width:560px}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="hud" role="region" aria-label="Game progress">
+    <div class="hud-row">
+      <span class="brand"><b>MedVerse</b><span class="brand-long"> · Clinical Mystery · Family Medicine</span><span class="brand-short"> · Mystery</span></span>
+      <span class="hud-stats">
+        <span class="stat"><span class="dot"></span>Questions <b id="hud-clues">0 / 10</b></span>
+        <span class="stat score"><span class="dot"></span>Score <b id="hud-score">0 / 100</b></span>
+      </span>
+    </div>
+    <div class="progress" id="hud-progress" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="hud-stage" id="hud-stage"></div>
+  </div>
+  <main id="app"></main>
+  <footer>
+    <p><b>MedVerse · Clinical Mystery — Vaccination in Primary Health Care.</b> A fictional case, built for education only; real decisions follow the patient&rsquo;s case and current guidelines.</p>
+    <p>Sources: <span class="chip malzama">Malzama</span> Family Medicine course handout — <i>Vaccination program in primary health care</i>, including the Egypt schedule table (handouts-old archive). Every age and number below is from that handout; the child&rsquo;s own details are part of the fictional case.</p>
+  </footer>
+</div>
+<script>
+"use strict";
+var MAL='<span class="chip malzama">Malzama</span>', STD='<span class="chip standard">Standard external</span>';
+var DATA={"subject": "Family Medicine", "title": "Vaccination in Primary Health Care", "caseTitle": "The Missed Doses and the Myths", "lede": "A lapsed schedule, a mild cold, an egg allergy and a frightened mother: vaccination rules exist precisely for these moments. Ten tricky questions on what stops a vaccine — and what never should.", "caseText": "A mother brings her infant late for vaccination. Doses were missed, the baby has a mild cold, a cousin &lsquo;reacted to an egg&rsquo;, and she has heard the series must start again from zero. She also wants to know what Egypt&rsquo;s program actually gives, and when.", "vitals": ["Fictional case", "Infant, lapsed schedule", "Mild cold today", "Mother anxious about myths"], "legend": "<div class=\"legend\" aria-label=\"Source legend\"><span><b>Sources:</b> every medical claim is labelled.</span><span><span class=\"chip malzama\">Malzama</span> from the course material</span><span><span class=\"chip standard\">Standard external</span> standard knowledge beyond it</span></div>", "cross": "<nav class=\"crosslinks\" aria-label=\"Other modes for this topic\"><a href=\"fm-vaccination-osce.html\">AI OSCE — Vaccination</a><a href=\"fm-vaccination-explain.html\">Explain the Impossible — Vaccination</a><a href=\"index.html\">MedVerse home</a></nav>", "verdict": "A lapse does not restart the series, mild illness is not a contraindication, and <span>documented doses count</span> — vaccinate, do not postpone by myth.", "traps": ["<b>Lapse ≠ restart:</b> a lapse in schedule does not require reinstitution of the entire series.", "<b>Myths that delay:</b> mild illness, prematurity, antibiotics, breastfeeding and egg allergy (for MMR) are not true contraindications in the handout table.", "<b>Live vaccines need immune status:</b> pregnancy and immunodeficiency stop MMR/BCG/OPV-type vaccines; inactivated and toxoid vaccines are a different story."], "questions": [{"q": "Doses were missed for months. Correct rule?", "sub": "", "options": ["Restart the entire series from zero", "A lapse in schedule does not require reinstitution of the entire series — continue where left off", "Double the next dose to catch up", "Abandon vaccination; it is too late"], "correct": 1, "why": "Handout vaccine rules: most vaccines can be given simultaneously, manufacturers are generally interchangeable, and a lapse does not require restarting the series.", "chip": "mal"}, {"q": "Baby has a mild cold, no severe illness. Vaccinate today?", "sub": "", "options": ["Postpone until completely well for a month", "Mild acute illness with or without fever is not a true contraindication — vaccinate", "Give half dose because of the cold", "Vaccinate only if antibiotics are started"], "correct": 1, "why": "The contraindications table lists mild acute illness, current antimicrobial therapy, convalescence, prematurity and recent exposure as not true contraindications. Moderate/severe illness is a precaution.", "chip": "mal"}, {"q": "Unknown or uncertain immunisation status, no formal record. Rule?", "sub": "", "options": ["Assume fully vaccinated", "Consider the child disease-susceptible and initiate appropriate immunisations without delay; only documented doses on a formal record count", "Wait a year and review", "Give one dose of everything at half strength"], "correct": 1, "why": "When in doubt, consider susceptible and start without delay. To be counted, vaccines must be documented on a formal immunisation record.", "chip": "mal"}, {"q": "Premature, low-birth-weight baby: dose adjustment?", "sub": "", "options": ["Half dose until term weight", "Dose should not be reduced or divided for premature or low-birth-weight babies", "Delay all vaccines by the weeks of prematurity", "Give only oral vaccines"], "correct": 1, "why": "Explicit handout rule: dose should not be reduced or divided for babies born prematurely or at low birth weight.", "chip": "mal"}, {"q": "Which is a live attenuated vaccine set?", "sub": "", "options": ["BCG, oral polio (Sabin), measles, mumps and rubella", "Diphtheria and tetanus toxoids", "Hepatitis B recombinant vaccine", "Inactivated polio (Salk) and pertussis"], "correct": 0, "why": "Live attenuated: BCG, Sabin OPV, MMR. Toxoids are modified toxins (diphtheria, tetanus); hepatitis B is DNA recombinant; Salk IPV is killed.", "chip": "mal"}, {"q": "Egypt program: at birth / first 24 hours, the baby receives:", "sub": "", "options": ["MMR and pentavalent vaccine", "Hepatitis B within the first 24 hours, oral polio zero dose, and BCG", "Only BCG, nothing else until 2 months", "Rotavirus and pneumococcal vaccine"], "correct": 1, "why": "Egypt schedule table: hepatitis B in the first 24 hours (IM), oral polio zero dose and BCG at birth (intradermal).", "chip": "mal"}, {"q": "Egypt program at 2, 4 and 6 months includes:", "sub": "", "options": ["MMR at each visit", "Oral polio, pentavalent vaccine (DPT–hepatitis B–Hib) and Salk polio (IPV) at each of 2, 4 and 6 months", "Only oral polio", "BCG repeated at each visit"], "correct": 1, "why": "The table gives OPV + pentavalent + IPV at 2, 4 and 6 months; OPV again at 9 and 12 months with MMR at 12 months, and booster OPV/MMR/DPT at 18 months.", "chip": "mal"}, {"q": "MMR and egg allergy / pregnancy / immunodeficiency — which statement matches the handout table?", "sub": "", "options": ["Egg allergy is a true contraindication to MMR", "Pregnancy and immunodeficiency are true contraindications to MMR; egg allergy is listed as not a true contraindication", "MMR is safe in pregnancy because it is inactivated", "HIV infection always prohibits MMR regardless of immune status"], "correct": 1, "why": "MMR true contraindications: anaphylaxis to previous dose/neomycin, pregnancy, immunodeficiency. Egg allergy, TB, antibiotics and HIV infection appear in the not-true column, with live-vaccine use in HIV governed by CD4% and health status.", "chip": "mal"}, {"q": "Newborn of an HBsAg-positive mother. Correct action?", "sub": "", "options": ["Vaccine only, at 2 months", "Hepatitis B vaccine plus hepatitis B immunoglobulin immediately after birth, at two different sites, within 12 hours", "Immunoglobulin only, no vaccine", "Delay until maternal antibodies disappear"], "correct": 1, "why": "Vaccine plus HBIG at two sites within 12 hours of birth; subsequent doses complete the series in the first months.", "chip": "mal"}, {"q": "After BCG, a small red papule at 2–3 weeks ulcerates and heals leaving a scar. Mother is worried. Response?", "sub": "", "options": ["This is disseminated TB — emergency", "This is the normal reaction — reassure her; no dressing needed, and no reaction at all would prompt review/repeat pathway", "Apply topical antibiotics and cover tightly", "Repeat BCG immediately"], "correct": 1, "why": "The handout reaction table: papule at 2–3 weeks, ulceration over another three weeks, healing with a permanent scar is normal. Rapid reaction within days suggests previous disease/immunisation and needs referral.", "chip": "mal"}]};
+var state;
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffled(arr){var o=arr.slice();for(var i=o.length-1;i>0;i--){var j=Math.floor(state.rng()*(i+1));var x=o[i];o[i]=o[j];o[j]=x}return o}
+function reset(){var seed=(Date.now()^Math.floor(Math.random()*0xFFFFFFFF))>>>0;
+ state={i:0,score:0,phase:"intro",sel:null,review:[],rng:mulberry32(seed),order:[]};
+ state.order=DATA.questions.map(function(q){return shuffled(q.options.map(function(_,k){return k}))});}
+var app=document.getElementById("app");
+function hud(){document.getElementById("hud-score").textContent=state.score+" / 100";
+ document.getElementById("hud-clues").textContent=(state.phase==="verdict"?DATA.questions.length:state.i)+" / "+DATA.questions.length;
+ var bars=document.getElementById("hud-progress").children;
+ for(var k=0;k<bars.length;k++)bars[k].className=(state.phase==="verdict"||k<state.i)?"done":(k===state.i&&state.phase!=="intro"?"now":"");
+ document.getElementById("hud-stage").textContent=state.phase==="intro"?"Read the case, then commit — options shuffle every run.":
+  state.phase==="verdict"?"Verdict — every choice reviewed.":"Question "+(state.i+1)+" of "+DATA.questions.length+" · tricky on purpose";}
+function focusHead(){var h=app.querySelector("[data-focus]");if(h){h.setAttribute("tabindex","-1");h.focus({preventScroll:true})}}
+function goTop(){window.scrollTo({top:0,behavior:"smooth"});focusHead()}
+function grade(s){return s>=90?"Examiner-proof":s>=75?"Strong — traps mostly dodged":s>=60?"Passing, but the traps bit":"The traps won this round — review and rerun"}
+function render(){
+ hud();
+ if(state.phase==="intro"){
+  app.innerHTML='<header class="hero"><div class="crumb"><span>MedVerse</span><span class="dot"></span><span>'+DATA.subject+'</span><span class="dot"></span><span class="here">Clinical Mystery — '+DATA.title+'</span></div>'
+  +'<h1 data-focus>'+DATA.caseTitle+'</h1><p class="lede">'+DATA.lede+'</p>'
+  +'<svg class="trace" viewBox="0 0 900 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 H180 L205 14 L232 52 L258 34 H470 L495 10 L525 56 L550 34 H900"/></svg>'
+  +DATA.legend
+  +'<div class="card case-card"><span class="tag rose">The case</span><p class="present">'+DATA.caseText+'</p><div class="vitals-strip">'
+  +DATA.vitals.map(function(v){return '<span>'+v+'</span>'}).join("")+'</div></div>'
+  +'<div class="card how"><span class="tag teal">How the mystery runs</span><ol>'
+  +'<li><b>10 tricky questions</b>, 10 points each — distractors are real exam traps, not filler.</li>'
+  +'<li><b>Options shuffle</b> on every run and every restart, so letters never memorise the answer.</li>'
+  +'<li><b>Commit, then learn</b> — each reveal explains why the trap was tempting.</li></ol>'
+  +'<div class="btn-row"><button class="btn" id="start-btn" type="button">Start the mystery</button></div></div>'+DATA.cross+'</header>';
+  document.getElementById("start-btn").addEventListener("click",function(){state.phase="q";render();goTop()});
+  return;
+ }
+ if(state.phase==="verdict"){
+  var rows=state.review.map(function(r,k){
+   return '<div class="review-item"><div class="body"><div class="where">Question '+(k+1)+'</div><div class="what">'+r.q+'</div>'
+   +'<div class="why">You chose: <b>'+r.picked+'</b>'+(r.ok?"":' · Correct: <b>'+r.correct+'</b>')+'<br>'+r.why+(r.chip==="mal"?MAL:STD)+'</div></div>'
+   +'<span class="pts '+(r.ok?"good":"zero")+'">'+(r.ok?"+10":"0")+' pts</span></div>'}).join("");
+  app.innerHTML='<div class="card score-hero"><div class="score-big" data-focus>'+state.score+'<small> / 100</small></div>'
+  +'<div class="grade">'+grade(state.score)+'</div><p class="dx">'+DATA.verdict+'</p>'
+  +'<div class="btn-row" style="justify-content:center"><button class="btn" id="again-btn" type="button">Rerun — options reshuffle</button></div></div>'
+  +'<h2 class="section-title">Traps this case was built on</h2><div class="grid">'
+  +DATA.traps.map(function(t){return '<div class="card"><div class="trap"><span class="mark">!</span><p>'+t+'</p></div></div>'}).join("")+'</div>'
+  +'<h2 class="section-title">Reasoning review — every choice, every point</h2><div class="card review">'+rows+'</div>'+DATA.cross;
+  document.getElementById("again-btn").addEventListener("click",function(){reset();state.phase="q";render();goTop()});
+  return;
+ }
+ var q=DATA.questions[state.i], ord=state.order[state.i];
+ var letters=["A","B","C","D","E"];
+ app.innerHTML='<div class="stage-head"><span class="no">Question '+(state.i+1)+' of '+DATA.questions.length+'</span>'
+  +'<h2 data-focus>'+q.q+'</h2><p class="stage-sub">'+(q.sub||"One best answer. The wrong options are wrong for a reason worth knowing.")+'</p>'
+  +'<span class="diff">Tricky — read every option before committing.</span></div>'
+  +'<div class="grid" id="opts" role="group" aria-label="Answer options">'
+  +ord.map(function(oi,pos){return '<button class="opt" type="button" data-oi="'+oi+'" aria-pressed="false"><span class="box">'+letters[pos]+'</span><span><span class="opt-title">'+q.options[oi]+'</span><span class="result" hidden></span></span></button>'}).join("")
+  +'</div><div class="btn-row"><button class="btn" id="commit-btn" type="button" disabled>Commit answer</button>'
+  +'<span class="pick-count" id="pick-count">Pick one option</span></div>'
+  +'<div id="after"></div>';
+ var btns=app.querySelectorAll("#opts .opt");
+ btns.forEach(function(b){b.addEventListener("click",function(){
+   state.sel=parseInt(b.getAttribute("data-oi"),10);
+   btns.forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
+   document.getElementById("commit-btn").disabled=false;
+   document.getElementById("pick-count").textContent="Committed answers cannot be changed";
+ })});
+ document.getElementById("commit-btn").addEventListener("click",function(){
+   var ok=state.sel===q.correct; if(ok)state.score+=10;
+   state.review.push({q:q.q,picked:q.options[state.sel],correct:q.options[q.correct],ok:ok,why:q.why,chip:q.chip});
+   btns.forEach(function(b){b.disabled=true;var oi=parseInt(b.getAttribute("data-oi"),10);
+     if(oi===q.correct)b.classList.add("revealed-clue");
+     if(oi===state.sel&&!ok)b.classList.add("revealed-wrong");
+     if(oi===q.correct||oi===state.sel){var r=b.querySelector(".result");r.hidden=false;
+       r.innerHTML=(oi===q.correct?"<b>Correct.</b> ":"<b>Your pick — the trap.</b> ")+(oi===q.correct?q.why:"")+(oi===q.correct?(q.chip==="mal"?MAL:STD):"");}
+   });
+   this.disabled=true; document.getElementById("pick-count").textContent=ok?"+10 pts":"0 pts — see the correct option";
+   hud();
+   var last=state.i===DATA.questions.length-1;
+   document.getElementById("after").innerHTML='<div class="stage-score"><span>Score so far <b>'+state.score+' / 100</b></span>'
+    +'<button class="btn" id="next-btn" type="button" style="margin-inline-start:auto">'+(last?"See the verdict":"Next question")+'</button></div>';
+   document.getElementById("next-btn").addEventListener("click",function(){
+     if(last){state.phase="verdict"}else{state.i++;state.sel=null} render();goTop()});
+   document.getElementById("next-btn").focus();
+ });
+}
+reset();render();
+</script>
+</body>
+</html>

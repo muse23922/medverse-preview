@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="dark"/>
+<link rel="icon" href="data:,"/>
+<title>MedVerse Explain the Impossible — OB/GYN: Late Pregnancy Bleeding</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c1116; --bg2:#10171f; --panel:#141d26; --panel2:#18232e;
+    --line:#263442; --line-soft:#1d2936;
+    --ink:#edf3f6; --muted:#b4c2cc; --faint:#93a7b5;
+    --teal:#4fb3a9; --teal-dim:#17332f; --amber:#d9a45b; --amber-dim:#352a18;
+    --rose:#d97b7b; --rose-dim:#372022; --blue:#7fa8c9;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;color:var(--ink);
+    background:
+      radial-gradient(900px 480px at 85% -120px, rgba(79,179,169,.14), transparent 60%),
+      radial-gradient(700px 420px at 0% 240px, rgba(127,168,201,.08), transparent 60%),
+      var(--bg);
+    font-family:"Manrope",system-ui,sans-serif;font-size:16px;line-height:1.7;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),0px)}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 18px 56px}
+  button{font:inherit;cursor:pointer;min-height:44px}
+  button:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+
+  .chip{display:inline-flex;align-items:center;gap:5px;vertical-align:middle;
+    font-size:.72rem;font-weight:700;line-height:1;padding:4px 8px;border-radius:999px;
+    border:1px solid;white-space:nowrap;margin-inline-start:6px}
+  .chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+  .chip.malzama{color:var(--teal);background:var(--teal-dim);border-color:rgba(79,179,169,.4)}
+  .chip.standard{color:var(--amber);background:var(--amber-dim);border-color:rgba(217,164,91,.4)}
+
+  /* HUD — brand never wraps at 390 (Wabi seq507) */
+  .hud{position:sticky;top:0;z-index:20;margin:0 -18px;padding:12px 18px 10px;
+    background:rgba(12,17,22,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
+  .hud-row{display:flex;flex-wrap:nowrap;gap:10px;align-items:center;justify-content:space-between}
+  .hud .brand{color:var(--faint);font-size:.85rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hud .brand b{color:var(--teal)}
+  .hud-stats{display:flex;gap:8px;flex-wrap:nowrap;flex:0 0 auto}
+  .stat{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;
+    border:1px solid var(--line);background:var(--panel);font-size:.88rem;color:var(--muted);font-weight:600;white-space:nowrap}
+  .stat b{color:var(--ink);font-weight:800}
+  .stat .dot{width:8px;height:8px;border-radius:50%;background:var(--amber)}
+  .stat.score .dot{background:var(--teal)}
+  .progress{display:flex;gap:6px;margin-top:10px}
+  .progress span{flex:1;height:6px;border-radius:999px;background:var(--line)}
+  .progress span.done{background:var(--teal)}
+  .progress span.now{background:var(--amber)}
+  /* sticky one-line section index, horizontal scroll on mobile (Wabi seq498) */
+  .index{display:flex;gap:8px;margin-top:10px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .index::-webkit-scrollbar{display:none}
+  .index a{flex:0 0 auto;color:var(--muted);text-decoration:none;font-size:.84rem;font-weight:700;
+    border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--panel)}
+  .index a:hover{color:var(--ink);border-color:var(--teal)}
+
+  .hero{padding:30px 0 6px}
+  .crumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--faint);font-size:.85rem;margin-bottom:12px}
+  .crumb .dot{width:4px;height:4px;border-radius:50%;background:var(--faint)}
+  .crumb .here{color:var(--teal);font-weight:700}
+  h1{font-size:clamp(1.9rem,5.6vw,3.1rem);line-height:1.2;margin:0 0 8px;font-weight:800}
+  .lede{color:var(--muted);max-width:44rem;margin:0;font-size:1.02rem}
+  .legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:16px;padding:14px 16px;
+    background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;font-size:.9rem;color:var(--muted)}
+  .legend b{color:var(--ink)}
+
+  .card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line-soft);
+    border-radius:var(--radius);padding:18px}
+  .tag{display:inline-block;font-size:.78rem;font-weight:800;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+  .tag.rose{color:var(--rose);background:var(--rose-dim)}
+  .tag.amber{color:var(--amber);background:var(--amber-dim)}
+  .tag.teal{color:var(--teal);background:var(--teal-dim)}
+  .tag.blue{color:var(--blue);background:rgba(127,168,201,.12)}
+  .how{margin-top:16px}
+  .how ol{margin:8px 0 0;padding-inline-start:22px;color:var(--muted)}
+  .how li{margin:5px 0}.how b{color:var(--ink)}
+
+  .chapter{margin-top:34px;scroll-margin-top:162px}
+  .chapter-head .no{color:var(--teal);font-weight:800;font-size:.9rem}
+  h2{font-size:1.5rem;margin:2px 0 4px;line-height:1.35}
+  .impossible{color:var(--muted);margin:0;max-width:46rem}
+  .impossible b{color:var(--ink)}
+  .predict{margin-top:16px}
+  .predict h3{margin:0 0 4px;font-size:1.05rem}
+  .predict .sub{color:var(--faint);font-size:.9rem;margin:0}
+  .grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+  .opt{text-align:start;width:100%;color:var(--ink);
+    background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);border-radius:var(--radius);padding:15px 17px;
+    display:flex;gap:12px;align-items:flex-start;line-height:1.55}
+  .opt:hover:not(:disabled){border-color:var(--teal)}
+  .opt .box{flex:0 0 auto;width:26px;height:26px;border-radius:8px;margin-top:2px;
+    border:1.5px solid var(--faint);display:grid;place-items:center;
+    font-weight:800;font-size:.85rem;color:var(--teal);background:var(--bg2)}
+  .opt:disabled{cursor:default;opacity:1}
+  .opt.picked{border-color:var(--amber)}
+  .opt.right{border-color:rgba(79,179,169,.65);background:linear-gradient(180deg,#1a2b30,var(--panel))}
+  .opt.right .box{background:var(--teal-dim);border-color:var(--teal)}
+  .opt.wrong{border-color:rgba(217,123,123,.6)}
+  .opt.wrong .box{color:var(--rose);border-color:var(--rose)}
+  .verdict{margin-top:14px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);
+    background:var(--panel);color:var(--muted)}
+  .verdict b{color:var(--ink)}
+  .verdict .vtag{font-weight:800;font-size:.85rem}
+  .verdict.good .vtag{color:var(--teal)} .verdict.miss .vtag{color:var(--amber)}
+
+  .reveal{margin-top:14px;display:none}
+  .reveal.open{display:block;animation:fade .45s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .analogy{border-color:rgba(217,164,91,.4)}
+  .analogy h3,.mechanism h3{margin:0 0 8px;font-size:1.08rem}
+  .analogy p,.mechanism p{margin:0 0 10px;color:var(--muted)}
+  .analogy p:last-child,.mechanism p:last-child{margin-bottom:0}
+  .analogy b,.mechanism b{color:var(--ink)}
+  .mechanism{margin-top:14px;border-color:rgba(79,179,169,.4)}
+  .chain{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+  .chain li{display:flex;gap:12px;align-items:flex-start;color:var(--muted);
+    border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--panel)}
+  .chain .n{flex:0 0 auto;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+    background:var(--teal-dim);color:var(--teal);font-weight:800;border:1px solid rgba(79,179,169,.45)}
+  .chain b{color:var(--ink)}
+  .say-it{margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--bg2);
+    border:1px dashed var(--line);color:var(--muted)}
+  .say-it b{color:var(--teal)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:12px 22px;border-radius:14px;border:1px solid rgba(79,179,169,.5);
+    background:var(--teal-dim);color:var(--ink);font-weight:800;font-size:1rem}
+  .btn:hover{border-color:var(--teal)}
+  .btn.ghost{background:transparent;border-color:var(--line);color:var(--muted);font-weight:700}
+  .btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+
+  .finale{margin-top:38px;text-align:center;padding:28px 18px;border-color:rgba(79,179,169,.4)}
+  .finale .big{font-size:clamp(1.5rem,5vw,2.1rem);font-weight:800;line-height:1.35}
+  .finale .big span{color:var(--teal)}
+  .finale p{color:var(--muted);max-width:40rem;margin:12px auto 0}
+  footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line-soft);color:var(--faint);font-size:.9rem}
+  footer p{margin:4px 0}
+
+
+  /* EN/Mix toggle + per-concept audio */
+  .hud-tools{display:flex;gap:8px;align-items:center;margin-top:10px}
+  .hud-tools .index{margin-top:0;flex:1;min-width:0}
+  .lang-toggle{display:flex;flex:0 0 auto;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--panel)}
+  .lang-btn{min-height:38px;padding:6px 14px;background:transparent;border:0;color:var(--muted);font-weight:800;font-size:.88rem;white-space:nowrap}
+  .lang-btn.active{background:var(--teal-dim);color:var(--ink)}
+  .audio-box{margin-top:14px;padding:12px 14px;border:1px solid rgba(79,179,169,.4);border-radius:14px;background:var(--panel)}
+  .audio-label{display:block;font-size:.88rem;font-weight:700;color:var(--muted);margin-bottom:8px}
+  .audio-box audio{width:100%;height:40px;display:block}
+  .term{unicode-bidi:isolate;font-weight:700}
+  .voice-note{color:var(--faint)}
+  body.mix{font-family:"Manrope","Noto Naskh Arabic",system-ui,sans-serif}
+  body.mix .chip{direction:ltr}
+  body.mix .opt,body.mix .chain li{direction:rtl}
+  body.mix .audio-label{direction:rtl;text-align:right}
+  @media (min-width:760px){
+    .wrap{padding:0 28px 64px}
+    .hud{margin-inline:-28px;padding-inline:28px}
+    .grid{grid-template-columns:1fr 1fr} /* iPad: choice cards 2 columns from 760 (Wabi seq507) */
+    .grid .opt:last-child:nth-child(odd){grid-column:1/-1}
+    .chain{grid-template-columns:1fr 1fr}
+    .chapter{scroll-margin-top:140px}
+  }
+  @media (max-width:430px){
+    .hud .brand{font-size:.8rem}
+    .hud .brand .long{display:none}
+    .stat{padding:5px 9px;font-size:.82rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal.open{animation:none}
+  }
+
+  .crosslinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .crosslinks a{color:var(--teal);font-weight:700;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:var(--panel)}
+  .crosslinks a:hover{border-color:var(--teal)}
+  audio{width:100%;max-width:560px}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="hud" role="region" aria-label="Progress">
+    <div class="hud-row">
+      <span class="brand"><b>MedVerse</b> · Explain the Impossible<span class="long"> · OB/GYN</span></span>
+      <span class="hud-stats">
+        <span class="stat score"><span class="dot"></span><span class="stat-label" data-mix="predicted">Predicted</span> <b id="hud-score">0 / 3</b></span>
+      </span>
+    </div>
+    <div class="progress" aria-hidden="true"><span id="p1"></span><span id="p2"></span><span id="p3"></span></div>
+    <div class="hud-tools"><div class="lang-toggle" role="group" aria-label="Language"><button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button><button type="button" class="lang-btn" data-lang="mix" aria-pressed="false">Mix · عربي</button></div><nav class="index" aria-label="Chapters"><a href="#ch1"><span data-mix="nav0">1 · Pain sorts it</span></a><a href="#ch2"><span data-mix="nav1">2 · Rug over the exit</span></a><a href="#ch3"><span data-mix="nav2">3 · The baby bleeds</span></a></nav></div>
+  </div>
+  <header class="hero">
+    <div class="crumb" data-mix="crumb"><span>MedVerse</span><span class="dot"></span><span>OB/GYN</span><span class="dot"></span><span class="here">Explain the Impossible — Late Pregnancy Bleeding</span></div>
+    <h1 data-mix="h1">Explain it like I&rsquo;m not a doctor.</h1>
+    <p class="lede" data-mix="lede">Three impossible-sounding ideas about bleeding late in pregnancy: pain as a sorting tool, a placenta parked over the exit, and bleeding that belongs to the baby, not the mother. Predict first, then the analogy, then the mechanism.</p>
+    <div class="legend" aria-label="Source legend" data-mix="legend"><span><b>Sources:</b> every medical claim is labelled.</span><span><span class="chip malzama">Malzama</span> from the course material</span><span><span class="chip standard">Standard external</span> standard knowledge beyond it</span></div>
+    <div class="audio-box"><span class="audio-label" data-mix="audiolabel">Listen — the whole topic in about a minute</span><audio controls preload="metadata" src="audio/ob-late-pregnancy-bleeding-en.mp3" data-en="audio/ob-late-pregnancy-bleeding-en.mp3" data-mix="audio/ob-late-pregnancy-bleeding-mix.mp3" aria-label="Audio explanation: Late Pregnancy Bleeding"></audio></div>
+    <div class="card how">
+      <span class="tag teal" data-mix="howtag">How this works</span>
+      <ol>
+        <li data-mix="how1"><b>Predict</b> — pick the explanation that makes sense to you. Guessing is the point.</li>
+        <li data-mix="how2"><b>Analogy</b> — the same idea as something from everyday life.</li>
+        <li data-mix="how3"><b>Real mechanism</b> — step by step, in plain words, with the medical terms named once you already get it.</li>
+      </ol>
+    </div>
+  </header>
+  
+  <section class="chapter" id="ch1">
+    <div class="chapter-head">
+      <span class="no" data-mix="c0_chno">Chapter 1 of 3</span>
+      <h2 data-mix="c0_title">One question sorts the bleeding: does it hurt?</h2>
+      <p class="impossible" data-mix="c0_imp">The impossible part: two women bleed heavily at 31 weeks. One is in constant pain, the other feels nothing at all — and that single difference points to <b>opposite diagnoses</b>.</p>
+    </div>
+    <div class="card predict" data-chapter="1">
+      <h3 data-mix="c0_pq">Predict: what does pain tell you?</h3>
+      <p class="sub" data-mix="c0_psub">Think about wallpaper peeling vs a blocked doorway.</p>
+      <div class="grid" role="group" aria-label="Prediction options"><button class="opt" data-correct="false"><span class="box">A</span><span data-mix="c0_opt0">Painful bleeding is always less serious.</span></button><button class="opt" data-correct="true"><span class="box">B</span><span data-mix="c0_opt1">Painful suggests the placenta is tearing away or the uterus rupturing; painless suggests the placenta sits low over the exit, or fetal vessels are bleeding.</span></button><button class="opt" data-correct="false"><span class="box">C</span><span data-mix="c0_opt2">Pain only reflects the mother&rsquo;s pain threshold.</span></button></div>
+      <div class="verdict" hidden></div>
+    </div>
+    <div class="reveal analogy-reveal">
+      <div class="card analogy">
+        <span class="tag amber" data-mix="c0_atag">The analogy — peeling wallpaper vs a rug over the door</span>
+        <h3 data-mix="c0_atitle">Tearing hurts; blocking does not</h3>
+        <p data-mix="c0_ana0">Peel wallpaper off a wall and the surface underneath is raw and sore. Lay a rug over a doorway and nothing hurts — until someone tries to walk through and trips everything up.</p><p data-mix="c0_ana1">Abruption is the peeling: a normally placed placenta separates early, with pain and a tender uterus. Previa is the rug: placenta over the lower segment, bleeding without pain.<span class="chip malzama">Malzama</span></p>
+      </div>
+    </div>
+    <div class="reveal mechanism-reveal">
+      <div class="card mechanism">
+        <span class="tag teal" data-mix="c0_mechbtn">Now the real mechanism</span>
+        <h3 data-mix="c0_mtitle">The real mechanism — painful vs painless</h3>
+        <p class="sub" data-mix="c0_msub">After 20 weeks, pain is data</p>
+        <ol class="chain"><li><span class="n">1</span><span data-mix="c0_step0">Late pregnancy bleeding is bleeding <b>after 20 weeks</b>; painful causes are abruption and uterine rupture, painless causes include previa, vasa previa and local causes.<span class="chip malzama">Malzama</span></span></li><li><span class="n">2</span><span data-mix="c0_step1"><b>Abruption:</b> painful bleeding, normal implantation, tender irritable uterus, DIC risk; associated with previous abruption, hypertension and trauma.<span class="chip malzama">Malzama</span></span></li><li><span class="n">3</span><span data-mix="c0_step2"><b>Previa:</b> painless bleeding, lower-segment implantation, non-tender uterus, abnormal lie.<span class="chip malzama">Malzama</span></span></li><li><span class="n">4</span><span data-mix="c0_step3">Concealed abruption hides blood inside the uterus — <b>rising fundal height with shock out of proportion</b> to visible loss.<span class="chip malzama">Malzama</span></span></li></ol>
+        <p class="say-it" data-mix="c0_say"><b>Say it in one line:</b> tearing hurts, blocking does not — ask about pain before anything else.</p>
+      </div>
+    </div>
+  </section>
+  <section class="chapter" id="ch2">
+    <div class="chapter-head">
+      <span class="no" data-mix="c1_chno">Chapter 2 of 3</span>
+      <h2 data-mix="c1_title">The placenta parked over the exit</h2>
+      <p class="impossible" data-mix="c1_imp">The impossible part: she woke in a pool of blood with <b>no pain at all</b>, the baby is lying sideways — and the one examination everyone wants to do is the one that must not be done.</p>
+    </div>
+    <div class="card predict" data-chapter="2">
+      <h3 data-mix="c1_pq">Predict: why is a finger examination dangerous here?</h3>
+      <p class="sub" data-mix="c1_psub">Think about poking a rug that is holding back water.</p>
+      <div class="grid" role="group" aria-label="Prediction options"><button class="opt" data-correct="true"><span class="box">A</span><span data-mix="c1_opt0">The placenta covers the cervix; a finger can tear its anchoring villi and provoke torrential bleeding.</span></button><button class="opt" data-correct="false"><span class="box">B</span><span data-mix="c1_opt1">Examination is merely uncomfortable.</span></button><button class="opt" data-correct="false"><span class="box">C</span><span data-mix="c1_opt2">The cervix is always closed in previa, so examination is pointless but safe.</span></button></div>
+      <div class="verdict" hidden></div>
+    </div>
+    <div class="reveal analogy-reveal">
+      <div class="card analogy">
+        <span class="tag amber" data-mix="c1_atag">The analogy — a rug over a trapdoor</span>
+        <h3 data-mix="c1_atitle">Do not lift the rug to see what is under it</h3>
+        <p data-mix="c1_ana0">If a rug lies over a trapdoor holding back water, lifting its edge to peek is how the flood starts. You look from <b>outside, with a camera</b> — you do not poke.</p><p data-mix="c1_ana1">Ultrasound is the camera. It locates the placenta without touching it, which is why imaging comes before any digital examination in late bleeding.<span class="chip malzama">Malzama</span></p>
+      </div>
+    </div>
+    <div class="reveal mechanism-reveal">
+      <div class="card mechanism">
+        <span class="tag teal" data-mix="c1_mechbtn">Now the real mechanism</span>
+        <h3 data-mix="c1_mtitle">The real mechanism — placenta previa</h3>
+        <p class="sub" data-mix="c1_msub">Lower segment, painless, scan first</p>
+        <ol class="chain"><li><span class="n">1</span><span data-mix="c1_step0">Previa is implantation in the <b>lower uterine segment</b>; total/complete previa covers the internal os and is most dangerous, partial covers part, marginal/low-lying sits near the os.<span class="chip malzama">Malzama</span></span></li><li><span class="n">2</span><span data-mix="c1_step1">Bleeding occurs as the lower segment stretches and anchoring villi avulse — sudden, painless, at rest or after coitus/examination.<span class="chip malzama">Malzama</span></span></li><li><span class="n">3</span><span data-mix="c1_step2"><b>Never digital or speculum examination until ultrasound rules out previa</b>; workup includes CBC, DIC screen and type and cross-match.<span class="chip malzama">Malzama</span></span></li><li><span class="n">4</span><span data-mix="c1_step3">Stable preterm: in-hospital observation; jeopardy: emergency caesarean after stabilisation; otherwise scheduled caesarean after lung maturity.<span class="chip malzama">Malzama</span></span></li></ol>
+        <p class="say-it" data-mix="c1_say"><b>Say it in one line:</b> placenta over the exit — look with the camera, never poke the rug.</p>
+      </div>
+    </div>
+  </section>
+  <section class="chapter" id="ch3">
+    <div class="chapter-head">
+      <span class="no" data-mix="c2_chno">Chapter 3 of 3</span>
+      <h2 data-mix="c2_title">Bleeding that belongs to the baby</h2>
+      <p class="impossible" data-mix="c2_imp">The impossible part: membranes rupture, bright-red blood appears, the mother&rsquo;s pulse and pressure are <b>perfectly normal</b> — and the baby&rsquo;s heart rate crashes. Whose blood is it?</p>
+    </div>
+    <div class="card predict" data-chapter="3">
+      <h3 data-mix="c2_pq">Predict: why is the mother fine while the baby collapses?</h3>
+      <p class="sub" data-mix="c2_psub">Think about two separate tanks.</p>
+      <div class="grid" role="group" aria-label="Prediction options"><button class="opt" data-correct="false"><span class="box">A</span><span data-mix="c2_opt0">The mother is compensating exceptionally well.</span></button><button class="opt" data-correct="false"><span class="box">B</span><span data-mix="c2_opt1">The monitor is faulty.</span></button><button class="opt" data-correct="true"><span class="box">C</span><span data-mix="c2_opt2">The ruptured vessels are fetal vessels crossing the membranes — the fetus is bleeding, not the mother.</span></button></div>
+      <div class="verdict" hidden></div>
+    </div>
+    <div class="reveal analogy-reveal">
+      <div class="card analogy">
+        <span class="tag amber" data-mix="c2_atag">The analogy — two tanks, one small</span>
+        <h3 data-mix="c2_atitle">A leak in the small tank empties it fast</h3>
+        <p data-mix="c2_ana0">Mother and baby have <b>separate circulations</b> — a big tank and a small tank connected by exchange, not by shared pipes. A leak in the small tank barely registers on the big tank&rsquo;s gauge while the small one empties.</p><p data-mix="c2_ana1">In vasa previa, fetal vessels run through the membranes over the cervix. When membranes rupture, those vessels tear and the fetus bleeds.<span class="chip malzama">Malzama</span></p>
+      </div>
+    </div>
+    <div class="reveal mechanism-reveal">
+      <div class="card mechanism">
+        <span class="tag teal" data-mix="c2_mechbtn">Now the real mechanism</span>
+        <h3 data-mix="c2_mtitle">The real mechanism — vasa previa</h3>
+        <p class="sub" data-mix="c2_msub">Membrane rupture, painless bleeding, fetal bradycardia</p>
+        <ol class="chain"><li><span class="n">1</span><span data-mix="c2_step0">Fetal vessels traverse the membranes over the <b>internal cervical os</b>, from velamentous cord insertion or an accessory placental lobe.<span class="chip malzama">Malzama</span></span></li><li><span class="n">2</span><span data-mix="c2_step1">Classic triad: <b>rupture of membranes, painless vaginal bleeding, fetal bradycardia</b> — with a stable mother.<span class="chip malzama">Malzama</span></span></li><li><span class="n">3</span><span data-mix="c2_step2">Ruptured fetal vessels cause rapid fetal exsanguination and death if delivery is delayed.<span class="chip malzama">Malzama</span></span></li><li><span class="n">4</span><span data-mix="c2_step3">Management is <b>immediate caesarean delivery</b>; antenatal Doppler may suspect it, but diagnosis is often confirmed after delivery.<span class="chip malzama">Malzama</span></span></li></ol>
+        <p class="say-it" data-mix="c2_say"><b>Say it in one line:</b> stable mother, crashing baby, blood after membranes rupture — the small tank is leaking; deliver now.</p>
+      </div>
+    </div>
+  </section>
+  <section class="card finale" id="finale" hidden>
+    <div class="big" data-mix="finale_h">Now you can explain late pregnancy bleeding<br/>without a single <span>medical word</span>.</div>
+    <p id="finale-text"></p>
+    <div class="audio-box"><span class="audio-label" data-mix="audiolabel">Listen — the whole topic in about a minute</span><audio controls preload="metadata" src="audio/ob-late-pregnancy-bleeding-en.mp3" data-en="audio/ob-late-pregnancy-bleeding-en.mp3" data-mix="audio/ob-late-pregnancy-bleeding-mix.mp3" aria-label="Audio explanation: Late Pregnancy Bleeding"></audio></div>
+    <div class="btn-row" style="justify-content:center"><button class="btn ghost" id="reset" type="button" data-mix="restart">Start again</button></div>
+    <nav class="crosslinks" aria-label="Other modes for this topic"><a href="ob-late-pregnancy-bleeding-mystery.html">Clinical Mystery — Late Pregnancy Bleeding</a><a href="ob-late-pregnancy-bleeding-osce.html">AI OSCE — Late Pregnancy Bleeding</a><a href="index.html">MedVerse home</a></nav>
+  </section>
+  <footer>
+    <p data-mix="foot1"><b>MedVerse · Explain the Impossible — OB/GYN: Late Pregnancy Bleeding.</b> An educational explainer, not medical advice. Bleeding in pregnancy is an emergency until assessed. Analogies simplify; the mechanism under each one is the part to trust.</p>
+    <p data-mix="foot2">Sources: <span class="chip malzama">Malzama</span> OB/GYN course handouts — <i>Late pregnancy bleeding</i> and <i>Bleeding in late pregnancy</i> case scenarios (handouts-old archive). Every number below is from those handouts; the patients&rsquo; own readings are part of the fictional cases.</p>
+    <p class="voice-note" id="voice-note">Audio narration: Aria voice — Vanessa was unavailable for this render.</p>
+  </footer>
+</div>
+<script>
+(function(){
+ var total=3, answered={}, correct=0, lang="en";
+ var MIX={"nav0": "1 · الألم بيفرز", "nav1": "2 · سجادة فوق المخرج", "nav2": "3 · البيبي بينزف", "c0_opt0": "النزيف المؤلم دايمًا أقل خطورة.", "c0_opt1": "المؤلم بيشير إن المشيمة بتتقطع أو الرحم بينفجر؛ وغير المؤلم بيشير إن المشيمة قاعدة تحت فوق المخرج، أو أوعية الجنين بتنزف.", "c0_opt2": "الألم بيعكس بس تحمل الأم للألم.", "c0_step0": "نزيف الحمل المتأخر هو نزيف <b>بعد 20 أسبوع</b>؛ الأسباب المؤلمة هي الانفصال المشيمي وانفجار الرحم، وغير المؤلمة تشمل المشيمة المتقدمة والأوعية المتقدمة وأسباب موضعية.<span class=\"chip malzama\">Malzama</span>", "c0_step1": "<b>الانفصال المشيمي:</b> نزيف مؤلم، زرع طبيعي، رحم حساس ومتهيج، خطر <span class=\"term\">DIC</span>؛ مرتبط بانفصال سابق وارتفاع ضغط وصدمات.<span class=\"chip malzama\">Malzama</span>", "c0_step2": "<b>المشيمة المتقدمة:</b> نزيف غير مؤلم، زرع في الجزء السفلي، رحم غير حساس، وضع جنين غير طبيعي.<span class=\"chip malzama\">Malzama</span>", "c0_step3": "الانفصال المخفي بيخبي الدم جوّه الرحم — <b>ارتفاع قاع الرحم مع صدمة أكبر من</b> الفقد الظاهر.<span class=\"chip malzama\">Malzama</span>", "c0_ana0": "قشّر ورق حيطة من حيطة والسطح اللي تحت هيبقى مجروح وموجوع. حط سجادة فوق باب ومفيش حاجة هتوجع — لحد ما حد يحاول يعدّي ويتعثر في كل حاجة.", "c0_ana1": "الانفصال المشيمي هو التقشير: مشيمة في مكانها الطبيعي بتنفصل بدري، بألم ورحم حساس. والمشيمة المتقدمة هي السجادة: مشيمة فوق الجزء السفلي، نزيف من غير ألم.<span class=\"chip malzama\">Malzama</span>", "c0_title": "سؤال واحد بيفرز النزيف: بيوجع؟", "c0_imp": "الجزء المستحيل: ستين بينزفوا جامد عند 31 أسبوع. واحدة في ألم مستمر، والتانية مش حاسة بحاجة خالص — والفرق الواحد ده بيشير لـ<b>تشخيصين عكس بعض</b>.", "c0_pq": "توقّع: الألم بيقولك إيه؟", "c0_psub": "فكّر في ورق حيطة بيتقشر مقابل سجادة فوق باب.", "c0_atag": "التشبيه — ورق حيطة بيتقشر مقابل سجادة فوق الباب", "c0_atitle": "التقطيع بيوجع؛ والسد لأ", "c0_mtitle": "الميكانيزم الحقيقي — مؤلم مقابل غير مؤلم", "c0_msub": "بعد 20 أسبوع، الألم معلومة", "c0_say": "<b>قولها في سطر:</b> التقطيع بيوجع والسد لأ — اسأل عن الألم قبل أي حاجة.", "c0_chno": "الفصل 1 من 3", "c0_mechbtn": "دلوقتي الميكانيزم الحقيقي ←", "c1_opt0": "المشيمة مغطية عنق الرحم؛ والإصبع ممكن يقطع زغاباتها المثبتة ويسبب نزيف غزير.", "c1_opt1": "الكشف مجرد غير مريح.", "c1_opt2": "عنق الرحم دايمًا مقفول في المشيمة المتقدمة، فالكشف مالوش لازمة بس آمن.", "c1_step0": "المشيمة المتقدمة زرع في <b>الجزء السفلي من الرحم</b>؛ الكاملة بتغطي فتحة العنق الداخلية وهي الأخطر، والجزئية بتغطي جزء، والهامشية قريبة من الفتحة.<span class=\"chip malzama\">Malzama</span>", "c1_step1": "النزيف بيحصل لما الجزء السفلي يتمدد والزغابات المثبتة تتقطع — فجأة، من غير ألم، في الراحة أو بعد جماع/كشف.<span class=\"chip malzama\">Malzama</span>", "c1_step2": "<b>أبدًا كشف بالإصبع أو المنظار لحد ما السونار يستبعد المشيمة المتقدمة</b>؛ والفحوصات تشمل صورة دم وفحص <span class=\"term\">DIC</span> وفصيلة وتوافق دم.<span class=\"chip malzama\">Malzama</span>", "c1_step3": "مستقرة قبل الأوان: ملاحظة في المستشفى؛ خطر: قيصرية طارئة بعد التثبيت؛ غير كده قيصرية مجدولة بعد نضج الرئة.<span class=\"chip malzama\">Malzama</span>", "c1_ana0": "لو سجادة فوق باب أرضي حاجز مية، رفع طرفها عشان تبص هو بداية الفيضان. بتبص من <b>برّه، بكاميرا</b> — ما بتنكشش.", "c1_ana1": "السونار هو الكاميرا. بيحدد مكان المشيمة من غير ما يلمسها، وعشان كده التصوير بييجي قبل أي كشف بالإصبع في النزيف المتأخر.<span class=\"chip malzama\">Malzama</span>", "c1_title": "المشيمة الراكنة فوق المخرج", "c1_imp": "الجزء المستحيل: صحيت في بركة دم من <b>غير أي ألم</b>، والبيبي نايم بالعرض — والكشف الواحد اللي الكل عايز يعمله هو اللي ما ينفعش يتعمل.", "c1_pq": "توقّع: ليه الكشف بالإصبع خطير هنا؟", "c1_psub": "فكّر في نكش سجادة حاجزة مية.", "c1_atag": "التشبيه — سجادة فوق باب أرضي", "c1_atitle": "ما ترفعش السجادة عشان تشوف اللي تحتها", "c1_mtitle": "الميكانيزم الحقيقي — المشيمة المتقدمة", "c1_msub": "جزء سفلي، غير مؤلمة، سونار الأول", "c1_say": "<b>قولها في سطر:</b> مشيمة فوق المخرج — بص بالكاميرا، وما تنكشش السجادة أبدًا.", "c1_chno": "الفصل 2 من 3", "c1_mechbtn": "دلوقتي الميكانيزم الحقيقي ←", "c2_opt0": "الأم بتعوّض بشكل استثنائي.", "c2_opt1": "الجهاز عطلان.", "c2_opt2": "الأوعية المتقطعة أوعية جنينية ماشية في الأغشية — الجنين هو اللي بينزف، مش الأم.", "c2_step0": "أوعية الجنين بتعدّي في الأغشية فوق <b>فتحة عنق الرحم الداخلية</b>، من زرع حبل غشائي أو فص مشيمي إضافي.<span class=\"chip malzama\">Malzama</span>", "c2_step1": "الثلاثي الكلاسيكي: <b>تقطع الأغشية، نزيف مهبلي غير مؤلم، بطء نبض الجنين</b> — مع أم مستقرة.<span class=\"chip malzama\">Malzama</span>", "c2_step2": "أوعية الجنين المتقطعة بتسبب نزيف جنيني سريع وموت لو الولادة اتأخرت.<span class=\"chip malzama\">Malzama</span>", "c2_step3": "التدبير <b>قيصرية فورية</b>؛ دوبلر قبل الولادة ممكن يشك فيها، بس التشخيص غالبًا بيتأكد بعد الولادة.<span class=\"chip malzama\">Malzama</span>", "c2_ana0": "الأم والبيبي عندهم <b>دورتين دمويتين منفصلتين</b> — خزان كبير وخزان صغير متصلين بتبادل، مش بمواسير مشتركة. تسريب في الخزان الصغير بالكاد بيبان على عداد الكبير والصغير بيفرغ.", "c2_ana1": "في الأوعية المتقدمة، أوعية الجنين ماشية في الأغشية فوق عنق الرحم. لما الأغشية تتقطع، الأوعية دي بتتقطع والجنين بينزف.<span class=\"chip malzama\">Malzama</span>", "c2_title": "نزيف بتاع البيبي", "c2_imp": "الجزء المستحيل: الأغشية بتتقطع، ودم أحمر فاتح بيظهر، ونبض الأم وضغطها <b>طبيعيين تمامًا</b> — ونبض قلب البيبي بيقع. الدم ده بتاع مين؟", "c2_pq": "توقّع: ليه الأم كويسة والبيبي بينهار؟", "c2_psub": "فكّر في خزانين منفصلين.", "c2_atag": "التشبيه — خزانين، واحد صغير", "c2_atitle": "تسريب في الخزان الصغير بيفرّغه بسرعة", "c2_mtitle": "الميكانيزم الحقيقي — الأوعية المتقدمة", "c2_msub": "تقطع أغشية، نزيف غير مؤلم، بطء نبض الجنين", "c2_say": "<b>قولها في سطر:</b> أم مستقرة وبيبي بينهار ودم بعد تقطع الأغشية — الخزان الصغير بيسرّب؛ ولّد دلوقتي.", "c2_chno": "الفصل 3 من 3", "c2_mechbtn": "دلوقتي الميكانيزم الحقيقي ←", "crumb": "<span>MedVerse</span><span class=\"dot\"></span><span>نسا وتوليد</span><span class=\"dot\"></span><span class=\"here\">اشرح المستحيل — <span class=\"term\">Late Pregnancy Bleeding</span></span>", "h1": "اشرحها كأني مش دكتور.", "lede": "تلات أفكار شكلها مستحيل عن نزيف آخر الحمل: الألم كأداة فرز، ومشيمة راكنة فوق المخرج، ونزيف بتاع البيبي مش الأم. توقّع الأول، وبعدين التشبيه، وبعدين الميكانيزم.", "legend": "<span><b>المصادر:</b> كل معلومة طبية متعلّمة بمصدرها.</span> <span><span class=\"chip malzama\">Malzama</span> من مادة الكورس</span> <span><span class=\"chip standard\">Standard external</span> معرفة قياسية برّه المادة</span>", "howtag": "إزاي الصفحة دي شغالة", "how1": "<b>توقّع</b> — اختار التفسير اللي شكله منطقي بالنسبالك. التخمين هو المقصود أصلًا.", "how2": "<b>التشبيه</b> — نفس الفكرة على شكل حاجة من الحياة اليومية.", "how3": "<b>الميكانيزم الحقيقي</b> — خطوة خطوة، بكلام بسيط، والمصطلحات الطبية بالإنجليزي بعد ما الفكرة توصلك.", "predicted": "توقّعت", "audiolabel": "اسمع — الموضوع كله في حوالي دقيقة", "finale_h": "دلوقتي تقدر تشرح نزيف آخر الحمل<br/>من غير ولا <span>كلمة طبية واحدة</span>.", "restart": "ابدأ من الأول", "foot1": "<b>MedVerse · اشرح المستحيل — نسا وتوليد: <span class=\"term\">Late Pregnancy Bleeding</span>.</b> شرح تعليمي، مش نصيحة طبية. النزيف في الحمل طوارئ لحد ما يتقيّم. التشبيهات بتبسّط؛ والميكانيزم اللي تحت كل تشبيه هو الجزء اللي تثق فيه.", "foot2": "المصادر: <span class=\"chip malzama\">Malzama</span> هاندأوتات النسا والتوليد — نزيف الحمل المتأخر. كل الأرقام من الهاندأوتات دي."};
+ var hud=document.getElementById("hud-score");
+ function shuffleOpts(card){
+   var grid=card.querySelector(".grid"), opts=Array.prototype.slice.call(grid.children);
+   for(var i=opts.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=opts[i];opts[i]=opts[j];opts[j]=x}
+   opts.forEach(function(o,k){o.querySelector(".box").textContent=["A","B","C"][k];grid.appendChild(o)});
+ }
+ document.querySelectorAll(".predict").forEach(function(card){
+   shuffleOpts(card);
+   var ch=card.getAttribute("data-chapter");
+   card.querySelectorAll(".opt").forEach(function(btn){
+     btn.addEventListener("click",function(){
+       if(answered[ch])return; answered[ch]=true;
+       var right=btn.getAttribute("data-correct")==="true";
+       if(right)correct++;
+       card.querySelectorAll(".opt").forEach(function(b){
+         b.disabled=true;
+         if(b.getAttribute("data-correct")==="true")b.classList.add("right");
+         else if(b===btn)b.classList.add("wrong");
+         if(b===btn)b.classList.add("picked");
+       });
+       var v=card.querySelector(".verdict"); v.hidden=false;
+       v.textContent=right?(lang==="mix"?"صح — ده بالظبط اللي التشبيه هيوضّحه.":"Exactly — that is what the analogy is about to show.")
+                          :(lang==="mix"?"مش دي — وده سبب إن الفصل ده موجود. شوف التشبيه.":"Not that one — which is why this chapter exists. See the analogy.");
+       var reveal=card.parentElement.querySelectorAll(".reveal");
+       reveal.forEach(function(r){r.classList.add("open")});
+       hud.textContent=Object.keys(answered).length+" / "+total;
+       var bar=document.getElementById("p"+ch); if(bar)bar.className="done";
+       if(Object.keys(answered).length===total){
+         var f=document.getElementById("finale"); f.hidden=false;
+         document.getElementById("finale-text").textContent=
+           (lang==="mix"?"توقّعت صح في ":"You predicted ")+correct+(lang==="mix"?" من "+total+". دلوقتي تقدر تشرح الموضوع من غير ولا كلمة طبية واحدة.":" of "+total+" correctly. Now you can explain this topic without a single medical word.");
+       }
+     });
+   });
+ });
+ function setLang(l){
+   lang=l;
+   document.querySelectorAll(".lang-btn").forEach(function(b){
+     b.classList.toggle("active",b.getAttribute("data-lang")===l);
+     b.setAttribute("aria-pressed",b.getAttribute("data-lang")===l);});
+   document.body.classList.toggle("mix",l==="mix");
+   document.documentElement.lang=l==="mix"?"ar":"en";
+   document.documentElement.dir=l==="mix"?"rtl":"ltr";
+   document.querySelectorAll("[data-mix]").forEach(function(el){
+     var k=el.getAttribute("data-mix");
+     if(el.getAttribute("data-en-html")===null)el.setAttribute("data-en-html",el.innerHTML);
+     el.innerHTML=(l==="mix"&&MIX[k]!==undefined)?MIX[k]:el.getAttribute("data-en-html");
+   });
+   document.querySelectorAll("audio[data-en]").forEach(function(a){
+     var wasPlaying=!a.paused, t=a.currentTime;
+     a.src=l==="mix"?a.getAttribute("data-mix"):a.getAttribute("data-en");
+     a.addEventListener("loadedmetadata",function h(){a.removeEventListener("loadedmetadata",h);
+       try{a.currentTime=Math.min(t,a.duration||t)}catch(e){} if(wasPlaying)a.play();});
+   });
+   var vn=document.getElementById("voice-note");
+   if(vn)vn.textContent=l==="mix"?"التعليق الصوتي: صوت Aria — صوت Vanessa ماكانش متاح في التسجيل ده.":"Audio narration: Aria voice — Vanessa was unavailable for this render.";
+ }
+ document.querySelectorAll(".lang-btn").forEach(function(b){
+   b.addEventListener("click",function(){setLang(b.getAttribute("data-lang"))});});
+ var reset=document.getElementById("reset");
+ if(reset)reset.addEventListener("click",function(){location.reload()});
+})();
+</script>
+</body>
+</html>

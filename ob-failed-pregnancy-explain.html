@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="dark"/>
+<link rel="icon" href="data:,"/>
+<title>MedVerse Explain the Impossible — OB/GYN: Failed Pregnancy &amp; Gestational Trophoblastic Neoplasia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c1116; --bg2:#10171f; --panel:#141d26; --panel2:#18232e;
+    --line:#263442; --line-soft:#1d2936;
+    --ink:#edf3f6; --muted:#b4c2cc; --faint:#93a7b5;
+    --teal:#4fb3a9; --teal-dim:#17332f; --amber:#d9a45b; --amber-dim:#352a18;
+    --rose:#d97b7b; --rose-dim:#372022; --blue:#7fa8c9;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;color:var(--ink);
+    background:
+      radial-gradient(900px 480px at 85% -120px, rgba(79,179,169,.14), transparent 60%),
+      radial-gradient(700px 420px at 0% 240px, rgba(127,168,201,.08), transparent 60%),
+      var(--bg);
+    font-family:"Manrope",system-ui,sans-serif;font-size:16px;line-height:1.7;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),0px)}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 18px 56px}
+  button{font:inherit;cursor:pointer;min-height:44px}
+  button:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+
+  .chip{display:inline-flex;align-items:center;gap:5px;vertical-align:middle;
+    font-size:.72rem;font-weight:700;line-height:1;padding:4px 8px;border-radius:999px;
+    border:1px solid;white-space:nowrap;margin-inline-start:6px}
+  .chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+  .chip.malzama{color:var(--teal);background:var(--teal-dim);border-color:rgba(79,179,169,.4)}
+  .chip.standard{color:var(--amber);background:var(--amber-dim);border-color:rgba(217,164,91,.4)}
+
+  /* HUD — brand never wraps at 390 (Wabi seq507) */
+  .hud{position:sticky;top:0;z-index:20;margin:0 -18px;padding:12px 18px 10px;
+    background:rgba(12,17,22,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
+  .hud-row{display:flex;flex-wrap:nowrap;gap:10px;align-items:center;justify-content:space-between}
+  .hud .brand{color:var(--faint);font-size:.85rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hud .brand b{color:var(--teal)}
+  .hud-stats{display:flex;gap:8px;flex-wrap:nowrap;flex:0 0 auto}
+  .stat{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;
+    border:1px solid var(--line);background:var(--panel);font-size:.88rem;color:var(--muted);font-weight:600;white-space:nowrap}
+  .stat b{color:var(--ink);font-weight:800}
+  .stat .dot{width:8px;height:8px;border-radius:50%;background:var(--amber)}
+  .stat.score .dot{background:var(--teal)}
+  .progress{display:flex;gap:6px;margin-top:10px}
+  .progress span{flex:1;height:6px;border-radius:999px;background:var(--line)}
+  .progress span.done{background:var(--teal)}
+  .progress span.now{background:var(--amber)}
+  /* sticky one-line section index, horizontal scroll on mobile (Wabi seq498) */
+  .index{display:flex;gap:8px;margin-top:10px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .index::-webkit-scrollbar{display:none}
+  .index a{flex:0 0 auto;color:var(--muted);text-decoration:none;font-size:.84rem;font-weight:700;
+    border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--panel)}
+  .index a:hover{color:var(--ink);border-color:var(--teal)}
+
+  .hero{padding:30px 0 6px}
+  .crumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--faint);font-size:.85rem;margin-bottom:12px}
+  .crumb .dot{width:4px;height:4px;border-radius:50%;background:var(--faint)}
+  .crumb .here{color:var(--teal);font-weight:700}
+  h1{font-size:clamp(1.9rem,5.6vw,3.1rem);line-height:1.2;margin:0 0 8px;font-weight:800}
+  .lede{color:var(--muted);max-width:44rem;margin:0;font-size:1.02rem}
+  .legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:16px;padding:14px 16px;
+    background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;font-size:.9rem;color:var(--muted)}
+  .legend b{color:var(--ink)}
+
+  .card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line-soft);
+    border-radius:var(--radius);padding:18px}
+  .tag{display:inline-block;font-size:.78rem;font-weight:800;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+  .tag.rose{color:var(--rose);background:var(--rose-dim)}
+  .tag.amber{color:var(--amber);background:var(--amber-dim)}
+  .tag.teal{color:var(--teal);background:var(--teal-dim)}
+  .tag.blue{color:var(--blue);background:rgba(127,168,201,.12)}
+  .how{margin-top:16px}
+  .how ol{margin:8px 0 0;padding-inline-start:22px;color:var(--muted)}
+  .how li{margin:5px 0}.how b{color:var(--ink)}
+
+  .chapter{margin-top:34px;scroll-margin-top:162px}
+  .chapter-head .no{color:var(--teal);font-weight:800;font-size:.9rem}
+  h2{font-size:1.5rem;margin:2px 0 4px;line-height:1.35}
+  .impossible{color:var(--muted);margin:0;max-width:46rem}
+  .impossible b{color:var(--ink)}
+  .predict{margin-top:16px}
+  .predict h3{margin:0 0 4px;font-size:1.05rem}
+  .predict .sub{color:var(--faint);font-size:.9rem;margin:0}
+  .grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+  .opt{text-align:start;width:100%;color:var(--ink);
+    background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);border-radius:var(--radius);padding:15px 17px;
+    display:flex;gap:12px;align-items:flex-start;line-height:1.55}
+  .opt:hover:not(:disabled){border-color:var(--teal)}
+  .opt .box{flex:0 0 auto;width:26px;height:26px;border-radius:8px;margin-top:2px;
+    border:1.5px solid var(--faint);display:grid;place-items:center;
+    font-weight:800;font-size:.85rem;color:var(--teal);background:var(--bg2)}
+  .opt:disabled{cursor:default;opacity:1}
+  .opt.picked{border-color:var(--amber)}
+  .opt.right{border-color:rgba(79,179,169,.65);background:linear-gradient(180deg,#1a2b30,var(--panel))}
+  .opt.right .box{background:var(--teal-dim);border-color:var(--teal)}
+  .opt.wrong{border-color:rgba(217,123,123,.6)}
+  .opt.wrong .box{color:var(--rose);border-color:var(--rose)}
+  .verdict{margin-top:14px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);
+    background:var(--panel);color:var(--muted)}
+  .verdict b{color:var(--ink)}
+  .verdict .vtag{font-weight:800;font-size:.85rem}
+  .verdict.good .vtag{color:var(--teal)} .verdict.miss .vtag{color:var(--amber)}
+
+  .reveal{margin-top:14px;display:none}
+  .reveal.open{display:block;animation:fade .45s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .analogy{border-color:rgba(217,164,91,.4)}
+  .analogy h3,.mechanism h3{margin:0 0 8px;font-size:1.08rem}
+  .analogy p,.mechanism p{margin:0 0 10px;color:var(--muted)}
+  .analogy p:last-child,.mechanism p:last-child{margin-bottom:0}
+  .analogy b,.mechanism b{color:var(--ink)}
+  .mechanism{margin-top:14px;border-color:rgba(79,179,169,.4)}
+  .chain{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+  .chain li{display:flex;gap:12px;align-items:flex-start;color:var(--muted);
+    border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--panel)}
+  .chain .n{flex:0 0 auto;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+    background:var(--teal-dim);color:var(--teal);font-weight:800;border:1px solid rgba(79,179,169,.45)}
+  .chain b{color:var(--ink)}
+  .say-it{margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--bg2);
+    border:1px dashed var(--line);color:var(--muted)}
+  .say-it b{color:var(--teal)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:12px 22px;border-radius:14px;border:1px solid rgba(79,179,169,.5);
+    background:var(--teal-dim);color:var(--ink);font-weight:800;font-size:1rem}
+  .btn:hover{border-color:var(--teal)}
+  .btn.ghost{background:transparent;border-color:var(--line);color:var(--muted);font-weight:700}
+  .btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+
+  .finale{margin-top:38px;text-align:center;padding:28px 18px;border-color:rgba(79,179,169,.4)}
+  .finale .big{font-size:clamp(1.5rem,5vw,2.1rem);font-weight:800;line-height:1.35}
+  .finale .big span{color:var(--teal)}
+  .finale p{color:var(--muted);max-width:40rem;margin:12px auto 0}
+  footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line-soft);color:var(--faint);font-size:.9rem}
+  footer p{margin:4px 0}
+
+
+  /* EN/Mix toggle + per-concept audio */
+  .hud-tools{display:flex;gap:8px;align-items:center;margin-top:10px}
+  .hud-tools .index{margin-top:0;flex:1;min-width:0}
+  .lang-toggle{display:flex;flex:0 0 auto;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--panel)}
+  .lang-btn{min-height:38px;padding:6px 14px;background:transparent;border:0;color:var(--muted);font-weight:800;font-size:.88rem;white-space:nowrap}
+  .lang-btn.active{background:var(--teal-dim);color:var(--ink)}
+  .audio-box{margin-top:14px;padding:12px 14px;border:1px solid rgba(79,179,169,.4);border-radius:14px;background:var(--panel)}
+  .audio-label{display:block;font-size:.88rem;font-weight:700;color:var(--muted);margin-bottom:8px}
+  .audio-box audio{width:100%;height:40px;display:block}
+  .term{unicode-bidi:isolate;font-weight:700}
+  .voice-note{color:var(--faint)}
+  body.mix{font-family:"Manrope","Noto Naskh Arabic",system-ui,sans-serif}
+  body.mix .chip{direction:ltr}
+  body.mix .opt,body.mix .chain li{direction:rtl}
+  body.mix .audio-label{direction:rtl;text-align:right}
+  @media (min-width:760px){
+    .wrap{padding:0 28px 64px}
+    .hud{margin-inline:-28px;padding-inline:28px}
+    .grid{grid-template-columns:1fr 1fr} /* iPad: choice cards 2 columns from 760 (Wabi seq507) */
+    .grid .opt:last-child:nth-child(odd){grid-column:1/-1}
+    .chain{grid-template-columns:1fr 1fr}
+    .chapter{scroll-margin-top:140px}
+  }
+  @media (max-width:430px){
+    .hud .brand{font-size:.8rem}
+    .hud .brand .long{display:none}
+    .stat{padding:5px 9px;font-size:.82rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal.open{animation:none}
+  }
+
+  .crosslinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .crosslinks a{color:var(--teal);font-weight:700;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:var(--panel)}
+  .crosslinks a:hover{border-color:var(--teal)}
+  audio{width:100%;max-width:560px}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="hud" role="region" aria-label="Progress">
+    <div class="hud-row">
+      <span class="brand"><b>MedVerse</b> · Explain the Impossible<span class="long"> · OB/GYN</span></span>
+      <span class="hud-stats">
+        <span class="stat score"><span class="dot"></span><span class="stat-label" data-mix="predicted">Predicted</span> <b id="hud-score">0 / 3</b></span>
+      </span>
+    </div>
+    <div class="progress" aria-hidden="true"><span id="p1"></span><span id="p2"></span><span id="p3"></span></div>
+    <div class="hud-tools"><div class="lang-toggle" role="group" aria-label="Language"><button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button><button type="button" class="lang-btn" data-lang="mix" aria-pressed="false">Mix · عربي</button></div><nav class="index" aria-label="Chapters"><a href="#ch1"><span data-mix="nav0">1 · The door decides</span></a><a href="#ch2"><span data-mix="nav1">2 · Wrong address</span></a><a href="#ch3"><span data-mix="nav2">3 · Grapes, no baby</span></a></nav></div>
+  </div>
+  <header class="hero">
+    <div class="crumb" data-mix="crumb"><span>MedVerse</span><span class="dot"></span><span>OB/GYN</span><span class="dot"></span><span class="here">Explain the Impossible — Failed Pregnancy &amp; Gestational Trophoblastic Neoplasia</span></div>
+    <h1 data-mix="h1">Explain it like I&rsquo;m not a doctor.</h1>
+    <p class="lede" data-mix="lede">Three impossible-sounding ideas about early pregnancy loss: bleeding that does not mean the end, a pregnancy growing in the wrong address, and a placenta that grows without a baby. Predict first, then the analogy, then the mechanism.</p>
+    <div class="legend" aria-label="Source legend" data-mix="legend"><span><b>Sources:</b> every medical claim is labelled.</span><span><span class="chip malzama">Malzama</span> from the course material</span><span><span class="chip standard">Standard external</span> standard knowledge beyond it</span></div>
+    <div class="audio-box"><span class="audio-label" data-mix="audiolabel">Listen — the whole topic in about a minute</span><audio controls preload="metadata" src="audio/ob-failed-pregnancy-en.mp3" data-en="audio/ob-failed-pregnancy-en.mp3" data-mix="audio/ob-failed-pregnancy-mix.mp3" aria-label="Audio explanation: Failed Pregnancy &amp; Gestational Trophoblastic Neoplasia"></audio></div>
+    <div class="card how">
+      <span class="tag teal" data-mix="howtag">How this works</span>
+      <ol>
+        <li data-mix="how1"><b>Predict</b> — pick the explanation that makes sense to you. Guessing is the point.</li>
+        <li data-mix="how2"><b>Analogy</b> — the same idea as something from everyday life.</li>
+        <li data-mix="how3"><b>Real mechanism</b> — step by step, in plain words, with the medical terms named once you already get it.</li>
+      </ol>
+    </div>
+  </header>
+  
+  <section class="chapter" id="ch1">
+    <div class="chapter-head">
+      <span class="no" data-mix="c0_chno">Chapter 1 of 3</span>
+      <h2 data-mix="c0_title">Bleeding in early pregnancy — is it always the end?</h2>
+      <p class="impossible" data-mix="c0_imp">The impossible part: two women bleed at nine weeks. One pregnancy continues to term; the other is already being lost. The bleeding looks the same — so what tells them apart?</p>
+    </div>
+    <div class="card predict" data-chapter="1">
+      <h3 data-mix="c0_pq">Predict: what separates them?</h3>
+      <p class="sub" data-mix="c0_psub">Think about a door.</p>
+      <div class="grid" role="group" aria-label="Prediction options"><button class="opt" data-correct="false"><span class="box">A</span><span data-mix="c0_opt0">The colour of the blood alone.</span></button><button class="opt" data-correct="true"><span class="box">B</span><span data-mix="c0_opt1">Whether the cervix — the door — is closed or opening, and whether the scan shows a living pregnancy.</span></button><button class="opt" data-correct="false"><span class="box">C</span><span data-mix="c0_opt2">How frightened the mother feels.</span></button></div>
+      <div class="verdict" hidden></div>
+    </div>
+    <div class="reveal analogy-reveal">
+      <div class="card analogy">
+        <span class="tag amber" data-mix="c0_atag">The analogy — a door, closed or opening</span>
+        <h3 data-mix="c0_atitle">Same knock, different door</h3>
+        <p data-mix="c0_ana0">Imagine a room where something precious is growing. A knock and a trickle under the door is worrying — but if the <b>door is still firmly closed</b> and you can hear life inside, the room may be fine. If the door is <b>swinging open</b> with cramps pushing, what is inside is on its way out.</p><p data-mix="c0_ana1">That door is the cervix, and the listening is the ultrasound. Bleeding with a closed cervix and a viable pregnancy is threatened abortion; bleeding with cramping and a dilated cervix is inevitable.<span class="chip malzama">Malzama</span></p>
+      </div>
+    </div>
+    <div class="reveal mechanism-reveal">
+      <div class="card mechanism">
+        <span class="tag teal" data-mix="c0_mechbtn">Now the real mechanism</span>
+        <h3 data-mix="c0_mtitle">The real mechanism — a continuum, named by cervix and scan</h3>
+        <p class="sub" data-mix="c0_msub">Threatened, inevitable, missed</p>
+        <ol class="chain"><li><span class="n">1</span><span data-mix="c0_step0">Early pregnancy bleeding is bleeding <b>before 12 weeks</b>; most early losses are fetal in origin, from gross chromosomal abnormalities.<span class="chip malzama">Malzama</span></span></li><li><span class="n">2</span><span data-mix="c0_step1"><b>Threatened:</b> viable pregnancy, bleeding, no cervical dilation — about 50% continue to term; observation, no effective intervention.<span class="chip malzama">Malzama</span></span></li><li><span class="n">3</span><span data-mix="c0_step2"><b>Inevitable:</b> bleeding and cramping with cervical dilation, nothing passed yet. <b>Missed:</b> nonviable pregnancy on scan with no bleeding, cramping or dilation.<span class="chip malzama">Malzama</span></span></li><li><span class="n">4</span><span data-mix="c0_step3">In every case, <b>ectopic and molar pregnancy must be ruled out</b>, and speculum examination excludes vaginal or cervical causes.<span class="chip malzama">Malzama</span></span></li></ol>
+        <p class="say-it" data-mix="c0_say"><b>Say it in one line:</b> do not judge by the blood — judge by the door and the heartbeat.</p>
+      </div>
+    </div>
+  </section>
+  <section class="chapter" id="ch2">
+    <div class="chapter-head">
+      <span class="no" data-mix="c1_chno">Chapter 2 of 3</span>
+      <h2 data-mix="c1_title">A pregnancy at the wrong address</h2>
+      <p class="impossible" data-mix="c1_imp">The impossible part: the pregnancy test is positive, she is bleeding a little and has pain on one side — but the womb is empty. The pregnancy exists; it is just growing somewhere that cannot hold it.</p>
+    </div>
+    <div class="card predict" data-chapter="2">
+      <h3 data-mix="c1_pq">Predict: why is this an emergency in waiting?</h3>
+      <p class="sub" data-mix="c1_psub">Think about a plant in a crack.</p>
+      <div class="grid" role="group" aria-label="Prediction options"><button class="opt" data-correct="true"><span class="box">A</span><span data-mix="c1_opt0">The tube cannot stretch like the womb, so as it grows it can rupture and bleed inside the abdomen.</span></button><button class="opt" data-correct="false"><span class="box">B</span><span data-mix="c1_opt1">The pregnancy will simply move to the womb later.</span></button><button class="opt" data-correct="false"><span class="box">C</span><span data-mix="c1_opt2">One-sided pain in pregnancy is always harmless.</span></button></div>
+      <div class="verdict" hidden></div>
+    </div>
+    <div class="reveal analogy-reveal">
+      <div class="card analogy">
+        <span class="tag amber" data-mix="c1_atag">The analogy — a seed in a crack in the wall</span>
+        <h3 data-mix="c1_atitle">Right seed, wrong soil</h3>
+        <p data-mix="c1_ana0">A seed that sprouts in a crack in a wall is alive — but the crack cannot expand. As the roots grow, <b>the wall splits</b>. The problem is not the seed; it is the address.</p><p data-mix="c1_ana1">An ectopic pregnancy implants outside the uterine cavity, most often in the oviduct. The tube cannot stretch like the uterus, so rupture and internal bleeding are the danger.<span class="chip malzama">Malzama</span></p>
+      </div>
+    </div>
+    <div class="reveal mechanism-reveal">
+      <div class="card mechanism">
+        <span class="tag teal" data-mix="c1_mechbtn">Now the real mechanism</span>
+        <h3 data-mix="c1_mtitle">The real mechanism — ectopic pregnancy</h3>
+        <p class="sub" data-mix="c1_msub">Amenorrhoea, bleeding, one-sided pain</p>
+        <ol class="chain"><li><span class="n">1</span><span data-mix="c1_step0">The classic triad of unruptured ectopic pregnancy: <b>amenorrhoea, vaginal bleeding, unilateral pelvic-abdominal pain</b>; commonest site is the distal ampulla of the oviduct.<span class="chip malzama">Malzama</span></span></li><li><span class="n">2</span><span data-mix="c1_step1">No intrauterine sac on vaginal scan when β-hCG is <b>above 1,500 mIU</b> is presumptive ectopic; below that, repeat β-hCG and scan every 2–3 days.<span class="chip malzama">Malzama</span></span></li><li><span class="n">3</span><span data-mix="c1_step2">Unruptured and meeting criteria — mass under 3.5 cm, no fetal heart motion, β-hCG under 6,000 mIU — <b>methotrexate</b> is an option, with serial β-hCG follow-up crucial.<span class="chip malzama">Malzama</span></span></li><li><span class="n">4</span><span data-mix="c1_step3">Ruptured with instability means <b>immediate surgery</b> to stop the bleeding; Rh-negative women receive RhoGAM.<span class="chip malzama">Malzama</span></span></li></ol>
+        <p class="say-it" data-mix="c1_say"><b>Say it in one line:</b> a positive test with an empty womb and one-sided pain is a seed in a crack — find it before the wall splits.</p>
+      </div>
+    </div>
+  </section>
+  <section class="chapter" id="ch3">
+    <div class="chapter-head">
+      <span class="no" data-mix="c2_chno">Chapter 3 of 3</span>
+      <h2 data-mix="c2_title">The placenta that grows without a baby</h2>
+      <p class="impossible" data-mix="c2_imp">The impossible part: her uterus is far bigger than her dates, she vomits severely, her blood pressure is up before 20 weeks — and there is <b>no baby and no heartbeat</b>, only clusters like grapes.</p>
+    </div>
+    <div class="card predict" data-chapter="3">
+      <h3 data-mix="c2_pq">Predict: what is growing?</h3>
+      <p class="sub" data-mix="c2_psub">Think about a vine with no fruit.</p>
+      <div class="grid" role="group" aria-label="Prediction options"><button class="opt" data-correct="false"><span class="box">A</span><span data-mix="c2_opt0">Twins hiding behind each other.</span></button><button class="opt" data-correct="false"><span class="box">B</span><span data-mix="c2_opt1">A very large but normal placenta.</span></button><button class="opt" data-correct="true"><span class="box">C</span><span data-mix="c2_opt2">Placental tissue proliferating abnormally — a molar pregnancy — with no fetus in the complete form.</span></button></div>
+      <div class="verdict" hidden></div>
+    </div>
+    <div class="reveal analogy-reveal">
+      <div class="card analogy">
+        <span class="tag amber" data-mix="c2_atag">The analogy — a vine that only makes leaves</span>
+        <h3 data-mix="c2_atitle">All vine, no grapes worth eating</h3>
+        <p data-mix="c2_ana0">Imagine a vine that puts all its energy into leaves and tendrils and never makes fruit. It grows <b>faster and bigger</b> than a fruiting vine, precisely because nothing is being fed.</p><p data-mix="c2_ana1">In a complete mole, placental tissue proliferates into grape-like vesicles with no fetus, cord or fluid. The uterus is large, vomiting is severe, and hypertension with proteinuria can appear before 20 weeks.<span class="chip malzama">Malzama</span></p>
+      </div>
+    </div>
+    <div class="reveal mechanism-reveal">
+      <div class="card mechanism">
+        <span class="tag teal" data-mix="c2_mechbtn">Now the real mechanism</span>
+        <h3 data-mix="c2_mtitle">The real mechanism — gestational trophoblastic neoplasia</h3>
+        <p class="sub" data-mix="c2_msub">Complete vs partial mole</p>
+        <ol class="chain"><li><span class="n">1</span><span data-mix="c2_step0">GTN is abnormal proliferation of placental tissue involving cytotrophoblast and/or syncytiotrophoblast; benign GTN is the hydatidiform mole.<span class="chip malzama">Malzama</span></span></li><li><span class="n">2</span><span data-mix="c2_step1"><b>Complete mole:</b> empty egg fertilised by a single X sperm, androgenetic 46,XX, no fetus/cord/fluid, grape-like vesicles; progression to malignancy 20%.<span class="chip malzama">Malzama</span></span></li><li><span class="n">3</span><span data-mix="c2_step2"><b>Partial (incomplete) mole:</b> normal egg fertilised by two sperm, triploid 69,XXY, fetus present but ultimately demises; progression 10%.<span class="chip malzama">Malzama</span></span></li><li><span class="n">4</span><span data-mix="c2_step3">Treatment is suction curettage with <b>weekly β-hCG follow-up</b> — the hormone is the surveillance test for persistent disease.<span class="chip malzama">Malzama</span></span></li></ol>
+        <p class="say-it" data-mix="c2_say"><b>Say it in one line:</b> all vine, no fruit — evacuate the mole, then follow the hormone until it disappears.</p>
+      </div>
+    </div>
+  </section>
+  <section class="card finale" id="finale" hidden>
+    <div class="big" data-mix="finale_h">Now you can explain early pregnancy bleeding<br/>without a single <span>medical word</span>.</div>
+    <p id="finale-text"></p>
+    <div class="audio-box"><span class="audio-label" data-mix="audiolabel">Listen — the whole topic in about a minute</span><audio controls preload="metadata" src="audio/ob-failed-pregnancy-en.mp3" data-en="audio/ob-failed-pregnancy-en.mp3" data-mix="audio/ob-failed-pregnancy-mix.mp3" aria-label="Audio explanation: Failed Pregnancy &amp; Gestational Trophoblastic Neoplasia"></audio></div>
+    <div class="btn-row" style="justify-content:center"><button class="btn ghost" id="reset" type="button" data-mix="restart">Start again</button></div>
+    <nav class="crosslinks" aria-label="Other modes for this topic"><a href="ob-failed-pregnancy-mystery.html">Clinical Mystery — Failed Pregnancy &amp; GTN</a><a href="ob-failed-pregnancy-osce.html">AI OSCE — Failed Pregnancy &amp; GTN</a><a href="index.html">MedVerse home</a></nav>
+  </section>
+  <footer>
+    <p data-mix="foot1"><b>MedVerse · Explain the Impossible — OB/GYN: Failed Pregnancy &amp; GTN.</b> An educational explainer, not medical advice. Bleeding in pregnancy always needs medical assessment. Analogies simplify; the mechanism under each one is the part to trust.</p>
+    <p data-mix="foot2">Sources: <span class="chip malzama">Malzama</span> OB/GYN course handouts — <i>Failed pregnancy</i> and <i>Gestational trophoblastic diseases</i> (handouts-old archive). Every number below is from those handouts; the patient&rsquo;s own readings are part of the fictional case.</p>
+    <p class="voice-note" id="voice-note">Audio narration: Aria voice — Vanessa was unavailable for this render.</p>
+  </footer>
+</div>
+<script>
+(function(){
+ var total=3, answered={}, correct=0, lang="en";
+ var MIX={"nav0": "1 · الباب بيحسم", "nav1": "2 · عنوان غلط", "nav2": "3 · عنب من غير بيبي", "c0_opt0": "لون الدم لوحده.", "c0_opt1": "إذا كان عنق الرحم — الباب — مقفول ولا بيفتح، والسونار بيبيّن حمل حي ولا لأ.", "c0_opt2": "الأم خايفة قد إيه.", "c0_step0": "نزيف أول الحمل هو نزيف <b>قبل 12 أسبوع</b>؛ وأغلب الفقدان بدري أصله الجنين، من تشوهات كروموسومية كبيرة.<span class=\"chip malzama\">Malzama</span>", "c0_step1": "<b><span class=\"term\">Threatened</span>:</b> حمل حي، نزيف، من غير فتح عنق — حوالي 50% بيكمّلوا لآخر الحمل؛ ملاحظة، ومفيش تدخل فعّال.<span class=\"chip malzama\">Malzama</span>", "c0_step2": "<b><span class=\"term\">Inevitable</span>:</b> نزيف ومغص مع فتح عنق، ولسه مفيش حاجة نزلت. <b><span class=\"term\">Missed</span>:</b> حمل غير حي في السونار من غير نزيف ولا مغص ولا فتح.<span class=\"chip malzama\">Malzama</span>", "c0_step3": "في كل حالة، <b>لازم نستبعد الحمل خارج الرحم والحمل العنقودي</b>، وكشف المنظار بيستبعد أسباب المهبل وعنق الرحم.<span class=\"chip malzama\">Malzama</span>", "c0_ana0": "تخيّل أوضة فيها حاجة غالية بتكبر. خبطة ونقطة مية تحت الباب تقلق — بس لو <b>الباب لسه مقفول جامد</b> وسامع حياة جوّه، الأوضة ممكن تبقى كويسة. ولو الباب <b>بيتفتح</b> والمغص بيزقّ، اللي جوّه في طريقه للخروج.", "c0_ana1": "الباب ده هو عنق الرحم، والسمع هو السونار. نزيف مع عنق مقفول وحمل حي اسمه <span class=\"term\">threatened abortion</span>؛ ونزيف مع مغص وعنق مفتوح اسمه <span class=\"term\">inevitable</span>.<span class=\"chip malzama\">Malzama</span>", "c0_title": "نزيف أول الحمل — دايمًا معناه النهاية؟", "c0_imp": "الجزء المستحيل: ستين بينزفوا عند تسع أسابيع. حمل واحدة بيكمّل لآخره؛ وحمل التانية بيضيع خلاص. النزيف شكله واحد — إيه اللي بيفرّقهم؟", "c0_pq": "توقّع: إيه اللي بيفرّقهم؟", "c0_psub": "فكّر في باب.", "c0_atag": "التشبيه — باب مقفول ولا بيفتح", "c0_atitle": "نفس الخبطة، باب مختلف", "c0_mtitle": "الميكانيزم الحقيقي — سلسلة، بتتسمّى بالعنق والسونار", "c0_msub": "<span class=\"term\">Threatened, inevitable, missed</span>", "c0_say": "<b>قولها في سطر:</b> ما تحكمش من الدم — احكم من الباب ونبض القلب.", "c0_chno": "الفصل 1 من 3", "c0_mechbtn": "دلوقتي الميكانيزم الحقيقي ←", "c1_opt0": "الأنبوبة ما بتتمددش زي الرحم، فكل ما الحمل يكبر ممكن تنفجر وتنزف جوّه البطن.", "c1_opt1": "الحمل هيتنقل للرحم بعدين ببساطة.", "c1_opt2": "الألم في ناحية واحدة في الحمل دايمًا غير مؤذي.", "c1_step0": "الثلاثي الكلاسيكي للحمل خارج الرحم غير المنفجر: <b>انقطاع الدورة، نزيف مهبلي، ألم حوض وبطن في ناحية واحدة</b>؛ وأشهر مكان هو الجزء البعيد من الأنبوبة.<span class=\"chip malzama\">Malzama</span>", "c1_step1": "مفيش كيس جوّه الرحم في السونار المهبلي والـ<span class=\"term\">β-hCG</span> <b>فوق 1,500 mIU</b> يعني افتراض حمل خارج الرحم؛ وأقل من كده نكرر الـ<span class=\"term\">β-hCG</span> والسونار كل 2–3 أيام.<span class=\"chip malzama\">Malzama</span>", "c1_step2": "غير منفجر ومستوفي الشروط — كتلة أقل من 3.5 سم، مفيش نبض جنين، <span class=\"term\">β-hCG</span> أقل من 6,000 mIU — الـ<span class=\"term\">methotrexate</span> خيار، ومتابعة الـ<span class=\"term\">β-hCG</span> المتسلسلة أساسية.<span class=\"chip malzama\">Malzama</span>", "c1_step3": "منفجر مع عدم استقرار يعني <b>جراحة فورية</b> لوقف النزيف؛ والستات سالبات الـ<span class=\"term\">Rh</span> بياخدوا <span class=\"term\">RhoGAM</span>.<span class=\"chip malzama\">Malzama</span>", "c1_ana0": "بذرة بتنبت في شق حيطة حية — بس الشق ما بيوسعش. وكل ما الجذور تكبر، <b>الحيطة بتتشق</b>. المشكلة مش البذرة؛ المشكلة العنوان.", "c1_ana1": "الحمل خارج الرحم بيزرع برّه تجويف الرحم، غالبًا في قناة فالوب. الأنبوبة ما بتتمددش زي الرحم، فالانفجار والنزيف الداخلي هما الخطر.<span class=\"chip malzama\">Malzama</span>", "c1_title": "حمل في عنوان غلط", "c1_imp": "الجزء المستحيل: اختبار الحمل إيجابي، وبتنزف شوية وعندها ألم في ناحية واحدة — بس الرحم فاضي. الحمل موجود؛ هو بس بيكبر في مكان ما يقدرش يستوعبه.", "c1_pq": "توقّع: ليه دي طوارئ مستنية تحصل؟", "c1_psub": "فكّر في زرعة في شق حيطة.", "c1_atag": "التشبيه — بذرة في شق حيطة", "c1_atitle": "بذرة صح، تربة غلط", "c1_mtitle": "الميكانيزم الحقيقي — الحمل خارج الرحم", "c1_msub": "انقطاع دورة، نزيف، ألم في ناحية واحدة", "c1_say": "<b>قولها في سطر:</b> اختبار إيجابي ورحم فاضي وألم في ناحية واحدة يعني بذرة في شق — لقاها قبل ما الحيطة تتشق.", "c1_chno": "الفصل 2 من 3", "c1_mechbtn": "دلوقتي الميكانيزم الحقيقي ←", "c2_opt0": "توائم مستخبيين ورا بعض.", "c2_opt1": "مشيمة كبيرة جدًا بس طبيعية.", "c2_opt2": "نسيج مشيمي بيتكاثر بشكل غير طبيعي — حمل عنقودي — من غير جنين في النوع الكامل.", "c2_step0": "الـ<span class=\"term\">GTN</span> تكاثر غير طبيعي لنسيج المشيمة بيشمل الـ<span class=\"term\">cytotrophoblast</span> و/أو الـ<span class=\"term\">syncytiotrophoblast</span>؛ والنوع الحميد هو الحمل العنقودي.<span class=\"chip malzama\">Malzama</span>", "c2_step1": "<b>العنقودي الكامل:</b> بويضة فاضية اتخصبت بحيوان منوي X واحد، 46,XX من الأب بس، مفيش جنين ولا حبل ولا سائل، حويصلات شبه العنب؛ والتحول لخباثة 20%.<span class=\"chip malzama\">Malzama</span>", "c2_step2": "<b>العنقودي الجزئي:</b> بويضة طبيعية اتخصبت بحيوانين منويين، ثلاثي 69,XXY، فيه جنين بس بيموت في الآخر؛ والتحول 10%.<span class=\"chip malzama\">Malzama</span>", "c2_step3": "العلاج تفريغ بالشفط مع <b>متابعة <span class=\"term\">β-hCG</span> أسبوعيًا</b> — الهرمون هو اختبار المراقبة لاستمرار المرض.<span class=\"chip malzama\">Malzama</span>", "c2_ana0": "تخيّل كرمة بتحط كل طاقتها في ورق ومحالق ومش بتعمل ثمر أبدًا. بتكبر <b>أسرع وأكبر</b> من كرمة مثمرة، بالظبط عشان مفيش حاجة بتتغذى.", "c2_ana1": "في الحمل العنقودي الكامل، النسيج المشيمي بيتكاثر لحويصلات شبه العنب من غير جنين ولا حبل ولا سائل. الرحم كبير، والترجيع شديد، وارتفاع الضغط مع بروتين البول ممكن يظهروا قبل 20 أسبوع.<span class=\"chip malzama\">Malzama</span>", "c2_title": "المشيمة اللي بتكبر من غير بيبي", "c2_imp": "الجزء المستحيل: رحمها أكبر بكتير من حساباتها، وبترجّع جامد، وضغطها عالي قبل 20 أسبوع — ومفيش <b>بيبي ولا نبض قلب</b>، بس عناقيد شبه العنب.", "c2_pq": "توقّع: إيه اللي بيكبر؟", "c2_psub": "فكّر في كرمة من غير ثمر.", "c2_atag": "التشبيه — كرمة بتعمل ورق بس", "c2_atitle": "كلها كرمة، مفيش عنب يتاكل", "c2_mtitle": "الميكانيزم الحقيقي — أورام الأرومة الغاذية الحملية", "c2_msub": "عنقودي كامل مقابل جزئي", "c2_say": "<b>قولها في سطر:</b> كلها كرمة من غير ثمر — فرّغ العنقودي، وبعدين تابع الهرمون لحد ما يختفي.", "c2_chno": "الفصل 3 من 3", "c2_mechbtn": "دلوقتي الميكانيزم الحقيقي ←", "crumb": "<span>MedVerse</span><span class=\"dot\"></span><span>نسا وتوليد</span><span class=\"dot\"></span><span class=\"here\">اشرح المستحيل — <span class=\"term\">Failed Pregnancy &amp; GTN</span></span>", "h1": "اشرحها كأني مش دكتور.", "lede": "تلات أفكار شكلها مستحيل عن فقدان الحمل بدري: نزيف مش معناه النهاية، وحمل بيكبر في عنوان غلط، ومشيمة بتكبر من غير بيبي. توقّع الأول، وبعدين التشبيه، وبعدين الميكانيزم.", "legend": "<span><b>المصادر:</b> كل معلومة طبية متعلّمة بمصدرها.</span> <span><span class=\"chip malzama\">Malzama</span> من مادة الكورس</span> <span><span class=\"chip standard\">Standard external</span> معرفة قياسية برّه المادة</span>", "howtag": "إزاي الصفحة دي شغالة", "how1": "<b>توقّع</b> — اختار التفسير اللي شكله منطقي بالنسبالك. التخمين هو المقصود أصلًا.", "how2": "<b>التشبيه</b> — نفس الفكرة على شكل حاجة من الحياة اليومية.", "how3": "<b>الميكانيزم الحقيقي</b> — خطوة خطوة، بكلام بسيط، والمصطلحات الطبية بالإنجليزي بعد ما الفكرة توصلك.", "predicted": "توقّعت", "audiolabel": "اسمع — الموضوع كله في حوالي دقيقة", "finale_h": "دلوقتي تقدر تشرح نزيف أول الحمل<br/>من غير ولا <span>كلمة طبية واحدة</span>.", "restart": "ابدأ من الأول", "foot1": "<b>MedVerse · اشرح المستحيل — نسا وتوليد: <span class=\"term\">Failed Pregnancy &amp; GTN</span>.</b> شرح تعليمي، مش نصيحة طبية. النزيف في الحمل دايمًا محتاج تقييم طبي. التشبيهات بتبسّط؛ والميكانيزم اللي تحت كل تشبيه هو الجزء اللي تثق فيه.", "foot2": "المصادر: <span class=\"chip malzama\">Malzama</span> هاندأوتات النسا والتوليد — الحمل الفاشل وأمراض الأرومة الغاذية. كل الأرقام من الهاندأوتات دي."};
+ var hud=document.getElementById("hud-score");
+ function shuffleOpts(card){
+   var grid=card.querySelector(".grid"), opts=Array.prototype.slice.call(grid.children);
+   for(var i=opts.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=opts[i];opts[i]=opts[j];opts[j]=x}
+   opts.forEach(function(o,k){o.querySelector(".box").textContent=["A","B","C"][k];grid.appendChild(o)});
+ }
+ document.querySelectorAll(".predict").forEach(function(card){
+   shuffleOpts(card);
+   var ch=card.getAttribute("data-chapter");
+   card.querySelectorAll(".opt").forEach(function(btn){
+     btn.addEventListener("click",function(){
+       if(answered[ch])return; answered[ch]=true;
+       var right=btn.getAttribute("data-correct")==="true";
+       if(right)correct++;
+       card.querySelectorAll(".opt").forEach(function(b){
+         b.disabled=true;
+         if(b.getAttribute("data-correct")==="true")b.classList.add("right");
+         else if(b===btn)b.classList.add("wrong");
+         if(b===btn)b.classList.add("picked");
+       });
+       var v=card.querySelector(".verdict"); v.hidden=false;
+       v.textContent=right?(lang==="mix"?"صح — ده بالظبط اللي التشبيه هيوضّحه.":"Exactly — that is what the analogy is about to show.")
+                          :(lang==="mix"?"مش دي — وده سبب إن الفصل ده موجود. شوف التشبيه.":"Not that one — which is why this chapter exists. See the analogy.");
+       var reveal=card.parentElement.querySelectorAll(".reveal");
+       reveal.forEach(function(r){r.classList.add("open")});
+       hud.textContent=Object.keys(answered).length+" / "+total;
+       var bar=document.getElementById("p"+ch); if(bar)bar.className="done";
+       if(Object.keys(answered).length===total){
+         var f=document.getElementById("finale"); f.hidden=false;
+         document.getElementById("finale-text").textContent=
+           (lang==="mix"?"توقّعت صح في ":"You predicted ")+correct+(lang==="mix"?" من "+total+". دلوقتي تقدر تشرح الموضوع من غير ولا كلمة طبية واحدة.":" of "+total+" correctly. Now you can explain this topic without a single medical word.");
+       }
+     });
+   });
+ });
+ function setLang(l){
+   lang=l;
+   document.querySelectorAll(".lang-btn").forEach(function(b){
+     b.classList.toggle("active",b.getAttribute("data-lang")===l);
+     b.setAttribute("aria-pressed",b.getAttribute("data-lang")===l);});
+   document.body.classList.toggle("mix",l==="mix");
+   document.documentElement.lang=l==="mix"?"ar":"en";
+   document.documentElement.dir=l==="mix"?"rtl":"ltr";
+   document.querySelectorAll("[data-mix]").forEach(function(el){
+     var k=el.getAttribute("data-mix");
+     if(el.getAttribute("data-en-html")===null)el.setAttribute("data-en-html",el.innerHTML);
+     el.innerHTML=(l==="mix"&&MIX[k]!==undefined)?MIX[k]:el.getAttribute("data-en-html");
+   });
+   document.querySelectorAll("audio[data-en]").forEach(function(a){
+     var wasPlaying=!a.paused, t=a.currentTime;
+     a.src=l==="mix"?a.getAttribute("data-mix"):a.getAttribute("data-en");
+     a.addEventListener("loadedmetadata",function h(){a.removeEventListener("loadedmetadata",h);
+       try{a.currentTime=Math.min(t,a.duration||t)}catch(e){} if(wasPlaying)a.play();});
+   });
+   var vn=document.getElementById("voice-note");
+   if(vn)vn.textContent=l==="mix"?"التعليق الصوتي: صوت Aria — صوت Vanessa ماكانش متاح في التسجيل ده.":"Audio narration: Aria voice — Vanessa was unavailable for this render.";
+ }
+ document.querySelectorAll(".lang-btn").forEach(function(b){
+   b.addEventListener("click",function(){setLang(b.getAttribute("data-lang"))});});
+ var reset=document.getElementById("reset");
+ if(reset)reset.addEventListener("click",function(){location.reload()});
+})();
+</script>
+</body>
+</html>
