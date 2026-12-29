@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="dark"/>
+<link rel="icon" href="data:,"/>
+<title>MedVerse Explain the Impossible — Pediatrics: Diarrhea &amp; Dehydration</title>
+<meta name="description" content="MedVerse Explain Impossible — why childhood diarrhea dehydrates, why oral rehydration solution works, and how to read the signs. Predict, analogy, mechanism."/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c1116; --bg2:#10171f; --panel:#141d26; --panel2:#18232e;
+    --line:#263442; --line-soft:#1d2936;
+    --ink:#edf3f6; --muted:#b4c2cc; --faint:#93a7b5;
+    --teal:#4fb3a9; --teal-dim:#17332f; --amber:#d9a45b; --amber-dim:#352a18;
+    --rose:#d97b7b; --rose-dim:#372022; --blue:#7fa8c9;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;color:var(--ink);
+    background:
+      radial-gradient(900px 480px at 85% -120px, rgba(79,179,169,.14), transparent 60%),
+      radial-gradient(700px 420px at 0% 240px, rgba(127,168,201,.08), transparent 60%),
+      var(--bg);
+    font-family:"Manrope",system-ui,sans-serif;font-size:16px;line-height:1.7;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),0px)}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 18px 56px}
+  button{font:inherit;cursor:pointer;min-height:44px}
+  button:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+
+  .chip{display:inline-flex;align-items:center;gap:5px;vertical-align:middle;
+    font-size:.72rem;font-weight:700;line-height:1;padding:4px 8px;border-radius:999px;
+    border:1px solid;white-space:nowrap;margin-inline-start:6px}
+  .chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+  .chip.malzama{color:var(--teal);background:var(--teal-dim);border-color:rgba(79,179,169,.4)}
+  .chip.standard{color:var(--amber);background:var(--amber-dim);border-color:rgba(217,164,91,.4)}
+
+  /* HUD — brand never wraps at 390 (Wabi seq507) */
+  .hud{position:sticky;top:0;z-index:20;margin:0 -18px;padding:12px 18px 10px;
+    background:rgba(12,17,22,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
+  .hud-row{display:flex;flex-wrap:nowrap;gap:10px;align-items:center;justify-content:space-between}
+  .hud .brand{color:var(--faint);font-size:.85rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hud .brand b{color:var(--teal)}
+  .hud-stats{display:flex;gap:8px;flex-wrap:nowrap;flex:0 0 auto}
+  .stat{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;
+    border:1px solid var(--line);background:var(--panel);font-size:.88rem;color:var(--muted);font-weight:600;white-space:nowrap}
+  .stat b{color:var(--ink);font-weight:800}
+  .stat .dot{width:8px;height:8px;border-radius:50%;background:var(--amber)}
+  .stat.score .dot{background:var(--teal)}
+  .progress{display:flex;gap:6px;margin-top:10px}
+  .progress span{flex:1;height:6px;border-radius:999px;background:var(--line)}
+  .progress span.done{background:var(--teal)}
+  .progress span.now{background:var(--amber)}
+  /* sticky one-line section index, horizontal scroll on mobile (Wabi seq498) */
+  .index{display:flex;gap:8px;margin-top:10px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .index::-webkit-scrollbar{display:none}
+  .index a{flex:0 0 auto;color:var(--muted);text-decoration:none;font-size:.84rem;font-weight:700;
+    border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--panel)}
+  .index a:hover{color:var(--ink);border-color:var(--teal)}
+
+  .hero{padding:30px 0 6px}
+  .crumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--faint);font-size:.85rem;margin-bottom:12px}
+  .crumb .dot{width:4px;height:4px;border-radius:50%;background:var(--faint)}
+  .crumb .here{color:var(--teal);font-weight:700}
+  h1{font-size:clamp(1.9rem,5.6vw,3.1rem);line-height:1.2;margin:0 0 8px;font-weight:800}
+  .lede{color:var(--muted);max-width:44rem;margin:0;font-size:1.02rem}
+  .legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:16px;padding:14px 16px;
+    background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;font-size:.9rem;color:var(--muted)}
+  .legend b{color:var(--ink)}
+
+  .card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line-soft);
+    border-radius:var(--radius);padding:18px}
+  .tag{display:inline-block;font-size:.78rem;font-weight:800;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+  .tag.rose{color:var(--rose);background:var(--rose-dim)}
+  .tag.amber{color:var(--amber);background:var(--amber-dim)}
+  .tag.teal{color:var(--teal);background:var(--teal-dim)}
+  .tag.blue{color:var(--blue);background:rgba(127,168,201,.12)}
+  .how{margin-top:16px}
+  .how ol{margin:8px 0 0;padding-inline-start:22px;color:var(--muted)}
+  .how li{margin:5px 0}.how b{color:var(--ink)}
+
+  .chapter{margin-top:34px;scroll-margin-top:150px}
+  .chapter-head .no{color:var(--teal);font-weight:800;font-size:.9rem}
+  h2{font-size:1.5rem;margin:2px 0 4px;line-height:1.35}
+  .impossible{color:var(--muted);margin:0;max-width:46rem}
+  .impossible b{color:var(--ink)}
+  .predict{margin-top:16px}
+  .predict h3{margin:0 0 4px;font-size:1.05rem}
+  .predict .sub{color:var(--faint);font-size:.9rem;margin:0}
+  .grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+  .opt{text-align:start;width:100%;color:var(--ink);
+    background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);border-radius:var(--radius);padding:15px 17px;
+    display:flex;gap:12px;align-items:flex-start;line-height:1.55}
+  .opt:hover:not(:disabled){border-color:var(--teal)}
+  .opt .box{flex:0 0 auto;width:26px;height:26px;border-radius:8px;margin-top:2px;
+    border:1.5px solid var(--faint);display:grid;place-items:center;
+    font-weight:800;font-size:.85rem;color:var(--teal);background:var(--bg2)}
+  .opt:disabled{cursor:default;opacity:1}
+  .opt.picked{border-color:var(--amber)}
+  .opt.right{border-color:rgba(79,179,169,.65);background:linear-gradient(180deg,#1a2b30,var(--panel))}
+  .opt.right .box{background:var(--teal-dim);border-color:var(--teal)}
+  .opt.wrong{border-color:rgba(217,123,123,.6)}
+  .opt.wrong .box{color:var(--rose);border-color:var(--rose)}
+  .verdict{margin-top:14px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);
+    background:var(--panel);color:var(--muted)}
+  .verdict b{color:var(--ink)}
+  .verdict .vtag{font-weight:800;font-size:.85rem}
+  .verdict.good .vtag{color:var(--teal)} .verdict.miss .vtag{color:var(--amber)}
+
+  .reveal{margin-top:14px;display:none}
+  .reveal.open{display:block;animation:fade .45s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .analogy{border-color:rgba(217,164,91,.4)}
+  .analogy h3,.mechanism h3{margin:0 0 8px;font-size:1.08rem}
+  .analogy p,.mechanism p{margin:0 0 10px;color:var(--muted)}
+  .analogy p:last-child,.mechanism p:last-child{margin-bottom:0}
+  .analogy b,.mechanism b{color:var(--ink)}
+  .mechanism{margin-top:14px;border-color:rgba(79,179,169,.4)}
+  .chain{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+  .chain li{display:flex;gap:12px;align-items:flex-start;color:var(--muted);
+    border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--panel)}
+  .chain .n{flex:0 0 auto;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+    background:var(--teal-dim);color:var(--teal);font-weight:800;border:1px solid rgba(79,179,169,.45)}
+  .chain b{color:var(--ink)}
+  .say-it{margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--bg2);
+    border:1px dashed var(--line);color:var(--muted)}
+  .say-it b{color:var(--teal)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:12px 22px;border-radius:14px;border:1px solid rgba(79,179,169,.5);
+    background:var(--teal-dim);color:var(--ink);font-weight:800;font-size:1rem}
+  .btn:hover{border-color:var(--teal)}
+  .btn.ghost{background:transparent;border-color:var(--line);color:var(--muted);font-weight:700}
+  .btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+
+  .finale{margin-top:38px;text-align:center;padding:28px 18px;border-color:rgba(79,179,169,.4)}
+  .finale .big{font-size:clamp(1.5rem,5vw,2.1rem);font-weight:800;line-height:1.35}
+  .finale .big span{color:var(--teal)}
+  .finale p{color:var(--muted);max-width:40rem;margin:12px auto 0}
+  footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line-soft);color:var(--faint);font-size:.9rem}
+  footer p{margin:4px 0}
+
+  @media (min-width:760px){
+    .wrap{padding:0 28px 64px}
+    .hud{margin-inline:-28px;padding-inline:28px}
+    .grid{grid-template-columns:1fr 1fr} /* iPad: choice cards 2 columns from 760 (Wabi seq507) */
+    .grid .opt:last-child:nth-child(odd){grid-column:1/-1}
+    .chain{grid-template-columns:1fr 1fr}
+    .chapter{scroll-margin-top:140px}
+  }
+  @media (max-width:430px){
+    .hud .brand{font-size:.8rem}
+    .hud .brand .long{display:none}
+    .stat{padding:5px 9px;font-size:.82rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal.open{animation:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hud" role="region" aria-label="Progress">
+    <div class="hud-row">
+      <span class="brand"><b>MedVerse</b> · Explain the Impossible<span class="long"> · Pediatrics</span></span>
+      <span class="hud-stats">
+        <span class="stat score"><span class="dot"></span>Predicted <b id="hud-score">0 / 4</b></span>
+      </span>
+    </div>
+    <div class="progress" aria-hidden="true"><span id="p1"></span><span id="p2"></span><span id="p3"></span><span id="p4"></span></div>
+    <nav class="index" aria-label="Chapters">
+      <a href="#ch1">1 · The small tank</a>
+      <a href="#ch2">2 · Two keys</a>
+      <a href="#ch3">3 · Reading the sponge</a>
+      <a href="#ch4">4 · Don’t dam the river</a>
+    </nav>
+  </div>
+
+  <header class="hero">
+    <div class="crumb"><span>MedVerse</span><span class="dot"></span><span>Pediatrics</span><span class="dot"></span><span class="here">Explain the Impossible — Diarrhea &amp; Dehydration</span></div>
+    <h1>Explain it like I&rsquo;m not a doctor.</h1>
+    <p class="lede">Four things about a child with diarrhea that sound impossible — until you see them as a water tank, a turnstile, a sponge, and a river. Each chapter: <b style="color:var(--ink)">predict first</b>, then the analogy, then what is really happening inside the body. No medical background needed.</p>
+    <div class="legend" aria-label="Source legend">
+      <span><b>Sources:</b> every medical claim is labelled.</span>
+      <span><span class="chip malzama">Malzama</span> from the course material</span>
+      <span><span class="chip standard">Standard external</span> standard physiology beyond it</span>
+    </div>
+    <div class="card how">
+      <span class="tag teal">How this works</span>
+      <ol>
+        <li><b>Predict</b> — pick the explanation that makes sense to you. Guessing is the point.</li>
+        <li><b>Analogy</b> — the same idea as a sink, a station gate, a houseplant, a road being cleaned.</li>
+        <li><b>Real mechanism</b> — step by step, in plain words, with the medical terms named once you already get it.</li>
+      </ol>
+    </div>
+  </header>
+
+  <!-- ================= CHAPTER 1 ================= -->
+  <section class="chapter" id="ch1">
+    <div class="chapter-head">
+      <span class="no">Chapter 1 of 4</span>
+      <h2>Why can a baby dry out so fast?</h2>
+      <p class="impossible">The impossible part: an adult with a stomach bug is miserable for a day. A baby with the same watery diarrhea can become <b>dangerously dehydrated</b> — sunken-eyed, barely urinating — surprisingly quickly. Same germ, same diarrhea. Why is the baby in more danger?</p>
+    </div>
+    <div class="card predict" data-chapter="1">
+      <h3>Predict: what makes the baby run dry first?</h3>
+      <p class="sub">Think about a kitchen sink, not a hospital.</p>
+      <div class="grid" role="group" aria-label="Prediction options">
+        <button class="opt" data-correct="false"><span class="box">A</span><span>Babies&rsquo; kidneys are too weak to hold on to water at all.</span></button>
+        <button class="opt" data-correct="true"><span class="box">B</span><span>The baby&rsquo;s tank is small and the drain is wide open — losses that an adult shrugs off empty a much smaller reserve, and drinking can&rsquo;t keep up.</span></button>
+        <button class="opt" data-correct="false"><span class="box">C</span><span>The diarrhea itself is poisonous, and the poison dries the body out.</span></button>
+      </div>
+      <div class="verdict" hidden></div>
+      <div class="reveal analogy-reveal">
+        <div class="card analogy">
+          <span class="tag amber">The analogy — a small sink with the plug out</span>
+          <h3>Same open drain, much smaller sink</h3>
+          <p>Picture two kitchen sinks with the plug pulled out and the tap running. One is a big farmhouse sink — an adult. The other is a small hand-washing basin — a baby. Open both drains the same amount and the basin empties first, not because its tap is broken, but because <b>there was less water in it to begin with</b>, and the tap can only refill it so fast.</p>
+          <p>Diarrhea is the open drain. Normally the gut is brilliant at reclaiming water from food and drink before it leaves. In diarrhea that reclaiming fails — and in some infections the gut wall actively <b>pours extra water in</b>, like someone turning the drain into a second tap running the wrong way. Add vomiting, fever, or a baby too miserable to feed, and the refill tap slows just as the drain opens widest.<span class="chip malzama">Malzama</span></p>
+          <p>That is why the danger in acute watery diarrhea is usually not the germ itself — <b>it is the water and salts leaving faster than they come back in</b>.<span class="chip malzama">Malzama</span></p>
+        </div>
+        <div class="btn-row"><button class="btn mech-btn">Now the real mechanism →</button></div>
+      </div>
+      <div class="reveal mech-reveal">
+        <div class="card mechanism">
+          <span class="tag teal">The real mechanism — dehydration</span>
+          <h3>Losses outrun intake, and a small body has less margin</h3>
+          <ol class="chain">
+            <li><span class="n">1</span><span>A healthy gut absorbs most of the water and salts from what a child eats and drinks, so stool leaves formed, not watery.<span class="chip standard">Standard external</span></span></li>
+            <li><span class="n">2</span><span>Infection injures the gut lining or, with some germs&rsquo; toxins, switches it to <b>secreting</b> water and salts into the bowel instead of absorbing them — the secretory pattern behind profuse watery stool.<span class="chip malzama">Malzama</span></span></li>
+            <li><span class="n">3</span><span>Vomiting, fever, and refusing feeds cut the intake side at the same moment losses rise.<span class="chip standard">Standard external</span></span></li>
+            <li><span class="n">4</span><span>A baby&rsquo;s total body water is small in absolute terms and turns over quickly relative to body size, so the same proportional loss arrives sooner and bites harder.<span class="chip standard">Standard external</span></span></li>
+            <li><span class="n">5</span><span>As circulating fluid falls, the body protects the heart and brain first: the kidneys make less urine, the mouth dries, the eyes sink, the skin loses its spring.<span class="chip malzama">Malzama</span></span></li>
+            <li><span class="n">6</span><span>Left uncorrected, poor circulation (<b>shock</b>), salt and acid disturbances, and kidney injury follow — which is why replacing fluid early matters more than stopping the stool.<span class="chip malzama">Malzama</span></span></li>
+          </ol>
+          <div class="say-it"><b>Say it in one line:</b> diarrhea opens the drain while vomiting slows the tap — and a baby&rsquo;s sink is small, so it empties first.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ================= CHAPTER 2 ================= -->
+  <section class="chapter" id="ch2">
+    <div class="chapter-head">
+      <span class="no">Chapter 2 of 4</span>
+      <h2>Why does salty-sweet water work when plain water doesn&rsquo;t?</h2>
+      <p class="impossible">The impossible part: a dehydrated child is given <b>oral rehydration solution (ORS)</b> — water with a little sugar and salt. Plain water, juice, or soda sound kinder. Yet ORS is the treatment that saves lives, and juice or soda can make diarrhea <b>worse</b>. How can adding salt and sugar to water change everything?</p>
+    </div>
+    <div class="card predict" data-chapter="2">
+      <h3>Predict: what is the sugar in ORS actually for?</h3>
+      <p class="sub">It is not there to make it taste nice — most children would disagree anyway.</p>
+      <div class="grid" role="group" aria-label="Prediction options">
+        <button class="opt" data-correct="false"><span class="box">A</span><span>Energy — the sugar feeds the child while they can&rsquo;t eat.</span></button>
+        <button class="opt" data-correct="true"><span class="box">B</span><span>Sugar and salt together unlock a doorway in the gut wall, and water follows them through it into the body.</span></button>
+        <button class="opt" data-correct="false"><span class="box">C</span><span>The sugar thickens the stool so less water escapes.</span></button>
+      </div>
+      <div class="verdict" hidden></div>
+      <div class="reveal analogy-reveal">
+        <div class="card analogy">
+          <span class="tag amber">The analogy — a turnstile that needs two keys</span>
+          <h3>Turn both keys together, and the crowd follows</h3>
+          <p>Imagine the gut wall as a station wall with a special turnstile. It only turns when <b>two keys turn together</b>: one is sodium (the salt), the other is glucose (the sugar). Turn them together and they pass through into the body — and water, like a crowd following through an open gate, <b>flows after them</b>.</p>
+          <p>Now the failures make sense. <b>Plain water</b> brings no keys, so much of it has no gate to pull it in, and it does nothing to replace the salts already lost in the stool. <b>Juice and soda</b> bring far too much sugar with too little salt: the extra sugar left sitting in the bowel acts like a magnet, <b>holding water in the gut and pulling more in</b> — the drain runs faster, not slower. That is why juice, soda, and tea are not rehydration fluids.<span class="chip malzama">Malzama</span></p>
+          <p>ORS is simply the two keys in the right balance, in water — small, frequent sips, even while diarrhea continues, because the turnstile keeps working even when the gut is ill.<span class="chip standard">Standard external</span></p>
+        </div>
+        <div class="btn-row"><button class="btn mech-btn">Now the real mechanism →</button></div>
+      </div>
+      <div class="reveal mech-reveal">
+        <div class="card mechanism">
+          <span class="tag teal">The real mechanism — oral rehydration</span>
+          <h3>Sodium–glucose co-transport drags water with it</h3>
+          <ol class="chain">
+            <li><span class="n">1</span><span>Gut lining cells carry a transporter that moves <b>sodium and glucose together</b> from the bowel into the cell — neither rides as effectively alone through this gate.<span class="chip standard">Standard external</span></span></li>
+            <li><span class="n">2</span><span>Water follows the absorbed solute by <b>osmosis</b>, passing from bowel to blood and restoring circulating volume.<span class="chip standard">Standard external</span></span></li>
+            <li><span class="n">3</span><span>Crucially, this gate <b>keeps working during most infectious diarrhea</b>, even while other absorption pathways are impaired and secretion continues.<span class="chip standard">Standard external</span></span></li>
+            <li><span class="n">4</span><span>ORS also replaces the <b>salts lost in stool</b>, not just water — plain water alone can leave the blood&rsquo;s salt balance worse, not better.<span class="chip standard">Standard external</span></span></li>
+            <li><span class="n">5</span><span>Overly sugary drinks raise the solute load inside the bowel, drawing water <em>into</em> the gut and increasing stool losses — an osmotic diarrhea on top of the original one.<span class="chip malzama">Malzama</span></span></li>
+            <li><span class="n">6</span><span>ORS is for a child who can drink. A child who <b>cannot drink, is lethargic or unconscious, vomits everything, or shows shock</b> needs urgent facility care and intravenous fluid — the turnstile cannot help if nothing reaches it.<span class="chip malzama">Malzama</span></span></li>
+          </ol>
+          <div class="say-it"><b>Say it in one line:</b> salt and sugar are the two keys that open the gut&rsquo;s gate — and water walks through behind them.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ================= CHAPTER 3 ================= -->
+  <section class="chapter" id="ch3">
+    <div class="chapter-head">
+      <span class="no">Chapter 3 of 4</span>
+      <h2>Reading a child like a sponge</h2>
+      <p class="impossible">The impossible part: without any blood test, a clinician pinches a child&rsquo;s skin, looks at the eyes, asks about urine — and judges how dehydrated they are. Stranger still, a child who <b>drinks eagerly</b> is <em>less</em> worrying than one who <b>won&rsquo;t drink at all</b>. How can thirst be reassuring?</p>
+    </div>
+    <div class="card predict" data-chapter="3">
+      <h3>Predict: which child worries you most?</h3>
+      <p class="sub">All three have had watery diarrhea. Pick the one you would rush.</p>
+      <div class="grid" role="group" aria-label="Prediction options">
+        <button class="opt" data-correct="false"><span class="box">A</span><span>Restless and irritable, grabs the cup and drinks eagerly, eyes a little sunken.</span></button>
+        <button class="opt" data-correct="false"><span class="box">B</span><span>Thirsty, mouth dry, skin pinch springs back a little slowly, still passing some urine.</span></button>
+        <button class="opt" data-correct="true"><span class="box">C</span><span>Drowsy and floppy, too weak to drink properly, eyes deeply sunken, skin pinch stays tented, no urine.</span></button>
+      </div>
+      <div class="verdict" hidden></div>
+      <div class="reveal analogy-reveal">
+        <div class="card analogy">
+          <span class="tag amber">The analogy — a houseplant, a sponge, a water bottle</span>
+          <h3>The plant tells you before the soil test does</h3>
+          <p>Think of the child as a houseplant in a sponge-filled pot. Well watered, the sponge is plump: pinch it and it springs straight back, the leaves sit up, and water still drips from the bottom. As it dries, the sponge <b>loses its spring</b> — a pinch stays tented for a moment — the leaves droop into their sockets the way <b>eyes sink</b> when the fluid cushioning them shrinks, and the dripping from the bottom stops because the plant is <b>holding on to every drop</b>. That stopped drip is the missing urine: the kidneys conserving water for the circulation.</p>
+          <p>And the eager drinker? A thirsty plant reaching for water is a plant whose <b>alarm and refill systems still work</b> — restless, irritable, drinking greedily is the picture of <em>moderate</em> dehydration. The frightening change is when the alarm goes quiet: <b>lethargic, unable to drink, no urine</b> — the systems that compensate are failing, and that is severe.<span class="chip malzama">Malzama</span></p>
+        </div>
+        <div class="btn-row"><button class="btn mech-btn">Now the real mechanism →</button></div>
+      </div>
+      <div class="reveal mech-reveal">
+        <div class="card mechanism">
+          <span class="tag teal">The real mechanism — assessing dehydration</span>
+          <h3>Each sign is the body rationing water</h3>
+          <ol class="chain">
+            <li><span class="n">1</span><span><b>General condition:</b> restless and irritable suggests moderate dehydration; <b>lethargic or unconscious</b> suggests severe — the brain is feeling the falling circulation.<span class="chip malzama">Malzama</span></span></li>
+            <li><span class="n">2</span><span><b>Thirst and drinking:</b> drinking eagerly is a moderate sign — compensation intact. <b>Drinking poorly or unable to drink</b> is a severe sign, and a classic exam trap in reverse.<span class="chip malzama">Malzama</span></span></li>
+            <li><span class="n">3</span><span><b>Eyes:</b> sunken eyes reflect lost fluid in the tissues around them; deeply sunken eyes point to greater loss.<span class="chip malzama">Malzama</span></span></li>
+            <li><span class="n">4</span><span><b>Skin pinch:</b> hydrated skin snaps back; as tissue fluid falls it returns slowly, and in severe dehydration it stays tented — the sponge losing its spring.<span class="chip malzama">Malzama</span></span></li>
+            <li><span class="n">5</span><span><b>Urine:</b> scanty urine means the kidneys are conserving; <b>no urine (anuria)</b> is a severe sign, not a detail.<span class="chip malzama">Malzama</span></span></li>
+            <li><span class="n">6</span><span>No single sign decides alone — the <b>pattern</b> across condition, thirst, eyes, skin, and urine grades the dehydration and chooses the route: drink at home, supervised ORS, or urgent intravenous resuscitation.<span class="chip malzama">Malzama</span></span></li>
+          </ol>
+          <div class="say-it"><b>Say it in one line:</b> eager drinking means the alarm still works; a quiet child who can&rsquo;t drink and makes no urine is the emergency.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ================= CHAPTER 4 ================= -->
+  <section class="chapter" id="ch4">
+    <div class="chapter-head">
+      <span class="no">Chapter 4 of 4</span>
+      <h2>Why not just stop the diarrhea?</h2>
+      <p class="impossible">The impossible part: the obvious fixes are mostly wrong. Doctors tell parents to <b>keep feeding</b> a child with diarrhea, <b>avoid medicines that slow the gut</b>, and often give <b>no antibiotic at all</b>. Surely resting the bowel and stopping the stool would help?</p>
+    </div>
+    <div class="card predict" data-chapter="4">
+      <h3>Predict: why keep food going into a leaking gut?</h3>
+      <p class="sub">It feels like pouring water into the sink from Chapter 1. So why?</p>
+      <div class="grid" role="group" aria-label="Prediction options">
+        <button class="opt" data-correct="true"><span class="box">A</span><span>The gut lining repairs itself from the food passing through it — starving it delays healing, while slowing the gut traps germs and their toxins inside.</span></button>
+        <button class="opt" data-correct="false"><span class="box">B</span><span>Food thickens the stool mechanically, plugging the leak.</span></button>
+        <button class="opt" data-correct="false"><span class="box">C</span><span>It doesn&rsquo;t matter either way; feeding is only for comfort.</span></button>
+      </div>
+      <div class="verdict" hidden></div>
+      <div class="reveal analogy-reveal">
+        <div class="card analogy">
+          <span class="tag amber">The analogy — a river being cleaned, a road being repaired</span>
+          <h3>Don&rsquo;t dam a dirty river; feed the repair crew</h3>
+          <p>Imagine a river carrying mud and debris downstream after a storm. Damming it doesn&rsquo;t clean the water — it <b>traps the filth upstream</b>, where it sits and festers. Medicines that slow the gut (antimotility drugs) do the damming: in children they can prolong the infection, dangerously distend the bowel, and sedate — which is why they are <b>avoided in childhood diarrhea</b>.<span class="chip malzama">Malzama</span></p>
+          <p>Now picture the riverbank as a road under repair. The repair crew — the gut lining, constantly renewing itself — takes its building materials <b>from the traffic passing over it</b>: the food itself. Close the road and starve the crew, and the surface stays broken longer; the child also loses nutrition they cannot spare. So breastfeeding and normal feeding <b>continue through the illness</b>, with extra food during recovery to rebuild what was lost.<span class="chip malzama">Malzama</span></p>
+          <p>Antibiotics are a targeted tool, not a routine one: most watery diarrhea needs fluids, not antibiotics, and for one particular bloody-diarrhea germ an antibiotic can actually <b>raise the risk of a serious kidney complication</b> — so the choice depends on the pattern, not on panic.<span class="chip malzama">Malzama</span></p>
+        </div>
+        <div class="btn-row"><button class="btn mech-btn">Now the real mechanism →</button></div>
+      </div>
+      <div class="reveal mech-reveal">
+        <div class="card mechanism">
+          <span class="tag teal">The real mechanism — feeding, motility, antibiotics</span>
+          <h3>Replace, keep feeding, treat the cause only when indicated</h3>
+          <ol class="chain">
+            <li><span class="n">1</span><span>The gut lining renews rapidly and uses nutrients from the bowel contents; continued feeding supports that repair and protects the child&rsquo;s nutrition and growth.<span class="chip standard">Standard external</span></span></li>
+            <li><span class="n">2</span><span>Breastfeeding continues during diarrhea, and an extra meal during recovery helps replace losses — feeding is part of the treatment, not a reward after it.<span class="chip malzama">Malzama</span></span></li>
+            <li><span class="n">3</span><span><b>Antimotility agents are contraindicated in children</b>: they risk toxic megacolon, prolonged infection, and central nervous system depression, while doing nothing for the fluid loss that actually harms.<span class="chip malzama">Malzama</span></span></li>
+            <li><span class="n">4</span><span>Most acute watery diarrhea is managed supportively — <b>assess, rehydrate, feed, prevent spread</b> — because dehydration, not the stool count, is the threat.<span class="chip malzama">Malzama</span></span></li>
+            <li><span class="n">5</span><span>Antibiotics are reserved for specific patterns and organisms; in suspected enterohemorrhagic <em>E. coli</em> infection they are withheld because they increase the risk of hemolytic uremic syndrome.<span class="chip malzama">Malzama</span></span></li>
+            <li><span class="n">6</span><span>Zinc supplementation during childhood diarrhea is part of standard care in the course material, attributed there to WHO guidance — a small addition that supports recovery alongside fluids and food.<span class="chip malzama">Malzama</span></span></li>
+          </ol>
+          <div class="say-it"><b>Say it in one line:</b> don&rsquo;t dam the river or starve the repair crew — replace the water, keep feeding, and reserve drugs for when they truly help.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="card finale" id="finale" hidden>
+    <div class="big">You can now explain diarrhea<br/>without a single <span>medical word</span>.</div>
+    <p id="finale-text"></p>
+    <div class="btn-row" style="justify-content:center"><button class="btn ghost" id="reset">Start again</button></div>
+  </section>
+
+  <footer>
+    <p><b>MedVerse · Explain the Impossible — Pediatrics: Diarrhea &amp; Dehydration.</b> An educational explainer, not medical advice. A child who cannot drink, is lethargic, or passes no urine needs urgent care. Analogies simplify; the mechanism under each one is the part to trust.</p>
+    <p>Sources: <span class="chip malzama">Malzama</span> Pediatrics course material (diarrhea &amp; dehydration) · <span class="chip standard">Standard external</span> standard physiology. No doses, volumes, or thresholds are given here — those belong to the clinical modules.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var total=4, answered={}, correct=0;
+  var hud=document.getElementById('hud-score');
+  var finale=document.getElementById('finale');
+  var finaleText=document.getElementById('finale-text');
+
+  function updateHud(){
+    var done=Object.keys(answered).length;
+    hud.textContent=correct+' / '+total;
+    for(var i=1;i<=total;i++){
+      var seg=document.getElementById('p'+i);
+      seg.className = answered[i] ? 'done' : (i===done+1 ? 'now' : '');
+    }
+    if(done===total){
+      finale.hidden=false;
+      finaleText.textContent = correct===total
+        ? 'Four predictions, four right. A small sink, a two-key turnstile, a drying sponge, and a river you must not dam — that is childhood diarrhea and dehydration, explained to anyone.'
+        : 'You predicted '+correct+' of '+total+' correctly — and now you have the four pictures that make the rest make sense: a small sink, a two-key turnstile, a drying sponge, and a river you must not dam.';
+    }
+  }
+
+  document.querySelectorAll('.predict').forEach(function(card){
+    var ch=card.getAttribute('data-chapter');
+    var opts=card.querySelectorAll('.opt');
+    var verdict=card.querySelector('.verdict');
+    var analogy=card.querySelector('.analogy-reveal');
+    var mech=card.querySelector('.mech-reveal');
+    var mechBtn=card.querySelector('.mech-btn');
+
+    opts.forEach(function(opt){
+      opt.addEventListener('click',function(){
+        if(answered[ch]) return;
+        var isRight=opt.getAttribute('data-correct')==='true';
+        answered[ch]=true;
+        if(isRight) correct++;
+        opts.forEach(function(o){
+          o.disabled=true;
+          if(o.getAttribute('data-correct')==='true') o.classList.add('right');
+          else if(o===opt) o.classList.add('wrong');
+        });
+        opt.classList.add('picked');
+        verdict.hidden=false;
+        verdict.className='verdict '+(isRight?'good':'miss');
+        verdict.innerHTML='<span class="vtag">'+(isRight?'Exactly right.':'Good guess — here is the twist.')+'</span> '+
+          (isRight?'Now see it as an everyday picture, then as real physiology.'
+                  :'The highlighted answer is the one the body actually uses. The analogy below shows why.');
+        analogy.classList.add('open');
+        updateHud();
+        analogy.scrollIntoView({behavior:'smooth',block:'nearest'});
+      });
+    });
+
+    mechBtn.addEventListener('click',function(){
+      mech.classList.add('open');
+      mechBtn.parentElement.style.display='none';
+      mech.scrollIntoView({behavior:'smooth',block:'nearest'});
+    });
+  });
+
+  document.getElementById('reset').addEventListener('click',function(){
+    answered={}; correct=0; finale.hidden=true;
+    document.querySelectorAll('.predict').forEach(function(card){
+      card.querySelectorAll('.opt').forEach(function(o){
+        o.disabled=false; o.classList.remove('right','wrong','picked');
+      });
+      card.querySelector('.verdict').hidden=true;
+      card.querySelector('.analogy-reveal').classList.remove('open');
+      card.querySelector('.mech-reveal').classList.remove('open');
+      card.querySelector('.mech-btn').parentElement.style.display='';
+    });
+    updateHud();
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  updateHud();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="dark"/>
+<link rel="icon" href="data:,"/>
+<title>MedVerse AI OSCE Examiner — Diabetes Mellitus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c1116;--bg2:#10171f;--panel:#141d26;--panel2:#18232e;--line:#263442;--line-soft:#1d2936;--ink:#edf3f6;--muted:#a7b6c1;--faint:#7e919f;--teal:#4fb3a9;--teal-dim:#17332f;--amber:#d9a45b;--amber-dim:#352a18;--rose:#d97b7b;--rose-dim:#372022;--blue:#7fa8c9;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:radial-gradient(900px 480px at 85% -120px,rgba(79,179,169,.14),transparent 60%),radial-gradient(700px 420px at 0% 240px,rgba(127,168,201,.08),transparent 60%),var(--bg);font-family:"Manrope",system-ui,sans-serif;font-size:16px;line-height:1.65;padding-bottom:max(env(safe-area-inset-bottom,0px),0px)}
+.wrap{max-width:1020px;margin:0 auto;padding:0 18px 56px}
+button{font:inherit;cursor:pointer;min-height:44px}button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.chip{display:inline-flex;align-items:center;gap:5px;vertical-align:middle;font-size:.72rem;font-weight:700;line-height:1;padding:4px 8px;border-radius:999px;border:1px solid;white-space:nowrap;margin-inline-start:6px}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.chip.malzama{color:var(--teal);background:var(--teal-dim);border-color:rgba(79,179,169,.4)}
+.chip.standard{color:var(--amber);background:var(--amber-dim);border-color:rgba(217,164,91,.4)}
+.val{font-weight:800;white-space:nowrap}.unit{color:var(--faint);font-size:.85em}
+/* HUD — Wabi tweak 1: short brand on mobile so the sticky bar never wraps to two rows */
+.hud{position:sticky;top:0;z-index:20;margin:0 -18px;padding:12px 18px 10px;background:rgba(12,17,22,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
+.hud-row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:nowrap}
+.brand{color:var(--faint);font-size:.85rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand b{color:var(--teal)}.brand .long{display:none}
+.hud-stats{display:flex;gap:8px;flex-wrap:nowrap}
+.stat{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:.88rem;color:var(--muted);font-weight:600;white-space:nowrap}
+.stat b{color:var(--ink)}.stat .dot{width:8px;height:8px;border-radius:50%;background:var(--amber)}
+.progress{display:flex;gap:6px;margin-top:10px}.progress span{flex:1;height:6px;border-radius:999px;background:var(--line-soft)}
+.progress span.done{background:var(--teal)}.progress span.now{background:var(--amber)}
+.hud-stage{color:var(--faint);font-size:.8rem;margin-top:6px;font-weight:600}
+.hero{padding:30px 0 6px}.crumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--faint);font-size:.85rem;margin-bottom:12px}
+.crumb .dot{width:4px;height:4px;border-radius:50%;background:var(--faint)}.crumb .here{color:var(--teal);font-weight:700}
+h1{font-size:clamp(1.9rem,5.6vw,3.1rem);line-height:1.2;margin:0 0 8px;font-weight:800}
+.lede{color:var(--muted);max-width:44rem;margin:0}
+.trace{display:block;width:100%;height:64px;margin-top:18px}.trace path{stroke:var(--teal);stroke-width:2.5;fill:none;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 3.2s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:14px;padding:14px 16px;background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;font-size:.9rem;color:var(--muted)}
+.legend b{color:var(--ink)}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line-soft);border-radius:var(--radius);padding:18px}
+.card h3{margin:0 0 8px}.card p{margin:0;color:var(--muted)}
+.tag{display:inline-block;font-size:.78rem;font-weight:800;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+.tag.rose{color:var(--rose);background:var(--rose-dim)}.tag.amber{color:var(--amber);background:var(--amber-dim)}
+.tag.teal{color:var(--teal);background:var(--teal-dim)}.tag.blue{color:var(--blue);background:rgba(127,168,201,.12)}
+.case-card{margin-top:22px;border-color:rgba(79,179,169,.35)}
+.present{font-size:1.12rem;line-height:1.65}
+.vitals-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.vitals-strip span{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.88rem;color:var(--muted)}
+.how{margin-top:14px}.how ol{margin:8px 0 0;padding-inline-start:22px;color:var(--muted)}.how li{margin:5px 0}.how b{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:14px;border:1px solid rgba(79,179,169,.5);background:var(--teal-dim);color:var(--ink);font-weight:800}
+.btn:hover:not(:disabled){border-color:var(--teal)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--muted);font-weight:700}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
+.pick-count{color:var(--faint);font-size:.92rem;font-weight:600}
+.stage-head{margin-top:28px}.stage-head .no{color:var(--teal);font-weight:800;font-size:.9rem}
+h2{font-size:1.5rem;margin:2px 0 4px;line-height:1.35}.stage-sub{color:var(--muted);margin:0 0 6px;max-width:46rem}
+.diff{font-size:.82rem;color:var(--amber);font-weight:700}
+/* Wabi tweak 3: two-column option cards on iPad from 760px */
+.grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px}
+.opt{text-align:start;width:100%;color:var(--ink);background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line-soft);border-radius:var(--radius);padding:16px 18px;display:flex;gap:12px;align-items:flex-start;line-height:1.55}
+.opt:hover:not(:disabled){border-color:var(--line)}
+.opt .box{flex:0 0 auto;width:26px;height:26px;border-radius:8px;margin-top:2px;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:.85rem;color:var(--teal);background:var(--bg2)}
+.opt-title{font-weight:700;display:block}.opt-hint{color:var(--faint);font-size:.9rem;display:block;margin-top:2px}
+.opt[aria-pressed="true"]{border-color:var(--teal);background:linear-gradient(180deg,#1a2b30,var(--panel))}
+.opt[aria-pressed="true"] .box{background:var(--teal-dim);border-color:var(--teal)}
+.opt:disabled{cursor:default;opacity:1}
+.opt.revealed-clue{border-color:rgba(79,179,169,.55)}.opt.revealed-useful{border-color:rgba(127,168,201,.5)}
+.opt.revealed-low{border-color:rgba(217,164,91,.45)}.opt.revealed-wrong{border-color:rgba(217,123,123,.55)}
+.opt .result{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line-soft);color:var(--muted);display:block}
+.opt .result b{color:var(--ink)}
+.verdict-line{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.pts{font-weight:800;font-size:.85rem;padding:3px 10px;border-radius:999px}
+.pts.good{color:var(--teal);background:var(--teal-dim)}.pts.mid{color:var(--blue);background:rgba(127,168,201,.12)}.pts.zero{color:var(--amber);background:var(--amber-dim)}
+.clue-badge{font-weight:800;font-size:.8rem;color:var(--amber)}
+/* virtual patient */
+.patient{display:flex;gap:14px;align-items:flex-start;margin-top:16px}
+.avatar{flex:0 0 auto;width:52px;height:52px;border-radius:16px;background:var(--teal-dim);border:1px solid rgba(79,179,169,.45);display:grid;place-items:center;font-weight:800;color:var(--teal);font-size:1.05rem}
+.bubble{flex:1;background:var(--panel);border:1px solid var(--line-soft);border-radius:4px 16px 16px 16px;padding:14px 16px;color:var(--muted)}
+.bubble b{color:var(--ink)}.bubble .who{color:var(--teal);font-weight:800;font-size:.8rem;display:block;margin-bottom:2px}
+.examiner{border-color:rgba(217,164,91,.4)}.examiner .avatar{background:var(--amber-dim);border-color:rgba(217,164,91,.45);color:var(--amber)}
+.examiner .who{color:var(--amber)}
+.missed{margin-top:16px;border-color:rgba(217,164,91,.4)}.missed ul{margin:8px 0 0;padding-inline-start:20px;color:var(--muted)}.missed b{color:var(--ink)}
+.stage-score{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:14px 16px;background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;color:var(--muted)}
+.stage-score b{color:var(--ink)}
+/* ranking — Wabi tweak 2: empty slots clearly visible, not faint */
+.rank-list{display:grid;gap:10px;margin-top:16px}
+.rank-slot{display:flex;gap:12px;align-items:center;padding:12px 16px;border-radius:14px;border:1.5px dashed #3d5468;color:var(--muted);min-height:52px;font-weight:600;background:rgba(24,35,46,.55)}
+.rank-slot .empty-label{color:var(--muted)}
+.rank-slot.filled{border-style:solid;border-color:rgba(79,179,169,.55);color:var(--ink);background:var(--panel)}
+.rank-slot .rn{flex:0 0 auto;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--teal-dim);color:var(--teal);font-weight:800}
+/* verdict */
+.score-hero{text-align:center;padding:30px 18px;margin-top:24px;border-color:rgba(79,179,169,.4)}
+.score-big{font-size:clamp(3rem,10vw,4.6rem);font-weight:800;line-height:1;color:var(--teal)}
+.score-big small{font-size:1.3rem;color:var(--faint)}
+.grade{font-size:1.15rem;font-weight:800;margin-top:8px}
+.dx{font-size:1.15rem;font-weight:800;line-height:1.5;margin-top:14px}.dx span{color:var(--teal)}
+.domains{margin-top:16px;display:grid;gap:12px}
+.domain{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center}
+.domain .dname{font-weight:700}.domain .dscore{color:var(--muted);font-weight:700}
+.domain .bar{grid-column:1/-1;height:8px;border-radius:999px;background:var(--line-soft);overflow:hidden}
+.domain .bar i{display:block;height:100%;background:var(--teal);border-radius:999px}
+.domain.weak .bar i{background:var(--amber)}.domain.poor .bar i{background:var(--rose)}
+.review{margin-top:14px}
+.review-item{display:flex;gap:12px;align-items:flex-start;padding:13px 2px;border-top:1px solid var(--line-soft)}
+.review-item:first-child{border-top:0}.review-item .body{flex:1;min-width:0}
+.review-item .where{color:var(--faint);font-size:.8rem;font-weight:700}
+.review-item .what{font-weight:700}.review-item .why{color:var(--muted);font-size:.93rem}
+.review-item .pts{flex:0 0 auto;margin-top:2px}
+.section-title{margin-top:34px}
+footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line-soft);color:var(--faint);font-size:.9rem}
+footer p{margin:4px 0}
+@media(min-width:760px){
+ .wrap{padding:0 28px 64px}.hud{margin-inline:-28px;padding-inline:28px}
+ .brand .long{display:inline}.brand .short{display:none}
+ .grid.two{grid-template-columns:1fr 1fr}
+ .domains{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.trace path{animation:none;stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="hud" role="region" aria-label="Station progress">
+  <div class="hud-row">
+   <span class="brand"><b>MedVerse</b><span class="short"> · OSCE</span><span class="long"> · AI OSCE Examiner · Diabetes</span></span>
+   <span class="hud-stats"><span class="stat"><span class="dot"></span>Score <b id="hud-score">0 / 100</b></span></span>
+  </div>
+  <div class="progress" id="hud-progress" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="hud-stage" id="hud-stage">Station door closed — read the stem.</div>
+ </div>
+ <main id="app"></main>
+ <footer>
+  <p>MedVerse · AI OSCE Examiner — Diabetes Mellitus station. A fictional patient, built for education only; real decisions follow the patient’s case and current guidelines. One link, no account, nothing to install.</p>
+  <p>Every medical threshold is labelled: <span class="chip malzama">Malzama</span> from our Malzama, built from the handout, or <span class="chip standard">Standard external</span> a standard value from an external reference. The patient’s own readings are part of the fictional case.</p>
+ </footer>
+</div>
+<script>
+"use strict";
+var STD='<span class="chip standard">Standard external</span>';
+var MAL='<span class="chip malzama">Malzama</span>';
+
+/* Scoring /100: History 20 · Examination 15 · Investigations 15 ·
+   Differential ranking 15 · Management 15 · Examiner viva 20 (4 x 5) */
+var PICK_STAGES=[
+{no:"Part 1 of 6",key:"History",title:"History — interview the virtual patient",max:20,pick:5,pickLabel:"questions",
+ diff:"Tricky by design: several questions sound thorough and waste the station.",
+ sub:"Mrs Salma, 54, is waiting. Choose 5 of these 10 questions to ask her. Her answers appear as you reveal — pick the questions an examiner is listening for.",
+ options:[
+  {id:"osmotic",title:"Thirst, urination, appetite and weight",hint:"“Have you been more thirsty, passing more urine, or noticed weight change?”",pts:4,kind:"clue",
+   result:"<b>“Yes — three months of it.”</b> She drinks constantly, wakes twice a night to pass urine, and her clothes feel tighter, not looser.",
+   why:"Core OSCE opening: polyuria and polydipsia with weight gain points toward Type 2 diabetes rather than a catabolic Type 1 picture."},
+  {id:"infections",title:"Recurrent infections and itching",hint:"“Any repeated urine infections, thrush, or slow-healing cuts?”",pts:4,kind:"clue",
+   result:"<b>Three episodes of vaginal thrush</b> this year and a heel cut that took weeks to heal.",
+   why:"Recurrent candidiasis and slow healing are classic hyperglycemia clues examiners reward — easy to miss if you only ask about thirst."},
+  {id:"neurovisual",title:"Vision, numbness and tingling",hint:"“Any blurred vision, or numbness or burning in your feet?”",pts:4,kind:"clue",
+   result:"<b>Blurred vision</b> when reading, and <b>burning soles at night</b> for two months.",
+   why:"Screens for microvascular symptoms at presentation — retinopathy and peripheral neuropathy may already be present in Type 2 diabetes."},
+  {id:"risk",title:"Past history, family history and lifestyle",hint:"“Blood pressure, cholesterol, diabetes in the family? Smoking, activity, diet?”",pts:4,kind:"clue",
+   result:"Hypertension on treatment, mother and brother with Type 2 diabetes, sedentary job, non-smoker.",
+   why:"Builds the cardiometabolic risk picture that drives management — blood pressure, lipids, family history and lifestyle are management, not small talk."},
+  {id:"meds",title:"Medications, steroids and allergies",hint:"“What tablets do you take? Any steroid courses or new drugs?”",pts:4,kind:"clue",
+   result:"One blood-pressure tablet daily. <b>No steroids, no new drugs</b>, no known allergies.",
+   why:"Excludes drug-induced hyperglycemia and sets up safe prescribing — the examiner checks this before any management answer."},
+  {id:"chestpain",title:"Chest pain, palpitations and breathlessness in detail",hint:"A full cardiac review of systems.",pts:0,kind:"low",
+   result:"No chest pain or palpitations. Slight breathlessness climbing stairs, unchanged for years.",
+   why:"Cardiovascular risk matters in diabetes, but a detailed cardiac review before the osmotic history spends a question the station needed elsewhere."},
+  {id:"travel",title:"Recent travel and sick contacts",hint:"“Travelled anywhere? Anyone ill at home?”",pts:0,kind:"low",
+   result:"No travel, nobody ill at home.",
+   why:"Low yield: a three-month osmotic story is not an infection picked up abroad. This is the gastroenteritis reflex in a metabolic station."},
+  {id:"menstrual",title:"Detailed menstrual and obstetric history",hint:"Cycle, pregnancies, birth weights, gestational diabetes.",pts:0,kind:"low",
+   result:"Two pregnancies, no gestational diabetes mentioned, menopausal.",
+   why:"Gestational diabetes history is a real risk factor — but as a full detailed history it displaces higher-yield questions here; one targeted line inside past history covers it."},
+  {id:"dietdetail",title:"Exact 24-hour diet recall",hint:"Every meal and drink yesterday, item by item.",pts:0,kind:"low",
+   result:"Tea with sugar, white bread, rice at lunch, a late dinner — no surprises.",
+   why:"Diet matters for counselling, but an itemised recall is a dietitian’s tool, not a diagnostic question. Ask about pattern inside lifestyle instead."},
+  {id:"mood",title:"Mood, sleep and stress in detail",hint:"A full psychosocial exploration.",pts:0,kind:"low",
+   result:"Sleep is broken by urination and burning feet. Mood is fine.",
+   why:"Broken sleep here is a symptom of polyuria and neuropathy, not the diagnosis. Empathy yes — a full mood history before the metabolic one, no."}
+ ]},
+{no:"Part 2 of 6",key:"Examination",title:"Examination — hands on, examiner watching",max:15,pick:4,pickLabel:"examinations",
+ diff:"Tricky: the most “complete” examination is not the best one.",
+ sub:"Choose 4 of these 8 examinations. The examiner scores what changes management and screens for complications.",
+ options:[
+  {id:"vitalsbmi",title:"BMI, waist and blood pressure",hint:"Height, weight, waist circumference, BP in both arms if raised.",pts:4,kind:"clue",
+   result:"BMI <span class=\"val\">33</span> <span class=\"unit\">kg/m²</span>, central obesity, BP <span class=\"val\">148/92</span> <span class=\"unit\">mmHg</span> in clinic.",
+   why:"Quantifies obesity and hypertension — two treatment targets that decide cardiovascular risk alongside glucose."},
+  {id:"foot",title:"Diabetic foot examination",hint:"Inspection, pulses, monofilament / vibration, footwear.",pts:4,kind:"clue",
+   result:"No ulcer. Pedal pulses present. <b>Reduced monofilament sensation</b> on both forefeet; shoes are tight and worn.",
+   why:"The single most examinable examination in this station: neuropathy with preserved pulses, plus footwear — exactly what prevents the next ulcer."},
+  {id:"skin",title:"Skin: acanthosis nigricans, injection sites, shins",hint:"Neck and axillae, legs, any ulcers or necrobiosis.",pts:4,kind:"clue",
+   result:"<b>Acanthosis nigricans</b> at the neck. No leg ulcers.",
+   why:"A visible insulin-resistance sign that supports Type 2 diabetes — examiners plant it and wait to see if you look."},
+  {id:"eyes",title:"Visual acuity and eye referral check",hint:"Acuity chart; arrange dilated retinal screening.",pts:3,kind:"useful",
+   result:"Acuity reduced for near vision; no eye screening on record. Referral arranged.",
+   why:"Useful and safe: blurred vision plus no screening record means retinal assessment is due — acuity alone does not replace dilated screening."},
+  {id:"neurofull",title:"Full neurological examination",hint:"Cranial nerves, tone, power, reflexes, coordination, gait.",pts:0,kind:"low",
+   result:"No focal signs. Ankle jerks reduced; everything else unremarkable.",
+   why:"Low yield as a full routine: the diabetic foot exam already captures the neuropathy that matters. Completeness is not the same as relevance."},
+  {id:"abdomen",title:"Full abdominal examination with liver span",hint:"Inspection to percussion, organomegaly, ascites.",pts:0,kind:"low",
+   result:"Soft, non-tender, no organomegaly felt through central obesity.",
+   why:"Fatty liver is common in Type 2 diabetes, but palpation here changes nothing today — waist, lipids and liver enzymes do that work."},
+  {id:"thyroid",title:"Thyroid examination and reflexes",hint:"Goitre, tremor, lid lag, delayed relaxation.",pts:0,kind:"low",
+   result:"No goitre, no tremor, reflexes normal apart from ankles.",
+   why:"A differential for fatigue — but polyuria, thrush, acanthosis and burning feet are not explained by the thyroid. Wrong system, spent move."},
+  {id:"rectal",title:"Digital rectal examination",hint:"To “complete” the examination.",pts:0,kind:"wrong",
+   result:"Declined by the patient; nothing in the stem indicated it.",
+   why:"Wrong examination: no indication, real distress. In an OSCE, an unindicated intimate examination loses marks for judgement, not just time."}
+ ]},
+{no:"Part 3 of 6",key:"Investigations",title:"Investigations — confirm and stage",max:15,pick:4,pickLabel:"investigations",
+ diff:"Tricky: real tests, wrong station. Order what confirms diabetes and stages its complications.",
+ sub:"Choose 4 of these 8 investigations. Results return immediately.",
+ options:[
+  {id:"hba1c",title:"HbA1c",hint:"Confirms chronic hyperglycemia.",pts:4,kind:"clue",
+   result:"HbA1c <span class=\"val\">8.4%</span> — above the diagnostic threshold of <span class=\"val\">≥6.5%</span>"+STD+".",
+   why:"HbA1c both diagnoses and baselines control. In a symptomatic patient it confirms what the history already shouted."},
+  {id:"glucose",title:"Fasting / random plasma glucose",hint:"Bedside or laboratory glucose.",pts:4,kind:"clue",
+   result:"Random glucose <span class=\"val\">264</span> <span class=\"unit\">mg/dL</span> — above <span class=\"val\">≥200</span> <span class=\"unit\">mg/dL</span>"+MAL+" with classic symptoms.",
+   why:"Random glucose ≥200 mg/dL with classic osmotic symptoms diagnoses diabetes — the Malzama threshold, met here."},
+  {id:"kidney",title:"Creatinine/eGFR and urine albumin–creatinine ratio",hint:"Kidney staging and albuminuria screen.",pts:4,kind:"clue",
+   result:"Creatinine mildly raised; <b>urine ACR raised</b> — albuminuria present.",
+   why:"Diabetic kidney disease screening at diagnosis: albuminuria changes drug choices and cardiovascular protection, not just the label."},
+  {id:"lipids",title:"Lipid profile",hint:"Total, LDL, HDL cholesterol and triglycerides.",pts:3,kind:"useful",
+   result:"Triglycerides raised, HDL low — the classic insulin-resistance pattern.",
+   why:"Useful staging: dyslipidemia completes the cardiovascular risk picture that statin and lifestyle decisions depend on."},
+  {id:"ct",title:"CT abdomen and pelvis",hint:"To “look at the pancreas”.",pts:0,kind:"low",
+   result:"Not done — no indication; the examiner stops you.",
+   why:"Imaging does not diagnose Type 2 diabetes. Radiation and cost for a question blood tests already answered."},
+  {id:"antibodies",title:"Islet autoantibodies and C-peptide",hint:"To classify the diabetes type.",pts:0,kind:"low",
+   result:"Not indicated: obese, hypertensive, strong family history, no ketosis or weight loss.",
+   why:"Classification tests are for atypical presentations. Ordering them here shows you have not read the patient in front of you."},
+  {id:"osmolality",title:"Serum osmolality and ketones",hint:"To exclude a hyperglycemic emergency.",pts:0,kind:"low",
+   result:"She is alert, not dehydrated, not vomiting — no emergency picture.",
+   why:"DKA/HHS tests belong to the acutely unwell patient. This is a chronic presentation; do not import the emergency panel."},
+  {id:"tsh",title:"Thyroid function tests as the first test",hint:"Fatigue workup.",pts:0,kind:"low",
+   result:"TSH normal — and it explained none of her symptoms.",
+   why:"Fatigue has many causes, but polyuria, thrush and acanthosis narrow it first. Test the leading diagnosis before the textbook list."}
+ ]}
+];
+
+var RANK_ITEMS=[
+ {id:"t2dm",label:"Type 2 diabetes mellitus",correctPos:1,pts:5,why:"Obesity, hypertension, family history, acanthosis, osmotic symptoms and HbA1c 8.4% — every thread converges here."},
+ {id:"metabolic",label:"Metabolic syndrome without diabetes",correctPos:2,pts:3,why:"She has the syndrome’s features, but glucose and HbA1c cross the diabetes threshold — “without diabetes” no longer holds."},
+ {id:"lada",label:"Late-onset autoimmune diabetes (LADA / Type 1)",correctPos:3,pts:3,why:"Possible in adults, but weight gain, acanthosis and no ketosis argue for insulin resistance, not autoimmune insulin deficiency."},
+ {id:"drug",label:"Drug-induced hyperglycemia",correctPos:4,pts:2,why:"A real cause to exclude — and the medication history already excluded steroids and new drugs."},
+ {id:"hypothyroid",label:"Hypothyroidism",correctPos:5,pts:1,why:"Explains fatigue and weight gain, not polyuria, thrush, blurred vision or burning feet."},
+ {id:"di",label:"Diabetes insipidus",correctPos:6,pts:1,why:"Polyuria and polydipsia fit the words, but glucose is high, not dilute urine — the shared name is the trap."}
+];
+
+var MANAGEMENT={title:"Management decision — your first plan",max:15,
+ sub:"Diagnosis: Type 2 diabetes with albuminuria, hypertension, dyslipidemia and peripheral neuropathy. Choose the best initial plan to present to the examiner.",
+ options:[
+  {id:"full",title:"Lifestyle programme + metformin, treat BP and lipids, arrange eye/foot/kidney screening, diabetes education and close follow-up",pts:15,kind:"clue",
+   why:"Complete and safe: glucose, blood pressure, lipids, complications screening and education together — diabetes is a cardiovascular disease with a glucose problem, and the plan says so."},
+  {id:"metformin-only",title:"Metformin alone; review in a year",pts:0,kind:"wrong",
+   why:"Half a plan. It ignores blood pressure, lipids, albuminuria, eyes and feet — the complications already present at diagnosis."},
+  {id:"insulin",title:"Start basal insulin immediately as first-line",pts:0,kind:"wrong",
+   why:"No catabolic features, no ketosis, no severe symptoms: insulin is not first-line here and adds hypoglycemia and weight gain without need."},
+  {id:"lifestyle-only",title:"Lifestyle advice only; no medication, recheck HbA1c in 6 months",pts:0,kind:"wrong",
+   why:"HbA1c 8.4% with albuminuria and neuropathy is not a “watch and wait” picture. Lifestyle is essential and insufficient alone."},
+  {id:"sulfonylurea",title:"Sulfonylurea first-line because it is cheap and effective",pts:0,kind:"wrong",
+   why:"Effective, but hypoglycemia and weight gain in an obese patient make it a poor first choice when metformin is suitable and tolerated."},
+  {id:"reassure",title:"Reassure — borderline diabetes; no follow-up needed",pts:0,kind:"danger",
+   why:"Dangerous. HbA1c 8.4% with albuminuria, hypertension and neuropathy is established diabetes with complications, not borderline anything."}
+ ]};
+
+var VIVA=[
+ {q:"Examiner: “What HbA1c value diagnoses diabetes, and what else can diagnose it?”",
+  options:[
+   {id:"a",title:"HbA1c ≥6.5%; or fasting glucose ≥126 mg/dL, random ≥200 mg/dL with symptoms, or 2-hour OGTT ≥200 mg/dL",pts:5,kind:"clue",
+    why:"Correct. HbA1c <span class=\"val\">≥6.5%</span>"+STD+", fasting <span class=\"val\">≥126</span> <span class=\"unit\">mg/dL</span>"+STD+", random <span class=\"val\">≥200</span> <span class=\"unit\">mg/dL</span>"+MAL+" with classic symptoms."},
+   {id:"b",title:"HbA1c ≥7.0% is the diagnostic cut-off",pts:0,kind:"wrong",why:"7.0% is a common treatment target, not the diagnostic threshold — confusing target with diagnosis is a classic viva trap."},
+   {id:"c",title:"Any single bedside glucose above 140 mg/dL",pts:0,kind:"wrong",why:"A mildly raised random value without symptoms or confirmation does not diagnose diabetes."},
+   {id:"d",title:"HbA1c ≥6.0% diagnoses diabetes",pts:0,kind:"wrong",why:"Below 6.5% sits in the prediabetes range, not diabetes."}]},
+ {q:"Examiner: “Why does this patient already have complications at diagnosis?”",
+  options:[
+   {id:"a",title:"Type 2 diabetes is often present silently for years before diagnosis, so microvascular damage accrues unnoticed",pts:5,kind:"clue",
+    why:"Correct — the long asymptomatic phase is why screening for eyes, kidneys, feet and cardiovascular risk happens at diagnosis, not later."},
+   {id:"b",title:"Complications only start after starting medication",pts:0,kind:"wrong",why:"Backwards: hyperglycemia itself, over time, drives microvascular injury."},
+   {id:"c",title:"Her complications prove it must be Type 1 diabetes",pts:0,kind:"wrong",why:"Complications at presentation are typical of Type 2 precisely because of the silent years."},
+   {id:"d",title:"Albuminuria and neuropathy are unrelated coincidences",pts:0,kind:"wrong",why:"Both are classic diabetic microvascular complications; dismissing them misses the staging."}]},
+ {q:"Examiner: “Which drug class must you warn about hypoglycemia, and what do you teach?”",
+  options:[
+   {id:"a",title:"Insulin and sulfonylureas — recognise sweating, tremor, hunger and confusion, take fast-acting glucose, recheck, then longer-acting carbohydrate",pts:5,kind:"clue",
+    why:"Correct: hypoglycemia risk sits with insulin and sulfonylureas, and the patient must know symptoms and self-treatment before the first episode."},
+   {id:"b",title:"Metformin — warn her it commonly causes hypoglycemia when taken alone",pts:0,kind:"wrong",why:"Metformin alone does not typically cause hypoglycemia; warning about the wrong drug leaves the real risk untaught."},
+   {id:"c",title:"No diabetes drug causes hypoglycemia if doses are correct",pts:0,kind:"wrong",why:"Missed meals, illness and dose errors cause hypoglycemia even on correct prescriptions."},
+   {id:"d",title:"Statins — teach her to carry glucose tablets for statin-induced lows",pts:0,kind:"wrong",why:"Statins do not cause hypoglycemia; this confuses cardiovascular protection with glucose-lowering."}]},
+ {q:"Examiner: “Her urine ACR is raised. What does that change?”",
+  options:[
+   {id:"a",title:"It signals diabetic kidney disease and high cardiovascular risk — optimise glucose and BP, use kidney-protective therapy as indicated, monitor eGFR/ACR and refer per local pathway",pts:5,kind:"clue",
+    why:"Correct: albuminuria is both a kidney staging result and a cardiovascular alarm; it changes protection and monitoring, not just the notes."},
+   {id:"b",title:"Nothing — albumin in urine is normal in diabetes",pts:0,kind:"wrong",why:"Albuminuria is abnormal and prognostic; calling it normal abandons kidney protection."},
+   {id:"c",title:"It means she needs immediate dialysis assessment",pts:0,kind:"wrong",why:"Raised ACR with mildly raised creatinine is early kidney disease, not kidney failure."},
+   {id:"d",title:"It proves a urinary infection; antibiotics alone will fix it",pts:0,kind:"wrong",why:"Infection can raise ACR transiently and should be excluded, but persistent albuminuria in diabetes is kidney disease until proven otherwise."}]}
+];
+
+var state;
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffled(arr){var out=arr.slice();for(var i=out.length-1;i>0;i--){var j=Math.floor(state.rng()*(i+1));var tmp=out[i];out[i]=out[j];out[j]=tmp}return out}
+function resetState(){var seed=(Date.now()^Math.floor(Math.random()*0xFFFFFFFF))>>>0;
+ state={stage:0,score:0,domains:{},review:[],missed:[],selected:{},rankOrder:[],vivaIndex:0,phase:"intro",rng:mulberry32(seed)}}
+resetState();
+var app=document.getElementById("app");
+var STAGE_LABELS=["Station door closed — read the stem.","Part 1 of 6 · History","Part 2 of 6 · Examination","Part 3 of 6 · Investigations","Part 4 of 6 · Rank the differential","Part 5 of 6 · Management decision","Part 6 of 6 · Examiner viva","Structured evaluation"];
+function updateHUD(){
+ document.getElementById("hud-score").textContent=state.score+" / 100";
+ var bars=document.getElementById("hud-progress").children;
+ var cur=state.phase==="intro"?0:state.phase==="verdict"?7:state.stage+1;
+ for(var i=0;i<6;i++)bars[i].className=(i<cur-1||state.phase==="verdict")?"done":(i===cur-1?"now":"");
+ document.getElementById("hud-stage").textContent=STAGE_LABELS[cur];
+}
+function scrollTop(){window.scrollTo({top:0,behavior:"smooth"})}
+function focusHead(){var h=app.querySelector("[data-focus]");if(h){h.setAttribute("tabindex","-1");h.focus({preventScroll:true})}}
+function ptsBadge(pts,max){var cls=pts===max?"good":(pts>0?"mid":"zero");return '<span class="pts '+cls+'">+'+pts+(max?" / "+max:"")+' pts</span>'}
+function kindTag(kind){
+ if(kind==="clue")return '<span class="clue-badge" style="color:var(--teal)">✓ Examiner mark</span>';
+ if(kind==="useful")return '<span class="clue-badge" style="color:var(--blue)">Useful</span>';
+ if(kind==="danger")return '<span class="clue-badge" style="color:var(--rose)">Dangerous</span>';
+ if(kind==="wrong")return '<span class="clue-badge" style="color:var(--rose)">Wrong</span>';
+ return '<span class="clue-badge">Low yield</span>'}
+function strip(s){return s.replace(/<[^>]+>/g,"")}
+
+function renderIntro(){
+ state.phase="intro";updateHUD();
+ app.innerHTML=
+ '<header class="hero"><nav class="crumb"><span>MedVerse</span><span class="dot"></span><span>AI OSCE Examiner</span><span class="dot"></span><span class="here">Diabetes Mellitus</span></nav>'+
+ '<h1 data-focus>The Station: Mrs Salma</h1>'+
+ '<p class="lede">A full OSCE station with a virtual patient and a watching examiner. Interview, examine, investigate, rank your differential, commit to management, then defend it in a viva. Every choice is scored out of 100, and the evaluation names every missed step.</p>'+
+ '<svg class="trace" viewBox="0 0 1000 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0,32 L60,32 Q90,2 120,32 Q150,62 180,32 L240,32 Q270,2 300,32 Q330,62 360,32 L420,32 Q450,2 480,32 Q510,62 540,32 L600,32 Q630,2 660,32 Q690,62 720,32 L780,32 Q810,2 840,32 Q870,62 900,32 L1000,32"/></svg>'+
+ '<div class="legend"><span><b>Every threshold carries its source:</b></span><span><span class="chip malzama">Malzama</span> from our Malzama</span><span><span class="chip standard">Standard external</span> external standard</span><span>English · one link · no account</span></div></header>'+
+ '<article class="card case-card"><span class="tag teal">OSCE stem · read before you enter</span>'+
+ '<p class="present">Mrs Salma, <b>54 years old</b>, attends clinic feeling <b>tired all the time</b>. The referral says only: <b>“?diabetes — please assess.”</b> Take a focused history, examine her, request investigations, and present your differential and management to the examiner.</p>'+
+ '<div class="vitals-strip"><span>Age 54</span><span>Fatigue</span><span>Referral: ?diabetes</span><span>Examiner present</span></div></article>'+
+ '<article class="card how"><h3>How the station runs — 100 marks</h3><ol>'+
+ '<li><b>History (20)</b> — ask 5 of 10 questions; the virtual patient answers.</li>'+
+ '<li><b>Examination (15)</b> — perform 4 of 8 examinations.</li>'+
+ '<li><b>Investigations (15)</b> — order 4 of 8 tests.</li>'+
+ '<li><b>Differential (15)</b> — rank six diagnoses, most to least likely.</li>'+
+ '<li><b>Management (15)</b> — commit to one initial plan.</li>'+
+ '<li><b>Viva (20)</b> — four examiner questions, shuffled every run.</li></ol>'+
+ '<p style="margin-top:10px">Options are shuffled on every playthrough, and the tricky ones sound thorough. Wasted moves and dangerous plans cost marks — the structured evaluation explains every point.</p></article>'+
+ '<div class="btn-row"><button class="btn" id="start-btn" type="button">Enter the station →</button></div>';
+ document.getElementById("start-btn").addEventListener("click",function(){state.stage=0;renderPickStage()});
+ focusHead();
+}
+
+function patientBubble(){
+ if(state.stage===0)return '<div class="patient"><div class="avatar" aria-hidden="true">S</div><div class="bubble"><span class="who">Mrs Salma · virtual patient</span>“Doctor, I’m tired all the time. My neighbour said it might be sugar. I don’t know where to start.”</div></div>';
+ if(state.stage===1)return '<div class="patient"><div class="avatar" aria-hidden="true">S</div><div class="bubble"><span class="who">Mrs Salma</span>“Examine whatever you need, doctor. My feet burn at night, if that helps.”</div></div>';
+ return '<div class="patient examiner"><div class="avatar" aria-hidden="true">E</div><div class="bubble"><span class="who">Examiner</span>“Request your investigations. I will give you results as you order them — choose as you would in clinic.”</div></div>';
+}
+
+function renderPickStage(){
+ var st=PICK_STAGES[state.stage];
+ state.selected={};state.phase="stage";updateHUD();
+ var html='<div class="stage-head"><span class="no">'+st.no+' · '+st.max+' marks</span><h2 data-focus>'+st.title+'</h2>'+
+  '<p class="stage-sub">'+st.sub+'</p><p class="diff">'+st.diff+'</p></div>'+patientBubble()+'<div class="grid two" id="opts">';
+ shuffled(st.options).forEach(function(o){
+  html+='<button class="opt" type="button" data-id="'+o.id+'" aria-pressed="false"><span class="box" aria-hidden="true"></span><span><span class="opt-title">'+o.title+'</span><span class="opt-hint">'+o.hint+'</span><span class="slot"></span></span></button>';
+ });
+ html+='</div><div id="after"></div><div class="btn-row"><button class="btn" id="reveal-btn" type="button" disabled>Reveal</button><span class="pick-count" id="pick-count">Choose '+st.pick+' '+st.pickLabel+' — 0 selected</span></div>';
+ app.innerHTML=html;scrollTop();focusHead();
+ app.querySelectorAll(".opt").forEach(function(b){
+  b.addEventListener("click",function(){
+   var id=b.getAttribute("data-id");
+   if(state.selected[id]){delete state.selected[id];b.setAttribute("aria-pressed","false");b.querySelector(".box").textContent=""}
+   else{if(Object.keys(state.selected).length>=st.pick)return;state.selected[id]=true;b.setAttribute("aria-pressed","true");b.querySelector(".box").textContent="✓"}
+   var n=Object.keys(state.selected).length;
+   document.getElementById("pick-count").textContent=n===st.pick?st.pick+" selected — ready.":"Choose "+st.pick+" "+st.pickLabel+" — "+n+" selected";
+   document.getElementById("reveal-btn").disabled=n!==st.pick;
+  });
+ });
+ document.getElementById("reveal-btn").addEventListener("click",function(){revealPickStage(st)});
+}
+
+function revealPickStage(st){
+ var gained=0,missed=[];
+ st.options.forEach(function(o){
+  var b=app.querySelector('.opt[data-id="'+o.id+'"]');b.disabled=true;
+  if(state.selected[o.id]){
+   gained+=o.pts;
+   b.classList.add("revealed-"+(o.kind==="clue"?"clue":o.kind==="useful"?"useful":o.kind==="wrong"?"wrong":"low"));
+   b.querySelector(".slot").innerHTML='<span class="result">'+o.result+'<br>'+o.why+'</span><span class="verdict-line">'+kindTag(o.kind)+ptsBadge(o.pts)+'</span>';
+   state.review.push({where:st.no+" · "+st.key,what:o.title,why:strip(o.why),pts:o.pts,max:o.pts,kind:o.kind});
+  }else if(o.kind==="clue"||o.kind==="useful"){
+   missed.push(o);
+   state.missed.push({where:st.key,what:o.title,why:strip(o.why),pts:0,max:o.pts});
+   state.review.push({where:st.no+" · not chosen",what:"Missed: "+o.title,why:strip(o.why),pts:0,max:o.pts,kind:"missed"});
+  }
+ });
+ state.score+=gained;state.domains[st.key]={got:gained,max:st.max};updateHUD();
+ var after='<div class="stage-score"><span>'+st.key+' <b>+'+gained+' / '+st.max+'</b></span><span>Total <b>'+state.score+' / 100</b></span></div>';
+ if(missed.length){
+  after+='<article class="card missed"><span class="tag amber">Missed step'+(missed.length>1?"s":"")+' — examiner noted</span><ul>'+
+   missed.map(function(o){return '<li><b>'+o.title+'</b> — '+strip(o.result)+'</li>'}).join("")+
+   '</ul><p style="margin-top:8px">These return in your structured evaluation.</p></article>';
+ }
+ document.getElementById("after").innerHTML=after;
+ var row=app.querySelector(".btn-row");
+ row.innerHTML='<button class="btn" id="next-btn" type="button">'+(state.stage<2?"Continue →":"Rank the differential →")+'</button>';
+ document.getElementById("next-btn").addEventListener("click",function(){
+  state.stage+=1;if(state.stage<=2)renderPickStage();else renderRank();
+ });
+ document.getElementById("next-btn").focus();
+}
+
+function renderRank(){
+ state.phase="stage";state.rankOrder=[];updateHUD();
+ var html='<div class="stage-head"><span class="no">Part 4 of 6 · 15 marks</span><h2 data-focus>Rank the differential</h2>'+
+  '<p class="stage-sub">Tap the six diagnoses in order, most likely first. Tap a ranked diagnosis again to remove it. Marks for each exact position.</p>'+
+  '<p class="diff">Tricky: two of these share words with the answer and nothing else.</p></div>'+
+  '<div class="patient examiner"><div class="avatar" aria-hidden="true">E</div><div class="bubble"><span class="who">Examiner</span>“Present your differential, in order, and be ready to defend it.”</div></div>'+
+  '<div class="rank-list" id="rank-slots" aria-label="Your ranking"></div><div class="grid two" id="rank-opts">';
+ shuffled(RANK_ITEMS).forEach(function(it){
+  html+='<button class="opt" type="button" data-id="'+it.id+'" aria-pressed="false"><span class="box" aria-hidden="true"></span><span><span class="opt-title">'+it.label+'</span><span class="slot"></span></span></button>';
+ });
+ html+='</div><div id="after"></div><div class="btn-row"><button class="btn" id="rank-submit" type="button" disabled>Lock in ranking</button><button class="btn ghost" id="rank-reset" type="button">Reset order</button><span class="pick-count" id="rank-count">Tap diagnoses in order — 0 of 6 ranked</span></div>';
+ app.innerHTML=html;scrollTop();focusHead();
+ function drawSlots(){
+  var s="";
+  for(var i=0;i<RANK_ITEMS.length;i++){
+   var it=RANK_ITEMS.filter(function(x){return x.id===state.rankOrder[i]})[0];
+   s+='<div class="rank-slot'+(it?" filled":"")+'"><span class="rn">'+(i+1)+'</span>'+(it?it.label:'<span class="empty-label">Tap a diagnosis below to place it here…</span>')+'</div>';
+  }
+  document.getElementById("rank-slots").innerHTML=s;
+  app.querySelectorAll("#rank-opts .opt").forEach(function(b){
+   var idx=state.rankOrder.indexOf(b.getAttribute("data-id"));
+   b.setAttribute("aria-pressed",idx>=0?"true":"false");
+   b.querySelector(".box").textContent=idx>=0?String(idx+1):"";
+  });
+  document.getElementById("rank-count").textContent=state.rankOrder.length===RANK_ITEMS.length?"All six ranked — ready.":"Tap diagnoses in order — "+state.rankOrder.length+" of 6 ranked";
+  document.getElementById("rank-submit").disabled=state.rankOrder.length!==RANK_ITEMS.length;
+ }
+ app.querySelectorAll("#rank-opts .opt").forEach(function(b){
+  b.addEventListener("click",function(){
+   var id=b.getAttribute("data-id"),idx=state.rankOrder.indexOf(id);
+   if(idx>=0)state.rankOrder.splice(idx,1);
+   else if(state.rankOrder.length<RANK_ITEMS.length)state.rankOrder.push(id);
+   drawSlots();
+  });
+ });
+ document.getElementById("rank-reset").addEventListener("click",function(){state.rankOrder=[];drawSlots()});
+ document.getElementById("rank-submit").addEventListener("click",revealRank);
+ drawSlots();
+}
+
+function revealRank(){
+ var gained=0;
+ RANK_ITEMS.forEach(function(it){
+  var pos=state.rankOrder.indexOf(it.id)+1;
+  var pts=pos===it.correctPos?it.pts:0;gained+=pts;
+  var b=app.querySelector('#rank-opts .opt[data-id="'+it.id+'"]');b.disabled=true;
+  b.classList.add(pts>0?"revealed-clue":"revealed-low");
+  b.querySelector(".slot").innerHTML='<span class="result">You ranked it <b>#'+pos+'</b>; it belongs at <b>#'+it.correctPos+'</b>. '+it.why+'</span><span class="verdict-line">'+(pts>0?'<span class="clue-badge" style="color:var(--teal)">✓ Correct position</span>':'<span class="clue-badge">Wrong position</span>')+ptsBadge(pts,it.pts)+'</span>';
+  state.review.push({where:"Part 4 · Differential",what:it.label+" ranked #"+pos+" (belongs #"+it.correctPos+")",why:it.why,pts:pts,max:it.pts,kind:pts>0?"clue":"low"});
+  if(pts===0)state.missed.push({where:"Differential",what:it.label+" belonged at #"+it.correctPos+", you placed #"+pos,why:it.why,pts:0,max:it.pts});
+ });
+ state.score+=gained;state.domains["Differential"]={got:gained,max:15};updateHUD();
+ document.getElementById("after").innerHTML='<div class="stage-score"><span>Differential <b>+'+gained+' / 15</b></span><span>Total <b>'+state.score+' / 100</b></span></div>';
+ var row=app.querySelector(".btn-row");
+ row.innerHTML='<button class="btn" id="next-btn" type="button">Management decision →</button>';
+ document.getElementById("next-btn").addEventListener("click",function(){state.stage=4;renderManagement()});
+ document.getElementById("next-btn").focus();
+}
+
+function renderManagement(){
+ state.phase="stage";updateHUD();
+ var html='<div class="stage-head"><span class="no">Part 5 of 6 · 15 marks</span><h2 data-focus>'+MANAGEMENT.title+'</h2><p class="stage-sub">'+MANAGEMENT.sub+'</p></div>'+
+  '<div class="patient examiner"><div class="avatar" aria-hidden="true">E</div><div class="bubble"><span class="who">Examiner</span>“Your management, please — as you would explain it to Mrs Salma and to me.”</div></div><div class="grid two" id="opts">';
+ shuffled(MANAGEMENT.options).forEach(function(o){
+  html+='<button class="opt" type="button" data-id="'+o.id+'" aria-pressed="false"><span class="box" aria-hidden="true"></span><span><span class="opt-title">'+o.title+'</span><span class="slot"></span></span></button>';
+ });
+ html+='</div><div id="after"></div>';
+ app.innerHTML=html;scrollTop();focusHead();
+ app.querySelectorAll(".opt").forEach(function(b){
+  b.addEventListener("click",function(){
+   var picked=MANAGEMENT.options.filter(function(o){return o.id===b.getAttribute("data-id")})[0];
+   MANAGEMENT.options.forEach(function(o){
+    var x=app.querySelector('.opt[data-id="'+o.id+'"]');x.disabled=true;
+    if(o.id===picked.id){
+     x.setAttribute("aria-pressed","true");x.querySelector(".box").textContent="✓";
+     x.classList.add(o.kind==="clue"?"revealed-clue":"revealed-wrong");
+     x.querySelector(".slot").innerHTML='<span class="result">'+o.why+'</span><span class="verdict-line">'+kindTag(o.kind)+ptsBadge(o.pts,15)+'</span>';
+    }else if(o.kind==="clue"){
+     x.classList.add("revealed-useful");
+     x.querySelector(".slot").innerHTML='<span class="result"><b>This was the complete plan.</b> '+o.why+'</span>';
+    }
+   });
+   state.score+=picked.pts;state.domains["Management"]={got:picked.pts,max:15};updateHUD();
+   state.review.push({where:"Part 5 · Management",what:picked.title,why:picked.why,pts:picked.pts,max:15,kind:picked.kind});
+   if(picked.pts<15)state.missed.push({where:"Management",what:"Complete initial plan (lifestyle + metformin + BP/lipids + screening + education + follow-up)",why:MANAGEMENT.options[0].why,pts:picked.pts,max:15});
+   document.getElementById("after").innerHTML='<div class="stage-score"><span>Management <b>+'+picked.pts+' / 15</b></span><span>Total <b>'+state.score+' / 100</b></span></div>'+
+    '<div class="btn-row"><button class="btn" id="next-btn" type="button">Examiner viva →</button></div>';
+   document.getElementById("next-btn").addEventListener("click",function(){state.stage=5;state.vivaIndex=0;state.vivaGot=0;renderViva()});
+   document.getElementById("next-btn").focus();
+  });
+ });
+}
+
+function renderViva(){
+ state.phase="stage";updateHUD();
+ var v=VIVA[state.vivaIndex];
+ var html='<div class="stage-head"><span class="no">Part 6 of 6 · Viva · question '+(state.vivaIndex+1)+' of 4 · 5 marks</span><h2 data-focus>Examiner viva</h2></div>'+
+  '<div class="patient examiner"><div class="avatar" aria-hidden="true">E</div><div class="bubble"><span class="who">Examiner</span>'+v.q.replace(/^Examiner: /,"")+'</div></div><div class="grid two" id="opts">';
+ shuffled(v.options).forEach(function(o){
+  html+='<button class="opt" type="button" data-id="'+o.id+'" aria-pressed="false"><span class="box" aria-hidden="true"></span><span><span class="opt-title">'+o.title+'</span><span class="slot"></span></span></button>';
+ });
+ html+='</div><div id="after"></div>';
+ app.innerHTML=html;scrollTop();focusHead();
+ app.querySelectorAll(".opt").forEach(function(b){
+  b.addEventListener("click",function(){
+   var picked=v.options.filter(function(o){return o.id===b.getAttribute("data-id")})[0];
+   v.options.forEach(function(o){
+    var x=app.querySelector('.opt[data-id="'+o.id+'"]');x.disabled=true;
+    if(o.id===picked.id){
+     x.setAttribute("aria-pressed","true");x.querySelector(".box").textContent="✓";
+     x.classList.add(o.kind==="clue"?"revealed-clue":"revealed-wrong");
+     x.querySelector(".slot").innerHTML='<span class="result">'+o.why+'</span><span class="verdict-line">'+kindTag(o.kind)+ptsBadge(o.pts,5)+'</span>';
+    }else if(o.kind==="clue"){
+     x.classList.add("revealed-useful");
+     x.querySelector(".slot").innerHTML='<span class="result"><b>Model answer.</b> '+o.why+'</span>';
+    }
+   });
+   state.score+=picked.pts;state.vivaGot+=picked.pts;updateHUD();
+   state.review.push({where:"Part 6 · Viva Q"+(state.vivaIndex+1),what:picked.title,why:strip(picked.why),pts:picked.pts,max:5,kind:picked.kind});
+   if(picked.pts<5)state.missed.push({where:"Viva Q"+(state.vivaIndex+1),what:v.options[0].title,why:strip(v.options[0].why),pts:0,max:5});
+   var last=state.vivaIndex===VIVA.length-1;
+   document.getElementById("after").innerHTML='<div class="stage-score"><span>Viva so far <b>'+state.vivaGot+' / 20</b></span><span>Total <b>'+state.score+' / 100</b></span></div>'+
+    '<div class="btn-row"><button class="btn" id="next-btn" type="button">'+(last?"Structured evaluation →":"Next viva question →")+'</button></div>';
+   document.getElementById("next-btn").addEventListener("click",function(){
+    if(last){state.domains["Viva"]={got:state.vivaGot,max:20};renderVerdict()}
+    else{state.vivaIndex+=1;renderViva()}
+   });
+   document.getElementById("next-btn").focus();
+  });
+ });
+}
+
+function renderVerdict(){
+ state.phase="verdict";updateHUD();
+ var s=state.score;
+ var grade=s>=85?"Distinction-level station":s>=70?"Clear pass — safe and structured":s>=55?"Borderline pass — structure needs work":s>=40?"Not yet passing — revisit the missed steps":"Unsafe gaps — repeat the station after review";
+ var order=["History","Examination","Investigations","Differential","Management","Viva"];
+ var domainsHtml=order.map(function(k){
+  var d=state.domains[k]||{got:0,max:0};var pct=d.max?Math.round(100*d.got/d.max):0;
+  var cls=pct>=70?"":pct>=45?" weak":" poor";
+  return '<div class="domain'+cls+'"><span class="dname">'+k+'</span><span class="dscore">'+d.got+' / '+d.max+'</span><span class="bar"><i style="width:'+pct+'%"></i></span></div>';
+ }).join("");
+ var strengths=state.review.filter(function(r){return r.kind==="clue"}).slice(0,4);
+ var missedHtml=state.missed.length?state.missed.map(function(m){
+   return '<div class="review-item"><div class="body"><span class="where">'+m.where+' · missed step</span><div class="what">'+m.what+'</div><div class="why">'+m.why+'</div></div><span class="pts zero">0 / '+m.max+'</span></div>';
+  }).join(""):'<p style="color:var(--muted)">No missed steps. The examiner has nothing to add — repeat with a harder station.</p>';
+ var reviewHtml=state.review.map(function(r){
+   return '<div class="review-item"><div class="body"><span class="where">'+r.where+'</span><div class="what">'+r.what+'</div><div class="why">'+r.why+'</div></div>'+ptsBadge(r.pts,r.max)+'</div>';
+  }).join("");
+ app.innerHTML=
+  '<article class="card score-hero"><span class="tag teal">Structured evaluation</span>'+
+  '<div class="score-big" data-focus>'+s+'<small> / 100</small></div><div class="grade">'+grade+'</div>'+
+  '<p class="dx">Diagnosis: <span>Type 2 diabetes mellitus</span> — with hypertension, dyslipidemia, albuminuria and peripheral neuropathy already present at diagnosis.</p>'+
+  '<p style="color:var(--muted);margin-top:10px">Examiner summary: '+(s>=70?"Focused history, complication screening and a complete management plan. Keep this structure.":s>=55?"The diagnosis was reachable, but marks leaked in the steps below. Structure beats knowledge at this level.":"The station was lost in selection, not knowledge — work the missed steps, then re-enter.")+'</p></article>'+
+  '<h2 class="section-title">Domain breakdown</h2><article class="card"><div class="domains">'+domainsHtml+'</div></article>'+
+  (strengths.length?'<h2 class="section-title">What earned marks</h2><article class="card"><div class="review">'+strengths.map(function(r){
+    return '<div class="review-item"><div class="body"><span class="where">'+r.where+'</span><div class="what">'+r.what+'</div></div>'+ptsBadge(r.pts,r.max)+'</div>'}).join("")+'</div></article>':"")+
+  '<h2 class="section-title">Missed steps — fix these first</h2><article class="card missed" style="margin-top:14px"><div class="review">'+missedHtml+'</div></article>'+
+  '<h2 class="section-title">Full reasoning review</h2><article class="card"><div class="review">'+reviewHtml+'</div></article>'+
+  '<div class="btn-row"><button class="btn" id="again-btn" type="button">Re-enter the station (reshuffled) →</button></div>';
+ scrollTop();focusHead();
+ document.getElementById("again-btn").addEventListener("click",function(){resetState();renderIntro()});
+}
+renderIntro();
+</script>
+</body>
+</html>

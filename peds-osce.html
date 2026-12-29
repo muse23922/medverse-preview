@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="dark"/>
+<link rel="icon" href="data:,"/>
+<title>MedVerse AI OSCE Examiner — Pediatrics: Diarrhea & Dehydration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c1116;--bg2:#10171f;--panel:#141d26;--panel2:#18232e;--line:#263442;--line-soft:#1d2936;--ink:#edf3f6;--muted:#a7b6c1;--faint:#7e919f;--teal:#4fb3a9;--teal-dim:#17332f;--amber:#d9a45b;--amber-dim:#352a18;--rose:#d97b7b;--rose-dim:#372022;--blue:#7fa8c9;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:radial-gradient(900px 480px at 85% -120px,rgba(79,179,169,.14),transparent 60%),radial-gradient(700px 420px at 0% 240px,rgba(127,168,201,.08),transparent 60%),var(--bg);font-family:"Manrope",system-ui,sans-serif;font-size:16px;line-height:1.65;padding-bottom:max(env(safe-area-inset-bottom,0px),0px)}
+.wrap{max-width:1020px;margin:0 auto;padding:0 18px 56px}
+button{font:inherit;cursor:pointer;min-height:44px}button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.chip{display:inline-flex;align-items:center;gap:5px;vertical-align:middle;font-size:.72rem;font-weight:700;line-height:1;padding:4px 8px;border-radius:999px;border:1px solid;white-space:nowrap;margin-inline-start:6px}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.chip.malzama{color:var(--teal);background:var(--teal-dim);border-color:rgba(79,179,169,.4)}
+.chip.standard{color:var(--amber);background:var(--amber-dim);border-color:rgba(217,164,91,.4)}
+.val{font-weight:800;white-space:nowrap}.unit{color:var(--faint);font-size:.85em}
+/* HUD — Wabi tweak 1: short brand on mobile so the sticky bar never wraps to two rows */
+.hud{position:sticky;top:0;z-index:20;margin:0 -18px;padding:12px 18px 10px;background:rgba(12,17,22,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
+.hud-row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:nowrap}
+.brand{color:var(--faint);font-size:.85rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand b{color:var(--teal)}.brand .long{display:none}
+.hud-stats{display:flex;gap:8px;flex-wrap:nowrap}
+.stat{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:.88rem;color:var(--muted);font-weight:600;white-space:nowrap}
+.stat b{color:var(--ink)}.stat .dot{width:8px;height:8px;border-radius:50%;background:var(--amber)}
+.progress{display:flex;gap:6px;margin-top:10px}.progress span{flex:1;height:6px;border-radius:999px;background:var(--line-soft)}
+.progress span.done{background:var(--teal)}.progress span.now{background:var(--amber)}
+.hud-stage{color:var(--faint);font-size:.8rem;margin-top:6px;font-weight:600}
+.hero{padding:30px 0 6px}.crumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--faint);font-size:.85rem;margin-bottom:12px}
+.crumb .dot{width:4px;height:4px;border-radius:50%;background:var(--faint)}.crumb .here{color:var(--teal);font-weight:700}
+h1{font-size:clamp(1.9rem,5.6vw,3.1rem);line-height:1.2;margin:0 0 8px;font-weight:800}
+.lede{color:var(--muted);max-width:44rem;margin:0}
+.trace{display:block;width:100%;height:64px;margin-top:18px}.trace path{stroke:var(--teal);stroke-width:2.5;fill:none;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 3.2s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:14px;padding:14px 16px;background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;font-size:.9rem;color:var(--muted)}
+.legend b{color:var(--ink)}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line-soft);border-radius:var(--radius);padding:18px}
+.card h3{margin:0 0 8px}.card p{margin:0;color:var(--muted)}
+.tag{display:inline-block;font-size:.78rem;font-weight:800;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+.tag.rose{color:var(--rose);background:var(--rose-dim)}.tag.amber{color:var(--amber);background:var(--amber-dim)}
+.tag.teal{color:var(--teal);background:var(--teal-dim)}.tag.blue{color:var(--blue);background:rgba(127,168,201,.12)}
+.case-card{margin-top:22px;border-color:rgba(79,179,169,.35)}
+.present{font-size:1.12rem;line-height:1.65}
+.vitals-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.vitals-strip span{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.88rem;color:var(--muted)}
+.how{margin-top:14px}.how ol{margin:8px 0 0;padding-inline-start:22px;color:var(--muted)}.how li{margin:5px 0}.how b{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:14px;border:1px solid rgba(79,179,169,.5);background:var(--teal-dim);color:var(--ink);font-weight:800}
+.btn:hover:not(:disabled){border-color:var(--teal)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--muted);font-weight:700}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
+.pick-count{color:var(--faint);font-size:.92rem;font-weight:600}
+.stage-head{margin-top:28px}.stage-head .no{color:var(--teal);font-weight:800;font-size:.9rem}
+h2{font-size:1.5rem;margin:2px 0 4px;line-height:1.35}.stage-sub{color:var(--muted);margin:0 0 6px;max-width:46rem}
+.diff{font-size:.82rem;color:var(--amber);font-weight:700}
+/* Wabi tweak 3: two-column option cards on iPad from 760px */
+.grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px}
+.opt{text-align:start;width:100%;color:var(--ink);background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line-soft);border-radius:var(--radius);padding:16px 18px;display:flex;gap:12px;align-items:flex-start;line-height:1.55}
+.opt:hover:not(:disabled){border-color:var(--line)}
+.opt .box{flex:0 0 auto;width:26px;height:26px;border-radius:8px;margin-top:2px;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:.85rem;color:var(--teal);background:var(--bg2)}
+.opt-title{font-weight:700;display:block}.opt-hint{color:var(--faint);font-size:.9rem;display:block;margin-top:2px}
+.opt[aria-pressed="true"]{border-color:var(--teal);background:linear-gradient(180deg,#1a2b30,var(--panel))}
+.opt[aria-pressed="true"] .box{background:var(--teal-dim);border-color:var(--teal)}
+.opt:disabled{cursor:default;opacity:1}
+.opt.revealed-clue{border-color:rgba(79,179,169,.55)}.opt.revealed-useful{border-color:rgba(127,168,201,.5)}
+.opt.revealed-low{border-color:rgba(217,164,91,.45)}.opt.revealed-wrong{border-color:rgba(217,123,123,.55)}
+.opt .result{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line-soft);color:var(--muted);display:block}
+.opt .result b{color:var(--ink)}
+.verdict-line{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.pts{font-weight:800;font-size:.85rem;padding:3px 10px;border-radius:999px}
+.pts.good{color:var(--teal);background:var(--teal-dim)}.pts.mid{color:var(--blue);background:rgba(127,168,201,.12)}.pts.zero{color:var(--amber);background:var(--amber-dim)}
+.clue-badge{font-weight:800;font-size:.8rem;color:var(--amber)}
+/* virtual patient */
+.patient{display:flex;gap:14px;align-items:flex-start;margin-top:16px}
+.avatar{flex:0 0 auto;width:52px;height:52px;border-radius:16px;background:var(--teal-dim);border:1px solid rgba(79,179,169,.45);display:grid;place-items:center;font-weight:800;color:var(--teal);font-size:1.05rem}
+.bubble{flex:1;background:var(--panel);border:1px solid var(--line-soft);border-radius:4px 16px 16px 16px;padding:14px 16px;color:var(--muted)}
+.bubble b{color:var(--ink)}.bubble .who{color:var(--teal);font-weight:800;font-size:.8rem;display:block;margin-bottom:2px}
+.examiner{border-color:rgba(217,164,91,.4)}.examiner .avatar{background:var(--amber-dim);border-color:rgba(217,164,91,.45);color:var(--amber)}
+.examiner .who{color:var(--amber)}
+.missed{margin-top:16px;border-color:rgba(217,164,91,.4)}.missed ul{margin:8px 0 0;padding-inline-start:20px;color:var(--muted)}.missed b{color:var(--ink)}
+.stage-score{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:14px 16px;background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;color:var(--muted)}
+.stage-score b{color:var(--ink)}
+/* ranking — Wabi tweak 2: empty slots clearly visible, not faint */
+.rank-list{display:grid;gap:10px;margin-top:16px}
+.rank-slot{display:flex;gap:12px;align-items:center;padding:12px 16px;border-radius:14px;border:1.5px dashed #3d5468;color:var(--muted);min-height:52px;font-weight:600;background:rgba(24,35,46,.55)}
+.rank-slot .empty-label{color:var(--muted)}
+.rank-slot.filled{border-style:solid;border-color:rgba(79,179,169,.55);color:var(--ink);background:var(--panel)}
+.rank-slot .rn{flex:0 0 auto;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--teal-dim);color:var(--teal);font-weight:800}
+/* verdict */
+.score-hero{text-align:center;padding:30px 18px;margin-top:24px;border-color:rgba(79,179,169,.4)}
+.score-big{font-size:clamp(3rem,10vw,4.6rem);font-weight:800;line-height:1;color:var(--teal)}
+.score-big small{font-size:1.3rem;color:var(--faint)}
+.grade{font-size:1.15rem;font-weight:800;margin-top:8px}
+.dx{font-size:1.15rem;font-weight:800;line-height:1.5;margin-top:14px}.dx span{color:var(--teal)}
+.domains{margin-top:16px;display:grid;gap:12px}
+.domain{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center}
+.domain .dname{font-weight:700}.domain .dscore{color:var(--muted);font-weight:700}
+.domain .bar{grid-column:1/-1;height:8px;border-radius:999px;background:var(--line-soft);overflow:hidden}
+.domain .bar i{display:block;height:100%;background:var(--teal);border-radius:999px}
+.domain.weak .bar i{background:var(--amber)}.domain.poor .bar i{background:var(--rose)}
+.review{margin-top:14px}
+.review-item{display:flex;gap:12px;align-items:flex-start;padding:13px 2px;border-top:1px solid var(--line-soft)}
+.review-item:first-child{border-top:0}.review-item .body{flex:1;min-width:0}
+.review-item .where{color:var(--faint);font-size:.8rem;font-weight:700}
+.review-item .what{font-weight:700}.review-item .why{color:var(--muted);font-size:.93rem}
+.review-item .pts{flex:0 0 auto;margin-top:2px}
+.section-title{margin-top:34px}
+footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line-soft);color:var(--faint);font-size:.9rem}
+footer p{margin:4px 0}
+@media(min-width:760px){
+ .wrap{padding:0 28px 64px}.hud{margin-inline:-28px;padding-inline:28px}
+ .brand .long{display:inline}.brand .short{display:none}
+ .grid.two{grid-template-columns:1fr 1fr}
+ .domains{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.trace path{animation:none;stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="hud" role="region" aria-label="Station progress">
+  <div class="hud-row">
+   <span class="brand"><b>MedVerse</b><span class="short"> · OSCE</span><span class="long"> · AI OSCE Examiner · Pediatrics</span></span>
+   <span class="hud-stats"><span class="stat"><span class="dot"></span>Score <b id="hud-score">0 / 100</b></span></span>
+  </div>
+  <div class="progress" id="hud-progress" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="hud-stage" id="hud-stage">Station door closed — read the stem.</div>
+ </div>
+ <main id="app"></main>
+ <footer>
+  <p>MedVerse · AI OSCE Examiner — Pediatrics diarrhea & dehydration station. A fictional patient, built for education only; real decisions follow the patient’s case and current guidelines. One link, no account, nothing to install.</p>
+  <p>Every medical threshold, dose and volume is labelled <span class="chip malzama">Malzama</span> — from our Malzama, built from the Med64 Pediatrics Lec 5 diarrhea handout; no external numbers are used in this station. The child’s own readings and weights are part of the fictional case; every threshold, dose and volume beside them is handout-verified.</p>
+ </footer>
+</div>
+<script>
+"use strict";
+var STD='<span class="chip standard">Standard external</span>';
+var MAL='<span class="chip malzama">Malzama</span>';
+
+/* Scoring /100: History 20 · Examination 15 · Investigations 15 ·
+   Differential ranking 15 · Management 15 · Examiner viva 20 (4 x 5)
+   All thresholds/doses/volumes: Med64 Pediatrics Lec 5 diarrhea handout (Malzama). */
+var PICK_STAGES=[
+{no:"Part 1 of 6",key:"History",title:"History — interview the mother, watch the child",max:20,pick:5,pickLabel:"questions",
+ diff:"Tricky by design: thorough-sounding questions waste the station; hydration questions earn it.",
+ sub:"Omar is 9 months old, in his mother’s arms. Choose 5 of these 10 questions to ask her. Her answers appear as you reveal — pick what an examiner is listening for.",
+ options:[
+  {id:"stool",title:"Stool: onset, frequency, volume, blood or mucus",hint:"“When did it start? How many stools, how watery — any blood or mucus?”",pts:4,kind:"clue",
+   result:"<b>Two days</b> of frequent, <b>voluminous watery stools — no blood, no mucus</b>.",
+   why:"The fork in the road: acute watery non-bloody diarrhea points to viral / non-inflammatory gastroenteritis; blood would point to invasive organisms."},
+  {id:"vomitfever",title:"Vomiting, fever and abdominal pain",hint:"“Vomiting? Fever? Crying or drawing up his legs with pain?”",pts:4,kind:"clue",
+   result:"Vomiting since yesterday, <b>mild fever</b>, crampy crying before each stool. No severe or localised pain.",
+   why:"Vomiting with watery diarrhea and mild fever is the classic viral picture — and vomiting decides whether oral rehydration can work."},
+  {id:"hydration",title:"Hydration: urine, thirst, tears, last wet nappy",hint:"“How much is he drinking? Passing urine? Tears when he cries?”",pts:4,kind:"clue",
+   result:"<b>Drinks eagerly</b> when offered, <b>urine markedly decreased</b> — one wet nappy today — and <b>no tears</b> when crying.",
+   why:"Eager drinking, absent tears and markedly decreased urine are moderate-dehydration signs in the handout table — ask them before you touch the child."},
+  {id:"feeding",title:"Feeding, fluids tried at home, appetite",hint:"“Breastfeeding? What fluids have you given — ORS, juice, water?”",pts:4,kind:"clue",
+   result:"Still breastfeeding, less eagerly. Mother gave <b>diluted juice</b>; no ORS yet. Solids refused today.",
+   why:"Feeding must continue and juice is not rehydration — the handout is explicit: no juice, soda, tea or sports drinks for oral rehydration."+MAL},
+  {id:"exposure",title:"Contacts, daycare, food/water, antibiotics, vaccination",hint:"“Anyone ill at home or daycare? New foods or water? Recent antibiotics? Rotavirus vaccine?”",pts:4,kind:"clue",
+   result:"Older sibling had two days of vomiting last week. <b>No recent antibiotics.</b> Rotavirus vaccination <b>not received</b>.",
+   why:"Exposure clues to the organism, recent antibiotics (C. difficile), and rotavirus vaccination status — three examiner marks in one question."},
+  {id:"development",title:"Detailed developmental milestones",hint:"Rolling, sitting, babbling, pincer grasp — item by item.",pts:0,kind:"low",
+   result:"Development was normal before this illness; he is too miserable to demonstrate anything today.",
+   why:"Low yield in an acute dehydration station. A one-line baseline inside past history covers it; a milestone inventory spends a question hydration needed."},
+  {id:"obstetric",title:"Detailed pregnancy and delivery history",hint:"Antenatal course, mode of delivery, birth weight, neonatal course.",pts:0,kind:"low",
+   result:"Uncomplicated pregnancy and delivery, normal birth weight.",
+   why:"Nothing here explains two days of watery diarrhea in a 9-month-old. Completeness is not relevance."},
+  {id:"dietrecall",title:"Exact itemised diet recall for the past week",hint:"Every food and drink, day by day.",pts:0,kind:"low",
+   result:"Usual weaning foods; nothing new or suspicious stands out.",
+   why:"Pattern matters, inventory does not. The feeding question already captured breastfeeding, home fluids and appetite."},
+  {id:"family",title:"Three-generation family pedigree",hint:"Asthma, allergies and bowel disease in relatives.",pts:0,kind:"low",
+   result:"No family history of bowel disease or immune problems.",
+   why:"A pedigree belongs to chronic diarrhea — defined in the handout as lasting <span class=\"val\">≥4 weeks</span>"+MAL+". This is day two of an acute illness."},
+  {id:"resp",title:"Full respiratory review in detail",hint:"Cough character, wheeze, coryza, ear pulling, breathing pattern.",pts:0,kind:"low",
+   result:"No cough, no fast breathing, no ear pulling.",
+   why:"Diarrhea can present an extraintestinal infection such as pneumonia or UTI — one screening line is smart; a full respiratory review before hydration is not."}
+ ]},
+{no:"Part 2 of 6",key:"Examination",title:"Examination — grade the dehydration",max:15,pick:4,pickLabel:"examinations",
+ diff:"Tricky: the examiner scores the handout dehydration table, not a head-to-toe routine.",
+ sub:"Choose 4 of these 8 examinations. Omar is restless in his mother’s arms and reaches for her water bottle.",
+ options:[
+  {id:"general",title:"General condition, thirst and mucous membranes",hint:"Alert / restless / lethargic; drinks eagerly or poorly; mouth and tongue.",pts:4,kind:"clue",
+   result:"<b>Restless and irritable</b>, <b>drinks eagerly</b>, mucous membranes <b>dry</b>.",
+   why:"Exactly the moderate column of the handout table: restless/irritable, drinks eagerly, dry membranes. Severe would be lethargy and poor or unable to drink."+MAL},
+  {id:"eyes",title:"Eyes, tears and anterior fontanelle",hint:"Sunken eyes? Tears present? Fontanelle flat or sunken?",pts:4,kind:"clue",
+   result:"Eyes <b>sunken</b>, tears <b>absent</b>, anterior fontanelle <b>sunken</b>.",
+   why:"Sunken eyes, absent tears and sunken fontanelle — moderate dehydration. Deeply sunken eyes with dry cornea would push you to severe."+MAL},
+  {id:"skin",title:"Skin pinch (turgor) and extremities",hint:"Pinch abdominal skin; watch how fast it returns. Warm or cool hands?",pts:4,kind:"clue",
+   result:"Skin pinch <b>goes back slowly</b>. Hands warm, not mottled.",
+   why:"Slow skin pinch is moderate; very slow is severe. Warm, unmottled extremities argue against shock."+MAL},
+  {id:"vitals",title:"Pulse, capillary refill, blood pressure and weight",hint:"Compare with pre-illness weight if known.",pts:3,kind:"useful",
+   result:"Pulse increased, capillary refill slightly prolonged, <b>blood pressure normal</b>. Weight <span class=\"val\">9 kg</span> now; <span class=\"val\">10 kg</span> at clinic last week.",
+   why:"Useful and decisive: normal BP with no mottling means moderate dehydration without shock. The weight fall fits an infant moderate deficit of <span class=\"val\">10%</span> (<span class=\"val\">100 mL/kg</span>)"+MAL+"."},
+  {id:"neurofull",title:"Full neurological examination",hint:"Tone, reflexes, primitive reflexes, fundoscopy.",pts:0,kind:"low",
+   result:"Irritable but moving all limbs; no focal signs.",
+   why:"Mental state is already in the dehydration table. A full neuro routine adds nothing and distresses a dehydrated infant."},
+  {id:"cardiac",title:"Detailed cardiac examination for murmurs",hint:"Auscultation in all areas, thrills, heaves, liver edge.",pts:0,kind:"low",
+   result:"No murmur; heart sounds normal apart from tachycardia.",
+   why:"Perfusion matters here — pulse, refill, BP. Murmur-hunting does not grade dehydration or change fluids."},
+  {id:"liverspan",title:"Full abdominal examination with liver span",hint:"Percuss liver span, spleen, shifting dullness.",pts:0,kind:"low",
+   result:"Abdomen soft, mildly distended, bowel sounds present; no organomegaly.",
+   why:"A quick abdomen for distension is sensible; a measured liver span in acute gastroenteritis is a spent move."},
+  {id:"rectal",title:"Digital rectal examination",hint:"To “complete” the examination.",pts:0,kind:"wrong",
+   result:"Declined; nothing in the stem indicated it. Stool character was already given by history.",
+   why:"Wrong examination: no indication in an infant with watery non-bloody diarrhea, real distress, lost marks for judgement."}
+ ]},
+{no:"Part 3 of 6",key:"Investigations",title:"Investigations — type it, monitor it, don’t over-test",max:15,pick:4,pickLabel:"investigations",
+ diff:"Tricky: several real tests are wrong here — including one the handout tells you not to do at this age.",
+ sub:"Choose 4 of these 8. Results return immediately. Omar remains restless, drinking eagerly, BP normal.",
+ options:[
+  {id:"electrolytes",title:"Serum electrolytes (sodium, potassium)",hint:"Defines the type of dehydration.",pts:4,kind:"clue",
+   result:"Sodium <span class=\"val\">138 mEq/L</span> — within <span class=\"val\">135–145 mEq/L</span>"+MAL+", so <b>isonatremic</b> dehydration, the commonest type (<span class=\"val\">70–80%</span>"+MAL+").",
+   why:"Step 3 of the handout assessment: grade by signs, then type by serum sodium — hyponatremic <span class=\"val\">&lt;135</span>, isonatremic <span class=\"val\">135–145</span>, hypernatremic <span class=\"val\">&gt;145 mEq/L</span>"+MAL+"."},
+  {id:"glucose",title:"Blood glucose (with electrolytes on IV fluids)",hint:"Baseline metabolic screen.",pts:4,kind:"clue",
+   result:"Glucose not low. Baseline recorded for monitoring.",
+   why:"The handout monitoring set: serum electrolytes and glucose at baseline and at least daily on IV fluids, every <span class=\"val\">4–6 h</span> if abnormal"+MAL+"."},
+  {id:"stoolexam",title:"Stool examination: blood, mucus, leukocytes",hint:"Cost-effective, noninvasive first test.",pts:4,kind:"clue",
+   result:"<b>No blood, no mucus, no leukocytes.</b> Non-inflammatory stool.",
+   why:"Mucus, blood or leukocytes mean colitis from an invasive/cytotoxic organism. Their absence supports viral gastroenteritis."+MAL},
+  {id:"monitor",title:"Strict fluid chart, urine output and serial weight",hint:"Input, output, ongoing losses; weigh regularly.",pts:3,kind:"useful",
+   result:"Chart started. Target urine output at this age: <span class=\"val\">&gt;2 mL/kg/h</span>"+MAL+" (under 2 years).",
+   why:"Useful monitoring the handout insists on: fluid balance chart, urine volume, weight changes and physical signs — fluids are titrated, not guessed."+MAL},
+  {id:"culture",title:"Stool culture routinely",hint:"“Send it for every diarrhea.”",pts:0,kind:"low",
+   result:"Not indicated: no blood or leukocytes, no suspected HUS, not immunocompromised, no outbreak.",
+   why:"Handout indications for stool culture are blood/leukocytes, suspected HUS, immunosuppression or outbreaks — none present. Routine culture is over-testing."+MAL},
+  {id:"cdiff",title:"C. difficile toxin / PCR",hint:"To exclude antibiotic-associated diarrhea.",pts:0,kind:"wrong",
+   result:"Examiner stops you: Omar is 9 months old and had no antibiotics.",
+   why:"Wrong test: the handout says do not test infants <span class=\"val\">&lt;12 months</span>"+MAL+" — asymptomatic colonisation is common — and there is no antibiotic history."},
+  {id:"viralpcr",title:"Viral antigen / PCR panel routinely",hint:"To name the virus today.",pts:0,kind:"low",
+   result:"Not done — management would not change.",
+   why:"Viral antigen tests or PCR are rarely needed in acute diarrhea. Rehydration, not naming the virus, saves the child."+MAL},
+  {id:"xray",title:"Abdominal X-ray / CT abdomen",hint:"To “look for a cause”.",pts:0,kind:"low",
+   result:"No indication: soft abdomen, no severe distension, no surgical signs.",
+   why:"Imaging does not grade dehydration. Radiation for a question the dehydration table already answered."}
+ ]}
+];
+
+var RANK_ITEMS=[
+ {id:"rota",label:"Rotavirus gastroenteritis with moderate isonatremic dehydration",correctPos:1,pts:5,why:"Acute voluminous watery non-bloody diarrhea, vomiting, mild fever, no fecal leukocytes, unvaccinated infant — the handout self-assessment pattern."},
+ {id:"otherviral",label:"Other viral gastroenteritis (norovirus / adenovirus / astrovirus)",correctPos:2,pts:3,why:"Same non-inflammatory picture and same supportive management; rotavirus leads in an unvaccinated infant of this age."},
+ {id:"etec",label:"Enterotoxigenic E. coli (watery, traveler-type diarrhea)",correctPos:3,pts:3,why:"Watery and non-bloody, so it stays on the list — but no travel or suspect food/water exposure was reported."},
+ {id:"giardia",label:"Giardiasis",correctPos:4,pts:2,why:"Giardia gives more prolonged diarrhea with malabsorption and weight loss, not a two-day dehydrating illness with vomiting."},
+ {id:"shigella",label:"Shigella / invasive bacterial colitis",correctPos:5,pts:1,why:"Invasive organisms give inflammatory, often bloody diarrhea with fecal leukocytes — blood, mucus and leukocytes are all absent."},
+ {id:"celiac",label:"Celiac disease",correctPos:6,pts:1,why:"A chronic-diarrhea cause (≥4 weeks) with malabsorption — it cannot explain an acute two-day illness with dehydration."}
+];
+
+var MANAGEMENT={title:"Management decision — rehydrate him",max:15,
+ sub:"Diagnosis: acute viral gastroenteritis, moderate isonatremic dehydration, no shock. Omar drinks eagerly and his BP is normal. Choose the best plan to present.",
+ options:[
+  {id:"orsfull",title:"Low-osmolarity ORS 100 mL/kg over 4 hours in small frequent amounts + 10 mL/kg per stool and 2 mL/kg per vomit, continue breastfeeding/feeding, zinc 20 mg/day for 10–14 days, reassess and give return advice",pts:15,kind:"clue",
+   why:"Complete handout plan: moderate dehydration ORS is <span class=\"val\">100 mL/kg over 4 h</span> plus ongoing losses <span class=\"val\">10 mL/kg/stool</span> and <span class=\"val\">2 mL/kg/vomit</span>"+MAL+"; at <span class=\"val\">9 kg</span> that is <span class=\"val\">900 mL</span> over 4 h. Keep feeding, zinc <span class=\"val\">20 mg/day</span> at ≥6 months for <span class=\"val\">10–14 days</span>"+MAL+", no routine antibiotics or antimotility drugs."},
+  {id:"ors50",title:"ORS 50 mL/kg over 4 hours, then discharge",pts:0,kind:"wrong",
+   why:"That is the mild-dehydration volume (<span class=\"val\">50 mL/kg over 4 h</span>"+MAL+"). Omar is moderate — sunken eyes, absent tears, slow skin pinch — and needs <span class=\"val\">100 mL/kg</span> plus ongoing losses and reassessment."},
+  {id:"bolus",title:"IV bolus 20 mL/kg normal saline immediately, then IV maintenance",pts:0,kind:"wrong",
+   why:"The <span class=\"val\">20 mL/kg over 20 minutes</span>"+MAL+" bolus treats shock / poor perfusion. Omar drinks eagerly with normal BP and warm hands: oral rehydration first — IV fluids can be especially dangerous in children."},
+  {id:"juice",title:"Diluted juice and water at home; stop breastfeeding until stools settle",pts:0,kind:"danger",
+   why:"Dangerous twice over: juice/soda/tea/sports drinks lack appropriate carbohydrate and electrolytes, and fasting worsens outcome — early feeding with ORS hastens recovery."+MAL},
+  {id:"antibiotic",title:"Broad-spectrum antibiotic plus loperamide to stop the diarrhea",pts:0,kind:"danger",
+   why:"Dangerous: routine antibiotics and antimotility drugs (loperamide, diphenoxylate) are not recommended in children with acute watery diarrhea."+MAL},
+  {id:"reassure",title:"Reassure — viral diarrhea settles; no fluids plan, no follow-up",pts:0,kind:"danger",
+   why:"Dangerous: dehydration is the main threat to life in acute diarrhea. A moderately dehydrated infant sent home without ORS, zinc, feeding advice or return precautions is an unsafe discharge."}
+ ]};
+
+var VIVA=[
+ {q:"Examiner: “Which signs make this moderate, not severe, dehydration?”",
+  options:[
+   {id:"a",title:"Restless/irritable, drinks eagerly, dry membranes, sunken eyes, absent tears, skin pinch slow, urine markedly decreased — but alert enough to drink and BP normal",pts:5,kind:"clue",
+    why:"Correct: that is the moderate column. Severe is lethargy/unconsciousness, poor or unable to drink, very dry membranes, deeply sunken eyes, skin pinch very slow, anuria."+MAL},
+   {id:"b",title:"Any sunken fontanelle automatically means severe dehydration",pts:0,kind:"wrong",why:"Fontanelle is sunken in both moderate and severe columns — grade by the whole sign cluster, not one sign."+MAL},
+   {id:"c",title:"Fever height grades dehydration",pts:0,kind:"wrong",why:"Fever suggests inflammation and dehydration, but grading uses mental state, thirst, membranes, eyes, tears, skin pinch, pulse, refill and urine."+MAL},
+   {id:"d",title:"Normal blood pressure excludes dehydration",pts:0,kind:"wrong",why:"BP is normal in mild and moderate dehydration and only normal-to-decreased in severe — a normal BP never excludes a deficit."+MAL}]},
+ {q:"Examiner: “Calculate his ORS. He weighs 9 kg now, 10 kg before illness. Which weight, how much, and what about ongoing losses?”",
+  options:[
+   {id:"a",title:"Current weight for ORS: 100 mL/kg × 9 kg = 900 mL over 4 hours, plus 10 mL/kg (90 mL) per stool and 2 mL/kg (18 mL) per vomit, small frequent amounts",pts:5,kind:"clue",
+    why:"Correct: current weight for boluses, ORS volumes and drug doses; pre-illness weight for deficit and maintenance. Moderate ORS <span class=\"val\">100 mL/kg/4 h</span> + <span class=\"val\">10 mL/kg/stool</span> + <span class=\"val\">2 mL/kg/vomit</span>"+MAL+". Under 2 years: <span class=\"val\">1 teaspoon every 1–2 minutes</span>"+MAL+"; if he vomits, wait <span class=\"val\">10 minutes</span> then continue more slowly."},
+   {id:"b",title:"Pre-illness weight: 100 mL/kg × 10 kg = 1,000 mL over 4 hours, no extra for losses",pts:0,kind:"wrong",why:"Wrong weight and missing losses: ORS uses current weight, and ongoing stool/vomit losses are replaced on top."+MAL},
+   {id:"c",title:"50 mL/kg × 9 kg = 450 mL over 4 hours is enough for moderate dehydration",pts:0,kind:"wrong",why:"<span class=\"val\">50 mL/kg</span> is the mild volume; moderate is <span class=\"val\">100 mL/kg over 4 h</span>"+MAL+"."},
+   {id:"d",title:"Give the 900 mL as fast as he can drink it, then stop fluids",pts:0,kind:"wrong",why:"ORS is given in small, frequent amounts even if diarrhea and vomiting continue — bolusing it provokes vomiting and abandons ongoing-loss replacement."+MAL}]},
+ {q:"Examiner: “When does oral rehydration fail, and what is Phase I if he shocks? Where does potassium fit?”",
+  options:[
+   {id:"a",title:"IV for severe dehydration, shock/coma, persistent uncontrollable vomiting (>4/hour), gastric dilatation, severe distension, convulsions or anuria; shock gets 20 mL/kg isotonic bolus over 20 minutes, repeat if needed; KCl 20 mmol/L only after he has voided",pts:5,kind:"clue",
+    why:"Correct handout sequence: Phase I bolus <span class=\"val\">20 mL/kg over 20 min</span> isotonic (normal saline or lactated Ringer’s), subtract it from the deficit, then Phases II–III over 24 h with <span class=\"val\">0.9% NaCl + 5% dextrose</span> and KCl <span class=\"val\">20 mmol/L</span> only after voiding"+MAL+"."},
+   {id:"b",title:"Any vomiting means IV fluids; add KCl 20 mmol/L from the first bag",pts:0,kind:"wrong",why:"ORS can be used even with vomiting; IV is for persistent uncontrollable vomiting <span class=\"val\">&gt;4 times/hour</span>"+MAL+". Potassium before voiding risks hyperkalemia."},
+   {id:"c",title:"Shock: 20 mL/kg of 5% dextrose in 0.45% saline as the bolus",pts:0,kind:"wrong",why:"Bolus fluid is isotonic — normal saline or lactated Ringer’s. <span class=\"val\">0.45% NaCl + 5% dextrose</span> is the hypernatremic-dehydration fluid, given slowly over 48 h."+MAL},
+   {id:"d",title:"Keep pushing ORS even in shock and coma — oral is always safer",pts:0,kind:"wrong",why:"Shock or coma is an explicit IV indication; ORS and maintenance infusions do not treat shock."+MAL}]},
+ {q:"Examiner: “Tomorrow his stool turns bloody. What organisms — and what must you not give?”",
+  options:[
+   {id:"a",title:"Think CASES — Campylobacter, Amoeba, Shigella, E. coli (STEC O157:H7/EIEC), Salmonella; no antimotility agents, and no antibiotics if STEC is suspected because of HUS risk",pts:5,kind:"clue",
+    why:"Correct: bloody diarrhea is “CASES” in the handout. Antimotility agents are not used in children, and suspected enterohemorrhagic E. coli gets supportive care only — antimicrobials increase HUS risk."+MAL},
+   {id:"b",title:"Bloody stool means rotavirus; give loperamide to slow losses",pts:0,kind:"wrong",why:"Rotavirus is watery and non-bloody. Loperamide in a child with bloody diarrhea is exactly the prohibited move."+MAL},
+   {id:"c",title:"Start antibiotics immediately for every bloody stool, whatever the organism",pts:0,kind:"wrong",why:"Organism-specific therapy differs: Shigella is treated, suspected STEC is not. “Antibiotics for all blood” harms the STEC child."+MAL},
+   {id:"d",title:"Blood is expected in viral gastroenteritis; continue juice and reassure",pts:0,kind:"wrong",why:"Blood means colitis until proven otherwise, and juice is never rehydration fluid."+MAL}]}
+];
+
+var state;
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffled(arr){var out=arr.slice();for(var i=out.length-1;i>0;i--){var j=Math.floor(state.rng()*(i+1));var tmp=out[i];out[i]=out[j];out[j]=tmp}return out}
+function resetState(){var seed=(Date.now()^Math.floor(Math.random()*0xFFFFFFFF))>>>0;
+ state={stage:0,score:0,domains:{},review:[],missed:[],selected:{},rankOrder:[],vivaIndex:0,phase:"intro",rng:mulberry32(seed)}}
+resetState();
+var app=document.getElementById("app");
+var STAGE_LABELS=["Station door closed — read the stem.","Part 1 of 6 · History","Part 2 of 6 · Examination","Part 3 of 6 · Investigations","Part 4 of 6 · Rank the differential","Part 5 of 6 · Management decision","Part 6 of 6 · Examiner viva","Structured evaluation"];
+function updateHUD(){
+ document.getElementById("hud-score").textContent=state.score+" / 100";
+ var bars=document.getElementById("hud-progress").children;
+ var cur=state.phase==="intro"?0:state.phase==="verdict"?7:state.stage+1;
+ for(var i=0;i<6;i++)bars[i].className=(i<cur-1||state.phase==="verdict")?"done":(i===cur-1?"now":"");
+ document.getElementById("hud-stage").textContent=STAGE_LABELS[cur];
+}
+function scrollTop(){window.scrollTo({top:0,behavior:"smooth"})}
+function focusHead(){var h=app.querySelector("[data-focus]");if(h){h.setAttribute("tabindex","-1");h.focus({preventScroll:true})}}
+function ptsBadge(pts,max){var cls=pts===max?"good":(pts>0?"mid":"zero");return '<span class="pts '+cls+'">+'+pts+(max?" / "+max:"")+' pts</span>'}
+function kindTag(kind){
+ if(kind==="clue")return '<span class="clue-badge" style="color:var(--teal)">✓ Examiner mark</span>';
+ if(kind==="useful")return '<span class="clue-badge" style="color:var(--blue)">Useful</span>';
+ if(kind==="danger")return '<span class="clue-badge" style="color:var(--rose)">Dangerous</span>';
+ if(kind==="wrong")return '<span class="clue-badge" style="color:var(--rose)">Wrong</span>';
+ return '<span class="clue-badge">Low yield</span>'}
+function strip(s){return s.replace(/<[^>]+>/g,"")}
+
+function renderIntro(){
+ state.phase="intro";updateHUD();
+ app.innerHTML=
+ '<header class="hero"><nav class="crumb"><span>MedVerse</span><span class="dot"></span><span>AI OSCE Examiner</span><span class="dot"></span><span class="here">Pediatrics · Diarrhea &amp; Dehydration</span></nav>'+
+ '<h1 data-focus>The Station: Omar, 9 months</h1>'+
+ '<p class="lede">A full pediatrics OSCE station with a virtual child, his mother, and a watching examiner. Take the history from the mother, grade the dehydration, investigate without over-testing, rank your differential, commit to rehydration, then defend it in a viva. Every choice is scored out of 100, and the evaluation names every missed step.</p>'+
+ '<svg class="trace" viewBox="0 0 1000 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0,32 L60,32 Q90,2 120,32 Q150,62 180,32 L240,32 Q270,2 300,32 Q330,62 360,32 L420,32 Q450,2 480,32 Q510,62 540,32 L600,32 Q630,2 660,32 Q690,62 720,32 L780,32 Q810,2 840,32 Q870,62 900,32 L1000,32"/></svg>'+
+ '<div class="legend"><span><b>Every threshold, dose and volume carries its source:</b></span><span><span class="chip malzama">Malzama</span> Med64 Pediatrics Lec 5 diarrhea handout</span><span>English · one link · no account</span></div></header>'+
+ '<article class="card case-card"><span class="tag teal">OSCE stem · read before you enter</span>'+
+ '<p class="present">Omar, <b>9 months old</b>, is brought by his mother with <b>two days of diarrhea and vomiting</b>. She says: <b>“He’s not himself, doctor, and he’s barely wetting his nappies.”</b> Take a focused history from the mother, examine Omar, request investigations, and present your differential and management to the examiner.</p>'+
+ '<div class="vitals-strip"><span>Age 9 months</span><span>Diarrhea + vomiting · 2 days</span><span>Mother present</span><span>Examiner present</span></div></article>'+
+ '<article class="card how"><h3>How the station runs — 100 marks</h3><ol>'+
+ '<li><b>History (20)</b> — ask the mother 5 of 10 questions; she answers, Omar reacts.</li>'+
+ '<li><b>Examination (15)</b> — perform 4 of 8 examinations; grade the dehydration.</li>'+
+ '<li><b>Investigations (15)</b> — order 4 of 8; one test must not be done at this age.</li>'+
+ '<li><b>Differential (15)</b> — rank six diagnoses, most to least likely.</li>'+
+ '<li><b>Management (15)</b> — commit to one rehydration plan, with volumes.</li>'+
+ '<li><b>Viva (20)</b> — four examiner questions, shuffled every run.</li></ol>'+
+ '<p style="margin-top:10px">Options and viva order are shuffled on every playthrough, and the tricky ones sound thorough. Wasted moves and dangerous plans cost marks — the structured evaluation explains every point.</p></article>'+
+ '<div class="btn-row"><button class="btn" id="start-btn" type="button">Enter the station →</button></div>';
+ document.getElementById("start-btn").addEventListener("click",function(){state.stage=0;renderPickStage()});
+ focusHead();
+}
+
+function patientBubble(){
+ if(state.stage===0)return '<div class="patient"><div class="avatar" aria-hidden="true">M</div><div class="bubble"><span class="who">Omar’s mother · virtual parent</span>“Doctor, Omar has had diarrhea and vomiting for two days. He cries and cries, and today he has barely wet his nappy. Please — is he drying out?” <b>Omar</b> is restless in her arms and reaches for her water bottle.</div></div>';
+ if(state.stage===1)return '<div class="patient"><div class="avatar" aria-hidden="true">O</div><div class="bubble"><span class="who">Omar · 9 months · with his mother</span>Restless and irritable, crying <b>without tears</b>. He grabs at the water bottle and <b>drinks eagerly</b> when his mother offers it.</div></div>';
+ return '<div class="patient examiner"><div class="avatar" aria-hidden="true">E</div><div class="bubble"><span class="who">Examiner</span>“Request your investigations. Results return as you order them — choose as you would on the ward, and remember his age.”</div></div>';
+}
+
+function renderPickStage(){
+ var st=PICK_STAGES[state.stage];
+ state.selected={};state.phase="stage";updateHUD();
+ var html='<div class="stage-head"><span class="no">'+st.no+' · '+st.max+' marks</span><h2 data-focus>'+st.title+'</h2>'+
+  '<p class="stage-sub">'+st.sub+'</p><p class="diff">'+st.diff+'</p></div>'+patientBubble()+'<div class="grid two" id="opts">';
+ shuffled(st.options).forEach(function(o){
+  html+='<button class="opt" type="button" data-id="'+o.id+'" aria-pressed="false"><span class="box" aria-hidden="true"></span><span><span class="opt-title">'+o.title+'</span><span class="opt-hint">'+o.hint+'</span><span class="slot"></span></span></button>';
+ });
+ html+='</div><div id="after"></div><div class="btn-row"><button class="btn" id="reveal-btn" type="button" disabled>Reveal</button><span class="pick-count" id="pick-count">Choose '+st.pick+' '+st.pickLabel+' — 0 selected</span></div>';
+ app.innerHTML=html;scrollTop();focusHead();
+ app.querySelectorAll(".opt").forEach(function(b){
+  b.addEventListener("click",function(){
+   var id=b.getAttribute("data-id");
+   if(state.selected[id]){delete state.selected[id];b.setAttribute("aria-pressed","false");b.querySelector(".box").textContent=""}
+   else{if(Object.keys(state.selected).length>=st.pick)return;state.selected[id]=true;b.setAttribute("aria-pressed","true");b.querySelector(".box").textContent="✓"}
+   var n=Object.keys(state.selected).length;
+   document.getElementById("pick-count").textContent=n===st.pick?st.pick+" selected — ready.":"Choose "+st.pick+" "+st.pickLabel+" — "+n+" selected";
+   document.getElementById("reveal-btn").disabled=n!==st.pick;
+  });
+ });
+ document.getElementById("reveal-btn").addEventListener("click",function(){revealPickStage(st)});
+}
+
+function revealPickStage(st){
+ var gained=0,missed=[];
+ st.options.forEach(function(o){
+  var b=app.querySelector('.opt[data-id="'+o.id+'"]');b.disabled=true;
+  if(state.selected[o.id]){
+   gained+=o.pts;
+   b.classList.add("revealed-"+(o.kind==="clue"?"clue":o.kind==="useful"?"useful":o.kind==="wrong"?"wrong":"low"));
+   b.querySelector(".slot").innerHTML='<span class="result">'+o.result+'<br>'+o.why+'</span><span class="verdict-line">'+kindTag(o.kind)+ptsBadge(o.pts)+'</span>';
+   state.review.push({where:st.no+" · "+st.key,what:o.title,why:strip(o.why),pts:o.pts,max:o.pts,kind:o.kind});
+  }else if(o.kind==="clue"||o.kind==="useful"){
+   missed.push(o);
+   state.missed.push({where:st.key,what:o.title,why:strip(o.why),pts:0,max:o.pts});
+   state.review.push({where:st.no+" · not chosen",what:"Missed: "+o.title,why:strip(o.why),pts:0,max:o.pts,kind:"missed"});
+  }
+ });
+ state.score+=gained;state.domains[st.key]={got:gained,max:st.max};updateHUD();
+ var after='<div class="stage-score"><span>'+st.key+' <b>+'+gained+' / '+st.max+'</b></span><span>Total <b>'+state.score+' / 100</b></span></div>';
+ if(missed.length){
+  after+='<article class="card missed"><span class="tag amber">Missed step'+(missed.length>1?"s":"")+' — examiner noted</span><ul>'+
+   missed.map(function(o){return '<li><b>'+o.title+'</b> — '+strip(o.result)+'</li>'}).join("")+
+   '</ul><p style="margin-top:8px">These return in your structured evaluation.</p></article>';
+ }
+ document.getElementById("after").innerHTML=after;
+ var row=app.querySelector(".btn-row");
+ row.innerHTML='<button class="btn" id="next-btn" type="button">'+(state.stage<2?"Continue →":"Rank the differential →")+'</button>';
+ document.getElementById("next-btn").addEventListener("click",function(){
+  state.stage+=1;if(state.stage<=2)renderPickStage();else renderRank();
+ });
+ document.getElementById("next-btn").focus();
+}
+
+function renderRank(){
+ state.phase="stage";state.rankOrder=[];updateHUD();
+ var html='<div class="stage-head"><span class="no">Part 4 of 6 · 15 marks</span><h2 data-focus>Rank the differential</h2>'+
+  '<p class="stage-sub">Tap the six diagnoses in order, most likely first. Tap a ranked diagnosis again to remove it. Marks for each exact position.</p>'+
+  '<p class="diff">Tricky: two of these share words with the answer and nothing else.</p></div>'+
+  '<div class="patient examiner"><div class="avatar" aria-hidden="true">E</div><div class="bubble"><span class="who">Examiner</span>“Present your differential, in order, and be ready to defend it.”</div></div>'+
+  '<div class="rank-list" id="rank-slots" aria-label="Your ranking"></div><div class="grid two" id="rank-opts">';
+ shuffled(RANK_ITEMS).forEach(function(it){
+  html+='<button class="opt" type="button" data-id="'+it.id+'" aria-pressed="false"><span class="box" aria-hidden="true"></span><span><span class="opt-title">'+it.label+'</span><span class="slot"></span></span></button>';
+ });
+ html+='</div><div id="after"></div><div class="btn-row"><button class="btn" id="rank-submit" type="button" disabled>Lock in ranking</button><button class="btn ghost" id="rank-reset" type="button">Reset order</button><span class="pick-count" id="rank-count">Tap diagnoses in order — 0 of 6 ranked</span></div>';
+ app.innerHTML=html;scrollTop();focusHead();
+ function drawSlots(){
+  var s="";
+  for(var i=0;i<RANK_ITEMS.length;i++){
+   var it=RANK_ITEMS.filter(function(x){return x.id===state.rankOrder[i]})[0];
+   s+='<div class="rank-slot'+(it?" filled":"")+'"><span class="rn">'+(i+1)+'</span>'+(it?it.label:'<span class="empty-label">Tap a diagnosis below to place it here…</span>')+'</div>';
+  }
+  document.getElementById("rank-slots").innerHTML=s;
+  app.querySelectorAll("#rank-opts .opt").forEach(function(b){
+   var idx=state.rankOrder.indexOf(b.getAttribute("data-id"));
+   b.setAttribute("aria-pressed",idx>=0?"true":"false");
+   b.querySelector(".box").textContent=idx>=0?String(idx+1):"";
+  });
+  document.getElementById("rank-count").textContent=state.rankOrder.length===RANK_ITEMS.length?"All six ranked — ready.":"Tap diagnoses in order — "+state.rankOrder.length+" of 6 ranked";
+  document.getElementById("rank-submit").disabled=state.rankOrder.length!==RANK_ITEMS.length;
+ }
+ app.querySelectorAll("#rank-opts .opt").forEach(function(b){
+  b.addEventListener("click",function(){
+   var id=b.getAttribute("data-id"),idx=state.rankOrder.indexOf(id);
+   if(idx>=0)state.rankOrder.splice(idx,1);
+   else if(state.rankOrder.length<RANK_ITEMS.length)state.rankOrder.push(id);
+   drawSlots();
+  });
+ });
+ document.getElementById("rank-reset").addEventListener("click",function(){state.rankOrder=[];drawSlots()});
+ document.getElementById("rank-submit").addEventListener("click",revealRank);
+ drawSlots();
+}
+
+function revealRank(){
+ var gained=0;
+ RANK_ITEMS.forEach(function(it){
+  var pos=state.rankOrder.indexOf(it.id)+1;
+  var pts=pos===it.correctPos?it.pts:0;gained+=pts;
+  var b=app.querySelector('#rank-opts .opt[data-id="'+it.id+'"]');b.disabled=true;
+  b.classList.add(pts>0?"revealed-clue":"revealed-low");
+  b.querySelector(".slot").innerHTML='<span class="result">You ranked it <b>#'+pos+'</b>; it belongs at <b>#'+it.correctPos+'</b>. '+it.why+'</span><span class="verdict-line">'+(pts>0?'<span class="clue-badge" style="color:var(--teal)">✓ Correct position</span>':'<span class="clue-badge">Wrong position</span>')+ptsBadge(pts,it.pts)+'</span>';
+  state.review.push({where:"Part 4 · Differential",what:it.label+" ranked #"+pos+" (belongs #"+it.correctPos+")",why:it.why,pts:pts,max:it.pts,kind:pts>0?"clue":"low"});
+  if(pts===0)state.missed.push({where:"Differential",what:it.label+" belonged at #"+it.correctPos+", you placed #"+pos,why:it.why,pts:0,max:it.pts});
+ });
+ state.score+=gained;state.domains["Differential"]={got:gained,max:15};updateHUD();
+ document.getElementById("after").innerHTML='<div class="stage-score"><span>Differential <b>+'+gained+' / 15</b></span><span>Total <b>'+state.score+' / 100</b></span></div>';
+ var row=app.querySelector(".btn-row");
+ row.innerHTML='<button class="btn" id="next-btn" type="button">Management decision →</button>';
+ document.getElementById("next-btn").addEventListener("click",function(){state.stage=4;renderManagement()});
+ document.getElementById("next-btn").focus();
+}
+
+function renderManagement(){
+ state.phase="stage";updateHUD();
+ var html='<div class="stage-head"><span class="no">Part 5 of 6 · 15 marks</span><h2 data-focus>'+MANAGEMENT.title+'</h2><p class="stage-sub">'+MANAGEMENT.sub+'</p></div>'+
+  '<div class="patient examiner"><div class="avatar" aria-hidden="true">E</div><div class="bubble"><span class="who">Examiner</span>“Your management, please — as you would explain it to Omar’s mother and to me. Volumes, please.”</div></div><div class="grid two" id="opts">';
+ shuffled(MANAGEMENT.options).forEach(function(o){
+  html+='<button class="opt" type="button" data-id="'+o.id+'" aria-pressed="false"><span class="box" aria-hidden="true"></span><span><span class="opt-title">'+o.title+'</span><span class="slot"></span></span></button>';
+ });
+ html+='</div><div id="after"></div>';
+ app.innerHTML=html;scrollTop();focusHead();
+ app.querySelectorAll(".opt").forEach(function(b){
+  b.addEventListener("click",function(){
+   var picked=MANAGEMENT.options.filter(function(o){return o.id===b.getAttribute("data-id")})[0];
+   MANAGEMENT.options.forEach(function(o){
+    var x=app.querySelector('.opt[data-id="'+o.id+'"]');x.disabled=true;
+    if(o.id===picked.id){
+     x.setAttribute("aria-pressed","true");x.querySelector(".box").textContent="✓";
+     x.classList.add(o.kind==="clue"?"revealed-clue":"revealed-wrong");
+     x.querySelector(".slot").innerHTML='<span class="result">'+o.why+'</span><span class="verdict-line">'+kindTag(o.kind)+ptsBadge(o.pts,15)+'</span>';
+    }else if(o.kind==="clue"){
+     x.classList.add("revealed-useful");
+     x.querySelector(".slot").innerHTML='<span class="result"><b>This was the complete plan.</b> '+o.why+'</span>';
+    }
+   });
+   state.score+=picked.pts;state.domains["Management"]={got:picked.pts,max:15};updateHUD();
+   state.review.push({where:"Part 5 · Management",what:picked.title,why:picked.why,pts:picked.pts,max:15,kind:picked.kind});
+   if(picked.pts<15)state.missed.push({where:"Management",what:"Complete initial plan (lifestyle + metformin + BP/lipids + screening + education + follow-up)",why:MANAGEMENT.options[0].why,pts:picked.pts,max:15});
+   document.getElementById("after").innerHTML='<div class="stage-score"><span>Management <b>+'+picked.pts+' / 15</b></span><span>Total <b>'+state.score+' / 100</b></span></div>'+
+    '<div class="btn-row"><button class="btn" id="next-btn" type="button">Examiner viva →</button></div>';
+   document.getElementById("next-btn").addEventListener("click",function(){state.stage=5;state.vivaIndex=0;state.vivaGot=0;state.vivaOrder=shuffled([0,1,2,3]);renderViva()});
+   document.getElementById("next-btn").focus();
+  });
+ });
+}
+
+function renderViva(){
+ state.phase="stage";updateHUD();
+ var v=VIVA[state.vivaOrder?state.vivaOrder[state.vivaIndex]:state.vivaIndex];
+ var html='<div class="stage-head"><span class="no">Part 6 of 6 · Viva · question '+(state.vivaIndex+1)+' of 4 · 5 marks</span><h2 data-focus>Examiner viva</h2></div>'+
+  '<div class="patient examiner"><div class="avatar" aria-hidden="true">E</div><div class="bubble"><span class="who">Examiner</span>'+v.q.replace(/^Examiner: /,"")+'</div></div><div class="grid two" id="opts">';
+ shuffled(v.options).forEach(function(o){
+  html+='<button class="opt" type="button" data-id="'+o.id+'" aria-pressed="false"><span class="box" aria-hidden="true"></span><span><span class="opt-title">'+o.title+'</span><span class="slot"></span></span></button>';
+ });
+ html+='</div><div id="after"></div>';
+ app.innerHTML=html;scrollTop();focusHead();
+ app.querySelectorAll(".opt").forEach(function(b){
+  b.addEventListener("click",function(){
+   var picked=v.options.filter(function(o){return o.id===b.getAttribute("data-id")})[0];
+   v.options.forEach(function(o){
+    var x=app.querySelector('.opt[data-id="'+o.id+'"]');x.disabled=true;
+    if(o.id===picked.id){
+     x.setAttribute("aria-pressed","true");x.querySelector(".box").textContent="✓";
+     x.classList.add(o.kind==="clue"?"revealed-clue":"revealed-wrong");
+     x.querySelector(".slot").innerHTML='<span class="result">'+o.why+'</span><span class="verdict-line">'+kindTag(o.kind)+ptsBadge(o.pts,5)+'</span>';
+    }else if(o.kind==="clue"){
+     x.classList.add("revealed-useful");
+     x.querySelector(".slot").innerHTML='<span class="result"><b>Model answer.</b> '+o.why+'</span>';
+    }
+   });
+   state.score+=picked.pts;state.vivaGot+=picked.pts;updateHUD();
+   state.review.push({where:"Part 6 · Viva Q"+(state.vivaIndex+1),what:picked.title,why:strip(picked.why),pts:picked.pts,max:5,kind:picked.kind});
+   if(picked.pts<5)state.missed.push({where:"Viva Q"+(state.vivaIndex+1),what:v.options[0].title,why:strip(v.options[0].why),pts:0,max:5});
+   var last=state.vivaIndex===VIVA.length-1;
+   document.getElementById("after").innerHTML='<div class="stage-score"><span>Viva so far <b>'+state.vivaGot+' / 20</b></span><span>Total <b>'+state.score+' / 100</b></span></div>'+
+    '<div class="btn-row"><button class="btn" id="next-btn" type="button">'+(last?"Structured evaluation →":"Next viva question →")+'</button></div>';
+   document.getElementById("next-btn").addEventListener("click",function(){
+    if(last){state.domains["Viva"]={got:state.vivaGot,max:20};renderVerdict()}
+    else{state.vivaIndex+=1;renderViva()}
+   });
+   document.getElementById("next-btn").focus();
+  });
+ });
+}
+
+function renderVerdict(){
+ state.phase="verdict";updateHUD();
+ var s=state.score;
+ var grade=s>=85?"Distinction-level station":s>=70?"Clear pass — safe and structured":s>=55?"Borderline pass — structure needs work":s>=40?"Not yet passing — revisit the missed steps":"Unsafe gaps — repeat the station after review";
+ var order=["History","Examination","Investigations","Differential","Management","Viva"];
+ var domainsHtml=order.map(function(k){
+  var d=state.domains[k]||{got:0,max:0};var pct=d.max?Math.round(100*d.got/d.max):0;
+  var cls=pct>=70?"":pct>=45?" weak":" poor";
+  return '<div class="domain'+cls+'"><span class="dname">'+k+'</span><span class="dscore">'+d.got+' / '+d.max+'</span><span class="bar"><i style="width:'+pct+'%"></i></span></div>';
+ }).join("");
+ var strengths=state.review.filter(function(r){return r.kind==="clue"}).slice(0,4);
+ var missedHtml=state.missed.length?state.missed.map(function(m){
+   return '<div class="review-item"><div class="body"><span class="where">'+m.where+' · missed step</span><div class="what">'+m.what+'</div><div class="why">'+m.why+'</div></div><span class="pts zero">0 / '+m.max+'</span></div>';
+  }).join(""):'<p style="color:var(--muted)">No missed steps. The examiner has nothing to add — repeat with a harder station.</p>';
+ var reviewHtml=state.review.map(function(r){
+   return '<div class="review-item"><div class="body"><span class="where">'+r.where+'</span><div class="what">'+r.what+'</div><div class="why">'+r.why+'</div></div>'+ptsBadge(r.pts,r.max)+'</div>';
+  }).join("");
+ app.innerHTML=
+  '<article class="card score-hero"><span class="tag teal">Structured evaluation</span>'+
+  '<div class="score-big" data-focus>'+s+'<small> / 100</small></div><div class="grade">'+grade+'</div>'+
+  '<p class="dx">Diagnosis: <span>Acute viral (rotavirus) gastroenteritis with moderate isonatremic dehydration</span> — ORS 100 mL/kg over 4 hours plus ongoing losses, continued feeding and zinc; no shock, no routine antibiotics, no antimotility drugs.</p>'+
+  '<p style="color:var(--muted);margin-top:10px">Examiner summary: '+(s>=70?"Focused history, complication screening and a complete management plan. Keep this structure.":s>=55?"The diagnosis was reachable, but marks leaked in the steps below. Structure beats knowledge at this level.":"The station was lost in selection, not knowledge — work the missed steps, then re-enter.")+'</p></article>'+
+  '<h2 class="section-title">Domain breakdown</h2><article class="card"><div class="domains">'+domainsHtml+'</div></article>'+
+  (strengths.length?'<h2 class="section-title">What earned marks</h2><article class="card"><div class="review">'+strengths.map(function(r){
+    return '<div class="review-item"><div class="body"><span class="where">'+r.where+'</span><div class="what">'+r.what+'</div></div>'+ptsBadge(r.pts,r.max)+'</div>'}).join("")+'</div></article>':"")+
+  '<h2 class="section-title">Missed steps — fix these first</h2><article class="card missed" style="margin-top:14px"><div class="review">'+missedHtml+'</div></article>'+
+  '<h2 class="section-title">Full reasoning review</h2><article class="card"><div class="review">'+reviewHtml+'</div></article>'+
+  '<div class="btn-row"><button class="btn" id="again-btn" type="button">Re-enter the station (reshuffled) →</button></div>';
+ scrollTop();focusHead();
+ document.getElementById("again-btn").addEventListener("click",function(){resetState();renderIntro()});
+}
+renderIntro();
+</script>
+</body>
+</html>

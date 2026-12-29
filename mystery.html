@@ -48,7 +48,9 @@
   .hud{position:sticky; top:0; z-index:20; margin:0 -18px; padding:12px 18px 10px;
     background:rgba(12,17,22,.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--line-soft)}
   .hud-row{display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center; justify-content:space-between}
-  .hud .brand{color:var(--faint); font-size:.85rem; font-weight:600}
+  .hud .brand{color:var(--faint); font-size:.85rem; font-weight:600; white-space:nowrap}
+  .hud .brand .brand-long{display:none}
+  @media (min-width:560px){ .hud .brand .brand-long{display:inline} .hud .brand .brand-short{display:none} }
   .hud .brand b{color:var(--teal)}
   .hud-stats{display:flex; gap:8px; flex-wrap:wrap}
   .stat{display:inline-flex; align-items:center; gap:7px; padding:5px 12px; border-radius:999px;
@@ -147,7 +149,8 @@
   /* ranking */
   .rank-list{display:grid; gap:10px; margin-top:16px}
   .rank-slot{display:flex; gap:12px; align-items:center; padding:12px 16px; border-radius:14px;
-    border:1px dashed var(--line); color:var(--faint); min-height:52px; font-weight:600}
+    border:1.5px dashed #3d556b; color:var(--muted); background:rgba(127,168,201,.05);
+    min-height:52px; font-weight:700}
   .rank-slot.filled{border-style:solid; border-color:rgba(79,179,169,.5); color:var(--ink); background:var(--panel)}
   .rank-slot .rn{flex:0 0 auto; width:30px; height:30px; border-radius:9px; display:grid; place-items:center;
     background:var(--teal-dim); color:var(--teal); font-weight:800}
@@ -199,7 +202,7 @@
 <div class="wrap">
   <div class="hud" role="region" aria-label="Game progress">
     <div class="hud-row">
-      <span class="brand"><b>MedVerse</b> · Clinical Mystery · Diabetes</span>
+      <span class="brand"><b>MedVerse</b><span class="brand-long"> · Clinical Mystery · Diabetes</span><span class="brand-short"> · Mystery</span></span>
       <span class="hud-stats">
         <span class="stat"><span class="dot"></span>Clues <b id="hud-clues">0 / 10</b></span>
         <span class="stat score"><span class="dot"></span>Score <b id="hud-score">0 / 100</b></span>
@@ -214,6 +217,7 @@
   <main id="app"></main>
 
   <footer>
+    <p><a href="index.html" style="color:var(--teal);font-weight:700">← MedVerse home</a></p>
     <p>MedVerse · Clinical Mystery — Module 4, Diabetes. A fictional patient, built for education only; real treatment decisions follow the patient's case and current guidelines.</p>
     <p>Every medical number is labelled with its source: <span class="chip malzama">Malzama</span> from our Malzama, built from the handout, or <span class="chip standard">Standard external</span> a standard value from an external reference. The patient's own readings are part of the fictional case.</p>
   </footer>
@@ -231,8 +235,8 @@ var MAL = '<span class="chip malzama">Malzama</span>';
 var STAGES = [
 {
   no:"Stage 1 of 6", title:"History — ask the right questions",
-  diff:"Difficulty: warm-up — but every question you spend is one you cannot spend elsewhere.",
-  sub:"You may ask 4 of these 6 questions. Choose the ones that separate a metabolic emergency from a surgical abdomen and a simple infection.",
+  diff:"Difficulty: warm-up — but two of these sound like precipitants and are not.",
+  sub:"You may ask 4 of these 8 questions. Choose the ones that separate a metabolic emergency from a surgical abdomen and a simple infection.",
   pick:4, pickLabel:"questions",
   options:[
     { id:"osmotic", title:"Thirst, urination and weight change",
@@ -264,13 +268,23 @@ var STAGES = [
       hint:"“Do you smoke? How much alcohol do you drink?”",
       pts:0, kind:"low",
       result:"Non-smoker, no alcohol.",
-      why:"Low yield in this presentation. Worth knowing in general, but it does nothing to explain two days of vomiting with that breathing pattern." }
+      why:"Low yield in this presentation. Worth knowing in general, but it does nothing to explain two days of vomiting with that breathing pattern." },
+    { id:"steroids", title:"Steroids, supplements and gym powders",
+      hint:"“Any steroid courses, herbal remedies, protein or creatine, energy drinks?”",
+      pts:0, kind:"low",
+      result:"Whey protein and creatine from the gym. <b>No steroids, no herbal remedies, no new drugs.</b>",
+      why:"A good trap to check — steroids can unmask hyperglycemia — but there is no steroid here, and whey protein does not cause ketones, acidosis or acetone breath. Plausible precipitant, absent patient." },
+    { id:"stool", title:"Diarrhea, blood in stool and sick contacts",
+      hint:"“Any diarrhea? Blood or mucus? Anyone at home with the same?”",
+      pts:0, kind:"low",
+      result:"<b>No diarrhea at all.</b> Vomiting only, no blood, nobody else ill.",
+      why:"Gastroenteritis was the obvious story for vomiting and pain — until you notice there is no diarrhea and the breathing is deep. Vomiting without diarrhea should make you look metabolic, not infectious-gut." }
   ]
 },
 {
   no:"Stage 2 of 6", title:"Examination — hands, eyes, nose",
-  diff:"Difficulty: rising — three moves only, and one of them is a trap for the thorough.",
-  sub:"You may perform 3 of these 6 examinations. The patient is dry and breathing fast and deep — examine what changes your differential.",
+  diff:"Difficulty: rising — three moves only, and thoroughness itself is the trap.",
+  sub:"You may perform 3 of these 8 examinations. The patient is dry and breathing fast and deep — examine what changes your differential.",
   pick:3, pickLabel:"examinations",
   options:[
     { id:"vitals", title:"Vital signs and hydration",
@@ -302,13 +316,23 @@ var STAGES = [
       hint:"Dilate the pupils and examine both fundi.",
       pts:0, kind:"wrong",
       result:"You spend several minutes on the fundi of a vomiting, acidotic patient. Nothing you see changes the next hour.",
-      why:"Wrong priority. Fundoscopy belongs to chronic diabetic follow-up, not to a patient who needs fluids, labs and a diagnosis now." }
+      why:"Wrong priority. Fundoscopy belongs to chronic diabetic follow-up, not to a patient who needs fluids, labs and a diagnosis now." },
+    { id:"pupils", title:"Pupils, GCS and bedside glucose-consciousness check",
+      hint:"Pupil size and reaction, Glasgow Coma Scale, orientation.",
+      pts:0, kind:"low",
+      result:"Pupils equal and reactive, GCS <span class=\"val\">15</span>, fully oriented — uncomfortable, not obtunded.",
+      why:"Reassuring and quick, but it only tells you he is compensating. It does not separate DKA from HHS, sepsis or a surgical abdomen, and your three moves had to do that work." },
+    { id:"rectal", title:"Digital rectal examination",
+      hint:"To check for blood, masses or a pelvic appendix.",
+      pts:0, kind:"wrong",
+      result:"No blood, no mass. He found it distressing, and it changed nothing.",
+      why:"Wrong examination for diffuse tenderness without peritonism in a dry, acidotic patient. A pelvic appendix does not explain acetone breath or Kussmaul breathing — invasiveness is not thoroughness." }
   ]
 },
 {
   no:"Stage 3 of 6", title:"Investigations — four tests, no more",
-  diff:"Difficulty: harder — two of these are expensive detours dressed as thoroughness.",
-  sub:"Order 4 of these 6 investigations. Results come back immediately; choose the ones that confirm the mechanism and find the trigger.",
+  diff:"Difficulty: harder — some of these are real tests that answer the wrong question tonight.",
+  sub:"Order 4 of these 8 investigations. Results come back immediately; choose the ones that confirm the mechanism and find the trigger.",
   pick:4, pickLabel:"investigations",
   options:[
     { id:"glucose", title:"Capillary glucose and ketones",
@@ -340,78 +364,112 @@ var STAGES = [
       hint:"To look for a chest source of infection.",
       pts:0, kind:"low",
       result:"Chest X-ray is clear.",
-      why:"Low yield: the chest was clear on examination and the fever already has a urinary explanation. This slot belonged to a test that confirms the mechanism." }
+      why:"Low yield: the chest was clear on examination and the fever already has a urinary explanation. This slot belonged to a test that confirms the mechanism." },
+    { id:"hba1c", title:"HbA1c",
+      hint:"To prove chronic hyperglycemia and date the diabetes.",
+      pts:0, kind:"low",
+      result:"HbA1c comes back markedly raised — confirming weeks of hyperglycemia, hours after you needed to act.",
+      why:"True, interesting, and useless tonight. HbA1c cannot diagnose or grade DKA, does not change fluids or insulin, and the osmotic history already told you this was weeks in the making. A chronic test in an acute crisis." },
+    { id:"osmolality", title:"Serum osmolality",
+      hint:"To separate DKA from HHS.",
+      pts:0, kind:"low",
+      result:"Osmolality is raised, as dehydration and hyperglycemia would predict — but it does not separate the two crises.",
+      why:"The HHS discriminator that isn't: ketones and pH already separated DKA from HHS. Osmolality rises in both, so this slot bought a number, not a decision." }
   ]
 }
 ];
 
 var RANK_ITEMS = [
-  { id:"sepsis", label:"Sepsis alone (from a urinary infection)", correctPos:4, pts:3,
+  { id:"sepsis", label:"Sepsis alone (from a urinary infection)", correctPos:4, pts:2,
     why:"Sepsis is present as the trigger, but alone it does not explain acetone breath, Kussmaul breathing or high ketones." },
-  { id:"surgical", label:"Acute surgical abdomen (e.g. appendicitis)", correctPos:3, pts:3,
+  { id:"surgical", label:"Acute surgical abdomen (e.g. appendicitis)", correctPos:3, pts:2,
     why:"Diffuse tenderness with no peritonism argues against a surgical abdomen — and ketoacidosis itself causes abdominal pain." },
   { id:"hhs", label:"Hyperosmolar hyperglycemic state (HHS)", correctPos:2, pts:4,
     why:"HHS shares the hyperglycemia and dehydration, but ketones and acidosis separate DKA from HHS — in HHS there is no ketoacidosis." },
   { id:"dka", label:"Diabetic ketoacidosis (DKA)", correctPos:1, pts:6,
-    why:"Hyperglycemia, high ketones, pH 7.12, Kussmaul breathing and acetone breath — every clue converges on DKA." }
+    why:"Hyperglycemia, high ketones, pH 7.12, Kussmaul breathing and acetone breath — every clue converges on DKA." },
+  { id:"pancreatitis", label:"Acute pancreatitis", correctPos:5, pts:1,
+    why:"Pain and vomiting fit, but diffuse tenderness without peritonism, no alcohol, and ketones with acidosis do not. Pancreatitis can accompany DKA — it does not explain this picture alone." },
+  { id:"gastro", label:"Gastroenteritis with dehydration", correctPos:6, pts:1,
+    why:"The first story everyone reaches for — and there is no diarrhea. Gastroenteritis does not produce acetone breath, Kussmaul breathing or high ketones." }
 ];
 
 var DIAGNOSIS = {
   title:"Commit to a diagnosis",
   sub:"No more tests. Name the diagnosis that explains the breathing, the pain, the dryness and the labs — all of it, not most of it.",
   options:[
-    { id:"dka-t1", title:"DKA as the first presentation of Type 1 diabetes", pts:10, kind:"clue",
+    { id:"dka-t1", title:"DKA as the first presentation of Type 1 diabetes", pts:10, kind:"correct",
       why:"Correct. Weeks of osmotic symptoms and weight loss, then vomiting, Kussmaul breathing, acetone, ketones and acidosis in a 19-year-old with no prior diagnosis — absolute insulin deficiency declaring itself as DKA." },
     { id:"hhs-t2", title:"HHS in Type 2 diabetes", pts:0, kind:"wrong",
       why:"HHS has no ketoacidosis: the high ketones, pH 7.12 and acetone breath rule it out, and the rapid weight loss in a teenager does not fit a silent Type 2 course." },
     { id:"appendicitis", title:"Acute appendicitis", pts:0, kind:"wrong",
       why:"Appendicitis does not cause acetone breath, Kussmaul breathing, glucose 486 mg/dL or ketones — and there was no peritonism. The pain was metabolic, not surgical." },
     { id:"septic-shock", title:"Septic shock from a urinary infection alone", pts:0, kind:"wrong",
-      why:"The infection is real, but “alone” fails: sepsis does not produce high ketones, acetone breath or this depth of acidosis with hyperglycemia. It is the precipitant, not the whole diagnosis." }
+      why:"The infection is real, but “alone” fails: sepsis does not produce high ketones, acetone breath or this depth of acidosis with hyperglycemia. It is the precipitant, not the whole diagnosis." },
+    { id:"dka-t2", title:"DKA in previously undiagnosed Type 2 diabetes", pts:0, kind:"wrong",
+      why:"The closest wrong answer — DKA does occur in Type 2. But 19 years old, 6 kg lost in weeks, no medications and a first presentation this catabolic points to absolute insulin deficiency: Type 1 declaring itself. Right crisis, wrong diabetes." },
+    { id:"lactic", title:"Lactic acidosis from sepsis with stress hyperglycemia", pts:0, kind:"wrong",
+      why:"Stress raises glucose and sepsis raises lactate, but neither fills the blood and urine with ketones or scents the breath with acetone. The acidosis here is ketoacidosis, with infection as its trigger." }
   ]
 };
 var PRECIPITANT = {
   title:"And what precipitated it?",
   sub:"DKA rarely arrives unprovoked. Pick the trigger the evidence actually supports.",
   options:[
-    { id:"uti", title:"Urinary tract infection", pts:6, kind:"clue",
+    { id:"uti", title:"Urinary tract infection", pts:6, kind:"correct",
       why:"Correct. Three days of burning and fever before the vomiting, leukocytes and nitrites on dipstick — infection is the classic precipitant, and here it is documented, not assumed." },
     { id:"missed-insulin", title:"Missed insulin doses", pts:0, kind:"wrong",
       why:"Impossible: he has never been on insulin — he had no diagnosis until today. A precipitant has to exist in this patient's history, not in the textbook list." },
     { id:"sglt2", title:"An SGLT2 inhibitor", pts:0, kind:"wrong",
       why:"He takes no medications at all. SGLT2-associated DKA is a real trap in treated patients, but there is no drug here to blame." },
     { id:"pancreatitis", title:"Acute pancreatitis", pts:0, kind:"wrong",
-      why:"Unsupported: diffuse pain without peritonism, no alcohol, and nothing in the investigations points to the pancreas. The urinary evidence is far stronger." }
+      why:"Unsupported: diffuse pain without peritonism, no alcohol, and nothing in the investigations points to the pancreas. The urinary evidence is far stronger." },
+    { id:"gastro-dehydration", title:"Gastroenteritis causing dehydration", pts:0, kind:"wrong",
+      why:"There is no diarrhea and nobody else is ill. Dehydration worsened the crisis, but the documented trigger with fever, burning, leukocytes and nitrites is urinary, not gut." },
+    { id:"steroid-course", title:"A recent steroid course", pts:0, kind:"wrong",
+      why:"A real precipitant in other patients — and absent in this one. He takes no medications and has had no steroid course; do not import a trigger the history excluded." }
   ]
 };
 var FIRST_MOVE = {
   title:"The first move",
-  diff:"Difficulty: the sharpest stage — three of these four options actively harm him.",
+  diff:"Difficulty: the sharpest stage — several options sound right and still harm him by order alone.",
   sub:"He is dehydrated, acidotic, hyperglycemic and infected, and you know his potassium. What do you do first?",
   options:[
-    { id:"fluids", title:"IV fluids first; with potassium known, then start insulin", pts:12, kind:"clue",
+    { id:"fluids", title:"IV fluids first; with potassium known, then start insulin", pts:12, kind:"correct",
       why:"Correct. Restore circulating volume first, confirm potassium, then insulin to switch off ketone production — while treating the urinary infection that triggered it. Order matters as much as the drugs." },
     { id:"insulin-bolus", title:"Insulin bolus immediately, fluids after", pts:0, kind:"wrong",
       why:"Wrong order. Insulin before fluids and before potassium is known drives K⁺ into cells and can drop serum potassium dangerously, and it does nothing for the empty circulation. Fluids first, K⁺ known, then insulin." },
     { id:"bicarbonate", title:"IV bicarbonate first to correct the pH", pts:0, kind:"wrong",
       why:"Not the first move. The acidosis is driven by ketone production; fluids and insulin switch that off and the pH follows. Bicarbonate does not treat the cause and is not first-line here." },
     { id:"metformin", title:"Discharge on metformin with clinic follow-up", pts:0, kind:"danger",
-      why:"Dangerous. This is a life-threatening metabolic emergency in a dehydrated, acidotic patient — metformin has no place in DKA, and sending him home could kill him. He needs resuscitation, insulin and admission." }
+      why:"Dangerous. This is a life-threatening metabolic emergency in a dehydrated, acidotic patient — metformin has no place in DKA, and sending him home could kill him. He needs resuscitation, insulin and admission." },
+    { id:"antibiotics-first", title:"Antibiotics first, fluids and insulin after", pts:0, kind:"wrong",
+      why:"Treating the trigger matters — but not before the circulation. He is dry, tachycardic and acidotic; fluids resuscitate him while antibiotics are prepared. Right drug, wrong first move." },
+    { id:"potassium-first", title:"Replace potassium first — total-body K⁺ is depleted", pts:0, kind:"wrong",
+      why:"The truest-sounding trap: total-body potassium is depleted in DKA, but his serum K⁺ is 5.1 mmol/L. Replacing potassium before fluids and insulin, at that level, risks hyperkalemia. Fluids first, then insulin with potassium watched and replaced as it falls." }
   ]
 };
 
 /* ---------------- state ---------------- */
 var state;
+function mulberry32(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function shuffled(arr){
+  var out = arr.slice(), rng = state.rng;
+  for (var i = out.length - 1; i > 0; i--){ var j = Math.floor(rng() * (i + 1)); var tmp = out[i]; out[i] = out[j]; out[j] = tmp; }
+  return out;
+}
 function resetState(){
+  var seed = (Date.now() ^ Math.floor(Math.random() * 0xFFFFFFFF)) >>> 0;
   state = { stage:0, score:0, clues:0, review:[], selected:{}, revealed:false,
-            rankOrder:[], dxPick:null, precipPick:null, movePick:null, phase:"intro" };
+            rankOrder:[], dxPick:null, precipPick:null, movePick:null, phase:"intro",
+            seed:seed, rng:mulberry32(seed) };
 }
 resetState();
 
 var app = document.getElementById("app");
 function esc(s){ return s; }
 function updateHUD(){
-  document.getElementById("hud-clues").textContent = state.clues + " / 10";
+  document.getElementById("hud-clues").textContent = Math.min(10, state.clues) + " / 10";
   document.getElementById("hud-score").textContent = state.score + " / 100";
   var bars = document.getElementById("hud-progress").children;
   var labels = ["The case file is open — diagnosis unknown.",
@@ -435,6 +493,7 @@ function ptsBadge(pts, max){
 }
 function kindTag(kind){
   if (kind === "clue") return '<span class="clue-badge">★ Clue found</span>';
+  if (kind === "correct") return '<span class="clue-badge" style="color:var(--teal)">✓ Correct</span>';
   if (kind === "useful") return '<span class="clue-badge" style="color:var(--blue)">Useful, not decisive</span>';
   if (kind === "danger") return '<span class="clue-badge" style="color:var(--rose)">Dangerous</span>';
   if (kind === "wrong") return '<span class="clue-badge" style="color:var(--rose)">Wrong</span>';
@@ -459,13 +518,13 @@ function renderIntro(){
     '<div class="vitals-strip"><span>Age 19</span><span>Vomiting · 2 days</span><span>Abdominal pain · 2 days</span><span>Fast, deep breathing</span><span>Looks dry</span></div>' +
   '</article>' +
   '<article class="card how"><h3>How the mystery runs</h3><ol>' +
-    '<li><b>History</b> — ask 4 of 6 questions.</li>' +
-    '<li><b>Examination</b> — perform 3 of 6 examinations.</li>' +
-    '<li><b>Investigations</b> — order 4 of 6 tests and read the results.</li>' +
-    '<li><b>Differential</b> — rank four diagnoses, most to least likely.</li>' +
+    '<li><b>History</b> — ask 4 of 8 questions.</li>' +
+    '<li><b>Examination</b> — perform 3 of 8 examinations.</li>' +
+    '<li><b>Investigations</b> — order 4 of 8 tests and read the results.</li>' +
+    '<li><b>Differential</b> — rank six diagnoses, most to least likely.</li>' +
     '<li><b>Commit</b> — name the diagnosis and its precipitant.</li>' +
     '<li><b>First move</b> — choose what you do before anything else.</li>' +
-  '</ol><p style="margin-top:10px">Ten clues are hidden in the first three stages. Score is out of 100, and difficulty rises as the case narrows. Wasted moves and dangerous moves cost you — the verdict explains every point.</p></article>' +
+  '</ol><p style="margin-top:10px">Ten clues are hidden in the first three stages — and some tricky options sound right while answering the wrong question. Options shuffle every playthrough. Score is out of 100, and difficulty rises as the case narrows. Wasted moves and dangerous moves cost you — the verdict explains every point.</p></article>' +
   '<div class="btn-row"><button class="btn" id="start-btn" type="button">Open the case →</button></div>';
   document.getElementById("start-btn").addEventListener("click", function(){
     state.stage = 0; state.phase = "stage"; renderPickStage();
@@ -480,7 +539,7 @@ function renderPickStage(){
   var html = '<div class="stage-head"><span class="no">' + st.no + '</span>' +
     '<h2 data-focus>' + st.title + '</h2><p class="stage-sub">' + st.sub + '</p>' +
     '<p class="diff">' + st.diff + '</p></div><div class="grid two" id="opts">';
-  st.options.forEach(function(o){
+  shuffled(st.options).forEach(function(o){
     html += '<button class="opt" type="button" data-id="' + o.id + '" aria-pressed="false">' +
       '<span class="box" aria-hidden="true"></span><span><span class="opt-title">' + o.title + '</span>' +
       '<span class="opt-hint">' + o.hint + '</span><span class="slot"></span></span></button>';
@@ -520,7 +579,7 @@ function revealPickStage(st){
     b.disabled = true;
     if (state.selected[o.id]){
       gained += o.pts;
-      if (o.kind === "clue") state.clues += 1;
+      if (o.kind === "clue" && state.stage <= 2) state.clues = Math.min(10, state.clues + 1);
       b.classList.add("revealed-" + (o.kind === "clue" ? "clue" : o.kind === "useful" ? "useful" : o.kind === "wrong" ? "wrong" : "low"));
       b.querySelector(".slot").innerHTML =
         '<span class="result">' + o.result + '<br>' + o.why + '</span>' +
@@ -535,7 +594,7 @@ function revealPickStage(st){
   });
   state.score += gained; updateHUD();
   var after = '<div class="stage-score"><span>Stage score <b>+' + gained + ' / ' + maxStage + '</b></span>' +
-    '<span>Clues so far <b>' + state.clues + ' / 10</b></span><span>Total <b>' + state.score + ' / 100</b></span></div>';
+    '<span>Clues so far <b>' + Math.min(10, state.clues) + ' / 10</b></span><span>Total <b>' + state.score + ' / 100</b></span></div>';
   if (missed.length){
     after += '<article class="card missed"><span class="tag amber">Clue' + (missed.length > 1 ? "s" : "") + ' left behind</span>' +
       '<p>You did not choose:</p><ul>' +
@@ -558,23 +617,23 @@ function renderRank(){
   state.phase = "stage"; state.rankOrder = []; updateHUD();
   var html = '<div class="stage-head"><span class="no">Stage 4 of 6</span>' +
     '<h2 data-focus>Rank the differential</h2>' +
-    '<p class="stage-sub">Tap the four diagnoses in order, most likely first. Tap a ranked diagnosis again to remove it, or reset and start over. Points are awarded for each diagnosis placed in its exact position.</p>' +
-    '<p class="diff">Difficulty: harder — three of these are partly true, and only one explains everything.</p></div>' +
+    '<p class="stage-sub">Tap the six diagnoses in order, most likely first. Tap a ranked diagnosis again to remove it, or reset and start over. Points are awarded for each diagnosis placed in its exact position.</p>' +
+    '<p class="diff">Difficulty: harder — several of these are partly true, and only one explains everything.</p></div>' +
     '<div class="rank-list" id="rank-slots" aria-label="Your ranking"></div>' +
     '<div class="grid two" id="rank-opts">';
-  RANK_ITEMS.forEach(function(it){
+  shuffled(RANK_ITEMS).forEach(function(it){
     html += '<button class="opt" type="button" data-id="' + it.id + '" aria-pressed="false">' +
       '<span class="box" aria-hidden="true"></span><span><span class="opt-title">' + it.label + '</span><span class="slot"></span></span></button>';
   });
   html += '</div><div id="after"></div>' +
     '<div class="btn-row"><button class="btn" id="rank-submit" type="button" disabled>Lock in ranking</button>' +
     '<button class="btn ghost" id="rank-reset" type="button">Reset order</button>' +
-    '<span class="pick-count" id="rank-count">Tap diagnoses in order — 0 of 4 ranked</span></div>';
+    '<span class="pick-count" id="rank-count">Tap diagnoses in order — 0 of 6 ranked</span></div>';
   app.innerHTML = html; scrollTop(); focusHead();
 
   function drawSlots(){
     var slots = document.getElementById("rank-slots"), s = "";
-    for (var i = 0; i < 4; i++){
+    for (var i = 0; i < RANK_ITEMS.length; i++){
       var it = RANK_ITEMS.filter(function(x){ return x.id === state.rankOrder[i]; })[0];
       s += '<div class="rank-slot' + (it ? " filled" : "") + '"><span class="rn">' + (i + 1) + '</span>' +
         (it ? it.label : '<span>Tap a diagnosis below…</span>') + '</div>';
@@ -586,15 +645,15 @@ function renderRank(){
       b.querySelector(".box").textContent = idx >= 0 ? String(idx + 1) : "";
     });
     document.getElementById("rank-count").textContent =
-      state.rankOrder.length === 4 ? "All four ranked — ready to lock in." :
-      "Tap diagnoses in order — " + state.rankOrder.length + " of 4 ranked";
-    document.getElementById("rank-submit").disabled = state.rankOrder.length !== 4;
+      state.rankOrder.length === RANK_ITEMS.length ? "All six ranked — ready to lock in." :
+      "Tap diagnoses in order — " + state.rankOrder.length + " of 6 ranked";
+    document.getElementById("rank-submit").disabled = state.rankOrder.length !== RANK_ITEMS.length;
   }
   app.querySelectorAll("#rank-opts .opt").forEach(function(b){
     b.addEventListener("click", function(){
       var id = b.getAttribute("data-id"), idx = state.rankOrder.indexOf(id);
       if (idx >= 0) state.rankOrder.splice(idx, 1);
-      else if (state.rankOrder.length < 4) state.rankOrder.push(id);
+      else if (state.rankOrder.length < RANK_ITEMS.length) state.rankOrder.push(id);
       drawSlots();
     });
   });
@@ -621,7 +680,7 @@ function revealRank(){
   state.score += gained; updateHUD();
   document.getElementById("after").innerHTML =
     '<div class="stage-score"><span>Stage score <b>+' + gained + ' / 16</b></span>' +
-    '<span>Correct order: <b>DKA → HHS → acute surgical abdomen → sepsis alone</b></span>' +
+    '<span>Correct order: <b>DKA → HHS → acute surgical abdomen → sepsis alone → pancreatitis → gastroenteritis</b></span>' +
     '<span>Total <b>' + state.score + ' / 100</b></span></div>';
   var row = app.querySelector(".btn-row");
   row.innerHTML = '<button class="btn" id="next-btn" type="button">Commit to a diagnosis →</button>';
@@ -635,7 +694,7 @@ function choiceBlock(block, groupId){
     '<p class="stage-sub">' + block.sub + '</p>' +
     (block.diff ? '<p class="diff">' + block.diff + '</p>' : '') + '</div>' +
     '<div class="grid two" id="' + groupId + '-opts">';
-  block.options.forEach(function(o){
+  shuffled(block.options).forEach(function(o){
     html += '<button class="opt" type="button" data-group="' + groupId + '" data-id="' + o.id + '" aria-pressed="false">' +
       '<span class="box" aria-hidden="true"></span><span><span class="opt-title">' + o.title + '</span><span class="slot"></span></span></button>';
   });
@@ -659,11 +718,11 @@ function revealChoice(block, groupId, pickedId, where){
     b.disabled = true;
     if (o.id === pickedId){
       gained = o.pts;
-      b.classList.add(o.kind === "clue" ? "revealed-clue" : "revealed-wrong");
+      b.classList.add((o.kind === "clue" || o.kind === "correct") ? "revealed-clue" : "revealed-wrong");
       b.querySelector(".slot").innerHTML = '<span class="result">' + o.why + '</span>' +
         '<span class="verdict-line">' + kindTag(o.kind) + ptsBadge(o.pts) + '</span>';
       state.review.push({ where: where, what: o.title, why: o.why.replace(/<[^>]+>/g,""), pts: o.pts, kind: o.kind });
-    } else if (o.kind === "clue"){
+    } else if (o.kind === "clue" || o.kind === "correct"){
       b.classList.add("revealed-useful");
       b.querySelector(".slot").innerHTML = '<span class="result"><b>This was the answer.</b> ' + o.why + '</span>';
     }
@@ -730,6 +789,16 @@ function renderFirstMove(){
 /* ---------------- verdict ---------------- */
 function renderVerdict(){
   state.phase = "verdict"; updateHUD();
+  try{
+    var key = "medverse:mystery:dm";
+    var prev = JSON.parse(localStorage.getItem(key) || "{}");
+    localStorage.setItem(key, JSON.stringify({
+      bestScore: Math.max(prev.bestScore || 0, state.score),
+      bestClues: Math.max(prev.bestClues || 0, Math.min(10, state.clues)),
+      lastScore: state.score, lastClues: Math.min(10, state.clues),
+      plays: (prev.plays || 0) + 1, completedAt: new Date().toISOString()
+    }));
+  }catch(e){}
   var s = state.score;
   var grade = s >= 85 ? "Consultant-level reasoning" :
               s >= 70 ? "Strong — the case was yours to lose" :
@@ -746,7 +815,7 @@ function renderVerdict(){
   '<article class="card score-hero"><span class="tag teal">Verdict</span>' +
     '<div class="score-big" data-focus>' + s + '<small> / 100</small></div>' +
     '<div class="grade">' + grade + '</div>' +
-    '<p style="color:var(--muted);margin-top:6px">Clues found: <b style="color:var(--ink)">' + state.clues + ' / 10</b></p>' +
+    '<p style="color:var(--muted);margin-top:6px">Clues found: <b style="color:var(--ink)">' + Math.min(10, state.clues) + ' / 10</b></p>' +
     '<p class="dx">Diabetic ketoacidosis as the <span>first presentation of Type 1 diabetes</span>, precipitated by a <span>urinary tract infection</span>.</p>' +
     '<p style="color:var(--muted);max-width:40rem;margin:10px auto 0">Weeks of osmotic symptoms and weight loss, then infection tipped absolute insulin deficiency into ketone production: acidosis drove the Kussmaul breathing, ketones scented the breath and caused the diffuse abdominal pain, and dehydration dried him out. Fluids first, potassium known, then insulin — and treat the infection.</p>' +
   '</article>' +
@@ -772,7 +841,7 @@ function renderVerdict(){
   '<article class="card"><div class="review">' + reviewHtml + '</div></article>' +
 
   '<div class="btn-row"><button class="btn" id="again-btn" type="button">Play again</button>' +
-  '<span class="pick-count">Same patient, sharper moves — can you find all 10 clues?</span></div>';
+  '<span class="pick-count">Same patient, sharper moves — options reshuffle every playthrough. Can you find all 10 clues?</span></div>';
   scrollTop(); focusHead();
   document.getElementById("again-btn").addEventListener("click", function(){
     resetState(); renderIntro(); scrollTop();

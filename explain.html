@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="dark"/>
+<link rel="icon" href="data:,"/>
+<title>MedVerse Explain the Impossible — Diabetes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c1116; --bg2:#10171f; --panel:#141d26; --panel2:#18232e;
+    --line:#263442; --line-soft:#1d2936;
+    --ink:#edf3f6; --muted:#b4c2cc; --faint:#93a7b5;
+    --teal:#4fb3a9; --teal-dim:#17332f; --amber:#d9a45b; --amber-dim:#352a18;
+    --rose:#d97b7b; --rose-dim:#372022; --blue:#7fa8c9;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;color:var(--ink);
+    background:
+      radial-gradient(900px 480px at 85% -120px, rgba(79,179,169,.14), transparent 60%),
+      radial-gradient(700px 420px at 0% 240px, rgba(127,168,201,.08), transparent 60%),
+      var(--bg);
+    font-family:"Manrope",system-ui,sans-serif;font-size:16px;line-height:1.7;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),0px)}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 18px 56px}
+  button{font:inherit;cursor:pointer;min-height:44px}
+  button:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+
+  .chip{display:inline-flex;align-items:center;gap:5px;vertical-align:middle;
+    font-size:.72rem;font-weight:700;line-height:1;padding:4px 8px;border-radius:999px;
+    border:1px solid;white-space:nowrap;margin-inline-start:6px}
+  .chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+  .chip.malzama{color:var(--teal);background:var(--teal-dim);border-color:rgba(79,179,169,.4)}
+  .chip.standard{color:var(--amber);background:var(--amber-dim);border-color:rgba(217,164,91,.4)}
+
+  /* HUD — brand never wraps at 390 (Wabi seq507) */
+  .hud{position:sticky;top:0;z-index:20;margin:0 -18px;padding:12px 18px 10px;
+    background:rgba(12,17,22,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
+  .hud-row{display:flex;flex-wrap:nowrap;gap:10px;align-items:center;justify-content:space-between}
+  .hud .brand{color:var(--faint);font-size:.85rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hud .brand b{color:var(--teal)}
+  .hud-stats{display:flex;gap:8px;flex-wrap:nowrap;flex:0 0 auto}
+  .stat{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;
+    border:1px solid var(--line);background:var(--panel);font-size:.88rem;color:var(--muted);font-weight:600;white-space:nowrap}
+  .stat b{color:var(--ink);font-weight:800}
+  .stat .dot{width:8px;height:8px;border-radius:50%;background:var(--amber)}
+  .stat.score .dot{background:var(--teal)}
+  .progress{display:flex;gap:6px;margin-top:10px}
+  .progress span{flex:1;height:6px;border-radius:999px;background:var(--line)}
+  .progress span.done{background:var(--teal)}
+  .progress span.now{background:var(--amber)}
+  /* sticky one-line section index, horizontal scroll on mobile (Wabi seq498) */
+  .index{display:flex;gap:8px;margin-top:10px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .index::-webkit-scrollbar{display:none}
+  .index a{flex:0 0 auto;color:var(--muted);text-decoration:none;font-size:.84rem;font-weight:700;
+    border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--panel)}
+  .index a:hover{color:var(--ink);border-color:var(--teal)}
+
+  .hero{padding:30px 0 6px}
+  .crumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--faint);font-size:.85rem;margin-bottom:12px}
+  .crumb .dot{width:4px;height:4px;border-radius:50%;background:var(--faint)}
+  .crumb .here{color:var(--teal);font-weight:700}
+  h1{font-size:clamp(1.9rem,5.6vw,3.1rem);line-height:1.2;margin:0 0 8px;font-weight:800}
+  .lede{color:var(--muted);max-width:44rem;margin:0;font-size:1.02rem}
+  .legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:16px;padding:14px 16px;
+    background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;font-size:.9rem;color:var(--muted)}
+  .legend b{color:var(--ink)}
+
+  .card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line-soft);
+    border-radius:var(--radius);padding:18px}
+  .tag{display:inline-block;font-size:.78rem;font-weight:800;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+  .tag.rose{color:var(--rose);background:var(--rose-dim)}
+  .tag.amber{color:var(--amber);background:var(--amber-dim)}
+  .tag.teal{color:var(--teal);background:var(--teal-dim)}
+  .tag.blue{color:var(--blue);background:rgba(127,168,201,.12)}
+  .how{margin-top:16px}
+  .how ol{margin:8px 0 0;padding-inline-start:22px;color:var(--muted)}
+  .how li{margin:5px 0}.how b{color:var(--ink)}
+
+  .chapter{margin-top:34px;scroll-margin-top:150px}
+  .chapter-head .no{color:var(--teal);font-weight:800;font-size:.9rem}
+  h2{font-size:1.5rem;margin:2px 0 4px;line-height:1.35}
+  .impossible{color:var(--muted);margin:0;max-width:46rem}
+  .impossible b{color:var(--ink)}
+  .predict{margin-top:16px}
+  .predict h3{margin:0 0 4px;font-size:1.05rem}
+  .predict .sub{color:var(--faint);font-size:.9rem;margin:0}
+  .grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+  .opt{text-align:start;width:100%;color:var(--ink);
+    background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);border-radius:var(--radius);padding:15px 17px;
+    display:flex;gap:12px;align-items:flex-start;line-height:1.55}
+  .opt:hover:not(:disabled){border-color:var(--teal)}
+  .opt .box{flex:0 0 auto;width:26px;height:26px;border-radius:8px;margin-top:2px;
+    border:1.5px solid var(--faint);display:grid;place-items:center;
+    font-weight:800;font-size:.85rem;color:var(--teal);background:var(--bg2)}
+  .opt:disabled{cursor:default;opacity:1}
+  .opt.picked{border-color:var(--amber)}
+  .opt.right{border-color:rgba(79,179,169,.65);background:linear-gradient(180deg,#1a2b30,var(--panel))}
+  .opt.right .box{background:var(--teal-dim);border-color:var(--teal)}
+  .opt.wrong{border-color:rgba(217,123,123,.6)}
+  .opt.wrong .box{color:var(--rose);border-color:var(--rose)}
+  .verdict{margin-top:14px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);
+    background:var(--panel);color:var(--muted)}
+  .verdict b{color:var(--ink)}
+  .verdict .vtag{font-weight:800;font-size:.85rem}
+  .verdict.good .vtag{color:var(--teal)} .verdict.miss .vtag{color:var(--amber)}
+
+  .reveal{margin-top:14px;display:none}
+  .reveal.open{display:block;animation:fade .45s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .analogy{border-color:rgba(217,164,91,.4)}
+  .analogy h3,.mechanism h3{margin:0 0 8px;font-size:1.08rem}
+  .analogy p,.mechanism p{margin:0 0 10px;color:var(--muted)}
+  .analogy p:last-child,.mechanism p:last-child{margin-bottom:0}
+  .analogy b,.mechanism b{color:var(--ink)}
+  .mechanism{margin-top:14px;border-color:rgba(79,179,169,.4)}
+  .chain{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+  .chain li{display:flex;gap:12px;align-items:flex-start;color:var(--muted);
+    border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--panel)}
+  .chain .n{flex:0 0 auto;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+    background:var(--teal-dim);color:var(--teal);font-weight:800;border:1px solid rgba(79,179,169,.45)}
+  .chain b{color:var(--ink)}
+  .say-it{margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--bg2);
+    border:1px dashed var(--line);color:var(--muted)}
+  .say-it b{color:var(--teal)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:12px 22px;border-radius:14px;border:1px solid rgba(79,179,169,.5);
+    background:var(--teal-dim);color:var(--ink);font-weight:800;font-size:1rem}
+  .btn:hover{border-color:var(--teal)}
+  .btn.ghost{background:transparent;border-color:var(--line);color:var(--muted);font-weight:700}
+  .btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+
+  .finale{margin-top:38px;text-align:center;padding:28px 18px;border-color:rgba(79,179,169,.4)}
+  .finale .big{font-size:clamp(1.5rem,5vw,2.1rem);font-weight:800;line-height:1.35}
+  .finale .big span{color:var(--teal)}
+  .finale p{color:var(--muted);max-width:40rem;margin:12px auto 0}
+  footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line-soft);color:var(--faint);font-size:.9rem}
+  footer p{margin:4px 0}
+
+  @media (min-width:760px){
+    .wrap{padding:0 28px 64px}
+    .hud{margin-inline:-28px;padding-inline:28px}
+    .grid{grid-template-columns:1fr 1fr} /* iPad: choice cards 2 columns from 760 (Wabi seq507) */
+    .grid .opt:last-child:nth-child(odd){grid-column:1/-1}
+    .chain{grid-template-columns:1fr 1fr}
+    .chapter{scroll-margin-top:140px}
+  }
+  @media (max-width:430px){
+    .hud .brand{font-size:.8rem}
+    .hud .brand .long{display:none}
+    .stat{padding:5px 9px;font-size:.82rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal.open{animation:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hud" role="region" aria-label="Progress">
+    <div class="hud-row">
+      <span class="brand"><b>MedVerse</b> · Explain the Impossible<span class="long"> · Diabetes</span></span>
+      <span class="hud-stats">
+        <span class="stat score"><span class="dot"></span>Predicted <b id="hud-score">0 / 4</b></span>
+      </span>
+    </div>
+    <div class="progress" aria-hidden="true"><span id="p1"></span><span id="p2"></span><span id="p3"></span><span id="p4"></span></div>
+    <nav class="index" aria-label="Chapters">
+      <a href="#ch1">1 · Locked doors</a>
+      <a href="#ch2">2 · Acid &amp; breathing</a>
+      <a href="#ch3">3 · Pipes &amp; wiring</a>
+      <a href="#ch4">4 · The alarm</a>
+    </nav>
+  </div>
+
+  <header class="hero">
+    <div class="crumb"><span>MedVerse</span><span class="dot"></span><span>Internal Medicine</span><span class="dot"></span><span class="here">Explain the Impossible — Diabetes</span></div>
+    <h1>Explain it like I&rsquo;m not a doctor.</h1>
+    <p class="lede">Four things about diabetes that sound impossible — until you see them as everyday objects. Each chapter: <b style="color:var(--ink)">predict first</b>, then the analogy, then what is really happening inside the body. No medical background needed.</p>
+    <div class="legend" aria-label="Source legend">
+      <span><b>Sources:</b> every medical claim is labelled.</span>
+      <span><span class="chip malzama">Malzama</span> from the course material</span>
+      <span><span class="chip standard">Standard external</span> standard physiology beyond it</span>
+    </div>
+    <div class="card how">
+      <span class="tag teal">How this works</span>
+      <ol>
+        <li><b>Predict</b> — pick the explanation that makes sense to you. Guessing is the point.</li>
+        <li><b>Analogy</b> — the same idea as a street, a kitchen, a house.</li>
+        <li><b>Real mechanism</b> — step by step, in plain words, with the medical terms named once you already get it.</li>
+      </ol>
+    </div>
+  </header>
+
+  <!-- ================= CHAPTER 1 ================= -->
+  <section class="chapter" id="ch1">
+    <div class="chapter-head">
+      <span class="no">Chapter 1 of 4</span>
+      <h2>Starving in a street full of food</h2>
+      <p class="impossible">The impossible part: in untreated diabetes the blood is <b>full of sugar</b> — yet the body acts <b>hungry, tired, and loses weight</b>. How can you starve surrounded by fuel?</p>
+    </div>
+    <div class="card predict" data-chapter="1">
+      <h3>Predict: why are the cells hungry when sugar is everywhere?</h3>
+      <p class="sub">Pick one. You can&rsquo;t change it after — that&rsquo;s what makes the reveal stick.</p>
+      <div class="grid" role="group" aria-label="Prediction options">
+        <button class="opt" data-correct="false"><span class="box">A</span><span>The sugar in the blood is the wrong kind, so cells refuse it.</span></button>
+        <button class="opt" data-correct="true"><span class="box">B</span><span>The sugar can&rsquo;t get <em>into</em> the cells — something that opens the door is missing or not working.</span></button>
+        <button class="opt" data-correct="false"><span class="box">C</span><span>The cells are full already, so the extra sugar just floats around unused.</span></button>
+      </div>
+      <div class="verdict" hidden></div>
+      <div class="reveal analogy-reveal">
+        <div class="card analogy">
+          <span class="tag amber">The analogy — delivery vans &amp; locked warehouses</span>
+          <h3>A street jammed with vans, warehouses with locked doors</h3>
+          <p>Picture a city street completely jammed with delivery vans, each loaded with food parcels. On both sides stand warehouses — the body&rsquo;s cells — but their loading doors are <b>locked</b>. The parcels pile up in the street while the warehouse workers inside go hungry.</p>
+          <p>The key that unlocks those doors is a hormone called <b>insulin</b>. In <b>type 1 diabetes</b>, the key factory has shut down — almost no keys are made. In <b>type 2 diabetes</b>, keys exist, but the locks have gone rusty and stiff, so the same key turns less and less well. Either way: full street, empty warehouses.<span class="chip malzama">Malzama</span></p>
+          <p>And the jam itself causes trouble: sugar crowding the street pulls water with it, so the kidneys flush out extra water — which is why untreated diabetes means <b>constant urination and constant thirst</b>.<span class="chip malzama">Malzama</span></p>
+        </div>
+        <div class="btn-row"><button class="btn mech-btn">Now the real mechanism →</button></div>
+      </div>
+      <div class="reveal mech-reveal">
+        <div class="card mechanism">
+          <span class="tag teal">The real mechanism</span>
+          <h3>Glucose needs insulin&rsquo;s signal to enter most cells</h3>
+          <ol class="chain">
+            <li><span class="n">1</span><span>After a meal, food is broken down into <b>glucose</b> (sugar), which travels in the blood to every tissue.</span></li>
+            <li><span class="n">2</span><span>The pancreas releases <b>insulin</b>. In muscle and fat cells, insulin&rsquo;s signal brings glucose doorways (transporters) to the cell surface, so glucose can move in and be used or stored.<span class="chip standard">Standard external</span></span></li>
+            <li><span class="n">3</span><span>Without enough insulin action — <b>absolute deficiency in type 1</b>, <b>resistance plus relative deficiency in type 2</b> — glucose stays in the blood instead of entering cells.<span class="chip malzama">Malzama</span></span></li>
+            <li><span class="n">4</span><span>The liver, missing insulin&rsquo;s &ldquo;we have enough&rdquo; signal, keeps releasing <em>more</em> glucose — adding vans to an already jammed street.<span class="chip standard">Standard external</span></span></li>
+            <li><span class="n">5</span><span>Cells that can&rsquo;t access glucose burn fat and protein instead: <b>weight loss and fatigue despite high blood sugar</b>.<span class="chip malzama">Malzama</span></span></li>
+            <li><span class="n">6</span><span>Excess glucose spills into the urine and drags water with it (<b>osmotic diuresis</b>): large volumes of urine, then thirst to replace the water.<span class="chip malzama">Malzama</span></span></li>
+          </ol>
+          <div class="say-it"><b>Say it in one line:</b> diabetes is not a shortage of sugar — it&rsquo;s sugar locked out of the cells that need it, piling up in the blood.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CHAPTER 2 ================= -->
+  <section class="chapter" id="ch2">
+    <div class="chapter-head">
+      <span class="no">Chapter 2 of 4</span>
+      <h2>Why does acid make you breathe like you ran a marathon?</h2>
+      <p class="impossible">The impossible part: in a diabetic emergency called <b>DKA</b>, a person lying still in bed breathes <b>deep and fast, as if sprinting</b> — yet their lungs are perfectly healthy. Why?</p>
+    </div>
+    <div class="card predict" data-chapter="2">
+      <h3>Predict: what is the fast, deep breathing doing?</h3>
+      <p class="sub">The lungs are fine. So who ordered the sprint?</p>
+      <div class="grid" role="group" aria-label="Prediction options">
+        <button class="opt" data-correct="false"><span class="box">A</span><span>The body needs more oxygen because the sugar is too high.</span></button>
+        <button class="opt" data-correct="true"><span class="box">B</span><span>The blood has turned acidic, and breathing hard is how the body blows off acid.</span></button>
+        <button class="opt" data-correct="false"><span class="box">C</span><span>It&rsquo;s panic — the person feels ill and breathes fast from anxiety.</span></button>
+      </div>
+      <div class="verdict" hidden></div>
+      <div class="reveal analogy-reveal">
+        <div class="card analogy">
+          <span class="tag amber">The analogy — a backup generator &amp; the ventilation</span>
+          <h3>Dirty fuel, smoky rooms, windows thrown open</h3>
+          <p>Back to the locked warehouses: if the main fuel (glucose) can&rsquo;t get in, the building switches to its <b>backup generator</b> — burning stored fat. But this generator runs dirty. Its exhaust fills the rooms with fumes: acidic waste products called <b>ketones</b>.</p>
+          <p>As the air inside turns sour, the building manager does the only thing available: throws every window open and runs the ventilation at full blast to flush the fumes out. That full-blast ventilation is the <b>deep, rapid breathing</b> — it isn&rsquo;t a lung problem, it&rsquo;s the body airing out an acid-filled house. The exhaust even has a smell: a sweet, nail-polish-like scent on the breath.<span class="chip malzama">Malzama</span></p>
+        </div>
+        <div class="btn-row"><button class="btn mech-btn">Now the real mechanism →</button></div>
+      </div>
+      <div class="reveal mech-reveal">
+        <div class="card mechanism">
+          <span class="tag teal">The real mechanism — diabetic ketoacidosis (DKA)</span>
+          <h3>No insulin → fat burning → acid → breathing as compensation</h3>
+          <ol class="chain">
+            <li><span class="n">1</span><span><b>Severe insulin deficiency</b> (classic in type 1; can also happen in type 2 under severe stress or infection) removes the brake on fat breakdown.<span class="chip malzama">Malzama</span></span></li>
+            <li><span class="n">2</span><span>The liver converts the flood of fatty acids into <b>ketone bodies</b> — an emergency fuel that is also a strong acid.</span></li>
+            <li><span class="n">3</span><span>Ketones accumulate faster than the body can clear them: the blood&rsquo;s acid–base balance tips into <b>metabolic acidosis</b>, and its chemical buffer (bicarbonate) gets used up mopping up acid.<span class="chip standard">Standard external</span></span></li>
+            <li><span class="n">4</span><span>Sensors detect the acidity and drive the lungs to blow off <b>carbon dioxide</b> — which is itself an acid in the blood — as fast as possible. This deep, rapid pattern is called <b>Kussmaul breathing</b>.<span class="chip malzama">Malzama</span></span></li>
+            <li><span class="n">5</span><span>Meanwhile glucose-driven water loss causes <b>severe dehydration</b>, and one ketone (acetone) escapes through the lungs — the fruity, nail-polish breath.<span class="chip malzama">Malzama</span></span></li>
+            <li><span class="n">6</span><span>So the breathing is <b>compensation, not the disease</b>: fix the insulin lack and the acid, and the &ldquo;sprint&rdquo; settles on its own. DKA is an emergency that needs hospital treatment.<span class="chip standard">Standard external</span></span></li>
+          </ol>
+          <div class="say-it"><b>Say it in one line:</b> in DKA the body burns fat, the waste turns the blood acidic, and the lungs breathe hard to blow the acid out.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CHAPTER 3 ================= -->
+  <section class="chapter" id="ch3">
+    <div class="chapter-head">
+      <span class="no">Chapter 3 of 4</span>
+      <h2>Why the eyes, kidneys, nerves — and feet?</h2>
+      <p class="impossible">The impossible part: sugar is in the blood <b>everywhere</b>. So why, over years, does diabetes damage such specific places — <b>eyes, kidneys, nerves, feet, heart</b> — instead of everything equally?</p>
+    </div>
+    <div class="card predict" data-chapter="3">
+      <h3>Predict: what do the eye, kidney, and foot nerves have in common?</h3>
+      <p class="sub">Think plumbing and wiring, not sugar.</p>
+      <div class="grid" role="group" aria-label="Prediction options">
+        <button class="opt" data-correct="false"><span class="box">A</span><span>They use the most sugar, so they wear out first.</span></button>
+        <button class="opt" data-correct="true"><span class="box">B</span><span>They depend on the body&rsquo;s smallest blood vessels and longest, thinnest nerves — the easiest to damage.</span></button>
+        <button class="opt" data-correct="false"><span class="box">C</span><span>Sugar settles downward by gravity, so lower and delicate organs suffer.</span></button>
+      </div>
+      <div class="verdict" hidden></div>
+      <div class="reveal analogy-reveal">
+        <div class="card analogy">
+          <span class="tag amber">The analogy — a city&rsquo;s pipes &amp; wiring</span>
+          <h3>The smallest pipes clog first; the longest wires fray first</h3>
+          <p>Imagine the body as a city. Big highways (large arteries) can take years of rough traffic before they narrow. But the <b>thinnest water pipes</b> — the ones feeding a camera sensor (the retina of the eye) and a water-filter plant (the kidney) — clog, stiffen, and start to leak far sooner.</p>
+          <p>The city&rsquo;s <b>electrical wiring</b> (nerves) suffers the same way: the longest cables, running all the way to the feet, fray first — signals arrive garbled (tingling, burning) or stop arriving at all (numbness). A numb foot that can&rsquo;t feel a small cut, fed by narrowed pipes that heal slowly, is why <b>foot wounds</b> are such a feared complication.<span class="chip malzama">Malzama</span></p>
+        </div>
+        <div class="btn-row"><button class="btn mech-btn">Now the real mechanism →</button></div>
+      </div>
+      <div class="reveal mech-reveal">
+        <div class="card mechanism">
+          <span class="tag teal">The real mechanism — chronic complications</span>
+          <h3>Years of high glucose injure vessel walls and nerve fibres</h3>
+          <ol class="chain">
+            <li><span class="n">1</span><span><b>Small vessels (microvascular):</b> chronic hyperglycemia damages the inner lining of tiny vessels and thickens their walls, making them leaky and poorly perfused.<span class="chip standard">Standard external</span></span></li>
+            <li><span class="n">2</span><span><b>Eye — retinopathy:</b> fragile retinal vessels leak and bleed, and the retina grows weak new vessels; vision is threatened, often silently at first — hence regular fundus (back-of-eye) checks.<span class="chip malzama">Malzama</span></span></li>
+            <li><span class="n">3</span><span><b>Kidney — nephropathy:</b> the glomerular filter is injured and starts leaking protein; <b>albumin in the urine is the early warning</b>, long before symptoms.<span class="chip malzama">Malzama</span></span></li>
+            <li><span class="n">4</span><span><b>Nerves — neuropathy:</b> the longest nerve fibres are injured first, so symptoms start in the feet — <b>tingling and burning, then numbness</b> in a stocking-like pattern.<span class="chip malzama">Malzama</span></span></li>
+            <li><span class="n">5</span><span><b>Large vessels (macrovascular):</b> diabetes also accelerates atherosclerosis — the highways narrow too, raising heart attack and stroke risk.<span class="chip malzama">Malzama</span></span></li>
+            <li><span class="n">6</span><span>That is why control is measured in <b>years, not days</b>: the damage is slow and cumulative, and early stages of eye and kidney disease are detectable before they are felt.<span class="chip standard">Standard external</span></span></li>
+          </ol>
+          <div class="say-it"><b>Say it in one line:</b> high sugar slowly corrodes the smallest pipes and longest wires — so the eye, kidney, and feet complain first.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CHAPTER 4 ================= -->
+  <section class="chapter" id="ch4">
+    <div class="chapter-head">
+      <span class="no">Chapter 4 of 4</span>
+      <h2>The alarm that rings before the lights go out</h2>
+      <p class="impossible">The impossible part: when blood sugar drops <b>too low</b> (hypoglycemia), people often feel <b>shaky, sweaty, racing-hearted, and suddenly hungry</b> — before they feel confused. Why the drama first, confusion later?</p>
+    </div>
+    <div class="card predict" data-chapter="4">
+      <h3>Predict: what causes the shaking and sweating?</h3>
+      <p class="sub">Low sugar starves the brain — but the brain isn&rsquo;t what shakes.</p>
+      <div class="grid" role="group" aria-label="Prediction options">
+        <button class="opt" data-correct="false"><span class="box">A</span><span>The muscles run out of fuel, so they tremble and sweat.</span></button>
+        <button class="opt" data-correct="true"><span class="box">B</span><span>The body sounds an adrenaline alarm to rescue the sugar — and the alarm itself causes those symptoms.</span></button>
+        <button class="opt" data-correct="false"><span class="box">C</span><span>The blood becomes too thin, so the heart races to compensate.</span></button>
+      </div>
+      <div class="verdict" hidden></div>
+      <div class="reveal analogy-reveal">
+        <div class="card analogy">
+          <span class="tag amber">The analogy — a house alarm &amp; the emergency generator</span>
+          <h3>First the alarm bell, then the blackout</h3>
+          <p>Think of blood sugar as the house&rsquo;s electricity, and the brain as the one room that <b>cannot run on anything else</b> — it needs a constant supply. When the power starts to dip, the house doesn&rsquo;t go dark silently: an <b>alarm bell</b> rings (adrenaline) and the <b>emergency generator</b> kicks in to push sugar back up.</p>
+          <p>The bell is loud on purpose — shaking, sweating, pounding heart, sudden hunger all shout &ldquo;eat something sweet, now.&rdquo; Only if the power keeps falling despite the alarm do the lights themselves flicker: confusion, slurred speech, and eventually loss of consciousness. The alarm is a <b>gift</b> — it gives you time to act.<span class="chip standard">Standard external</span></p>
+        </div>
+        <div class="btn-row"><button class="btn mech-btn">Now the real mechanism →</button></div>
+      </div>
+      <div class="reveal mech-reveal">
+        <div class="card mechanism">
+          <span class="tag teal">The real mechanism — hypoglycemia</span>
+          <h3>Counter-regulation first, brain fuel failure second</h3>
+          <ol class="chain">
+            <li><span class="n">1</span><span>Hypoglycemia in diabetes usually comes from <b>treatment</b> — insulin or certain tablets (sulfonylureas) acting when a meal is missed, after extra exertion, or when the kidneys clear drugs slowly.<span class="chip malzama">Malzama</span></span></li>
+            <li><span class="n">2</span><span>As glucose falls, the pancreas releases <b>glucagon</b> (insulin&rsquo;s opposite) and the adrenal glands release <b>adrenaline</b> — together they tell the liver to release stored glucose.<span class="chip standard">Standard external</span></span></li>
+            <li><span class="n">3</span><span>Adrenaline&rsquo;s side effects are the warning symptoms: <b>tremor, sweating, palpitations, anxiety, and hunger</b> — the autonomic alarm.<span class="chip malzama">Malzama</span></span></li>
+            <li><span class="n">4</span><span>If glucose keeps falling, the brain itself runs short of fuel (<b>neuroglycopenia</b>): difficulty concentrating, confusion, abnormal behaviour, seizures, coma.<span class="chip standard">Standard external</span></span></li>
+            <li><span class="n">5</span><span>Repeated episodes can <b>blunt the alarm</b> over time, so the warning comes later or not at all — one reason avoiding frequent lows matters as much as avoiding highs.<span class="chip standard">Standard external</span></span></li>
+            <li><span class="n">6</span><span>Someone who is awake and can swallow needs <b>fast-acting sugar</b> promptly; someone who cannot swallow or is unconscious is an emergency — call for help and do not put food or drink in their mouth.<span class="chip standard">Standard external</span></span></li>
+          </ol>
+          <div class="say-it"><b>Say it in one line:</b> low sugar triggers an adrenaline alarm before the brain runs out of fuel — the shaking is the warning, not the damage.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card finale" id="finale" hidden>
+    <div class="big">You can now explain diabetes<br/>without a single <span>medical word</span>.</div>
+    <p id="finale-text"></p>
+    <div class="btn-row" style="justify-content:center"><button class="btn ghost" id="reset">Start again</button></div>
+  </section>
+
+  <footer>
+    <p><b>MedVerse · Explain the Impossible — Diabetes.</b> An educational explainer, not medical advice. Analogies simplify; the mechanism under each one is the part to trust.</p>
+    <p>Sources: <span class="chip malzama">Malzama</span> course material · <span class="chip standard">Standard external</span> standard physiology. No doses or thresholds are given here — those belong to the clinical modules.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var total=4, answered={}, correct=0;
+  var hud=document.getElementById('hud-score');
+  var finale=document.getElementById('finale');
+  var finaleText=document.getElementById('finale-text');
+
+  function updateHud(){
+    var done=Object.keys(answered).length;
+    hud.textContent=correct+' / '+total;
+    for(var i=1;i<=total;i++){
+      var seg=document.getElementById('p'+i);
+      seg.className = answered[i] ? 'done' : (i===done+1 ? 'now' : '');
+    }
+    if(done===total){
+      finale.hidden=false;
+      finaleText.textContent = correct===total
+        ? 'Four predictions, four right. Locked doors, dirty fuel, corroded pipes, and a ringing alarm — that is diabetes, explained to anyone.'
+        : 'You predicted '+correct+' of '+total+' correctly — and now you have the four pictures that make the rest of diabetes make sense: locked doors, dirty fuel, corroded pipes, and a ringing alarm.';
+    }
+  }
+
+  document.querySelectorAll('.predict').forEach(function(card){
+    var ch=card.getAttribute('data-chapter');
+    var opts=card.querySelectorAll('.opt');
+    var verdict=card.querySelector('.verdict');
+    var analogy=card.querySelector('.analogy-reveal');
+    var mech=card.querySelector('.mech-reveal');
+    var mechBtn=card.querySelector('.mech-btn');
+
+    opts.forEach(function(opt){
+      opt.addEventListener('click',function(){
+        if(answered[ch]) return;
+        var isRight=opt.getAttribute('data-correct')==='true';
+        answered[ch]=true;
+        if(isRight) correct++;
+        opts.forEach(function(o){
+          o.disabled=true;
+          if(o.getAttribute('data-correct')==='true') o.classList.add('right');
+          else if(o===opt) o.classList.add('wrong');
+        });
+        opt.classList.add('picked');
+        verdict.hidden=false;
+        verdict.className='verdict '+(isRight?'good':'miss');
+        verdict.innerHTML='<span class="vtag">'+(isRight?'Exactly right.':'Good guess — here is the twist.')+'</span> '+
+          (isRight?'Now see it as an everyday picture, then as real physiology.'
+                  :'The highlighted answer is the one the body actually uses. The analogy below shows why.');
+        analogy.classList.add('open');
+        updateHud();
+        analogy.scrollIntoView({behavior:'smooth',block:'nearest'});
+      });
+    });
+
+    mechBtn.addEventListener('click',function(){
+      mech.classList.add('open');
+      mechBtn.parentElement.style.display='none';
+      mech.scrollIntoView({behavior:'smooth',block:'nearest'});
+    });
+  });
+
+  document.getElementById('reset').addEventListener('click',function(){
+    answered={}; correct=0; finale.hidden=true;
+    document.querySelectorAll('.predict').forEach(function(card){
+      card.querySelectorAll('.opt').forEach(function(o){
+        o.disabled=false; o.classList.remove('right','wrong','picked');
+      });
+      card.querySelector('.verdict').hidden=true;
+      card.querySelector('.analogy-reveal').classList.remove('open');
+      card.querySelector('.mech-reveal').classList.remove('open');
+      card.querySelector('.mech-btn').parentElement.style.display='';
+    });
+    updateHud();
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  updateHud();
+})();
+</script>
+</body>
+</html>
