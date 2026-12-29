@@ -8,7 +8,7 @@
 <title>MedVerse Explain the Impossible — Pediatrics: Diarrhea &amp; Dehydration</title>
 <meta name="description" content="MedVerse Explain Impossible — why childhood diarrhea dehydrates, why oral rehydration solution works, and how to read the signs. Predict, analogy, mechanism."/>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#0c1116; --bg2:#10171f; --panel:#141d26; --panel2:#18232e;
@@ -82,7 +82,7 @@
   .how ol{margin:8px 0 0;padding-inline-start:22px;color:var(--muted)}
   .how li{margin:5px 0}.how b{color:var(--ink)}
 
-  .chapter{margin-top:34px;scroll-margin-top:150px}
+  .chapter{margin-top:34px;scroll-margin-top:162px}
   .chapter-head .no{color:var(--teal);font-weight:800;font-size:.9rem}
   h2{font-size:1.5rem;margin:2px 0 4px;line-height:1.35}
   .impossible{color:var(--muted);margin:0;max-width:46rem}
@@ -143,6 +143,22 @@
   footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line-soft);color:var(--faint);font-size:.9rem}
   footer p{margin:4px 0}
 
+
+  /* EN/Mix toggle + per-concept audio */
+  .hud-tools{display:flex;gap:8px;align-items:center;margin-top:10px}
+  .hud-tools .index{margin-top:0;flex:1;min-width:0}
+  .lang-toggle{display:flex;flex:0 0 auto;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--panel)}
+  .lang-btn{min-height:38px;padding:6px 14px;background:transparent;border:0;color:var(--muted);font-weight:800;font-size:.88rem;white-space:nowrap}
+  .lang-btn.active{background:var(--teal-dim);color:var(--ink)}
+  .audio-box{margin-top:14px;padding:12px 14px;border:1px solid rgba(79,179,169,.4);border-radius:14px;background:var(--panel)}
+  .audio-label{display:block;font-size:.88rem;font-weight:700;color:var(--muted);margin-bottom:8px}
+  .audio-box audio{width:100%;height:40px;display:block}
+  .term{unicode-bidi:isolate;font-weight:700}
+  .voice-note{color:var(--faint)}
+  body.mix{font-family:"Manrope","Noto Naskh Arabic",system-ui,sans-serif}
+  body.mix .chip{direction:ltr}
+  body.mix .opt,body.mix .chain li{direction:rtl}
+  body.mix .audio-label{direction:rtl;text-align:right}
   @media (min-width:760px){
     .wrap{padding:0 28px 64px}
     .hud{margin-inline:-28px;padding-inline:28px}
@@ -168,16 +184,16 @@
     <div class="hud-row">
       <span class="brand"><b>MedVerse</b> · Explain the Impossible<span class="long"> · Pediatrics</span></span>
       <span class="hud-stats">
-        <span class="stat score"><span class="dot"></span>Predicted <b id="hud-score">0 / 4</b></span>
+        <span class="stat score"><span class="dot"></span><span class="stat-label">Predicted</span> <b id="hud-score">0 / 4</b></span>
       </span>
     </div>
     <div class="progress" aria-hidden="true"><span id="p1"></span><span id="p2"></span><span id="p3"></span><span id="p4"></span></div>
-    <nav class="index" aria-label="Chapters">
+    <div class="hud-tools"><div class="lang-toggle" role="group" aria-label="Language"><button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button><button type="button" class="lang-btn" data-lang="mix" aria-pressed="false">Mix · عربي</button></div><nav class="index" aria-label="Chapters">
       <a href="#ch1">1 · The small tank</a>
       <a href="#ch2">2 · Two keys</a>
       <a href="#ch3">3 · Reading the sponge</a>
       <a href="#ch4">4 · Don’t dam the river</a>
-    </nav>
+    </nav></div>
   </div>
 
   <header class="hero">
@@ -206,6 +222,7 @@
       <h2>Why can a baby dry out so fast?</h2>
       <p class="impossible">The impossible part: an adult with a stomach bug is miserable for a day. A baby with the same watery diarrhea can become <b>dangerously dehydrated</b> — sunken-eyed, barely urinating — surprisingly quickly. Same germ, same diarrhea. Why is the baby in more danger?</p>
     </div>
+    <div class="audio-box"><span class="audio-label">Listen — this concept in about a minute</span><audio controls preload="metadata" src="audio/peds-ch1-en.mp3" data-en="audio/peds-ch1-en.mp3" data-mix="audio/peds-ch1-mix.mp3" aria-label="Chapter 1 audio: why a baby dries out so fast"></audio></div>
     <div class="card predict" data-chapter="1">
       <h3>Predict: what makes the baby run dry first?</h3>
       <p class="sub">Think about a kitchen sink, not a hospital.</p>
@@ -249,6 +266,7 @@
       <h2>Why does salty-sweet water work when plain water doesn&rsquo;t?</h2>
       <p class="impossible">The impossible part: a dehydrated child is given <b>oral rehydration solution (ORS)</b> — water with a little sugar and salt. Plain water, juice, or soda sound kinder. Yet ORS is the treatment that saves lives, and juice or soda can make diarrhea <b>worse</b>. How can adding salt and sugar to water change everything?</p>
     </div>
+    <div class="audio-box"><span class="audio-label">Listen — this concept in about a minute</span><audio controls preload="metadata" src="audio/peds-ch2-en.mp3" data-en="audio/peds-ch2-en.mp3" data-mix="audio/peds-ch2-mix.mp3" aria-label="Chapter 2 audio: why oral rehydration solution works"></audio></div>
     <div class="card predict" data-chapter="2">
       <h3>Predict: what is the sugar in ORS actually for?</h3>
       <p class="sub">It is not there to make it taste nice — most children would disagree anyway.</p>
@@ -292,6 +310,7 @@
       <h2>Reading a child like a sponge</h2>
       <p class="impossible">The impossible part: without any blood test, a clinician pinches a child&rsquo;s skin, looks at the eyes, asks about urine — and judges how dehydrated they are. Stranger still, a child who <b>drinks eagerly</b> is <em>less</em> worrying than one who <b>won&rsquo;t drink at all</b>. How can thirst be reassuring?</p>
     </div>
+    <div class="audio-box"><span class="audio-label">Listen — this concept in about a minute</span><audio controls preload="metadata" src="audio/peds-ch3-en.mp3" data-en="audio/peds-ch3-en.mp3" data-mix="audio/peds-ch3-mix.mp3" aria-label="Chapter 3 audio: reading dehydration signs"></audio></div>
     <div class="card predict" data-chapter="3">
       <h3>Predict: which child worries you most?</h3>
       <p class="sub">All three have had watery diarrhea. Pick the one you would rush.</p>
@@ -334,6 +353,7 @@
       <h2>Why not just stop the diarrhea?</h2>
       <p class="impossible">The impossible part: the obvious fixes are mostly wrong. Doctors tell parents to <b>keep feeding</b> a child with diarrhea, <b>avoid medicines that slow the gut</b>, and often give <b>no antibiotic at all</b>. Surely resting the bowel and stopping the stool would help?</p>
     </div>
+    <div class="audio-box"><span class="audio-label">Listen — this concept in about a minute</span><audio controls preload="metadata" src="audio/peds-ch4-en.mp3" data-en="audio/peds-ch4-en.mp3" data-mix="audio/peds-ch4-mix.mp3" aria-label="Chapter 4 audio: why not just stop the diarrhea"></audio></div>
     <div class="card predict" data-chapter="4">
       <h3>Predict: why keep food going into a leaking gut?</h3>
       <p class="sub">It feels like pouring water into the sink from Chapter 1. So why?</p>
@@ -379,6 +399,7 @@
   <footer>
     <p><b>MedVerse · Explain the Impossible — Pediatrics: Diarrhea &amp; Dehydration.</b> An educational explainer, not medical advice. A child who cannot drink, is lethargic, or passes no urine needs urgent care. Analogies simplify; the mechanism under each one is the part to trust.</p>
     <p>Sources: <span class="chip malzama">Malzama</span> Pediatrics course material (diarrhea &amp; dehydration) · <span class="chip standard">Standard external</span> standard physiology. No doses, volumes, or thresholds are given here — those belong to the clinical modules.</p>
+      <p class="voice-note" id="voice-note">Audio narration: Aria voice — Vanessa was unavailable for this render.</p>
   </footer>
 </div>
 
@@ -388,6 +409,64 @@
   var hud=document.getElementById('hud-score');
   var finale=document.getElementById('finale');
   var finaleText=document.getElementById('finale-text');
+  var lang='en';
+  var MIX=["توقّعت", "1 · الخزان الصغير", "2 · المفتاحين", "3 · قراءة الإسفنجة", "4 · ما تسدّش النهر", "<span>MedVerse</span><span class=\"dot\"></span><span>طب الأطفال</span><span class=\"dot\"></span><span class=\"here\">اشرح المستحيل — <span class=\"term\">Diarrhea &amp; Dehydration</span></span>", "اشرحها كأني مش دكتور.", "أربع حاجات عن طفل عنده <span class=\"term\">diarrhea</span> شكلها مستحيل — لحد ما تشوفها خزان مية، وبوابة دوّارة، وإسفنجة، ونهر. كل فصل: <b style=\"color:var(--ink)\">توقّع الأول</b>، وبعدين التشبيه، وبعدين اللي بيحصل فعلًا جوّه الجسم. مش محتاج أي خلفية طبية.", "<span><b>المصادر:</b> كل معلومة طبية متعلّمة بمصدرها.</span> <span><span class=\"chip malzama\">Malzama</span> من مادة الكورس</span> <span><span class=\"chip standard\">Standard external</span> <span class=\"term\">physiology</span> قياسية برّه المادة</span>", "إزاي الصفحة دي شغالة", "<b>توقّع</b> — اختار التفسير اللي شكله منطقي بالنسبالك. التخمين هو المقصود أصلًا.", "<b>التشبيه</b> — نفس الفكرة على شكل حوض، بوابة محطة، زرعة بيت، أو طريق بيتنضّف.", "<b>الميكانيزم الحقيقي</b> — خطوة خطوة، بكلام بسيط، والمصطلحات الطبية بالإنجليزي بعد ما الفكرة توصلك.", "الفصل 1 من 4", "ليه البيبي ممكن ينشف بسرعة كده؟", "الجزء المستحيل: الكبير اللي عنده نزلة معوية بيبقى تعبان يوم وخلاص. لكن البيبي اللي عنده نفس الـ<span class=\"term\">watery diarrhea</span> ممكن يدخل في <b><span class=\"term\">dehydration</span> خطير</b> — عينيه غايرة، وبوله قليل جدًا — بسرعة مفاجئة. نفس الميكروب ونفس الإسهال. ليه البيبي في خطر أكبر؟", "توقّع: إيه اللي بيخلّي البيبي ينشف الأول؟", "فكّر في حوض مطبخ، مش في مستشفى.", "كلى البيبي ضعيفة ومش قادرة تحافظ على المية خالص.", "خزان البيبي صغير والمصرف مفتوح على آخره — خساير الكبير بيعدّيها عادي بتفضّي احتياطي أصغر بكتير، والشرب مش ملاحق يعوّض.", "الإسهال نفسه سام، والسم هو اللي بينشّف الجسم.", "التشبيه — حوض صغير والسدادة متشالة", "نفس المصرف المفتوح، بس حوض أصغر بكتير", "تخيّل حوضين مطبخ، السدادة متشالة منهم والحنفية شغالة. واحد حوض كبير واسع — ده الكبير. والتاني حوض صغير لغسيل الإيدين — ده البيبي. افتح المصرفين بنفس القدر، والحوض الصغير هيفضى الأول، مش عشان حنفيته بايظة، لكن عشان <b>المية اللي كانت فيه من الأول أقل</b>، والحنفية آخرها تعوّض بسرعة معينة.", "الـ<span class=\"term\">diarrhea</span> هو المصرف المفتوح. الطبيعي إن الأمعاء شاطرة جدًا في استرجاع المية من الأكل والشرب قبل ما تخرج. في الإسهال الاسترجاع ده بيفشل — وفي بعض العدوى جدار الأمعاء <b>بيصبّ مية زيادة لجوه</b>، كأن المصرف اتحوّل لحنفية تانية شغالة بالعكس. زوّد على كده ترجيع أو سخونية أو بيبي تعبان مش قادر يرضع، وحنفية التعويض تبطّأ في نفس اللحظة اللي المصرف فيها مفتوح على آخره.<span class=\"chip malzama\">Malzama</span>", "عشان كده الخطر في الـ<span class=\"term\">acute watery diarrhea</span> غالبًا مش الميكروب نفسه — <b>الخطر هو المية والأملاح اللي خارجة أسرع ما بترجع</b>.<span class=\"chip malzama\">Malzama</span>", "دلوقتي الميكانيزم الحقيقي ←", "الميكانيزم الحقيقي — <span class=\"term\">dehydration</span>", "الخساير بتسبق اللي داخل، والجسم الصغير هامشه أقل", "الأمعاء السليمة بتمتص أغلب المية والأملاح من أكل الطفل وشربه، فالبراز بيخرج متماسك مش سايب.<span class=\"chip standard\">Standard external</span>", "العدوى بتجرح بطانة الأمعاء، أو مع سموم بعض الميكروبات بتحوّلها لـ<b><span class=\"term\">secreting</span></b> مية وأملاح لجوه الأمعاء بدل ما تمتصهم — وده نمط الـ<span class=\"term\">secretory</span> اللي ورا البراز المائي الغزير.<span class=\"chip malzama\">Malzama</span>", "الترجيع والسخونية ورفض الرضاعة بيقلّلوا اللي داخل في نفس اللحظة اللي الخساير فيها بتزيد.<span class=\"chip standard\">Standard external</span>", "مية جسم البيبي الكلية قليلة في المطلق وبتتجدّد بسرعة بالنسبة لحجم جسمه، فالخسارة النسبية نفسها بتوصل أسرع وبتوجع أكتر.<span class=\"chip standard\">Standard external</span>", "لما سائل الدورة الدموية يقلّ، الجسم بيحمي القلب والمخ الأول: الكلى تقلّل البول، والبُق ينشف، والعينين تغور، والجلد يفقد مرونته.<span class=\"chip malzama\">Malzama</span>", "لو ما اتصلّحش، بييجي ضعف الدورة الدموية (<b><span class=\"term\">shock</span></b>) واضطراب الأملاح والحموضة وإصابة الكلى — عشان كده تعويض السوائل بدري أهم من إيقاف البراز.<span class=\"chip malzama\">Malzama</span>", "<b>قولها في سطر:</b> الإسهال بيفتح المصرف والترجيع بيبطّأ الحنفية — وحوض البيبي صغير، فبيفضى الأول.", "الفصل 2 من 4", "ليه المية المملّحة المسكّرة بتشتغل والمية العادية لأ؟", "الجزء المستحيل: الطفل اللي عنده <span class=\"term\">dehydration</span> بياخد <b><span class=\"term\">oral rehydration solution (ORS)</span></b> — مية فيها شوية سكر وملح. المية العادية والعصير والصودا شكلهم ألطف. ومع ذلك الـ<span class=\"term\">ORS</span> هو العلاج اللي بينقذ حياة، والعصير والصودا ممكن يزوّدوا الإسهال <b>سوءًا</b>. إزاي شوية ملح وسكر في المية يغيّروا كل حاجة؟", "توقّع: السكر اللي في الـ<span class=\"term\">ORS</span> لزمته إيه أصلًا؟", "مش موجود عشان الطعم — أغلب الأطفال هيختلفوا معاك في دي أصلًا.", "طاقة — السكر بيغذّي الطفل وهو مش قادر ياكل.", "السكر والملح مع بعض بيفتحوا باب في جدار الأمعاء، والمية بتمشي وراهم لجوه الجسم.", "السكر بيتقّل البراز فالمية اللي بتفلت تقلّ.", "التشبيه — بوابة دوّارة محتاجة مفتاحين", "لفّ المفتاحين مع بعض، والناس هتمشي وراهم", "تخيّل جدار الأمعاء حيطة محطة فيها بوابة دوّارة خاصة. البوابة دي ما بتلفّش غير لما <b>مفتاحين يلفّوا مع بعض</b>: واحد هو الـ<span class=\"term\">sodium</span> (الملح)، والتاني هو الـ<span class=\"term\">glucose</span> (السكر). لفّهم مع بعض فيعدّوا لجوه الجسم — والمية، زي ناس ماشية ورا بوابة اتفتحت، <b>بتتدفق وراهم</b>.", "دلوقتي الفشل بقى مفهوم. <b>المية العادية</b> ما معاهاش مفاتيح، فجزء كبير منها ما عندوش بوابة تشدّه لجوه، وكمان ما بتعوّضش الأملاح اللي ضاعت في البراز. و<b>العصير والصودا</b> فيهم سكر زيادة قوي وملح قليل قوي: السكر الزيادة اللي قاعد في الأمعاء بيشتغل زي مغناطيس، <b>يمسك المية جوه الأمعاء ويشدّ مية أكتر</b> — المصرف يجري أسرع مش أبطأ. عشان كده العصير والصودا والشاي مش سوائل تعويض.<span class=\"chip malzama\">Malzama</span>", "الـ<span class=\"term\">ORS</span> ببساطة هو المفتاحين بالتوازن الصح، في مية — رشفات صغيرة ومتكررة، حتى والإسهال شغال، عشان البوابة الدوّارة بتفضل شغالة حتى والأمعاء تعبانة.<span class=\"chip standard\">Standard external</span>", "دلوقتي الميكانيزم الحقيقي ←", "الميكانيزم الحقيقي — <span class=\"term\">oral rehydration</span>", "الـ<span class=\"term\">sodium–glucose co-transport</span> بيشدّ المية معاه", "خلايا بطانة الأمعاء عليها ناقل بينقل <b><span class=\"term\">sodium</span> و<span class=\"term\">glucose</span> مع بعض</b> من الأمعاء لجوه الخلية — ولا واحد فيهم بيركب بنفس الكفاءة لوحده من البوابة دي.<span class=\"chip standard\">Standard external</span>", "المية بتمشي ورا المواد الممتصة بالـ<b><span class=\"term\">osmosis</span></b>، وتعدّي من الأمعاء للدم وترجّع حجم الدورة الدموية.<span class=\"chip standard\">Standard external</span>", "والمهم إن البوابة دي <b>بتفضل شغالة في أغلب حالات الإسهال المعدي</b>، حتى وطرق امتصاص تانية متعطلة والإفراز شغال.<span class=\"chip standard\">Standard external</span>", "الـ<span class=\"term\">ORS</span> كمان بيعوّض <b>الأملاح اللي ضاعت في البراز</b>، مش المية بس — المية العادية لوحدها ممكن تسيب توازن أملاح الدم أسوأ مش أحسن.<span class=\"chip standard\">Standard external</span>", "المشروبات المسكّرة زيادة بترفع حمل المواد جوه الأمعاء، فتشدّ المية <em>لجوه</em> الأمعاء وتزوّد خساير البراز — <span class=\"term\">osmotic diarrhea</span> فوق الإسهال الأصلي.<span class=\"chip malzama\">Malzama</span>", "الـ<span class=\"term\">ORS</span> للطفل اللي يقدر يشرب. الطفل اللي <b>مش قادر يشرب، أو خامل أو فاقد الوعي، أو بيرجّع كل حاجة، أو عليه علامات <span class=\"term\">shock</span></b> محتاج رعاية عاجلة في منشأة وسوائل وريدية — البوابة مش هتساعد لو مفيش حاجة واصلالها.<span class=\"chip malzama\">Malzama</span>", "<b>قولها في سطر:</b> الملح والسكر هما المفتاحين اللي بيفتحوا بوابة الأمعاء — والمية بتمشي وراهم.", "الفصل 3 من 4", "اقرا الطفل زي الإسفنجة", "الجزء المستحيل: من غير أي تحليل دم، الدكتور بيقرص جلد الطفل، ويبص على عينيه، ويسأل عن البول — ويحكم على درجة الـ<span class=\"term\">dehydration</span>. والأغرب إن الطفل اللي <b>بيشرب بنهم</b> أقل قلقًا من اللي <b>مش راضي يشرب خالص</b>. إزاي العطش يبقى مطمئن؟", "توقّع: أنهي طفل يقلقك أكتر؟", "التلاتة عندهم إسهال مائي. اختار اللي هتستعجل بيه.", "قلقان وعصبي، بيخطف الكوباية وبيشرب بنهم، وعينيه غايرة شوية.", "عطشان، بُقّه ناشف، قرصة الجلد بترجع ببطء بسيط، ولسه بيطلّع شوية بول.", "نعسان ومرخي، أضعف من إنه يشرب كويس، عينيه غايرة جامد، قرصة الجلد واقفة زي الخيمة، ومفيش بول.", "التشبيه — زرعة بيت وإسفنجة وازازة مية", "الزرعة بتقولك قبل ما تحليل التربة يقول", "فكّر في الطفل كزرعة بيت في قصيص مليان إسفنجة. وهي مسقية كويس الإسفنجة ممتلية: اقرصها ترجع على طول، والورق واقف، والمية لسه بتنقّط من تحت. كل ما تنشف، الإسفنجة <b>بتفقد مرونتها</b> — القرصة تفضل واقفة زي الخيمة لحظة — والورق يدلدل في مكانه زي ما <b>العينين بتغور</b> لما مخدة السائل اللي حواليها تصغر، والتنقيط من تحت يقف عشان الزرعة <b>ماسكة في كل نقطة</b>. التنقيط اللي وقف ده هو البول اللي اختفى: الكلى بتحافظ على المية عشان الدورة الدموية.", "واللي بيشرب بنهم؟ زرعة عطشانة بتمدّ إيدها للمية دي زرعة <b>أجهزة الإنذار والتعويض عندها لسه شغالة</b> — قلقان وعصبي وبيشرب بشراهة دي صورة الـ<span class=\"term\">moderate dehydration</span>. التغيّر المخيف هو لما الإنذار يسكت: <b>خامل، مش قادر يشرب، مفيش بول</b> — أنظمة التعويض بتفشل، وده الـ<span class=\"term\">severe</span>.<span class=\"chip malzama\">Malzama</span>", "دلوقتي الميكانيزم الحقيقي ←", "الميكانيزم الحقيقي — تقييم الـ<span class=\"term\">dehydration</span>", "كل علامة هي الجسم وهو بيقنّن المية", "<b>الحالة العامة:</b> القلق والعصبية بتشير لـ<span class=\"term\">moderate dehydration</span>؛ و<b>الخمول أو فقدان الوعي</b> بيشير لـ<span class=\"term\">severe</span> — المخ حاسس بضعف الدورة الدموية.<span class=\"chip malzama\">Malzama</span>", "<b>العطش والشرب:</b> الشرب بنهم علامة <span class=\"term\">moderate</span> — التعويض سليم. و<b>الشرب الضعيف أو عدم القدرة على الشرب</b> علامة <span class=\"term\">severe</span>، وفخ امتحان كلاسيكي بالعكس.<span class=\"chip malzama\">Malzama</span>", "<b>العينين:</b> العين الغايرة بتعكس سائل ضاع من الأنسجة اللي حواليها؛ والغايرة جامد بتشير لخسارة أكبر.<span class=\"chip malzama\">Malzama</span>", "<b>قرصة الجلد:</b> الجلد المرطّب بيرجع بسرعة؛ وكل ما سائل الأنسجة يقلّ يرجع ببطء، وفي الـ<span class=\"term\">severe dehydration</span> يفضل واقف زي الخيمة — الإسفنجة وهي بتفقد مرونتها.<span class=\"chip malzama\">Malzama</span>", "<b>البول:</b> البول القليل معناه الكلى بتحافظ؛ و<b>مفيش بول (<span class=\"term\">anuria</span>)</b> علامة <span class=\"term\">severe</span>، مش تفصيلة.<span class=\"chip malzama\">Malzama</span>", "مفيش علامة واحدة بتحسم لوحدها — <b>النمط</b> كله عبر الحالة والعطش والعينين والجلد والبول هو اللي بيحدد الدرجة وبيختار الطريق: شرب في البيت، أو <span class=\"term\">ORS</span> تحت إشراف، أو إنعاش وريدي عاجل.<span class=\"chip malzama\">Malzama</span>", "<b>قولها في سطر:</b> الشرب بنهم معناه الإنذار لسه شغال؛ والطفل الهادي اللي مش قادر يشرب ومبيعملش بول هو الطوارئ.", "الفصل 4 من 4", "ليه ما نوقّفش الإسهال وخلاص؟", "الجزء المستحيل: الحلول البديهية أغلبها غلط. الدكاترة بيقولوا للأهل <b>كمّلوا أكل</b> الطفل اللي عنده إسهال، و<b>ابعدوا عن الأدوية اللي بتبطّأ الأمعاء</b>، وغالبًا <b>مفيش مضاد حيوي خالص</b>. مش المفروض ترييح الأمعاء وإيقاف البراز يساعد؟", "توقّع: ليه نكمّل أكل داخل أمعاء بتسرّب؟", "شكله زي صبّ مية في حوض الفصل الأول. فليه؟", "بطانة الأمعاء بتصلّح نفسها من الأكل اللي بيعدّي فيها — تجويعها بيأخّر الشفا، وتبطيء الأمعاء بيحبس الميكروبات وسمومها جوه.", "الأكل بيتقّل البراز ميكانيكيًا ويسدّ التسريب.", "مش فارقة أصلًا؛ الأكل للراحة بس.", "التشبيه — نهر بيتنضّف وطريق بيتصلّح", "ما تسدّش نهر وسخ؛ أكّل طاقم التصليح", "تخيّل نهر شايل طين ومخلفات لتحت بعد عاصفة. سدّه مش بينضّف المية — ده <b>بيحبس الوساخة فوق</b>، قاعدة تعفّن مكانها. الأدوية اللي بتبطّأ الأمعاء (<span class=\"term\">antimotility drugs</span>) بتعمل السد ده: عند الأطفال ممكن تطوّل العدوى، وتنفخ الأمعاء بشكل خطير، وتعمل تخدير — عشان كده <b>بيتم تجنّبها في إسهال الأطفال</b>.<span class=\"chip malzama\">Malzama</span>", "دلوقتي تخيّل ضفة النهر طريق تحت التصليح. طاقم التصليح — بطانة الأمعاء، اللي بتتجدّد على طول — بياخد مواد البنا بتاعته <b>من المرور اللي بيعدّي فوقه</b>: الأكل نفسه. اقفل الطريق وجوّع الطاقم، والسطح يفضل مكسور مدة أطول؛ والطفل كمان يخسر تغذية هو مش مستغني عنها. عشان كده الرضاعة والأكل الطبيعي <b>بيكمّلوا طول المرض</b>، مع أكل زيادة في التعافي عشان يبني اللي ضاع.<span class=\"chip malzama\">Malzama</span>", "المضادات الحيوية أداة موجّهة، مش روتين: أغلب الإسهال المائي محتاج سوائل مش مضاد حيوي، ومع ميكروب معين من الإسهال الدموي المضاد الحيوي ممكن فعلًا <b>يزوّد خطر مضاعفة خطيرة في الكلى</b> — فالاختيار بيعتمد على النمط، مش على الذعر.<span class=\"chip malzama\">Malzama</span>", "دلوقتي الميكانيزم الحقيقي ←", "الميكانيزم الحقيقي — الأكل والحركة والمضادات الحيوية", "عوّض، كمّل أكل، وعالج السبب بس لما يكون له داعي", "بطانة الأمعاء بتتجدّد بسرعة وبتستخدم عناصر غذائية من محتويات الأمعاء؛ وكمّال الأكل بيدعم التصليح ده وبيحمي تغذية الطفل ونموه.<span class=\"chip standard\">Standard external</span>", "الرضاعة بتكمّل طول الإسهال، ووجبة زيادة في التعافي بتساعد تعوّض الخساير — الأكل جزء من العلاج، مش مكافأة بعده.<span class=\"chip malzama\">Malzama</span>", "<b>الـ<span class=\"term\">antimotility agents</span> ممنوعة عند الأطفال</b>: خطرها <span class=\"term\">toxic megacolon</span> وعدوى أطول وتثبيط للجهاز العصبي المركزي، ومن غير ما تعمل حاجة لفقد السوائل اللي هو الضرر الحقيقي.<span class=\"chip malzama\">Malzama</span>", "أغلب الـ<span class=\"term\">acute watery diarrhea</span> بيتدبّر داعمًا — <b>قيّم، عوّض سوائل، أكّل، وامنع الانتشار</b> — عشان الـ<span class=\"term\">dehydration</span>، مش عدد مرات البراز، هو التهديد.<span class=\"chip malzama\">Malzama</span>", "المضادات الحيوية محفوظة لأنماط وميكروبات معينة؛ وفي اشتباه عدوى <span class=\"term\">enterohemorrhagic <em>E. coli</em></span> بيتم منعها عشان بتزوّد خطر الـ<span class=\"term\">hemolytic uremic syndrome</span>.<span class=\"chip malzama\">Malzama</span>", "مكمّلات الـ<span class=\"term\">zinc</span> طول إسهال الأطفال جزء من الرعاية القياسية في مادة الكورس، ومنسوبة هناك لإرشادات الـ<span class=\"term\">WHO</span> — إضافة صغيرة بتدعم التعافي جنب السوائل والأكل.<span class=\"chip malzama\">Malzama</span>", "<b>قولها في سطر:</b> ما تسدّش النهر ولا تجوّع طاقم التصليح — عوّض المية، كمّل أكل، وخلي الأدوية لما تنفع فعلًا.", "دلوقتي تقدر تشرح الإسهال<br/>من غير ولا <span>كلمة طبية واحدة</span>.", "ابدأ من الأول", "<b>MedVerse · اشرح المستحيل — طب الأطفال: <span class=\"term\">Diarrhea &amp; Dehydration</span>.</b> شرح تعليمي، مش نصيحة طبية. الطفل اللي مش قادر يشرب، أو خامل، أو مبيعملش بول محتاج رعاية عاجلة. التشبيهات بتبسّط؛ والميكانيزم اللي تحت كل تشبيه هو الجزء اللي تثق فيه.", "المصادر: <span class=\"chip malzama\">Malzama</span> مادة كورس طب الأطفال (<span class=\"term\">diarrhea &amp; dehydration</span>) · <span class=\"chip standard\">Standard external</span> <span class=\"term\">physiology</span> قياسية. مفيش جرعات ولا أحجام ولا حدود هنا — دي مكانها الوحدات الإكلينيكية."];
+  var i18nEls=[].slice.call(document.querySelectorAll('.stat-label, .index a, .crumb, h1, .lede, .legend, .how .tag, .how li, .chapter-head .no, .chapter-head h2, .impossible, .predict > h3, .predict .sub, .opt > span:last-child, .analogy .tag, .analogy h3, .analogy p, .mech-btn, .mechanism .tag, .mechanism h3, .chain li > span:last-child, .say-it, .finale .big, #reset, footer p:not(.voice-note)'));
+  var origHtml=i18nEls.map(function(e){return e.innerHTML;});
+  var STR={
+    en:{listen:'Listen — this concept in about a minute',
+        voice:'Audio narration: Aria voice — Vanessa was unavailable for this render.',
+        goodTag:'Exactly right.', missTag:'Good guess — here is the twist.',
+        good:'Now see it as an everyday picture, then as real physiology.',
+        miss:'The highlighted answer is the one the body actually uses. The analogy below shows why.',
+        finaleAll:'Four predictions, four right. A small sink, a two-key turnstile, a drying sponge, and a river you must not dam — that is childhood diarrhea and dehydration, explained to anyone.',
+        finaleSome:function(c,t){return 'You predicted '+c+' of '+t+' correctly — and now you have the four pictures that make the rest make sense: a small sink, a two-key turnstile, a drying sponge, and a river you must not dam.';}},
+    mix:{listen:'اسمع — الفكرة دي في حوالي دقيقة',
+        voice:'التعليق الصوتي: صوت Aria — صوت Vanessa ماكانش متاح في التسجيل ده.',
+        goodTag:'صح بالظبط.', missTag:'تخمين كويس — بس في لفة هنا.',
+        good:'دلوقتي شوفها صورة من الحياة اليومية، وبعدين فيسيولوجيا حقيقية.',
+        miss:'الإجابة المتعلّمة هي اللي الجسم بيستخدمها فعلًا. التشبيه اللي تحت بيوريك ليه.',
+        finaleAll:'أربع توقعات، أربع صح. حوض صغير، وبوابة بمفتاحين، وإسفنجة بتنشف، ونهر ما ينفعش تسدّه — ده إسهال الأطفال والجفاف، متشرح لأي حد.',
+        finaleSome:function(c,t){return 'توقعت '+c+' من '+t+' صح — ودلوقتي معاك الأربع صور اللي بتخلي الباقي مفهوم: حوض صغير، وبوابة بمفتاحين، وإسفنجة بتنشف، ونهر ما ينفعش تسدّه.';}}
+  };
+  function renderVerdict(card){
+    var v=card.querySelector('.verdict'), kind=card.dataset.verdict;
+    if(!kind) return;
+    var s=STR[lang], isRight=(kind==='good');
+    v.className='verdict '+kind;
+    v.innerHTML='<span class="vtag">'+(isRight?s.goodTag:s.missTag)+'</span> '+(isRight?s.good:s.miss);
+  }
+  function setLang(l){
+    lang=l;
+    document.body.classList.toggle('mix',l==='mix');
+    document.documentElement.lang=(l==='mix'?'ar':'en');
+    document.querySelectorAll('.lang-btn').forEach(function(b){
+      var on=b.getAttribute('data-lang')===l;
+      b.classList.toggle('active',on); b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    i18nEls.forEach(function(e,i){
+      e.innerHTML=(l==='mix'&&MIX[i])?MIX[i]:origHtml[i];
+      if(l==='mix'){e.setAttribute('dir','rtl');e.setAttribute('lang','ar');}
+      else{e.removeAttribute('dir');e.removeAttribute('lang');}
+    });
+    document.querySelectorAll('.audio-label').forEach(function(e){e.textContent=STR[l].listen;});
+    var vn=document.getElementById('voice-note'); if(vn) vn.textContent=STR[l].voice;
+    document.querySelectorAll('.audio-box audio').forEach(function(a){
+      var src=a.getAttribute('data-'+l);
+      if(a.getAttribute('src')===src) return;
+      var wasPlaying=!a.paused, t=a.currentTime||0;
+      a.pause(); a.setAttribute('src',src); a.load();
+      a.addEventListener('loadedmetadata',function h(){
+        a.removeEventListener('loadedmetadata',h);
+        try{a.currentTime=Math.min(t,a.duration||t);}catch(e){}
+        if(wasPlaying){var p=a.play(); if(p&&p.catch)p.catch(function(){});}
+      });
+    });
+    document.querySelectorAll('.predict').forEach(renderVerdict);
+    updateHud();
+    try{localStorage.setItem('medverse-lang',l);}catch(e){}
+  }
+
 
   function updateHud(){
     var done=Object.keys(answered).length;
@@ -398,9 +477,7 @@
     }
     if(done===total){
       finale.hidden=false;
-      finaleText.textContent = correct===total
-        ? 'Four predictions, four right. A small sink, a two-key turnstile, a drying sponge, and a river you must not dam — that is childhood diarrhea and dehydration, explained to anyone.'
-        : 'You predicted '+correct+' of '+total+' correctly — and now you have the four pictures that make the rest make sense: a small sink, a two-key turnstile, a drying sponge, and a river you must not dam.';
+      finaleText.textContent = correct===total ? STR[lang].finaleAll : STR[lang].finaleSome(correct,total);
     }
   }
 
@@ -425,10 +502,8 @@
         });
         opt.classList.add('picked');
         verdict.hidden=false;
-        verdict.className='verdict '+(isRight?'good':'miss');
-        verdict.innerHTML='<span class="vtag">'+(isRight?'Exactly right.':'Good guess — here is the twist.')+'</span> '+
-          (isRight?'Now see it as an everyday picture, then as real physiology.'
-                  :'The highlighted answer is the one the body actually uses. The analogy below shows why.');
+        card.dataset.verdict=isRight?'good':'miss';
+        renderVerdict(card);
         analogy.classList.add('open');
         updateHud();
         analogy.scrollIntoView({behavior:'smooth',block:'nearest'});
@@ -449,6 +524,7 @@
         o.disabled=false; o.classList.remove('right','wrong','picked');
       });
       card.querySelector('.verdict').hidden=true;
+      delete card.dataset.verdict;
       card.querySelector('.analogy-reveal').classList.remove('open');
       card.querySelector('.mech-reveal').classList.remove('open');
       card.querySelector('.mech-btn').parentElement.style.display='';
@@ -457,7 +533,17 @@
     window.scrollTo({top:0,behavior:'smooth'});
   });
 
+  document.querySelectorAll('.lang-btn').forEach(function(b){
+    b.addEventListener('click',function(){setLang(b.getAttribute('data-lang'));});
+  });
+  document.querySelectorAll('.audio-box audio').forEach(function(a){
+    a.addEventListener('play',function(){
+      document.querySelectorAll('.audio-box audio').forEach(function(o){if(o!==a)o.pause();});
+    });
+  });
   updateHud();
+  var saved=null; try{saved=localStorage.getItem('medverse-lang');}catch(e){}
+  if(saved==='mix') setLang('mix');
 })();
 </script>
 </body>
