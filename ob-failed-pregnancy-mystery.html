@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="dark"/>
 <link rel="icon" href="data:,"/>
-<title>MedVerse Clinical Mystery — OB/GYN: Failed Pregnancy &amp; Gestational Trophoblastic Neoplasia</title>
+<title>MedVerse Clinical Mystery — Obstetrics: Failed Pregnancy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -196,129 +196,426 @@
     html{scroll-behavior:auto}
     .trace path{animation:none; stroke-dashoffset:0}
   }
-
-  @media (max-width:560px){
-    table{font-size:.86rem; table-layout:fixed}
-    th,td{padding:10px 8px; overflow-wrap:break-word}
-    caption{padding:12px 12px 4px}
-    td .val{white-space:normal}
-    td .chip{margin-inline-start:0}
-  }
-
-  .crosslinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-  .crosslinks a{color:var(--teal);font-weight:700;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:var(--panel)}
-  .crosslinks a:hover{border-color:var(--teal)}
-  audio{width:100%;max-width:560px}
-</style>
+*{overflow-wrap:anywhere}table{table-layout:fixed;width:100%}</style>
 </head>
 <body>
-
 <div class="wrap">
   <div class="hud" role="region" aria-label="Game progress">
     <div class="hud-row">
-      <span class="brand"><b>MedVerse</b><span class="brand-long"> · Clinical Mystery · OB/GYN</span><span class="brand-short"> · Mystery</span></span>
+      <span class="brand"><b>MedVerse</b><span class="brand-long"> · Clinical Mystery · Failed Pregnancy</span><span class="brand-short"> · Mystery</span></span>
       <span class="hud-stats">
-        <span class="stat"><span class="dot"></span>Questions <b id="hud-clues">0 / 10</b></span>
+        <span class="stat"><span class="dot"></span>Clues <b id="hud-clues">0 / 10</b></span>
         <span class="stat score"><span class="dot"></span>Score <b id="hud-score">0 / 100</b></span>
       </span>
     </div>
-    <div class="progress" id="hud-progress" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-    <div class="hud-stage" id="hud-stage"></div>
+    <div class="progress" id="hud-progress" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="hud-stage" id="hud-stage">The case file is open — diagnosis unknown.</div>
   </div>
+
   <main id="app"></main>
+
   <footer>
-    <p><b>MedVerse · Clinical Mystery — Failed Pregnancy &amp; Gestational Trophoblastic Neoplasia.</b> A fictional case, built for education only; real decisions follow the patient&rsquo;s case and current guidelines.</p>
-    <p>Sources: <span class="chip malzama">Malzama</span> OB/GYN course handouts — <i>Failed pregnancy</i> and <i>Gestational trophoblastic diseases</i> (handouts-old archive). Every number below is from those handouts; the patient&rsquo;s own readings are part of the fictional case.</p>
+    <p><a href="index.html" style="color:var(--teal);font-weight:700">← MedVerse home</a></p>
+    <p>MedVerse · Clinical Mystery — Obstetrics, Failed Pregnancy. A fictional patient, built for education only; real treatment decisions follow the patient's case and current guidelines.</p>
+    <p>Every medical number is labelled with its source: <span class="chip malzama">Malzama</span> from our Malzama, built from the handout, or <span class="chip standard">Standard external</span> a standard value from an external reference. The patient's own readings are part of the fictional case.</p>
   </footer>
 </div>
+
 <script>
 "use strict";
-var MAL='<span class="chip malzama">Malzama</span>', STD='<span class="chip standard">Standard external</span>';
-var DATA={"subject": "OB/GYN", "title": "Failed Pregnancy & Gestational Trophoblastic Neoplasia", "caseTitle": "Bleeding at Nine Weeks — and the Mole That Pretends", "lede": "Early pregnancy bleeding has a short list of causes and a long list of traps: threatened vs inevitable vs missed, ectopic hiding behind spotting, and a mole wearing pre-eclampsia&rsquo;s clothes.", "caseText": "A woman at 9 weeks&rsquo; gestation reports vaginal bleeding. Her pregnancy test was positive three weeks ago; breast tenderness she had earlier has disappeared, and she has passed no tissue. Somewhere in this topic also lurks a second patient: bleeding, severe vomiting, a uterus far bigger than dates, no fetal heart tones — and hypertension with proteinuria before 20 weeks.", "vitals": ["Fictional cases", "9 weeks, bleeding", "No tissue passed", "Second patient: uterus large for dates"], "legend": "<div class=\"legend\" aria-label=\"Source legend\"><span><b>Sources:</b> every medical claim is labelled.</span><span><span class=\"chip malzama\">Malzama</span> from the course material</span><span><span class=\"chip standard\">Standard external</span> standard knowledge beyond it</span></div>", "cross": "<nav class=\"crosslinks\" aria-label=\"Other modes for this topic\"><a href=\"ob-failed-pregnancy-osce.html\">AI OSCE — Failed Pregnancy &amp; GTN</a><a href=\"ob-failed-pregnancy-explain.html\">Explain the Impossible — Failed Pregnancy &amp; GTN</a><a href=\"index.html\">MedVerse home</a></nav>", "verdict": "In early bleeding, always rule out <span>ectopic and molar pregnancy</span> — and let the cervix and the scan, not hope, name the abortion type.", "traps": ["<b>The cervix decides:</b> bleeding with a closed cervix and a viable pregnancy is threatened; bleeding, cramping and a dilated cervix with nothing passed is inevitable.", "<b>Hypertension before 20 weeks is not pre-eclampsia until mole is excluded</b> — molar pregnancy gives hypertension, proteinuria and no fetal heart tones.", "<b>Complete vs partial mole:</b> complete has no fetus and grape-like vesicles; partial (incomplete) is triploid with a fetus that ultimately demises."], "questions": [{"q": "Bleeding at 9 weeks, viable pregnancy on scan, cervix closed, no tissue passed. Diagnosis and management?", "sub": "", "options": ["Inevitable abortion — evacuate now", "Threatened abortion — often implantation bleeding; observation, no intervention is generally indicated or effective", "Missed abortion — schedule suction curettage", "Complete abortion — reassure and discharge without follow-up"], "correct": 1, "why": "Threatened abortion: viable pregnancy with vaginal bleeding but no cervical dilation; about 50% continue to term. Management is observation.", "chip": "mal"}, {"q": "Same bleeding, now with uterine cramping and a dilated cervix, but no products of conception passed yet. This is:", "sub": "", "options": ["Threatened abortion", "Missed abortion", "Inevitable abortion", "Septic abortion by definition"], "correct": 2, "why": "Inevitable abortion is vaginal bleeding and cramping leading to cervical dilation before any products have passed — the continuum from threatened to complete expulsion.", "chip": "mal"}, {"q": "No bleeding, no cramping, cervix closed — but the scan shows a nonviable pregnancy. Name and options?", "sub": "", "options": ["Threatened abortion; observation only", "Missed abortion; scheduled suction D&C, conservative waiting for spontaneous completion, or misoprostol to induce contractions", "Ectopic pregnancy; methotrexate", "Molar pregnancy; weekly β-hCG only"], "correct": 1, "why": "Missed abortion is a sonographic nonviable pregnancy without bleeding, cramping or dilation, with surgical, conservative or misoprostol options.", "chip": "mal"}, {"q": "Most early pregnancy losses are caused by:", "sub": "", "options": ["Maternal infection", "Gross chromosomal abnormalities of fetal origin", "Cervical insufficiency", "Progesterone deficiency in most cases"], "correct": 1, "why": "The most common cause of early pregnancy loss is fetal in origin — gross chromosomal abnormalities. Early pregnancy bleeding is bleeding before 12 weeks.", "chip": "mal"}, {"q": "Amenorrhoea, unilateral pelvic pain and vaginal bleeding, positive pregnancy test. Classic triad of:", "sub": "", "options": ["Threatened abortion", "Ectopic pregnancy", "Hydatidiform mole", "Corpus luteum cyst rupture in a non-pregnant patient"], "correct": 1, "why": "The classic triad of unruptured ectopic pregnancy is amenorrhoea, vaginal bleeding and unilateral pelvic-abdominal pain; implantation outside the uterine cavity, most commonly the distal ampulla of the oviduct.", "chip": "mal"}, {"q": "β-hCG is above 1,500 mIU and vaginal sonogram shows no intrauterine gestational sac. Interpretation?", "sub": "", "options": ["Normal early pregnancy — repeat in a month", "Presumptive diagnosis of unruptured ectopic pregnancy", "Definite molar pregnancy", "Laboratory error; β-hCG is never that high without a sac"], "correct": 1, "why": "Failure to see a normal intrauterine sac when β-hCG exceeds 1,500 mIU is presumptive ectopic. Below that level, repeat quantitative β-hCG and sonogram every 2–3 days, since normal intrauterine β-hCG doubles about every 58 hours.", "chip": "mal"}, {"q": "Which patient is NOT a methotrexate candidate for unruptured ectopic pregnancy?", "sub": "", "options": ["Mass under 3.5 cm, no fetal heart motion, β-hCG under 6,000 mIU", "Haemodynamically unstable with signs of rupture and intraperitoneal bleeding", "Stable, no folic acid supplementation, able to attend serial β-hCG follow-up", "Stable ampullary pregnancy meeting size and β-hCG criteria"], "correct": 1, "why": "Ruptured ectopic with instability needs immediate surgical intervention to stop bleeding. Methotrexate criteria include mass <3.5 cm, absent fetal heart motion and β-hCG <6,000 mIU, with serial β-hCG follow-up crucial.", "chip": "mal"}, {"q": "Bleeding, severe nausea/vomiting, uterus to the umbilicus at 14 weeks by dates, no fetal heart tones, BP 150/95 with proteinuria. Think:", "sub": "", "options": ["Pre-eclampsia — deliver immediately", "Molar pregnancy — hypertension and proteinuria before 20 weeks with no fetal heart tones is the molar triad until proven otherwise", "Twins with hyperemesis — reassure", "Polyhydramnios — amnioreduction"], "correct": 1, "why": "The handout&rsquo;s molar triad: pregnancy under 20 weeks, hypertension and proteinuria, and no fetal heart tones (or passage of vesicles). Gestational trophoblastic neoplasia is abnormal proliferation of placental tissue.", "chip": "mal"}, {"q": "Complete mole vs partial (incomplete) mole — which pairing is correct?", "sub": "", "options": ["Complete: triploid 69,XXY with a fetus; partial: 46,XX with no fetus", "Complete: fertilisation of an empty egg, androgenetic 46,XX, no fetus/cord/fluid, grape-like vesicles; partial: normal egg fertilised by two sperm, triploid 69,XXY, fetus present but ultimately demises", "Both always contain a viable fetus", "Complete mole never progresses to malignancy"], "correct": 1, "why": "Complete mole is androgenetic 46,XX with edematous avascular villi and no fetus; progression to malignancy is given as 20%. Partial mole is triploid 69,XXY with a fetus that demises; progression 10%.", "chip": "mal"}, {"q": "After suction curettage for a mole, and after any D&C in an Rh-negative woman, what must not be forgotten?", "sub": "", "options": ["Nothing — evacuation ends the story", "Weekly β-hCG follow-up after molar evacuation, and RhoGAM for Rh-negative women undergoing D&C (and after ectopic treatment)", "Immediate chemotherapy for every mole", "Reassurance that β-hCG need never be checked again"], "correct": 1, "why": "Hydatidiform mole is treated with suction curettage and followed with weekly β-hCG. RhoGAM is given to Rh-negative gravidas undergoing D&C, and to Rh-negative women after ectopic treatment.", "chip": "mal"}]};
+var STD='<span class="chip standard">Standard external</span>';
+var MAL='<span class="chip malzama">Malzama</span>';
+var CASE={"slug": "ob-failed-pregnancy", "subject": "Obstetrics", "title": "Failed Pregnancy", "caseTitle": "Brown spotting at 11 weeks, uterus 'too small'", "setting": "Early-pregnancy unit — she is hoping it is 'just implantation bleeding'", "presentation": "A 31-year-old, gravida 3 para 2, is <b>11 weeks by certain LMP</b> with 4 days of <b>brown spotting</b> and almost no pain. Nausea and breast tenderness, strong at 7 weeks, have <b>faded over the last 2 weeks</b>. No tissue passed, no fever, no shoulder-tip pain, no dizziness. She had a positive pregnancy test at 5 weeks and no scan yet.", "vitals": ["BP 116/72 mmHg", "HR 78/min", "RR 16/min", "SpO₂ 99% air", "Temp 36.7 °C"], "stages": [{"title": "Stage 1 · History", "sub": "Ask what separates threatened, incomplete, ectopic and failed pregnancy", "diff": "Hard", "pick": 4, "pickLabel": "Pick 4 questions", "options": [{"id": "s1a", "title": "Pain: site, severity, one-sided, shoulder-tip, fainting?", "hint": "Ectopic screen", "pts": 5, "kind": "clue", "result": "No significant pain, no unilateral pain, no shoulder-tip pain or syncope.", "why": "Painless spotting makes ruptured ectopic unlikely, though ectopic still needs exclusion by scan location."}, {"id": "s1b", "title": "Have pregnancy symptoms faded, and when?", "hint": "Viability clue", "pts": 5, "kind": "clue", "result": "Nausea/breast tenderness faded over 2 weeks after being strong.", "why": "Regressing symptoms suggest falling hCG from a non-viable pregnancy — a soft but real clue when combined with size/scan."}, {"id": "s1c", "title": "Any tissue, clots, or grape-like vesicles passed?", "hint": "Incomplete / molar", "pts": 5, "kind": "clue", "result": "Only brown spotting; no tissue, clots or vesicles.", "why": "No tissue passed argues against incomplete abortion; no vesicles/hyperemesis argues against molar pregnancy."}, {"id": "s1d", "title": "Did you lift something heavy, have intercourse, or drink coffee?", "hint": "Blame trap", "pts": 0, "kind": "wrong", "result": "She is anxious she 'caused it' by lifting her toddler.", "why": "Trap: everyday activity/coffee do not explain most early losses; asking this way adds guilt without diagnostic value."}, {"id": "s1e", "title": "Fever, offensive discharge, recent instrumentation?", "hint": "Septic abortion", "pts": 3, "kind": "useful", "result": "No fever, discharge is brown not offensive, no instrumentation.", "why": "Useful to exclude septic abortion, but absence does not distinguish missed from threatened abortion."}, {"id": "s1f", "title": "Exact colour of spotting each day, hour by hour?", "hint": "Detail trap", "pts": 0, "kind": "wrong", "result": "Brown throughout.", "why": "Brown = old blood; hour-by-hour colour does not change classification."}, {"id": "s1g", "title": "Previous caesarean scar pain or bleeding in prior pregnancies?", "hint": "Scar / history", "pts": 0, "kind": "wrong", "result": "Two prior vaginal births, no scar.", "why": "Not discriminating for this early-pregnancy presentation."}, {"id": "s1h", "title": "Are you taking folic acid, and what dose exactly?", "hint": "Supplement", "pts": 0, "kind": "wrong", "result": "Taking folic acid since before conception.", "why": "Good practice, but it does not classify this bleeding episode."}], "no": "Stage 1 of 6"}, {"title": "Stage 2 · Examination", "sub": "Examine — gently and only what is indicated", "diff": "Hard", "pick": 3, "pickLabel": "Pick 3 examinations", "options": [{"id": "s2a", "title": "Abdominal exam: uterine size vs dates, tenderness, peritonism", "hint": "Size–date gap", "pts": 6, "kind": "clue", "result": "Uterus palpable ~8-week size, non-tender, no peritonism.", "why": "Size smaller than dates with regressing symptoms suggests growth stopped weeks ago; no peritonism against rupture."}, {"id": "s2b", "title": "Speculum exam: cervical os open or closed, products at os, discharge", "hint": "Os status", "pts": 6, "kind": "clue", "result": "Os closed, brown discharge only, no products of conception, cervix healthy.", "why": "Closed os + no tissue = not incomplete/inevitable abortion; bleeding is not from a visible cervical lesion."}, {"id": "s2c", "title": "Digital vaginal exam to 'feel if the pregnancy is alive'", "hint": "Exam trap", "pts": 0, "kind": "wrong", "result": "Digital exam cannot assess viability and adds infection/discomfort risk without information.", "why": "Trap: viability is a scan question; bimanual exam does not replace ultrasound here."}, {"id": "s2d", "title": "Vital signs and signs of shock / anaemia", "hint": "Stability", "pts": 6, "kind": "clue", "result": "Haemodynamically stable, no pallor, minimal bleeding.", "why": "Stability allows confirmatory scan and counselling rather than emergency evacuation — unlike ruptured ectopic or heavy incomplete abortion."}, {"id": "s2e", "title": "Breast exam for tenderness/engorgement", "hint": "Symptom sign", "pts": 0, "kind": "wrong", "result": "Breasts less tender than before.", "why": "Consistent with history but too subjective to classify the pregnancy."}, {"id": "s2f", "title": "Thyroid exam for tremor/goitre", "hint": "Molar mimic", "pts": 2, "kind": "useful", "result": "No tremor or goitre.", "why": "Useful against molar pregnancy with thyrotoxicosis, but scan/hCG pattern is decisive."}, {"id": "s2g", "title": "BMI and blood pressure trend from booking", "hint": "Baseline", "pts": 0, "kind": "wrong", "result": "Normal booking observations.", "why": "Does not separate missed, threatened or ectopic pregnancy."}, {"id": "s2h", "title": "Fetal Doppler auscultation at 11 weeks to confirm life", "hint": "Doppler trap", "pts": 0, "kind": "wrong", "result": "No heartbeat heard with handheld Doppler.", "why": "Trap: Doppler often fails at this gestation/position — absence does not diagnose fetal death; ultrasound criteria do."}], "no": "Stage 2 of 6"}, {"title": "Stage 3 · Investigations", "sub": "Confirm location, viability and safety before any evacuation", "diff": "Hard", "pick": 4, "pickLabel": "Pick 4 investigations", "options": [{"id": "s3a", "title": "Transvaginal ultrasound: location, CRL, cardiac activity", "hint": "Decisive test", "pts": 5, "kind": "clue", "result": "Intrauterine pregnancy, CRL 12 mm, no cardiac activity; findings meet failed-pregnancy criteria.", "why": "CRL ≥7 mm with no cardiac activity is diagnostic of failed pregnancy (standard criterion) and intrauterine location excludes ectopic."}, {"id": "s3b", "title": "Blood group and antibody screen", "hint": "Rh / transfusion readiness", "pts": 5, "kind": "clue", "result": "Group O Rh-negative, antibody screen negative.", "why": "Needed before any medical/surgical management and for anti-D decision per local protocol — do not miss it."}, {"id": "s3c", "title": "CBC (and coagulation if indicated by duration/bleeding)", "hint": "Anaemia / DIC screen", "pts": 5, "kind": "clue", "result": "Hb normal, platelets normal; no heavy bleeding.", "why": "Baseline safety; prolonged retained dead conceptus is the classic DIC risk, so duration matters."}, {"id": "s3d", "title": "Single serum β-hCG to 'prove' viability", "hint": "hCG trap", "pts": 0, "kind": "wrong", "result": "β-hCG positive but a single value cannot prove viability or location.", "why": "Trap: one hCG does not diagnose missed abortion; scan criteria (and repeat scan if uncertain) do."}, {"id": "s3e", "title": "Repeat/confirmatory scan plan if any criterion is borderline", "hint": "Safety check", "pts": 5, "kind": "clue", "result": "Criteria are clearly met, so no diagnostic delay needed; if CRL were <7 mm or dates uncertain, repeat scan would be required.", "why": "Protects against evacuating a viable pregnancy when dates/size are borderline — the key safety rule in early-pregnancy scanning."}, {"id": "s3f", "title": "Progesterone level to decide evacuation today", "hint": "Progesterone trap", "pts": 0, "kind": "wrong", "result": "Low-normal progesterone.", "why": "Progesterone does not override ultrasound viability criteria for management decisions."}, {"id": "s3g", "title": "TORCH screen as first test", "hint": "Cause hunt trap", "pts": 0, "kind": "wrong", "result": "Not indicated as the acute test.", "why": "Trap: TORCH screening does not classify this loss and delays confirmation/counselling."}, {"id": "s3h", "title": "Karyotype of the couple immediately", "hint": "Genetics trap", "pts": 0, "kind": "wrong", "result": "No recurrent-loss history.", "why": "Parental karyotyping is not first-line after a single early loss; embryonic chromosomal error is far commoner."}], "no": "Stage 3 of 6"}], "rank": [{"id": "r1", "label": "Missed abortion / failed pregnancy", "correctPos": 1, "pts": 6, "why": "Closed os, no tissue, size–date gap, regressing symptoms, CRL 12 mm with no cardiac activity."}, {"id": "r2", "label": "Threatened abortion", "correctPos": 2, "pts": 4, "why": "Bleeding with closed os fits, but scan shows no cardiac activity — viability is absent, so not threatened."}, {"id": "r3", "label": "Incomplete abortion", "correctPos": 3, "pts": 2, "why": "Bleeding fits, but os closed, no tissue passed and conceptus still in utero on scan."}, {"id": "r4", "label": "Ectopic pregnancy", "correctPos": 4, "pts": 2, "why": "Must exclude in early bleeding, but painless, stable and scan shows intrauterine pregnancy."}, {"id": "r5", "label": "Molar pregnancy", "correctPos": 5, "pts": 1, "why": "Bleeding in early pregnancy, but uterus small not large, no vesicles, hyperemesis or thyrotoxicosis."}, {"id": "r6", "label": "Septic abortion", "correctPos": 6, "pts": 1, "why": "No fever, offensive discharge or instrumentation — least supported."}], "diagnosis": {"title": "Diagnosis", "sub": "Best classification?", "diff": "Hard", "options": [{"id": "d1", "title": "Threatened abortion — reassure and discharge", "pts": 0, "kind": "wrong", "why": "Threatened requires a viable intrauterine pregnancy; cardiac activity is absent at CRL 12 mm."}, {"id": "d2", "title": "Incomplete abortion", "pts": 0, "kind": "wrong", "why": "Os is closed and no tissue has passed; conceptus remains in utero."}, {"id": "d3", "title": "Missed abortion (failed pregnancy)", "pts": 10, "kind": "clue", "why": "Dead conceptus retained in utero: closed os, no expulsion, size–date discrepancy and scan criteria met."}, {"id": "d4", "title": "Ruptured ectopic pregnancy", "pts": 0, "kind": "wrong", "why": "Stable, painless, intrauterine pregnancy on scan."}, {"id": "d5", "title": "Complete abortion", "pts": 0, "kind": "wrong", "why": "Complete abortion means products expelled and uterus empty — scan shows retained conceptus."}, {"id": "d6", "title": "Molar pregnancy", "pts": 0, "kind": "wrong", "why": "Uterus smaller than dates, no vesicles or exaggerated hCG symptoms."}]}, "precipitant": {"title": "Most likely cause", "sub": "Why did this pregnancy fail?", "diff": "Hard", "options": [{"id": "p1", "title": "Lifting her toddler / intercourse", "pts": 0, "kind": "wrong", "why": "Everyday activity does not cause most early losses; blaming her is harmful and wrong."}, {"id": "p2", "title": "Embryonic chromosomal abnormality", "pts": 6, "kind": "clue", "why": "The commonest cause of first-trimester failed pregnancy is a sporadic embryonic chromosomal error."}, {"id": "p3", "title": "Cervical incompetence", "pts": 0, "kind": "wrong", "why": "That causes painless mid-trimester dilation/loss, not an 8-week embryonic death with closed os."}, {"id": "p4", "title": "Uncontrolled diabetes proven in this case", "pts": 0, "kind": "wrong", "why": "No such history; do not invent a systemic cause for a single early loss."}, {"id": "p5", "title": "Coffee intake", "pts": 0, "kind": "wrong", "why": "Not an established explanation to give her for this loss."}, {"id": "p6", "title": "Rh incompatibility", "pts": 0, "kind": "wrong", "why": "She is Rh-negative but antibody screen negative and this is not haemolytic disease of a first-trimester embryo."}]}, "firstMove": {"title": "First move", "sub": "After confirming criteria and stability, what first?", "diff": "Hard", "options": [{"id": "f1", "title": "Immediate evacuation without counselling because 'it is dead anyway'", "pts": 0, "kind": "wrong", "why": "Even with a certain diagnosis she needs explanation, options, consent, blood group and a plan — not a rushed procedure."}, {"id": "f2", "title": "Counsel sensitively, confirm blood group, and offer expectant / medical / surgical management options with follow-up and safety-netting", "pts": 12, "kind": "clue", "why": "Stable missed abortion allows informed choice; document discussion, Rh/anti-D per protocol, histology if tissue obtained, and return advice for heavy bleeding/fever/pain."}, {"id": "f3", "title": "Give progesterone to restart cardiac activity", "pts": 0, "kind": "wrong", "why": "Progesterone cannot revive a failed pregnancy meeting scan criteria."}, {"id": "f4", "title": "Discharge with no follow-up because bleeding is light", "pts": 0, "kind": "wrong", "why": "Retained conceptus can bleed heavily or become infected; she needs a management plan and follow-up."}, {"id": "f5", "title": "Digitally explore the uterus in clinic", "pts": 0, "kind": "wrong", "why": "Unsafe and non-diagnostic; management is planned medical/surgical care, not blind clinic instrumentation."}, {"id": "f6", "title": "Tell her to try again immediately and skip follow-up of this loss", "pts": 0, "kind": "wrong", "why": "Skips completion check, Rh issues, histology where indicated and psychological support."}]}, "verdictDx": "Missed abortion (failed pregnancy) at ~8-week size, presenting at 11 weeks", "verdictSummary": "Brown spotting, regressing pregnancy symptoms, uterus smaller than dates, closed os, no tissue passed and an intrauterine CRL of 12 mm with no cardiac activity meet failed-pregnancy criteria. Most first-trimester losses are sporadic embryonic chromosomal errors — not lifting or coffee. Because she is stable, the first move is sensitive counselling with expectant/medical/surgical options, blood group/antibody check and safety-netting, not rushed evacuation or false reassurance.", "numbers": [["CRL without cardiac activity", "<span class='chip'>Standard</span> CRL ≥7 mm + no cardiac activity = failed pregnancy", "CRL 12 mm, no cardiac activity"], ["Size–date gap", "<span class='chip'>Malzama</span> uterus smaller than dates in missed abortion", "11 weeks by dates, ~8-week size"], ["Cervical os", "<span class='chip'>Malzama</span> closed in missed/threatened; open in incomplete/inevitable", "Closed, no products at os"], ["Blood group", "<span class='chip'>Standard</span> check group/antibodies before management", "O Rh-negative, screen negative"]], "traps": ["Absent Doppler heartbeat at 11 weeks does not diagnose fetal death — ultrasound criteria do.", "A single β-hCG cannot prove viability or location.", "If scan criteria are borderline, repeat the scan — never evacuate a possibly viable pregnancy.", "Do not blame lifting, intercourse or coffee for a chromosomal early loss."]};
+var STAGES=CASE.stages;
+var RANK_ITEMS=CASE.rank;
+var DIAGNOSIS=CASE.diagnosis;
+var PRECIPITANT=CASE.precipitant;
+var FIRST_MOVE=CASE.firstMove;
 var state;
-function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-function shuffled(arr){var o=arr.slice();for(var i=o.length-1;i>0;i--){var j=Math.floor(state.rng()*(i+1));var x=o[i];o[i]=o[j];o[j]=x}return o}
-function reset(){var seed=(Date.now()^Math.floor(Math.random()*0xFFFFFFFF))>>>0;
- state={i:0,score:0,phase:"intro",sel:null,review:[],rng:mulberry32(seed),order:[]};
- state.order=DATA.questions.map(function(q){return shuffled(q.options.map(function(_,k){return k}))});}
-var app=document.getElementById("app");
-function hud(){document.getElementById("hud-score").textContent=state.score+" / 100";
- document.getElementById("hud-clues").textContent=(state.phase==="verdict"?DATA.questions.length:state.i)+" / "+DATA.questions.length;
- var bars=document.getElementById("hud-progress").children;
- for(var k=0;k<bars.length;k++)bars[k].className=(state.phase==="verdict"||k<state.i)?"done":(k===state.i&&state.phase!=="intro"?"now":"");
- document.getElementById("hud-stage").textContent=state.phase==="intro"?"Read the case, then commit — options shuffle every run.":
-  state.phase==="verdict"?"Verdict — every choice reviewed.":"Question "+(state.i+1)+" of "+DATA.questions.length+" · tricky on purpose";}
-function focusHead(){var h=app.querySelector("[data-focus]");if(h){h.setAttribute("tabindex","-1");h.focus({preventScroll:true})}}
-function goTop(){window.scrollTo({top:0,behavior:"smooth"});focusHead()}
-function grade(s){return s>=90?"Examiner-proof":s>=75?"Strong — traps mostly dodged":s>=60?"Passing, but the traps bit":"The traps won this round — review and rerun"}
-function render(){
- hud();
- if(state.phase==="intro"){
-  app.innerHTML='<header class="hero"><div class="crumb"><span>MedVerse</span><span class="dot"></span><span>'+DATA.subject+'</span><span class="dot"></span><span class="here">Clinical Mystery — '+DATA.title+'</span></div>'
-  +'<h1 data-focus>'+DATA.caseTitle+'</h1><p class="lede">'+DATA.lede+'</p>'
-  +'<svg class="trace" viewBox="0 0 900 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 H180 L205 14 L232 52 L258 34 H470 L495 10 L525 56 L550 34 H900"/></svg>'
-  +DATA.legend
-  +'<div class="card case-card"><span class="tag rose">The case</span><p class="present">'+DATA.caseText+'</p><div class="vitals-strip">'
-  +DATA.vitals.map(function(v){return '<span>'+v+'</span>'}).join("")+'</div></div>'
-  +'<div class="card how"><span class="tag teal">How the mystery runs</span><ol>'
-  +'<li><b>10 tricky questions</b>, 10 points each — distractors are real exam traps, not filler.</li>'
-  +'<li><b>Options shuffle</b> on every run and every restart, so letters never memorise the answer.</li>'
-  +'<li><b>Commit, then learn</b> — each reveal explains why the trap was tempting.</li></ol>'
-  +'<div class="btn-row"><button class="btn" id="start-btn" type="button">Start the mystery</button></div></div>'+DATA.cross+'</header>';
-  document.getElementById("start-btn").addEventListener("click",function(){state.phase="q";render();goTop()});
-  return;
- }
- if(state.phase==="verdict"){
-  var rows=state.review.map(function(r,k){
-   return '<div class="review-item"><div class="body"><div class="where">Question '+(k+1)+'</div><div class="what">'+r.q+'</div>'
-   +'<div class="why">You chose: <b>'+r.picked+'</b>'+(r.ok?"":' · Correct: <b>'+r.correct+'</b>')+'<br>'+r.why+(r.chip==="mal"?MAL:STD)+'</div></div>'
-   +'<span class="pts '+(r.ok?"good":"zero")+'">'+(r.ok?"+10":"0")+' pts</span></div>'}).join("");
-  app.innerHTML='<div class="card score-hero"><div class="score-big" data-focus>'+state.score+'<small> / 100</small></div>'
-  +'<div class="grade">'+grade(state.score)+'</div><p class="dx">'+DATA.verdict+'</p>'
-  +'<div class="btn-row" style="justify-content:center"><button class="btn" id="again-btn" type="button">Rerun — options reshuffle</button></div></div>'
-  +'<h2 class="section-title">Traps this case was built on</h2><div class="grid">'
-  +DATA.traps.map(function(t){return '<div class="card"><div class="trap"><span class="mark">!</span><p>'+t+'</p></div></div>'}).join("")+'</div>'
-  +'<h2 class="section-title">Reasoning review — every choice, every point</h2><div class="card review">'+rows+'</div>'+DATA.cross;
-  document.getElementById("again-btn").addEventListener("click",function(){reset();state.phase="q";render();goTop()});
-  return;
- }
- var q=DATA.questions[state.i], ord=state.order[state.i];
- var letters=["A","B","C","D","E"];
- app.innerHTML='<div class="stage-head"><span class="no">Question '+(state.i+1)+' of '+DATA.questions.length+'</span>'
-  +'<h2 data-focus>'+q.q+'</h2><p class="stage-sub">'+(q.sub||"One best answer. The wrong options are wrong for a reason worth knowing.")+'</p>'
-  +'<span class="diff">Tricky — read every option before committing.</span></div>'
-  +'<div class="grid" id="opts" role="group" aria-label="Answer options">'
-  +ord.map(function(oi,pos){return '<button class="opt" type="button" data-oi="'+oi+'" aria-pressed="false"><span class="box">'+letters[pos]+'</span><span><span class="opt-title">'+q.options[oi]+'</span><span class="result" hidden></span></span></button>'}).join("")
-  +'</div><div class="btn-row"><button class="btn" id="commit-btn" type="button" disabled>Commit answer</button>'
-  +'<span class="pick-count" id="pick-count">Pick one option</span></div>'
-  +'<div id="after"></div>';
- var btns=app.querySelectorAll("#opts .opt");
- btns.forEach(function(b){b.addEventListener("click",function(){
-   state.sel=parseInt(b.getAttribute("data-oi"),10);
-   btns.forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
-   document.getElementById("commit-btn").disabled=false;
-   document.getElementById("pick-count").textContent="Committed answers cannot be changed";
- })});
- document.getElementById("commit-btn").addEventListener("click",function(){
-   var ok=state.sel===q.correct; if(ok)state.score+=10;
-   state.review.push({q:q.q,picked:q.options[state.sel],correct:q.options[q.correct],ok:ok,why:q.why,chip:q.chip});
-   btns.forEach(function(b){b.disabled=true;var oi=parseInt(b.getAttribute("data-oi"),10);
-     if(oi===q.correct)b.classList.add("revealed-clue");
-     if(oi===state.sel&&!ok)b.classList.add("revealed-wrong");
-     if(oi===q.correct||oi===state.sel){var r=b.querySelector(".result");r.hidden=false;
-       r.innerHTML=(oi===q.correct?"<b>Correct.</b> ":"<b>Your pick — the trap.</b> ")+(oi===q.correct?q.why:"")+(oi===q.correct?(q.chip==="mal"?MAL:STD):"");}
-   });
-   this.disabled=true; document.getElementById("pick-count").textContent=ok?"+10 pts":"0 pts — see the correct option";
-   hud();
-   var last=state.i===DATA.questions.length-1;
-   document.getElementById("after").innerHTML='<div class="stage-score"><span>Score so far <b>'+state.score+' / 100</b></span>'
-    +'<button class="btn" id="next-btn" type="button" style="margin-inline-start:auto">'+(last?"See the verdict":"Next question")+'</button></div>';
-   document.getElementById("next-btn").addEventListener("click",function(){
-     if(last){state.phase="verdict"}else{state.i++;state.sel=null} render();goTop()});
-   document.getElementById("next-btn").focus();
- });
+function mulberry32(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function shuffled(arr){
+  var out = arr.slice(), rng = state.rng;
+  for (var i = out.length - 1; i > 0; i--){ var j = Math.floor(rng() * (i + 1)); var tmp = out[i]; out[i] = out[j]; out[j] = tmp; }
+  return out;
 }
-reset();render();
+function resetState(){
+  var seed = (Date.now() ^ Math.floor(Math.random() * 0xFFFFFFFF)) >>> 0;
+  state = { stage:0, score:0, clues:0, review:[], selected:{}, revealed:false,
+            rankOrder:[], dxPick:null, precipPick:null, movePick:null, phase:"intro",
+            seed:seed, rng:mulberry32(seed) };
+}
+resetState();
+
+var app = document.getElementById("app");
+function esc(s){ return s; }
+function updateHUD(){
+  document.getElementById("hud-clues").textContent = Math.min(10, state.clues) + " / 10";
+  document.getElementById("hud-score").textContent = state.score + " / 100";
+  var bars = document.getElementById("hud-progress").children;
+  var labels = ["The case file is open — diagnosis unknown.",
+    "Stage 1 of 6 · History", "Stage 2 of 6 · Examination", "Stage 3 of 6 · Investigations",
+    "Stage 4 of 6 · Rank the differential", "Stage 5 of 6 · Commit to a diagnosis",
+    "Stage 6 of 6 · The first move", "Verdict"];
+  var cur = state.phase === "intro" ? 0 : state.phase === "verdict" ? 7 : state.stage + 1;
+  for (var i = 0; i < 6; i++){
+    bars[i].className = i < cur - 1 || state.phase === "verdict" ? "done" : (i === cur - 1 ? "now" : "");
+  }
+  document.getElementById("hud-stage").textContent = labels[cur];
+}
+function scrollTop(){ window.scrollTo({top:0, behavior:"smooth"}); }
+function focusHead(){
+  var h = app.querySelector("[data-focus]");
+  if (h){ h.setAttribute("tabindex","-1"); h.focus({preventScroll:true}); }
+}
+function ptsBadge(pts, max){
+  var cls = pts === max ? "good" : (pts > 0 ? "mid" : "zero");
+  return '<span class="pts ' + cls + '">+' + pts + (max ? " / " + max : "") + ' pts</span>';
+}
+function kindTag(kind){
+  if (kind === "clue") return '<span class="clue-badge">★ Clue found</span>';
+  if (kind === "correct") return '<span class="clue-badge" style="color:var(--teal)">✓ Correct</span>';
+  if (kind === "useful") return '<span class="clue-badge" style="color:var(--blue)">Useful, not decisive</span>';
+  if (kind === "danger") return '<span class="clue-badge" style="color:var(--rose)">Dangerous</span>';
+  if (kind === "wrong") return '<span class="clue-badge" style="color:var(--rose)">Wrong</span>';
+  return '<span class="clue-badge" style="color:var(--amber)">Low yield</span>';
+}
+
+/* ---------------- intro ---------------- */
+function renderIntro(){
+  state.phase = "intro"; updateHUD();
+  app.innerHTML =
+  '<header class="hero">' +
+    '<nav class="crumb"><span>MedVerse</span><span class="dot"></span><span>Clinical Mystery</span><span class="dot"></span><span class="here">'+CASE.subject+' · '+CASE.title+'</span></nav>' +
+    '<h1 data-focus>'+CASE.caseTitle+'</h1>' +
+    '<p class="lede">One patient, one unknown diagnosis, six stages. You choose what to ask, what to examine and what to order — with limited moves, exactly like a real shift. Every choice is scored, and your reasoning is reviewed at the end.</p>' +
+    '<svg class="trace" viewBox="0 0 1000 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0,32 L60,32 Q90,2 120,32 Q150,62 180,32 L240,32 Q270,2 300,32 Q330,62 360,32 L420,32 Q450,2 480,32 Q510,62 540,32 L600,32 Q630,2 660,32 Q690,62 720,32 L780,32 Q810,2 840,32 Q870,62 900,32 L1000,32"/></svg>' +
+    '<div class="legend"><span><b>Every number carries its source:</b></span>' +
+    '<span><span class="chip malzama">Malzama</span> from our Malzama, built from the handout</span>' +
+    '<span><span class="chip standard">Standard external</span> a standard value from an external reference</span></div>' +
+  '</header>' +
+  '<article class="card case-card"><span class="tag rose">'+CASE.setting+' · diagnosis unknown</span><p class="present">'+CASE.presentation+'</p><div class="vitals-strip">'+CASE.vitals.map(function(v){return '<span>'+v+'</span>'}).join('')+'</div></article>' +
+  '<article class="card how"><h3>How the mystery runs</h3><ol>' +
+    '<li><b>History</b> — ask 4 of 8 questions.</li>' +
+    '<li><b>Examination</b> — perform 3 of 8 examinations.</li>' +
+    '<li><b>Investigations</b> — order 4 of 8 tests and read the results.</li>' +
+    '<li><b>Differential</b> — rank six diagnoses, most to least likely.</li>' +
+    '<li><b>Commit</b> — name the diagnosis and its precipitant.</li>' +
+    '<li><b>First move</b> — choose what you do before anything else.</li>' +
+  '</ol><p style="margin-top:10px">Ten clues are hidden in the first three stages — and some tricky options sound right while answering the wrong question. Options shuffle every playthrough. Score is out of 100, and difficulty rises as the case narrows. Wasted moves and dangerous moves cost you — the verdict explains every point.</p></article>' +
+  '<div class="btn-row"><button class="btn" id="start-btn" type="button">Open the case →</button></div>';
+  document.getElementById("start-btn").addEventListener("click", function(){
+    state.stage = 0; state.phase = "stage"; renderPickStage();
+  });
+  focusHead();
+}
+
+/* ---------------- stages 1–3: pick N of 6 ---------------- */
+function renderPickStage(){
+  var st = STAGES[state.stage];
+  state.selected = {}; state.revealed = false; state.phase = "stage"; updateHUD();
+  var html = '<div class="stage-head"><span class="no">' + st.no + '</span>' +
+    '<h2 data-focus>' + st.title + '</h2><p class="stage-sub">' + st.sub + '</p>' +
+    '<p class="diff">' + st.diff + '</p></div><div class="grid two" id="opts">';
+  shuffled(st.options).forEach(function(o){
+    html += '<button class="opt" type="button" data-id="' + o.id + '" aria-pressed="false">' +
+      '<span class="box" aria-hidden="true"></span><span><span class="opt-title">' + o.title + '</span>' +
+      '<span class="opt-hint">' + o.hint + '</span><span class="slot"></span></span></button>';
+  });
+  html += '</div><div id="after"></div>' +
+    '<div class="btn-row"><button class="btn" id="reveal-btn" type="button" disabled>Reveal results</button>' +
+    '<span class="pick-count" id="pick-count">Choose ' + st.pick + ' ' + st.pickLabel + ' — 0 selected</span></div>';
+  app.innerHTML = html; scrollTop(); focusHead();
+
+  var btns = app.querySelectorAll(".opt");
+  btns.forEach(function(b){
+    b.addEventListener("click", function(){
+      if (state.revealed) return;
+      var id = b.getAttribute("data-id");
+      if (state.selected[id]){ delete state.selected[id]; b.setAttribute("aria-pressed","false"); b.querySelector(".box").textContent = ""; }
+      else {
+        if (Object.keys(state.selected).length >= st.pick) return;
+        state.selected[id] = true; b.setAttribute("aria-pressed","true"); b.querySelector(".box").textContent = "✓";
+      }
+      var n = Object.keys(state.selected).length;
+      document.getElementById("pick-count").textContent =
+        n === st.pick ? st.pick + " selected — ready to reveal." :
+        "Choose " + st.pick + " " + st.pickLabel + " — " + n + " selected";
+      document.getElementById("reveal-btn").disabled = n !== st.pick;
+    });
+  });
+  document.getElementById("reveal-btn").addEventListener("click", function(){ revealPickStage(st); });
+}
+
+function revealPickStage(st){
+  state.revealed = true;
+  var gained = 0, maxStage = 0, missed = [];
+  st.options.forEach(function(o){ if (o.kind === "clue" || o.kind === "useful") maxStage += 0; });
+  maxStage = state.stage === 2 ? 20 : 18;
+  st.options.forEach(function(o){
+    var b = app.querySelector('.opt[data-id="' + o.id + '"]');
+    b.disabled = true;
+    if (state.selected[o.id]){
+      gained += o.pts;
+      if (o.kind === "clue" && state.stage <= 2) state.clues = Math.min(10, state.clues + 1);
+      b.classList.add("revealed-" + (o.kind === "clue" ? "clue" : o.kind === "useful" ? "useful" : o.kind === "wrong" ? "wrong" : "low"));
+      b.querySelector(".slot").innerHTML =
+        '<span class="result">' + o.result + '<br>' + o.why + '</span>' +
+        '<span class="verdict-line">' + kindTag(o.kind) + ptsBadge(o.pts) + '</span>';
+      state.review.push({ where: st.no.split("·")[0].trim() + " — " + st.title.split("—")[0].trim(),
+        what: o.title, why: o.why.replace(/<[^>]+>/g,""), pts: o.pts, kind: o.kind });
+    } else if (o.kind === "clue"){
+      missed.push(o);
+      state.review.push({ where: st.no.split("·")[0].trim() + " — not chosen",
+        what: "Missed clue: " + o.title, why: o.why.replace(/<[^>]+>/g,""), pts: 0, kind: "missed" });
+    }
+  });
+  state.score += gained; updateHUD();
+  var after = '<div class="stage-score"><span>Stage score <b>+' + gained + ' / ' + maxStage + '</b></span>' +
+    '<span>Clues so far <b>' + Math.min(10, state.clues) + ' / 10</b></span><span>Total <b>' + state.score + ' / 100</b></span></div>';
+  if (missed.length){
+    after += '<article class="card missed"><span class="tag amber">Clue' + (missed.length > 1 ? "s" : "") + ' left behind</span>' +
+      '<p>You did not choose:</p><ul>' +
+      missed.map(function(o){ return '<li><b>' + o.title + '</b> — ' + o.result.replace(/<[^>]+>/g,"") + '</li>'; }).join("") +
+      '</ul><p style="margin-top:8px">The case moves on without ' + (missed.length > 1 ? "them" : "it") + ', as real cases do.</p></article>';
+  }
+  document.getElementById("after").innerHTML = after;
+  var row = app.querySelector(".btn-row");
+  row.innerHTML = '<button class="btn" id="next-btn" type="button">' +
+    (state.stage < 2 ? "Continue →" : "Rank the differential →") + '</button>';
+  document.getElementById("next-btn").addEventListener("click", function(){
+    state.stage += 1;
+    if (state.stage <= 2) renderPickStage(); else renderRank();
+  });
+  document.getElementById("next-btn").focus();
+}
+
+/* ---------------- stage 4: ranking ---------------- */
+function renderRank(){
+  state.phase = "stage"; state.rankOrder = []; updateHUD();
+  var html = '<div class="stage-head"><span class="no">Stage 4 of 6</span>' +
+    '<h2 data-focus>Rank the differential</h2>' +
+    '<p class="stage-sub">Tap the six diagnoses in order, most likely first. Tap a ranked diagnosis again to remove it, or reset and start over. Points are awarded for each diagnosis placed in its exact position.</p>' +
+    '<p class="diff">Difficulty: harder — several of these are partly true, and only one explains everything.</p></div>' +
+    '<div class="rank-list" id="rank-slots" aria-label="Your ranking"></div>' +
+    '<div class="grid two" id="rank-opts">';
+  shuffled(RANK_ITEMS).forEach(function(it){
+    html += '<button class="opt" type="button" data-id="' + it.id + '" aria-pressed="false">' +
+      '<span class="box" aria-hidden="true"></span><span><span class="opt-title">' + it.label + '</span><span class="slot"></span></span></button>';
+  });
+  html += '</div><div id="after"></div>' +
+    '<div class="btn-row"><button class="btn" id="rank-submit" type="button" disabled>Lock in ranking</button>' +
+    '<button class="btn ghost" id="rank-reset" type="button">Reset order</button>' +
+    '<span class="pick-count" id="rank-count">Tap diagnoses in order — 0 of 6 ranked</span></div>';
+  app.innerHTML = html; scrollTop(); focusHead();
+
+  function drawSlots(){
+    var slots = document.getElementById("rank-slots"), s = "";
+    for (var i = 0; i < RANK_ITEMS.length; i++){
+      var it = RANK_ITEMS.filter(function(x){ return x.id === state.rankOrder[i]; })[0];
+      s += '<div class="rank-slot' + (it ? " filled" : "") + '"><span class="rn">' + (i + 1) + '</span>' +
+        (it ? it.label : '<span>Tap a diagnosis below…</span>') + '</div>';
+    }
+    slots.innerHTML = s;
+    app.querySelectorAll("#rank-opts .opt").forEach(function(b){
+      var idx = state.rankOrder.indexOf(b.getAttribute("data-id"));
+      b.setAttribute("aria-pressed", idx >= 0 ? "true" : "false");
+      b.querySelector(".box").textContent = idx >= 0 ? String(idx + 1) : "";
+    });
+    document.getElementById("rank-count").textContent =
+      state.rankOrder.length === RANK_ITEMS.length ? "All six ranked — ready to lock in." :
+      "Tap diagnoses in order — " + state.rankOrder.length + " of 6 ranked";
+    document.getElementById("rank-submit").disabled = state.rankOrder.length !== RANK_ITEMS.length;
+  }
+  app.querySelectorAll("#rank-opts .opt").forEach(function(b){
+    b.addEventListener("click", function(){
+      var id = b.getAttribute("data-id"), idx = state.rankOrder.indexOf(id);
+      if (idx >= 0) state.rankOrder.splice(idx, 1);
+      else if (state.rankOrder.length < RANK_ITEMS.length) state.rankOrder.push(id);
+      drawSlots();
+    });
+  });
+  document.getElementById("rank-reset").addEventListener("click", function(){ state.rankOrder = []; drawSlots(); });
+  document.getElementById("rank-submit").addEventListener("click", revealRank);
+  drawSlots();
+}
+
+function revealRank(){
+  var gained = 0;
+  RANK_ITEMS.forEach(function(it){
+    var pos = state.rankOrder.indexOf(it.id) + 1;
+    var pts = pos === it.correctPos ? it.pts : 0;
+    gained += pts;
+    var b = app.querySelector('#rank-opts .opt[data-id="' + it.id + '"]');
+    b.disabled = true;
+    b.classList.add(pts > 0 ? "revealed-clue" : "revealed-low");
+    b.querySelector(".slot").innerHTML =
+      '<span class="result">You ranked it <b>#' + pos + '</b>; it belongs at <b>#' + it.correctPos + '</b>. ' + it.why + '</span>' +
+      '<span class="verdict-line">' + (pts > 0 ? '<span class="clue-badge">✓ Correct position</span>' : '<span class="clue-badge" style="color:var(--amber)">Wrong position</span>') + ptsBadge(pts, it.pts) + '</span>';
+    state.review.push({ where:"Stage 4 — Differential", what: it.label + " ranked #" + pos + " (belongs #" + it.correctPos + ")",
+      why: it.why, pts: pts, kind: pts > 0 ? "clue" : "low" });
+  });
+  state.score += gained; updateHUD();
+  document.getElementById("after").innerHTML =
+    '<div class="stage-score"><span>Stage score <b>+' + gained + ' / 16</b></span>' +
+    '<span>Correct order: <b>'+RANK_ITEMS.slice().sort(function(a,b){return a.correctPos-b.correctPos}).map(function(x){return x.label}).join(' → ')+'</b></span>' +
+    '<span>Total <b>' + state.score + ' / 100</b></span></div>';
+  var row = app.querySelector(".btn-row");
+  row.innerHTML = '<button class="btn" id="next-btn" type="button">Commit to a diagnosis →</button>';
+  document.getElementById("next-btn").addEventListener("click", function(){ state.stage = 4; renderCommit(); });
+  document.getElementById("next-btn").focus();
+}
+
+/* ---------------- stages 5–6: single choice blocks ---------------- */
+function choiceBlock(block, groupId){
+  var html = '<div class="stage-head"><h2' + (groupId === "dx" ? " data-focus" : "") + '>' + block.title + '</h2>' +
+    '<p class="stage-sub">' + block.sub + '</p>' +
+    (block.diff ? '<p class="diff">' + block.diff + '</p>' : '') + '</div>' +
+    '<div class="grid two" id="' + groupId + '-opts">';
+  shuffled(block.options).forEach(function(o){
+    html += '<button class="opt" type="button" data-group="' + groupId + '" data-id="' + o.id + '" aria-pressed="false">' +
+      '<span class="box" aria-hidden="true"></span><span><span class="opt-title">' + o.title + '</span><span class="slot"></span></span></button>';
+  });
+  return html + '</div>';
+}
+function wireChoice(groupId, onPick){
+  app.querySelectorAll('[data-group="' + groupId + '"]').forEach(function(b){
+    b.addEventListener("click", function(){
+      app.querySelectorAll('[data-group="' + groupId + '"]').forEach(function(x){
+        x.setAttribute("aria-pressed","false"); x.querySelector(".box").textContent = "";
+      });
+      b.setAttribute("aria-pressed","true"); b.querySelector(".box").textContent = "✓";
+      onPick(b.getAttribute("data-id"));
+    });
+  });
+}
+function revealChoice(block, groupId, pickedId, where){
+  var gained = 0;
+  block.options.forEach(function(o){
+    var b = app.querySelector('[data-group="' + groupId + '"][data-id="' + o.id + '"]');
+    b.disabled = true;
+    if (o.id === pickedId){
+      gained = o.pts;
+      b.classList.add((o.kind === "clue" || o.kind === "correct") ? "revealed-clue" : "revealed-wrong");
+      b.querySelector(".slot").innerHTML = '<span class="result">' + o.why + '</span>' +
+        '<span class="verdict-line">' + kindTag(o.kind) + ptsBadge(o.pts) + '</span>';
+      state.review.push({ where: where, what: o.title, why: o.why.replace(/<[^>]+>/g,""), pts: o.pts, kind: o.kind });
+    } else if (o.kind === "clue" || o.kind === "correct"){
+      b.classList.add("revealed-useful");
+      b.querySelector(".slot").innerHTML = '<span class="result"><b>This was the answer.</b> ' + o.why + '</span>';
+    }
+  });
+  return gained;
+}
+
+function renderCommit(){
+  state.phase = "stage"; state.dxPick = null; state.precipPick = null; updateHUD();
+  app.innerHTML = '<div class="stage-head"><span class="no">Stage 5 of 6</span></div>' +
+    choiceBlock(DIAGNOSIS, "dx") + choiceBlock(PRECIPITANT, "precip") +
+    '<div id="after"></div>' +
+    '<div class="btn-row"><button class="btn" id="commit-btn" type="button" disabled>Commit</button>' +
+    '<span class="pick-count" id="commit-count">Choose a diagnosis and a precipitant.</span></div>';
+  scrollTop(); focusHead();
+  function check(){
+    var ready = state.dxPick && state.precipPick;
+    document.getElementById("commit-btn").disabled = !ready;
+    document.getElementById("commit-count").textContent = ready ? "Ready to commit — no changing after this." :
+      (!state.dxPick && !state.precipPick) ? "Choose a diagnosis and a precipitant." :
+      !state.dxPick ? "Now choose the diagnosis." : "Now choose the precipitant.";
+  }
+  wireChoice("dx", function(id){ state.dxPick = id; check(); });
+  wireChoice("precip", function(id){ state.precipPick = id; check(); });
+  document.getElementById("commit-btn").addEventListener("click", function(){
+    var gained = revealChoice(DIAGNOSIS, "dx", state.dxPick, "Stage 5 — Diagnosis") +
+                 revealChoice(PRECIPITANT, "precip", state.precipPick, "Stage 5 — Precipitant");
+    state.score += gained; updateHUD();
+    document.getElementById("after").innerHTML =
+      '<div class="stage-score"><span>Stage score <b>+' + gained + ' / 16</b></span><span>Total <b>' + state.score + ' / 100</b></span></div>';
+    var row = app.querySelector(".btn-row");
+    row.innerHTML = '<button class="btn" id="next-btn" type="button">The first move →</button>';
+    document.getElementById("next-btn").addEventListener("click", function(){ state.stage = 5; renderFirstMove(); });
+    document.getElementById("next-btn").focus();
+  });
+}
+
+function renderFirstMove(){
+  state.phase = "stage"; state.movePick = null; updateHUD();
+  app.innerHTML = '<div class="stage-head"><span class="no">Stage 6 of 6</span></div>' +
+    choiceBlock(FIRST_MOVE, "move") +
+    '<div id="after"></div>' +
+    '<div class="btn-row"><button class="btn" id="move-btn" type="button" disabled>Do it</button>' +
+    '<span class="pick-count" id="move-count">Choose your first move.</span></div>';
+  scrollTop();
+  var h = app.querySelector("h2"); h.setAttribute("tabindex","-1"); h.focus({preventScroll:true});
+  wireChoice("move", function(id){
+    state.movePick = id;
+    document.getElementById("move-btn").disabled = false;
+    document.getElementById("move-count").textContent = "Ready — the patient is waiting.";
+  });
+  document.getElementById("move-btn").addEventListener("click", function(){
+    var gained = revealChoice(FIRST_MOVE, "move", state.movePick, "Stage 6 — First move");
+    state.score += gained; updateHUD();
+    document.getElementById("after").innerHTML =
+      '<div class="stage-score"><span>Stage score <b>+' + gained + ' / 12</b></span><span>Total <b>' + state.score + ' / 100</b></span></div>';
+    var row = app.querySelector(".btn-row");
+    row.innerHTML = '<button class="btn" id="next-btn" type="button">See the verdict →</button>';
+    document.getElementById("next-btn").addEventListener("click", renderVerdict);
+    document.getElementById("next-btn").focus();
+  });
+}
+
+/* ---------------- verdict ---------------- */
+function renderVerdict(){
+  state.phase = "verdict"; updateHUD();
+  try{
+    var key = "medverse:mystery:"+CASE.slug;
+    var prev = JSON.parse(localStorage.getItem(key) || "{}");
+    localStorage.setItem(key, JSON.stringify({
+      bestScore: Math.max(prev.bestScore || 0, state.score),
+      bestClues: Math.max(prev.bestClues || 0, Math.min(10, state.clues)),
+      lastScore: state.score, lastClues: Math.min(10, state.clues),
+      plays: (prev.plays || 0) + 1, completedAt: new Date().toISOString()
+    }));
+  }catch(e){}
+  var s = state.score;
+  var grade = s >= 85 ? "Consultant-level reasoning" :
+              s >= 70 ? "Strong — the case was yours to lose" :
+              s >= 50 ? "Getting there — the clues were closer than they looked" :
+                        "Rebuild the approach — replay and spend moves on mechanism, not detours";
+  var reviewHtml = state.review.map(function(r){
+    var cls = r.pts > 0 ? (r.kind === "useful" ? "mid" : "good") : "zero";
+    return '<div class="review-item"><div class="body"><div class="where">' + r.where + '</div>' +
+      '<div class="what">' + r.what + '</div><div class="why">' + r.why + '</div></div>' +
+      '<span class="pts ' + cls + '">+' + r.pts + ' pts</span></div>';
+  }).join("");
+
+  app.innerHTML =
+  '<article class="card score-hero"><span class="tag teal">Verdict</span>' +
+    '<div class="score-big" data-focus>' + s + '<small> / 100</small></div>' +
+    '<div class="grade">' + grade + '</div>' +
+    '<p style="color:var(--muted);margin-top:6px">Clues found: <b style="color:var(--ink)">' + Math.min(10, state.clues) + ' / 10</b></p>' +
+    '<p class="dx">'+CASE.verdictDx+'</p>' +
+    '<p style="color:var(--muted);max-width:40rem;margin:10px auto 0">'+CASE.verdictSummary+'</p>' +
+  '</article>' +
+
+  '<h2 class="section-title">The numbers that made the diagnosis</h2>' +
+  '<div class="card table-card"><table><caption>Key findings against this patient — every threshold with its source</caption><thead><tr><th>Measure</th><th>Reference / threshold</th><th>This patient</th></tr></thead><tbody>'+CASE.numbers.map(function(r){return '<tr><th>'+r[0]+'</th><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'}).join('')+'</tbody></table></div>' +
+
+  '<h2 class="section-title">Traps this case was built on</h2><div class="grid two">'+CASE.traps.map(function(t){return '<article class="card trap"><span class="mark">!</span><p>'+t+'</p></article>'}).join('')+'</div>' +
+
+  '<h2 class="section-title">Reasoning review — every choice, every point</h2>' +
+  '<article class="card"><div class="review">' + reviewHtml + '</div></article>' +
+
+  '<div class="btn-row"><button class="btn" id="again-btn" type="button">Play again</button>' +
+  '<span class="pick-count">Same patient, sharper moves — options reshuffle every playthrough. Can you find all 10 clues?</span></div>';
+  scrollTop(); focusHead();
+  document.getElementById("again-btn").addEventListener("click", function(){
+    resetState(); renderIntro(); scrollTop();
+  });
+}
+
+renderIntro();
 </script>
 </body>
 </html>

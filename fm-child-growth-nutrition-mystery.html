@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="dark"/>
 <link rel="icon" href="data:,"/>
-<title>MedVerse Clinical Mystery — Family Medicine: Child Growth, Development &amp; Nutrition</title>
+<title>MedVerse Clinical Mystery — Family Medicine: Child Growth &amp; Nutrition</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -196,129 +196,426 @@
     html{scroll-behavior:auto}
     .trace path{animation:none; stroke-dashoffset:0}
   }
-
-  @media (max-width:560px){
-    table{font-size:.86rem; table-layout:fixed}
-    th,td{padding:10px 8px; overflow-wrap:break-word}
-    caption{padding:12px 12px 4px}
-    td .val{white-space:normal}
-    td .chip{margin-inline-start:0}
-  }
-
-  .crosslinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-  .crosslinks a{color:var(--teal);font-weight:700;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:var(--panel)}
-  .crosslinks a:hover{border-color:var(--teal)}
-  audio{width:100%;max-width:560px}
-</style>
+*{overflow-wrap:anywhere}table{table-layout:fixed;width:100%}</style>
 </head>
 <body>
-
 <div class="wrap">
   <div class="hud" role="region" aria-label="Game progress">
     <div class="hud-row">
-      <span class="brand"><b>MedVerse</b><span class="brand-long"> · Clinical Mystery · Family Medicine</span><span class="brand-short"> · Mystery</span></span>
+      <span class="brand"><b>MedVerse</b><span class="brand-long"> · Clinical Mystery · Child Growth &amp; Nutrition</span><span class="brand-short"> · Mystery</span></span>
       <span class="hud-stats">
-        <span class="stat"><span class="dot"></span>Questions <b id="hud-clues">0 / 10</b></span>
+        <span class="stat"><span class="dot"></span>Clues <b id="hud-clues">0 / 10</b></span>
         <span class="stat score"><span class="dot"></span>Score <b id="hud-score">0 / 100</b></span>
       </span>
     </div>
-    <div class="progress" id="hud-progress" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-    <div class="hud-stage" id="hud-stage"></div>
+    <div class="progress" id="hud-progress" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="hud-stage" id="hud-stage">The case file is open — diagnosis unknown.</div>
   </div>
+
   <main id="app"></main>
+
   <footer>
-    <p><b>MedVerse · Clinical Mystery — Child Growth, Development &amp; Nutrition.</b> A fictional case, built for education only; real decisions follow the patient&rsquo;s case and current guidelines.</p>
-    <p>Sources: <span class="chip malzama">Malzama</span> Family Medicine course handouts — <i>Child growth and development assessment</i> and <i>Nutrition in infants and toddlers</i> (handouts-old archive). Every number below is from those handouts; the child&rsquo;s own details are part of the fictional case.</p>
+    <p><a href="index.html" style="color:var(--teal);font-weight:700">← MedVerse home</a></p>
+    <p>MedVerse · Clinical Mystery — Family Medicine, Child Growth &amp; Nutrition. A fictional patient, built for education only; real treatment decisions follow the patient's case and current guidelines.</p>
+    <p>Every medical number is labelled with its source: <span class="chip malzama">Malzama</span> from our Malzama, built from the handout, or <span class="chip standard">Standard external</span> a standard value from an external reference. The patient's own readings are part of the fictional case.</p>
   </footer>
 </div>
+
 <script>
 "use strict";
-var MAL='<span class="chip malzama">Malzama</span>', STD='<span class="chip standard">Standard external</span>';
-var DATA={"subject": "Family Medicine", "title": "Child Growth, Development & Nutrition", "caseTitle": "The Curve, the First Thousand Days, and the Honey Jar", "lede": "Growth is a curve, not a snapshot; development is skills, not size; and the first thousand days set the trajectory. Ten tricky questions on reading both — and feeding them.", "caseText": "A mother worries her baby &lsquo;lost weight after birth&rsquo;, asks when to start solids and cow&rsquo;s milk, whether honey is a natural sweetener for a 9-month-old, and why the clinic plots points on a chart instead of just weighing. Her older child is short, tracking parallel to a low curve, with short parents.", "vitals": ["Fictional case", "Newborn weight loss query", "Solids / cow&rsquo;s milk / honey questions", "Short older sibling, short parents"], "legend": "<div class=\"legend\" aria-label=\"Source legend\"><span><b>Sources:</b> every medical claim is labelled.</span><span><span class=\"chip malzama\">Malzama</span> from the course material</span><span><span class=\"chip standard\">Standard external</span> standard knowledge beyond it</span></div>", "cross": "<nav class=\"crosslinks\" aria-label=\"Other modes for this topic\"><a href=\"fm-child-growth-nutrition-osce.html\">AI OSCE — Child Growth &amp; Nutrition</a><a href=\"fm-child-growth-nutrition-explain.html\">Explain the Impossible — Child Growth &amp; Nutrition</a><a href=\"index.html\">MedVerse home</a></nav>", "verdict": "Plot the trajectory, separate <span>growth (size) from development (skills)</span>, and protect the first 1,000 days.", "traps": ["<b>Weight falls before length in undernutrition</b> — low weight-for-height flags acute malnutrition; length-first faltering points elsewhere.", "<b>Parallel and low with short parents and bone age = chronological age</b> is familial short stature; crossing percentiles down is pathological until proven otherwise.", "<b>No honey in the first year</b> (infant botulism) and no whole cow&rsquo;s milk before the first birthday."], "questions": [{"q": "A newborn loses weight in the first week, then regains it. Normal pattern?", "sub": "", "options": ["Any loss means feeding failure", "Up to 10% of birth weight may be lost in the first week from extravascular fluid elimination, regained by about 2 weeks", "Birth weight should double in the first week", "Loss continues normally for the first month"], "correct": 1, "why": "First-week loss up to 10% is physiological; birth weight should be regained by 2 weeks, then gain about 30 g/day in the first month, slowing to about 20 g/day at 3–4 months.", "chip": "mal"}, {"q": "By what ages does an infant typically double and triple birth weight?", "sub": "", "options": ["Double by 2 months, triple by 6 months", "Double by 6 months, triple by 1 year", "Double by 1 year, triple by 2 years", "Weight should stay at birth weight until solids start"], "correct": 1, "why": "Doubles birth weight by 6 months and triples by 1 year; growth then slows between 6 and 12 months and appetite declines through 18 months.", "chip": "mal"}, {"q": "Growth vs development — correct distinction?", "sub": "", "options": ["Growth is skills, development is size", "Growth is measurable physical change (height, weight, size); development is qualitative functional skill improvement across cognitive, emotional and social domains", "They are synonyms", "Development is measured only by weight charts"], "correct": 1, "why": "Growth is quantitative and structural; development is qualitative and multidimensional, assessed by milestones and behaviour.", "chip": "mal"}, {"q": "Best single growth-curve indicator of acute malnutrition, and the pattern?", "sub": "", "options": ["Height-for-age; length falls first", "Weight/height below the 3rd percentile; in nutritional insufficiency weight decreases before length", "Head circumference; it falls first", "BMI in a newborn"], "correct": 1, "why": "Weight/height <3rd percentile is the single best indicator of acute malnutrition. Length-first or simultaneous fall suggests causes like growth hormone deficiency. BMI is the best clinical indicator of under- and overweight generally.", "chip": "mal"}, {"q": "MUAC in a child aged 6 months to 5 years measures 11.0 cm. Interpretation?", "sub": "", "options": ["Normal", "Moderate acute malnutrition", "Severe acute malnutrition — below 11.5 cm", "Obesity risk"], "correct": 2, "why": "WHO thresholds in the handout: MUAC <11.5 cm severe acute malnutrition, 11.5–12.5 cm moderate, >12.5 cm normal.", "chip": "mal"}, {"q": "Short child tracking parallel to a low curve, strong family history of short stature, bone age equals chronological age. Likely?", "sub": "", "options": ["Constitutional delay", "Familial (genetic) short stature", "Hypothyroidism", "Turner syndrome until proven otherwise"], "correct": 1, "why": "Familial short stature: parallel to the curve, family history, bone age = chronological age. Constitutional delay has bone age < chronological age, delayed puberty and normal final height with normal-height parents.", "chip": "mal"}, {"q": "A child who was in the normal range now crosses growth percentiles downward. Meaning?", "sub": "", "options": ["Normal catch-down, always reassure", "Pathologic short stature pattern — consider chronic systemic/endocrine disease, nutritional problems; suspect Turner syndrome in females, craniopharyngioma if vision problems", "Familial short stature", "Measurement error by definition"], "correct": 1, "why": "Crossing percentiles is the pathological pattern, unlike parallel tracking. Differential includes craniopharyngioma, hypothyroidism, hypopituitarism, nutrition and chronic illness.", "chip": "mal"}, {"q": "The first 1,000 days refers to:", "sub": "", "options": ["The first 1,000 days of school", "Conception through two years of age — a critical period of fastest physical and emotional growth and development", "The first 1,000 days after weaning", "A vitamin brand name"], "correct": 1, "why": "Conception to age two: children grow and develop physically and emotionally faster than at any other time, making nutrition then disproportionately important.", "chip": "mal"}, {"q": "Colostrum, transitional and mature milk — which description is right?", "sub": "", "options": ["Colostrum is watery and low in protein", "Colostrum (days 1–3) is deep yellow, high in protein, minerals and immunologic factors, low in carbohydrate/fat, laxative and helps clear bilirubin/meconium; mature milk later provides secretory IgA, lactoferrin and lysozyme", "Hind milk is watery and quenches thirst; fore milk is fatty", "Breast milk contains no immune factors after the first week"], "correct": 1, "why": "Fore milk is watery and quenches thirst; hind milk is higher in fat/calories and quenches hunger. Mature milk carries secretory IgA, lactoferrin, lysozymes and immune cells.", "chip": "mal"}, {"q": "Complementary feeding traps — which advice is correct?", "sub": "", "options": ["Honey is a natural sweetener suitable from 6 months; cow&rsquo;s milk from 6 months", "Solids slowly from 4–6 months with continued breast/formula feeding, iron-fortified rice cereal first, one new food per week; no honey in the first year (infant botulism); cow&rsquo;s milk after 1 year", "Stop breastfeeding when solids start", "Table foods from 3 months"], "correct": 1, "why": "Handout principles: solids 4–6 months, stepwise strained foods then dairy/meats at 6–9 months, table foods 9–12 months, no honey in year one, cow&rsquo;s milk after the first birthday because of renal solute load.", "chip": "mal"}]};
+var STD='<span class="chip standard">Standard external</span>';
+var MAL='<span class="chip malzama">Malzama</span>';
+var CASE={"slug": "fm-child-growth-nutrition", "subject": "Family Medicine", "title": "Child Growth & Nutrition", "caseTitle": "Falling off the curve at 14 months", "setting": "Well-child / family medicine clinic — grandmother feeds him while mother works", "presentation": "A <b>14-month-old boy</b> is brought because he is 'small and picky'. Weight has <b>crossed down two centile lines</b> over 6 months; length is less affected. He was breastfed early, then from 5 months given <b>watery rice porridge and diluted cow's milk</b> in a bottle, with few family foods. Recurrent loose stools, frequent colds, but no vomiting, blood in stool, or developmental regression. Mother is pregnant again and asks if discarding the yellow first milk is right for the new baby.", "vitals": ["Weight crossing down 2 centiles", "Length: slower fall", "Temp 36.9 °C", "HR 122/min", "Alert, thin, no oedema"], "stages": [{"title": "Stage 1 · History", "sub": "Ask what separates feeding failure from endocrine/GI disease", "diff": "Hard", "pick": 4, "pickLabel": "Pick 4 questions", "options": [{"id": "s1a", "title": "24-hour diet recall: meals, energy density, protein, milk type/dilution, bottle use, who feeds", "hint": "Dietary history", "pts": 5, "kind": "clue", "result": "Watery porridge 2×/day, diluted cow's milk bottle through day/night, little egg/meat/legume/oil, few family foods.", "why": "Low energy/protein density and milk displacement explain growth faltering better than a rare hormone cause."}, {"id": "s1b", "title": "Birth weight, early feeding, colostrum, breastfeeding, weaning age and foods", "hint": "Early nutrition", "pts": 5, "kind": "clue", "result": "Normal birth weight; colostrum was discarded as 'dirty yellow milk', breastfeeding stopped at 5 months when mother returned to work.", "why": "Colostrum in days 1–3 is protective and should be given, not discarded; early cessation plus poor complementary food set the trajectory."}, {"id": "s1c", "title": "Stools, vomiting, blood/mucus, appetite, infections, urine output", "hint": "GI / systemic screen", "pts": 5, "kind": "clue", "result": "Loose stools with colds, no blood, no chronic vomiting/diarrhoea, appetite present when offered tasty family food.", "why": "No red-flag malabsorption pattern; appetite for family food points to offered diet, not intrinsic refusal/disease."}, {"id": "s1d", "title": "Food security, money, caregiver time, feeding interaction (force, distraction, responsive feeding)", "hint": "Context", "pts": 3, "kind": "useful", "result": "Money tight, grandmother busy, bottle propped, meals rushed with phone distraction.", "why": "Useful family-context drivers; counselling must be affordable and practical, not idealised."}, {"id": "s1e", "title": "Exact brand of rice and water source mineral content?", "hint": "Detail trap", "pts": 0, "kind": "wrong", "result": "Local rice, tap water boiled.", "why": "Does not explain centile crossing; energy density does."}, {"id": "s1f", "title": "Parents' heights to the centimetre and shoe sizes", "hint": "Genetics trap", "pts": 0, "kind": "wrong", "result": "Parents average height.", "why": "Familial short stature affects length more than acute weight crossing; shoe size is noise."}, {"id": "s1g", "title": "Has he had every vitamin syrup advertised on TV?", "hint": "Supplement trap", "pts": 0, "kind": "wrong", "result": "Tried two syrups, no change.", "why": "Trap: syrups do not replace energy/protein/fat in food."}, {"id": "s1h", "title": "Exact minutes of tummy time as infant?", "hint": "Low yield", "pts": 0, "kind": "wrong", "result": "Mother cannot recall.", "why": "Does not discriminate nutritional from endocrine/GI causes now."}], "no": "Stage 1 of 6"}, {"title": "Stage 2 · Examination", "sub": "Plot, examine and look for deficiency/red flags", "diff": "Hard", "pick": 3, "pickLabel": "Pick 3 examinations", "options": [{"id": "s2a", "title": "Plot weight, length, weight-for-length/head circumference on growth chart with prior points", "hint": "Growth pattern", "pts": 6, "kind": "clue", "result": "Weight crossed down 2 lines, weight-for-length low, length less affected, head circumference preserved.", "why": "Acute-on-chronic nutritional faltering pattern: weight falls first/most, head spared — not proportional endocrine short stature."}, {"id": "s2b", "title": "General/nutrition exam: wasting, oedema, hair/skin, pallor, mouth, rickets signs", "hint": "Deficiency screen", "pts": 6, "kind": "clue", "result": "Thin, mild pallor, no oedema, no severe wasting, hair normal, no bow legs/wrist widening.", "why": "Moderate undernutrition without oedema/severe acute malnutrition signs; pallor prompts anaemia/iron assessment."}, {"id": "s2c", "title": "Development, tone, interaction, dysmorphic features, chronic disease signs", "hint": "Development / syndrome", "pts": 6, "kind": "clue", "result": "Development broadly appropriate, alert/interactive, no dysmorphic features, chest/abdomen normal.", "why": "Normal development and no syndrome/chronic signs argue against genetic/endocrine/systemic disease as first cause."}, {"id": "s2d", "title": "Thyroid exam and bone age request as first step", "hint": "Endocrine trap", "pts": 0, "kind": "wrong", "result": "Thyroid normal, no constipation/cold intolerance/developmental delay pattern.", "why": "Trap: hypothyroidism slows length/development; weight crossing with poor diet is nutritional until proven otherwise."}, {"id": "s2e", "title": "Abdominal exam for masses / organomegaly", "hint": "Systemic screen", "pts": 2, "kind": "useful", "result": "Soft abdomen, no organomegaly.", "why": "Useful against chronic liver/renal/malignancy signs, but diet/growth pattern already leads."}, {"id": "s2f", "title": "Genital exam for puberty staging at 14 months", "hint": "Wrong stage", "pts": 0, "kind": "wrong", "result": "Prepubertal, as expected.", "why": "Puberty staging is irrelevant to toddler growth faltering."}, {"id": "s2g", "title": "Ear wax and tonsil size as priority", "hint": "Distraction", "pts": 0, "kind": "wrong", "result": "Mild wax, tonsils normal.", "why": "Does not explain weight crossing."}, {"id": "s2h", "title": "BMI of grandmother", "hint": "Wrong patient", "pts": 0, "kind": "wrong", "result": "Grandmother overweight.", "why": "Household food environment matters, but her BMI does not diagnose the child."}], "no": "Stage 2 of 6"}, {"title": "Stage 3 · Investigations", "sub": "Targeted tests, not a fishing expedition", "diff": "Hard", "pick": 4, "pickLabel": "Pick 4 investigations", "options": [{"id": "s3a", "title": "CBC + ferritin/iron assessment (pallor, poor iron intake)", "hint": "Anaemia screen", "pts": 5, "kind": "clue", "result": "Microcytic anaemia pattern with low iron stores.", "why": "Iron deficiency commonly accompanies poor complementary diet and excess/diluted cow's milk; treat cause + diet."}, {"id": "s3b", "title": "Review immunisation, vitamin D / micronutrient risk and deworming per local programme", "hint": "Prevention review", "pts": 5, "kind": "clue", "result": "Vaccines up to date; low dietary diversity, limited sun/meat/egg intake.", "why": "Comprehensive well-child care catches micronutrient/prevention gaps alongside feeding."}, {"id": "s3c", "title": "Stool / coeliac / sweat testing only if red flags — assess need explicitly", "hint": "Targeted GI", "pts": 5, "kind": "clue", "result": "No chronic diarrhoea, blood, steatorrhoea, recurrent pneumonia or family coeliac pattern to mandate first-line.", "why": "Choosing not to shotgun-test is a decision: coeliac/CF remain differentials if faltering persists despite feeding correction."}, {"id": "s3d", "title": "Growth hormone / IGF-1 and pituitary MRI first", "hint": "Endocrine trap", "pts": 0, "kind": "wrong", "result": "Length less affected, development normal, diet clearly inadequate.", "why": "Trap: expensive endocrine workup before fixing food delays recovery and frightens family."}, {"id": "s3e", "title": "Close growth follow-up plan: re-weigh interval, diet diary, return triggers", "hint": "Monitoring as test", "pts": 5, "kind": "clue", "result": "Re-weigh soon, food diary, return sooner if illness, oedema, appetite loss or further fall.", "why": "Response to nutritional rehabilitation is diagnostic and therapeutic; safety-net catches non-responders for referral."}, {"id": "s3f", "title": "Food allergy panel for 'picky eating'", "hint": "Allergy trap", "pts": 0, "kind": "wrong", "result": "No eczema, wheeze, vomiting or blood in stool pattern.", "why": "Panels without history mislabel foods and restrict diet further — harmful here."}, {"id": "s3g", "title": "Karyotype because weight crossed centiles", "hint": "Genetics trap", "pts": 0, "kind": "wrong", "result": "No dysmorphic features, development appropriate.", "why": "Weight crossing with poor diet is not a karyotype indication."}, {"id": "s3h", "title": "Appetite stimulant prescription as investigation/treatment", "hint": "Drug trap", "pts": 0, "kind": "wrong", "result": "Appetite present for family foods.", "why": "Trap: stimulants/syrups do not replace energy-dense responsive feeding and follow-up."}], "no": "Stage 3 of 6"}], "rank": [{"id": "r1", "label": "Nutritional growth faltering from inadequate complementary feeding (low energy/protein density, diluted cow's milk, early breastfeeding cessation)", "correctPos": 1, "pts": 6, "why": "Weight crosses down most, diet watery/diluted, appetite for family food, iron deficiency, normal development."}, {"id": "r2", "label": "Iron-deficiency anaemia contributing to poor appetite/growth", "correctPos": 2, "pts": 4, "why": "Pallor, microcytic pattern, low iron intake — contributor/consequence, not sole root."}, {"id": "r3", "label": "Coeliac disease / malabsorption", "correctPos": 3, "pts": 2, "why": "Possible if faltering persists, but no chronic diarrhoea/blood/steatorrhoea and diet already explains it."}, {"id": "r4", "label": "Chronic infection / recurrent illness burden", "correctPos": 4, "pts": 2, "why": "Frequent colds/loose stools contribute, but intake deficit is primary."}, {"id": "r5", "label": "Hypothyroidism / growth-hormone deficiency", "correctPos": 5, "pts": 1, "why": "Length/development relatively preserved and diet inadequate — endocrine pattern absent."}, {"id": "r6", "label": "Familial short stature / genetic syndrome", "correctPos": 6, "pts": 1, "why": "Weight crossing acutely, average parents, no dysmorphism — least supported."}], "diagnosis": {"title": "Diagnosis", "sub": "Best explanation?", "diff": "Hard", "options": [{"id": "d1", "title": "Growth-hormone deficiency", "pts": 0, "kind": "wrong", "why": "Weight falls more than length, development normal, diet inadequate — wrong pattern."}, {"id": "d2", "title": "Nutritional growth faltering from inadequate complementary feeding", "pts": 10, "kind": "clue", "why": "Centile crossing, watery porridge/diluted milk, early weaning, iron deficiency and preserved head/development fit."}, {"id": "d3", "title": "Coeliac disease proven today", "pts": 0, "kind": "wrong", "why": "No malabsorption red flags; do not label before diet correction/response and targeted testing if needed."}, {"id": "d4", "title": "Severe acute malnutrition with oedema", "pts": 0, "kind": "wrong", "why": "Thin and faltering, but no oedema/severe wasting signs described — grade accurately, still act promptly."}, {"id": "d5", "title": "Familial short stature — reassure, no follow-up", "pts": 0, "kind": "wrong", "why": "Crossing down two weight lines is never 'just family' without diet assessment and follow-up."}, {"id": "d6", "title": "Food allergy to all family foods", "pts": 0, "kind": "wrong", "why": "He eats family food when offered; no allergic pattern."}]}, "precipitant": {"title": "Precipitant", "sub": "What set this up?", "diff": "Hard", "options": [{"id": "p1", "title": "Discarding colostrum alone permanently stunted him", "pts": 0, "kind": "wrong", "why": "Colostrum (days 1–3) should be given for protection, but current faltering is driven by months of inadequate complementary food."}, {"id": "p2", "title": "Early breastfeeding cessation + watery low-energy porridge and diluted cow's milk displacing family foods, in a stretched household", "pts": 6, "kind": "clue", "why": "Energy/protein/fat and iron intake fell just as growth needs rose; bottle/rushed feeding compounded it."}, {"id": "p3", "title": "A single cold last week", "pts": 0, "kind": "wrong", "why": "Illness contributes, but 6-month centile crossing needs a sustained intake explanation."}, {"id": "p4", "title": "Mother working — blame her and stop there", "pts": 0, "kind": "wrong", "why": "Work is context for practical support (expressed milk, caregiver feeding plan), not blame."}, {"id": "p5", "title": "Vitamin syrup deficiency", "pts": 0, "kind": "wrong", "why": "Syrups do not substitute for food energy/protein."}, {"id": "p6", "title": "Teething", "pts": 0, "kind": "wrong", "why": "Teething does not cause two-line weight crossing over 6 months."}]}, "firstMove": {"title": "First move", "sub": "Start today in clinic?", "diff": "Hard", "options": [{"id": "f1", "title": "Pituitary MRI and growth-hormone testing before diet change", "pts": 0, "kind": "wrong", "why": "Wrong pattern, delays feeding rehabilitation."}, {"id": "f2", "title": "Responsive-feeding counselling with affordable energy/protein-dense family foods, stop diluting milk/limit bottle displacement, treat iron deficiency per protocol, advise colostrum days 1–3 for new baby, close re-weigh follow-up and referral triggers", "pts": 12, "kind": "clue", "why": "Practical, affordable, caregiver-inclusive plan plus monitoring; escalate/refer if no catch-up, oedema, severe wasting or red flags emerge."}, {"id": "f3", "title": "Appetite stimulant + vitamin syrup, review in a year", "pts": 0, "kind": "wrong", "why": "No food change, no monitoring — faltering will deepen."}, {"id": "f4", "title": "Restrict cow's milk and all dairy/egg/wheat on allergy suspicion", "pts": 0, "kind": "wrong", "why": "Unproven restriction worsens energy/protein intake."}, {"id": "f5", "title": "Admit for tube feeding immediately despite no severe signs", "pts": 0, "kind": "wrong", "why": "No oedema/severe wasting/complication described; outpatient rehabilitation with close follow-up is first, with clear escalation."}, {"id": "f6", "title": "Reassure that boys are picky and discharge", "pts": 0, "kind": "wrong", "why": "Two-line crossing plus anaemia needs action and follow-up, not dismissal."}]}, "verdictDx": "Nutritional growth faltering from inadequate complementary feeding, with iron deficiency", "verdictSummary": "Weight crossing down two centiles with length/head relatively preserved, watery porridge, diluted cow's-milk bottle, early breastfeeding cessation and iron deficiency form a feeding pattern, not an endocrine one. Colostrum in days 1–3 should be given to the new baby, not discarded, but today's driver is months of low energy/protein density. Treat with affordable responsive feeding, stop dilution/bottle displacement, address iron/micronutrients, involve grandmother, re-weigh closely and refer/test further only if he fails to catch up or red flags appear.", "numbers": [["Growth pattern", "<span class='chip'>Standard</span> crossing down ≥2 centile lines = growth faltering needing assessment", "Weight down 2 lines / 6 months"], ["Colostrum", "<span class='chip'>Malzama</span> colostrum days 1–3, give — do not discard", "Discarded for this child; advise for newborn"], ["Complementary feeding", "<span class='chip'>Standard</span> energy/protein-dense family foods from ~6 months alongside milk", "Watery porridge + diluted cow's milk"], ["Iron", "<span class='chip'>Standard</span> pallor + poor iron intake → check CBC/ferritin", "Microcytic anaemia, low iron stores"]], "traps": ["Weight crossing lines is not familial short stature — plot and act.", "Vitamin/appetite syrups do not replace energy, protein and fat in food.", "Colostrum (days 1–3) is protective — never advise discarding it.", "Endocrine/allergy shotgun testing before fixing diet delays recovery; monitor response and escalate non-responders."]};
+var STAGES=CASE.stages;
+var RANK_ITEMS=CASE.rank;
+var DIAGNOSIS=CASE.diagnosis;
+var PRECIPITANT=CASE.precipitant;
+var FIRST_MOVE=CASE.firstMove;
 var state;
-function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-function shuffled(arr){var o=arr.slice();for(var i=o.length-1;i>0;i--){var j=Math.floor(state.rng()*(i+1));var x=o[i];o[i]=o[j];o[j]=x}return o}
-function reset(){var seed=(Date.now()^Math.floor(Math.random()*0xFFFFFFFF))>>>0;
- state={i:0,score:0,phase:"intro",sel:null,review:[],rng:mulberry32(seed),order:[]};
- state.order=DATA.questions.map(function(q){return shuffled(q.options.map(function(_,k){return k}))});}
-var app=document.getElementById("app");
-function hud(){document.getElementById("hud-score").textContent=state.score+" / 100";
- document.getElementById("hud-clues").textContent=(state.phase==="verdict"?DATA.questions.length:state.i)+" / "+DATA.questions.length;
- var bars=document.getElementById("hud-progress").children;
- for(var k=0;k<bars.length;k++)bars[k].className=(state.phase==="verdict"||k<state.i)?"done":(k===state.i&&state.phase!=="intro"?"now":"");
- document.getElementById("hud-stage").textContent=state.phase==="intro"?"Read the case, then commit — options shuffle every run.":
-  state.phase==="verdict"?"Verdict — every choice reviewed.":"Question "+(state.i+1)+" of "+DATA.questions.length+" · tricky on purpose";}
-function focusHead(){var h=app.querySelector("[data-focus]");if(h){h.setAttribute("tabindex","-1");h.focus({preventScroll:true})}}
-function goTop(){window.scrollTo({top:0,behavior:"smooth"});focusHead()}
-function grade(s){return s>=90?"Examiner-proof":s>=75?"Strong — traps mostly dodged":s>=60?"Passing, but the traps bit":"The traps won this round — review and rerun"}
-function render(){
- hud();
- if(state.phase==="intro"){
-  app.innerHTML='<header class="hero"><div class="crumb"><span>MedVerse</span><span class="dot"></span><span>'+DATA.subject+'</span><span class="dot"></span><span class="here">Clinical Mystery — '+DATA.title+'</span></div>'
-  +'<h1 data-focus>'+DATA.caseTitle+'</h1><p class="lede">'+DATA.lede+'</p>'
-  +'<svg class="trace" viewBox="0 0 900 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 H180 L205 14 L232 52 L258 34 H470 L495 10 L525 56 L550 34 H900"/></svg>'
-  +DATA.legend
-  +'<div class="card case-card"><span class="tag rose">The case</span><p class="present">'+DATA.caseText+'</p><div class="vitals-strip">'
-  +DATA.vitals.map(function(v){return '<span>'+v+'</span>'}).join("")+'</div></div>'
-  +'<div class="card how"><span class="tag teal">How the mystery runs</span><ol>'
-  +'<li><b>10 tricky questions</b>, 10 points each — distractors are real exam traps, not filler.</li>'
-  +'<li><b>Options shuffle</b> on every run and every restart, so letters never memorise the answer.</li>'
-  +'<li><b>Commit, then learn</b> — each reveal explains why the trap was tempting.</li></ol>'
-  +'<div class="btn-row"><button class="btn" id="start-btn" type="button">Start the mystery</button></div></div>'+DATA.cross+'</header>';
-  document.getElementById("start-btn").addEventListener("click",function(){state.phase="q";render();goTop()});
-  return;
- }
- if(state.phase==="verdict"){
-  var rows=state.review.map(function(r,k){
-   return '<div class="review-item"><div class="body"><div class="where">Question '+(k+1)+'</div><div class="what">'+r.q+'</div>'
-   +'<div class="why">You chose: <b>'+r.picked+'</b>'+(r.ok?"":' · Correct: <b>'+r.correct+'</b>')+'<br>'+r.why+(r.chip==="mal"?MAL:STD)+'</div></div>'
-   +'<span class="pts '+(r.ok?"good":"zero")+'">'+(r.ok?"+10":"0")+' pts</span></div>'}).join("");
-  app.innerHTML='<div class="card score-hero"><div class="score-big" data-focus>'+state.score+'<small> / 100</small></div>'
-  +'<div class="grade">'+grade(state.score)+'</div><p class="dx">'+DATA.verdict+'</p>'
-  +'<div class="btn-row" style="justify-content:center"><button class="btn" id="again-btn" type="button">Rerun — options reshuffle</button></div></div>'
-  +'<h2 class="section-title">Traps this case was built on</h2><div class="grid">'
-  +DATA.traps.map(function(t){return '<div class="card"><div class="trap"><span class="mark">!</span><p>'+t+'</p></div></div>'}).join("")+'</div>'
-  +'<h2 class="section-title">Reasoning review — every choice, every point</h2><div class="card review">'+rows+'</div>'+DATA.cross;
-  document.getElementById("again-btn").addEventListener("click",function(){reset();state.phase="q";render();goTop()});
-  return;
- }
- var q=DATA.questions[state.i], ord=state.order[state.i];
- var letters=["A","B","C","D","E"];
- app.innerHTML='<div class="stage-head"><span class="no">Question '+(state.i+1)+' of '+DATA.questions.length+'</span>'
-  +'<h2 data-focus>'+q.q+'</h2><p class="stage-sub">'+(q.sub||"One best answer. The wrong options are wrong for a reason worth knowing.")+'</p>'
-  +'<span class="diff">Tricky — read every option before committing.</span></div>'
-  +'<div class="grid" id="opts" role="group" aria-label="Answer options">'
-  +ord.map(function(oi,pos){return '<button class="opt" type="button" data-oi="'+oi+'" aria-pressed="false"><span class="box">'+letters[pos]+'</span><span><span class="opt-title">'+q.options[oi]+'</span><span class="result" hidden></span></span></button>'}).join("")
-  +'</div><div class="btn-row"><button class="btn" id="commit-btn" type="button" disabled>Commit answer</button>'
-  +'<span class="pick-count" id="pick-count">Pick one option</span></div>'
-  +'<div id="after"></div>';
- var btns=app.querySelectorAll("#opts .opt");
- btns.forEach(function(b){b.addEventListener("click",function(){
-   state.sel=parseInt(b.getAttribute("data-oi"),10);
-   btns.forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
-   document.getElementById("commit-btn").disabled=false;
-   document.getElementById("pick-count").textContent="Committed answers cannot be changed";
- })});
- document.getElementById("commit-btn").addEventListener("click",function(){
-   var ok=state.sel===q.correct; if(ok)state.score+=10;
-   state.review.push({q:q.q,picked:q.options[state.sel],correct:q.options[q.correct],ok:ok,why:q.why,chip:q.chip});
-   btns.forEach(function(b){b.disabled=true;var oi=parseInt(b.getAttribute("data-oi"),10);
-     if(oi===q.correct)b.classList.add("revealed-clue");
-     if(oi===state.sel&&!ok)b.classList.add("revealed-wrong");
-     if(oi===q.correct||oi===state.sel){var r=b.querySelector(".result");r.hidden=false;
-       r.innerHTML=(oi===q.correct?"<b>Correct.</b> ":"<b>Your pick — the trap.</b> ")+(oi===q.correct?q.why:"")+(oi===q.correct?(q.chip==="mal"?MAL:STD):"");}
-   });
-   this.disabled=true; document.getElementById("pick-count").textContent=ok?"+10 pts":"0 pts — see the correct option";
-   hud();
-   var last=state.i===DATA.questions.length-1;
-   document.getElementById("after").innerHTML='<div class="stage-score"><span>Score so far <b>'+state.score+' / 100</b></span>'
-    +'<button class="btn" id="next-btn" type="button" style="margin-inline-start:auto">'+(last?"See the verdict":"Next question")+'</button></div>';
-   document.getElementById("next-btn").addEventListener("click",function(){
-     if(last){state.phase="verdict"}else{state.i++;state.sel=null} render();goTop()});
-   document.getElementById("next-btn").focus();
- });
+function mulberry32(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function shuffled(arr){
+  var out = arr.slice(), rng = state.rng;
+  for (var i = out.length - 1; i > 0; i--){ var j = Math.floor(rng() * (i + 1)); var tmp = out[i]; out[i] = out[j]; out[j] = tmp; }
+  return out;
 }
-reset();render();
+function resetState(){
+  var seed = (Date.now() ^ Math.floor(Math.random() * 0xFFFFFFFF)) >>> 0;
+  state = { stage:0, score:0, clues:0, review:[], selected:{}, revealed:false,
+            rankOrder:[], dxPick:null, precipPick:null, movePick:null, phase:"intro",
+            seed:seed, rng:mulberry32(seed) };
+}
+resetState();
+
+var app = document.getElementById("app");
+function esc(s){ return s; }
+function updateHUD(){
+  document.getElementById("hud-clues").textContent = Math.min(10, state.clues) + " / 10";
+  document.getElementById("hud-score").textContent = state.score + " / 100";
+  var bars = document.getElementById("hud-progress").children;
+  var labels = ["The case file is open — diagnosis unknown.",
+    "Stage 1 of 6 · History", "Stage 2 of 6 · Examination", "Stage 3 of 6 · Investigations",
+    "Stage 4 of 6 · Rank the differential", "Stage 5 of 6 · Commit to a diagnosis",
+    "Stage 6 of 6 · The first move", "Verdict"];
+  var cur = state.phase === "intro" ? 0 : state.phase === "verdict" ? 7 : state.stage + 1;
+  for (var i = 0; i < 6; i++){
+    bars[i].className = i < cur - 1 || state.phase === "verdict" ? "done" : (i === cur - 1 ? "now" : "");
+  }
+  document.getElementById("hud-stage").textContent = labels[cur];
+}
+function scrollTop(){ window.scrollTo({top:0, behavior:"smooth"}); }
+function focusHead(){
+  var h = app.querySelector("[data-focus]");
+  if (h){ h.setAttribute("tabindex","-1"); h.focus({preventScroll:true}); }
+}
+function ptsBadge(pts, max){
+  var cls = pts === max ? "good" : (pts > 0 ? "mid" : "zero");
+  return '<span class="pts ' + cls + '">+' + pts + (max ? " / " + max : "") + ' pts</span>';
+}
+function kindTag(kind){
+  if (kind === "clue") return '<span class="clue-badge">★ Clue found</span>';
+  if (kind === "correct") return '<span class="clue-badge" style="color:var(--teal)">✓ Correct</span>';
+  if (kind === "useful") return '<span class="clue-badge" style="color:var(--blue)">Useful, not decisive</span>';
+  if (kind === "danger") return '<span class="clue-badge" style="color:var(--rose)">Dangerous</span>';
+  if (kind === "wrong") return '<span class="clue-badge" style="color:var(--rose)">Wrong</span>';
+  return '<span class="clue-badge" style="color:var(--amber)">Low yield</span>';
+}
+
+/* ---------------- intro ---------------- */
+function renderIntro(){
+  state.phase = "intro"; updateHUD();
+  app.innerHTML =
+  '<header class="hero">' +
+    '<nav class="crumb"><span>MedVerse</span><span class="dot"></span><span>Clinical Mystery</span><span class="dot"></span><span class="here">'+CASE.subject+' · '+CASE.title+'</span></nav>' +
+    '<h1 data-focus>'+CASE.caseTitle+'</h1>' +
+    '<p class="lede">One patient, one unknown diagnosis, six stages. You choose what to ask, what to examine and what to order — with limited moves, exactly like a real shift. Every choice is scored, and your reasoning is reviewed at the end.</p>' +
+    '<svg class="trace" viewBox="0 0 1000 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0,32 L60,32 Q90,2 120,32 Q150,62 180,32 L240,32 Q270,2 300,32 Q330,62 360,32 L420,32 Q450,2 480,32 Q510,62 540,32 L600,32 Q630,2 660,32 Q690,62 720,32 L780,32 Q810,2 840,32 Q870,62 900,32 L1000,32"/></svg>' +
+    '<div class="legend"><span><b>Every number carries its source:</b></span>' +
+    '<span><span class="chip malzama">Malzama</span> from our Malzama, built from the handout</span>' +
+    '<span><span class="chip standard">Standard external</span> a standard value from an external reference</span></div>' +
+  '</header>' +
+  '<article class="card case-card"><span class="tag rose">'+CASE.setting+' · diagnosis unknown</span><p class="present">'+CASE.presentation+'</p><div class="vitals-strip">'+CASE.vitals.map(function(v){return '<span>'+v+'</span>'}).join('')+'</div></article>' +
+  '<article class="card how"><h3>How the mystery runs</h3><ol>' +
+    '<li><b>History</b> — ask 4 of 8 questions.</li>' +
+    '<li><b>Examination</b> — perform 3 of 8 examinations.</li>' +
+    '<li><b>Investigations</b> — order 4 of 8 tests and read the results.</li>' +
+    '<li><b>Differential</b> — rank six diagnoses, most to least likely.</li>' +
+    '<li><b>Commit</b> — name the diagnosis and its precipitant.</li>' +
+    '<li><b>First move</b> — choose what you do before anything else.</li>' +
+  '</ol><p style="margin-top:10px">Ten clues are hidden in the first three stages — and some tricky options sound right while answering the wrong question. Options shuffle every playthrough. Score is out of 100, and difficulty rises as the case narrows. Wasted moves and dangerous moves cost you — the verdict explains every point.</p></article>' +
+  '<div class="btn-row"><button class="btn" id="start-btn" type="button">Open the case →</button></div>';
+  document.getElementById("start-btn").addEventListener("click", function(){
+    state.stage = 0; state.phase = "stage"; renderPickStage();
+  });
+  focusHead();
+}
+
+/* ---------------- stages 1–3: pick N of 6 ---------------- */
+function renderPickStage(){
+  var st = STAGES[state.stage];
+  state.selected = {}; state.revealed = false; state.phase = "stage"; updateHUD();
+  var html = '<div class="stage-head"><span class="no">' + st.no + '</span>' +
+    '<h2 data-focus>' + st.title + '</h2><p class="stage-sub">' + st.sub + '</p>' +
+    '<p class="diff">' + st.diff + '</p></div><div class="grid two" id="opts">';
+  shuffled(st.options).forEach(function(o){
+    html += '<button class="opt" type="button" data-id="' + o.id + '" aria-pressed="false">' +
+      '<span class="box" aria-hidden="true"></span><span><span class="opt-title">' + o.title + '</span>' +
+      '<span class="opt-hint">' + o.hint + '</span><span class="slot"></span></span></button>';
+  });
+  html += '</div><div id="after"></div>' +
+    '<div class="btn-row"><button class="btn" id="reveal-btn" type="button" disabled>Reveal results</button>' +
+    '<span class="pick-count" id="pick-count">Choose ' + st.pick + ' ' + st.pickLabel + ' — 0 selected</span></div>';
+  app.innerHTML = html; scrollTop(); focusHead();
+
+  var btns = app.querySelectorAll(".opt");
+  btns.forEach(function(b){
+    b.addEventListener("click", function(){
+      if (state.revealed) return;
+      var id = b.getAttribute("data-id");
+      if (state.selected[id]){ delete state.selected[id]; b.setAttribute("aria-pressed","false"); b.querySelector(".box").textContent = ""; }
+      else {
+        if (Object.keys(state.selected).length >= st.pick) return;
+        state.selected[id] = true; b.setAttribute("aria-pressed","true"); b.querySelector(".box").textContent = "✓";
+      }
+      var n = Object.keys(state.selected).length;
+      document.getElementById("pick-count").textContent =
+        n === st.pick ? st.pick + " selected — ready to reveal." :
+        "Choose " + st.pick + " " + st.pickLabel + " — " + n + " selected";
+      document.getElementById("reveal-btn").disabled = n !== st.pick;
+    });
+  });
+  document.getElementById("reveal-btn").addEventListener("click", function(){ revealPickStage(st); });
+}
+
+function revealPickStage(st){
+  state.revealed = true;
+  var gained = 0, maxStage = 0, missed = [];
+  st.options.forEach(function(o){ if (o.kind === "clue" || o.kind === "useful") maxStage += 0; });
+  maxStage = state.stage === 2 ? 20 : 18;
+  st.options.forEach(function(o){
+    var b = app.querySelector('.opt[data-id="' + o.id + '"]');
+    b.disabled = true;
+    if (state.selected[o.id]){
+      gained += o.pts;
+      if (o.kind === "clue" && state.stage <= 2) state.clues = Math.min(10, state.clues + 1);
+      b.classList.add("revealed-" + (o.kind === "clue" ? "clue" : o.kind === "useful" ? "useful" : o.kind === "wrong" ? "wrong" : "low"));
+      b.querySelector(".slot").innerHTML =
+        '<span class="result">' + o.result + '<br>' + o.why + '</span>' +
+        '<span class="verdict-line">' + kindTag(o.kind) + ptsBadge(o.pts) + '</span>';
+      state.review.push({ where: st.no.split("·")[0].trim() + " — " + st.title.split("—")[0].trim(),
+        what: o.title, why: o.why.replace(/<[^>]+>/g,""), pts: o.pts, kind: o.kind });
+    } else if (o.kind === "clue"){
+      missed.push(o);
+      state.review.push({ where: st.no.split("·")[0].trim() + " — not chosen",
+        what: "Missed clue: " + o.title, why: o.why.replace(/<[^>]+>/g,""), pts: 0, kind: "missed" });
+    }
+  });
+  state.score += gained; updateHUD();
+  var after = '<div class="stage-score"><span>Stage score <b>+' + gained + ' / ' + maxStage + '</b></span>' +
+    '<span>Clues so far <b>' + Math.min(10, state.clues) + ' / 10</b></span><span>Total <b>' + state.score + ' / 100</b></span></div>';
+  if (missed.length){
+    after += '<article class="card missed"><span class="tag amber">Clue' + (missed.length > 1 ? "s" : "") + ' left behind</span>' +
+      '<p>You did not choose:</p><ul>' +
+      missed.map(function(o){ return '<li><b>' + o.title + '</b> — ' + o.result.replace(/<[^>]+>/g,"") + '</li>'; }).join("") +
+      '</ul><p style="margin-top:8px">The case moves on without ' + (missed.length > 1 ? "them" : "it") + ', as real cases do.</p></article>';
+  }
+  document.getElementById("after").innerHTML = after;
+  var row = app.querySelector(".btn-row");
+  row.innerHTML = '<button class="btn" id="next-btn" type="button">' +
+    (state.stage < 2 ? "Continue →" : "Rank the differential →") + '</button>';
+  document.getElementById("next-btn").addEventListener("click", function(){
+    state.stage += 1;
+    if (state.stage <= 2) renderPickStage(); else renderRank();
+  });
+  document.getElementById("next-btn").focus();
+}
+
+/* ---------------- stage 4: ranking ---------------- */
+function renderRank(){
+  state.phase = "stage"; state.rankOrder = []; updateHUD();
+  var html = '<div class="stage-head"><span class="no">Stage 4 of 6</span>' +
+    '<h2 data-focus>Rank the differential</h2>' +
+    '<p class="stage-sub">Tap the six diagnoses in order, most likely first. Tap a ranked diagnosis again to remove it, or reset and start over. Points are awarded for each diagnosis placed in its exact position.</p>' +
+    '<p class="diff">Difficulty: harder — several of these are partly true, and only one explains everything.</p></div>' +
+    '<div class="rank-list" id="rank-slots" aria-label="Your ranking"></div>' +
+    '<div class="grid two" id="rank-opts">';
+  shuffled(RANK_ITEMS).forEach(function(it){
+    html += '<button class="opt" type="button" data-id="' + it.id + '" aria-pressed="false">' +
+      '<span class="box" aria-hidden="true"></span><span><span class="opt-title">' + it.label + '</span><span class="slot"></span></span></button>';
+  });
+  html += '</div><div id="after"></div>' +
+    '<div class="btn-row"><button class="btn" id="rank-submit" type="button" disabled>Lock in ranking</button>' +
+    '<button class="btn ghost" id="rank-reset" type="button">Reset order</button>' +
+    '<span class="pick-count" id="rank-count">Tap diagnoses in order — 0 of 6 ranked</span></div>';
+  app.innerHTML = html; scrollTop(); focusHead();
+
+  function drawSlots(){
+    var slots = document.getElementById("rank-slots"), s = "";
+    for (var i = 0; i < RANK_ITEMS.length; i++){
+      var it = RANK_ITEMS.filter(function(x){ return x.id === state.rankOrder[i]; })[0];
+      s += '<div class="rank-slot' + (it ? " filled" : "") + '"><span class="rn">' + (i + 1) + '</span>' +
+        (it ? it.label : '<span>Tap a diagnosis below…</span>') + '</div>';
+    }
+    slots.innerHTML = s;
+    app.querySelectorAll("#rank-opts .opt").forEach(function(b){
+      var idx = state.rankOrder.indexOf(b.getAttribute("data-id"));
+      b.setAttribute("aria-pressed", idx >= 0 ? "true" : "false");
+      b.querySelector(".box").textContent = idx >= 0 ? String(idx + 1) : "";
+    });
+    document.getElementById("rank-count").textContent =
+      state.rankOrder.length === RANK_ITEMS.length ? "All six ranked — ready to lock in." :
+      "Tap diagnoses in order — " + state.rankOrder.length + " of 6 ranked";
+    document.getElementById("rank-submit").disabled = state.rankOrder.length !== RANK_ITEMS.length;
+  }
+  app.querySelectorAll("#rank-opts .opt").forEach(function(b){
+    b.addEventListener("click", function(){
+      var id = b.getAttribute("data-id"), idx = state.rankOrder.indexOf(id);
+      if (idx >= 0) state.rankOrder.splice(idx, 1);
+      else if (state.rankOrder.length < RANK_ITEMS.length) state.rankOrder.push(id);
+      drawSlots();
+    });
+  });
+  document.getElementById("rank-reset").addEventListener("click", function(){ state.rankOrder = []; drawSlots(); });
+  document.getElementById("rank-submit").addEventListener("click", revealRank);
+  drawSlots();
+}
+
+function revealRank(){
+  var gained = 0;
+  RANK_ITEMS.forEach(function(it){
+    var pos = state.rankOrder.indexOf(it.id) + 1;
+    var pts = pos === it.correctPos ? it.pts : 0;
+    gained += pts;
+    var b = app.querySelector('#rank-opts .opt[data-id="' + it.id + '"]');
+    b.disabled = true;
+    b.classList.add(pts > 0 ? "revealed-clue" : "revealed-low");
+    b.querySelector(".slot").innerHTML =
+      '<span class="result">You ranked it <b>#' + pos + '</b>; it belongs at <b>#' + it.correctPos + '</b>. ' + it.why + '</span>' +
+      '<span class="verdict-line">' + (pts > 0 ? '<span class="clue-badge">✓ Correct position</span>' : '<span class="clue-badge" style="color:var(--amber)">Wrong position</span>') + ptsBadge(pts, it.pts) + '</span>';
+    state.review.push({ where:"Stage 4 — Differential", what: it.label + " ranked #" + pos + " (belongs #" + it.correctPos + ")",
+      why: it.why, pts: pts, kind: pts > 0 ? "clue" : "low" });
+  });
+  state.score += gained; updateHUD();
+  document.getElementById("after").innerHTML =
+    '<div class="stage-score"><span>Stage score <b>+' + gained + ' / 16</b></span>' +
+    '<span>Correct order: <b>'+RANK_ITEMS.slice().sort(function(a,b){return a.correctPos-b.correctPos}).map(function(x){return x.label}).join(' → ')+'</b></span>' +
+    '<span>Total <b>' + state.score + ' / 100</b></span></div>';
+  var row = app.querySelector(".btn-row");
+  row.innerHTML = '<button class="btn" id="next-btn" type="button">Commit to a diagnosis →</button>';
+  document.getElementById("next-btn").addEventListener("click", function(){ state.stage = 4; renderCommit(); });
+  document.getElementById("next-btn").focus();
+}
+
+/* ---------------- stages 5–6: single choice blocks ---------------- */
+function choiceBlock(block, groupId){
+  var html = '<div class="stage-head"><h2' + (groupId === "dx" ? " data-focus" : "") + '>' + block.title + '</h2>' +
+    '<p class="stage-sub">' + block.sub + '</p>' +
+    (block.diff ? '<p class="diff">' + block.diff + '</p>' : '') + '</div>' +
+    '<div class="grid two" id="' + groupId + '-opts">';
+  shuffled(block.options).forEach(function(o){
+    html += '<button class="opt" type="button" data-group="' + groupId + '" data-id="' + o.id + '" aria-pressed="false">' +
+      '<span class="box" aria-hidden="true"></span><span><span class="opt-title">' + o.title + '</span><span class="slot"></span></span></button>';
+  });
+  return html + '</div>';
+}
+function wireChoice(groupId, onPick){
+  app.querySelectorAll('[data-group="' + groupId + '"]').forEach(function(b){
+    b.addEventListener("click", function(){
+      app.querySelectorAll('[data-group="' + groupId + '"]').forEach(function(x){
+        x.setAttribute("aria-pressed","false"); x.querySelector(".box").textContent = "";
+      });
+      b.setAttribute("aria-pressed","true"); b.querySelector(".box").textContent = "✓";
+      onPick(b.getAttribute("data-id"));
+    });
+  });
+}
+function revealChoice(block, groupId, pickedId, where){
+  var gained = 0;
+  block.options.forEach(function(o){
+    var b = app.querySelector('[data-group="' + groupId + '"][data-id="' + o.id + '"]');
+    b.disabled = true;
+    if (o.id === pickedId){
+      gained = o.pts;
+      b.classList.add((o.kind === "clue" || o.kind === "correct") ? "revealed-clue" : "revealed-wrong");
+      b.querySelector(".slot").innerHTML = '<span class="result">' + o.why + '</span>' +
+        '<span class="verdict-line">' + kindTag(o.kind) + ptsBadge(o.pts) + '</span>';
+      state.review.push({ where: where, what: o.title, why: o.why.replace(/<[^>]+>/g,""), pts: o.pts, kind: o.kind });
+    } else if (o.kind === "clue" || o.kind === "correct"){
+      b.classList.add("revealed-useful");
+      b.querySelector(".slot").innerHTML = '<span class="result"><b>This was the answer.</b> ' + o.why + '</span>';
+    }
+  });
+  return gained;
+}
+
+function renderCommit(){
+  state.phase = "stage"; state.dxPick = null; state.precipPick = null; updateHUD();
+  app.innerHTML = '<div class="stage-head"><span class="no">Stage 5 of 6</span></div>' +
+    choiceBlock(DIAGNOSIS, "dx") + choiceBlock(PRECIPITANT, "precip") +
+    '<div id="after"></div>' +
+    '<div class="btn-row"><button class="btn" id="commit-btn" type="button" disabled>Commit</button>' +
+    '<span class="pick-count" id="commit-count">Choose a diagnosis and a precipitant.</span></div>';
+  scrollTop(); focusHead();
+  function check(){
+    var ready = state.dxPick && state.precipPick;
+    document.getElementById("commit-btn").disabled = !ready;
+    document.getElementById("commit-count").textContent = ready ? "Ready to commit — no changing after this." :
+      (!state.dxPick && !state.precipPick) ? "Choose a diagnosis and a precipitant." :
+      !state.dxPick ? "Now choose the diagnosis." : "Now choose the precipitant.";
+  }
+  wireChoice("dx", function(id){ state.dxPick = id; check(); });
+  wireChoice("precip", function(id){ state.precipPick = id; check(); });
+  document.getElementById("commit-btn").addEventListener("click", function(){
+    var gained = revealChoice(DIAGNOSIS, "dx", state.dxPick, "Stage 5 — Diagnosis") +
+                 revealChoice(PRECIPITANT, "precip", state.precipPick, "Stage 5 — Precipitant");
+    state.score += gained; updateHUD();
+    document.getElementById("after").innerHTML =
+      '<div class="stage-score"><span>Stage score <b>+' + gained + ' / 16</b></span><span>Total <b>' + state.score + ' / 100</b></span></div>';
+    var row = app.querySelector(".btn-row");
+    row.innerHTML = '<button class="btn" id="next-btn" type="button">The first move →</button>';
+    document.getElementById("next-btn").addEventListener("click", function(){ state.stage = 5; renderFirstMove(); });
+    document.getElementById("next-btn").focus();
+  });
+}
+
+function renderFirstMove(){
+  state.phase = "stage"; state.movePick = null; updateHUD();
+  app.innerHTML = '<div class="stage-head"><span class="no">Stage 6 of 6</span></div>' +
+    choiceBlock(FIRST_MOVE, "move") +
+    '<div id="after"></div>' +
+    '<div class="btn-row"><button class="btn" id="move-btn" type="button" disabled>Do it</button>' +
+    '<span class="pick-count" id="move-count">Choose your first move.</span></div>';
+  scrollTop();
+  var h = app.querySelector("h2"); h.setAttribute("tabindex","-1"); h.focus({preventScroll:true});
+  wireChoice("move", function(id){
+    state.movePick = id;
+    document.getElementById("move-btn").disabled = false;
+    document.getElementById("move-count").textContent = "Ready — the patient is waiting.";
+  });
+  document.getElementById("move-btn").addEventListener("click", function(){
+    var gained = revealChoice(FIRST_MOVE, "move", state.movePick, "Stage 6 — First move");
+    state.score += gained; updateHUD();
+    document.getElementById("after").innerHTML =
+      '<div class="stage-score"><span>Stage score <b>+' + gained + ' / 12</b></span><span>Total <b>' + state.score + ' / 100</b></span></div>';
+    var row = app.querySelector(".btn-row");
+    row.innerHTML = '<button class="btn" id="next-btn" type="button">See the verdict →</button>';
+    document.getElementById("next-btn").addEventListener("click", renderVerdict);
+    document.getElementById("next-btn").focus();
+  });
+}
+
+/* ---------------- verdict ---------------- */
+function renderVerdict(){
+  state.phase = "verdict"; updateHUD();
+  try{
+    var key = "medverse:mystery:"+CASE.slug;
+    var prev = JSON.parse(localStorage.getItem(key) || "{}");
+    localStorage.setItem(key, JSON.stringify({
+      bestScore: Math.max(prev.bestScore || 0, state.score),
+      bestClues: Math.max(prev.bestClues || 0, Math.min(10, state.clues)),
+      lastScore: state.score, lastClues: Math.min(10, state.clues),
+      plays: (prev.plays || 0) + 1, completedAt: new Date().toISOString()
+    }));
+  }catch(e){}
+  var s = state.score;
+  var grade = s >= 85 ? "Consultant-level reasoning" :
+              s >= 70 ? "Strong — the case was yours to lose" :
+              s >= 50 ? "Getting there — the clues were closer than they looked" :
+                        "Rebuild the approach — replay and spend moves on mechanism, not detours";
+  var reviewHtml = state.review.map(function(r){
+    var cls = r.pts > 0 ? (r.kind === "useful" ? "mid" : "good") : "zero";
+    return '<div class="review-item"><div class="body"><div class="where">' + r.where + '</div>' +
+      '<div class="what">' + r.what + '</div><div class="why">' + r.why + '</div></div>' +
+      '<span class="pts ' + cls + '">+' + r.pts + ' pts</span></div>';
+  }).join("");
+
+  app.innerHTML =
+  '<article class="card score-hero"><span class="tag teal">Verdict</span>' +
+    '<div class="score-big" data-focus>' + s + '<small> / 100</small></div>' +
+    '<div class="grade">' + grade + '</div>' +
+    '<p style="color:var(--muted);margin-top:6px">Clues found: <b style="color:var(--ink)">' + Math.min(10, state.clues) + ' / 10</b></p>' +
+    '<p class="dx">'+CASE.verdictDx+'</p>' +
+    '<p style="color:var(--muted);max-width:40rem;margin:10px auto 0">'+CASE.verdictSummary+'</p>' +
+  '</article>' +
+
+  '<h2 class="section-title">The numbers that made the diagnosis</h2>' +
+  '<div class="card table-card"><table><caption>Key findings against this patient — every threshold with its source</caption><thead><tr><th>Measure</th><th>Reference / threshold</th><th>This patient</th></tr></thead><tbody>'+CASE.numbers.map(function(r){return '<tr><th>'+r[0]+'</th><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'}).join('')+'</tbody></table></div>' +
+
+  '<h2 class="section-title">Traps this case was built on</h2><div class="grid two">'+CASE.traps.map(function(t){return '<article class="card trap"><span class="mark">!</span><p>'+t+'</p></article>'}).join('')+'</div>' +
+
+  '<h2 class="section-title">Reasoning review — every choice, every point</h2>' +
+  '<article class="card"><div class="review">' + reviewHtml + '</div></article>' +
+
+  '<div class="btn-row"><button class="btn" id="again-btn" type="button">Play again</button>' +
+  '<span class="pick-count">Same patient, sharper moves — options reshuffle every playthrough. Can you find all 10 clues?</span></div>';
+  scrollTop(); focusHead();
+  document.getElementById("again-btn").addEventListener("click", function(){
+    resetState(); renderIntro(); scrollTop();
+  });
+}
+
+renderIntro();
 </script>
 </body>
 </html>

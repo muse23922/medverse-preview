@@ -1,9 +1,13 @@
-<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"/>
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-<meta name="color-scheme" content="dark"/><link rel="icon" href="data:,"/>
-<title>MedVerse Clinical Mystery — Pediatrics: Lower Respiratory Tract</title>
+<meta name="color-scheme" content="dark"/>
+<link rel="icon" href="data:,"/>
+<title>MedVerse Clinical Mystery — Pediatrics: Lower Respiratory Disorders</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#0c1116; --bg2:#10171f; --panel:#141d26; --panel2:#18232e;
@@ -192,68 +196,426 @@
     html{scroll-behavior:auto}
     .trace path{animation:none; stroke-dashoffset:0}
   }
+*{overflow-wrap:anywhere}table{table-layout:fixed;width:100%}</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hud" role="region" aria-label="Game progress">
+    <div class="hud-row">
+      <span class="brand"><b>MedVerse</b><span class="brand-long"> · Clinical Mystery · Lower Respiratory Disorders</span><span class="brand-short"> · Mystery</span></span>
+      <span class="hud-stats">
+        <span class="stat"><span class="dot"></span>Clues <b id="hud-clues">0 / 10</b></span>
+        <span class="stat score"><span class="dot"></span>Score <b id="hud-score">0 / 100</b></span>
+      </span>
+    </div>
+    <div class="progress" id="hud-progress" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="hud-stage" id="hud-stage">The case file is open — diagnosis unknown.</div>
+  </div>
 
-  @media (max-width:560px){
-    table{font-size:.86rem; table-layout:fixed}
-    th,td{padding:10px 8px; overflow-wrap:break-word}
-    caption{padding:12px 12px 4px}
-    td .val{white-space:normal}
-    td .chip{margin-inline-start:0}
-  }
+  <main id="app"></main>
 
+  <footer>
+    <p><a href="index.html" style="color:var(--teal);font-weight:700">← MedVerse home</a></p>
+    <p>MedVerse · Clinical Mystery — Pediatrics, Lower Respiratory Disorders. A fictional patient, built for education only; real treatment decisions follow the patient's case and current guidelines.</p>
+    <p>Every medical number is labelled with its source: <span class="chip malzama">Malzama</span> from our Malzama, built from the handout, or <span class="chip standard">Standard external</span> a standard value from an external reference. The patient's own readings are part of the fictional case.</p>
+  </footer>
+</div>
 
-.lang-toggle{display:inline-flex;gap:6px}.lang-toggle button{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:6px 14px;font-weight:800}
-.lang-toggle button[aria-pressed="true"]{background:var(--teal-dim);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(79,179,169,.55)}
-.opt.correct{border-color:var(--teal)!important;background:var(--teal-dim)!important}
-.opt.wrongpick{border-color:var(--rose)!important;background:var(--rose-dim)!important}
-.opt:disabled{opacity:.92;cursor:default}
-.feedback{margin-top:14px}.hidden{display:none!important}
-.ar{direction:rtl;text-align:right;font-family:"Noto Naskh Arabic",serif;font-size:1.08rem}
-audio{width:100%;margin-top:10px}
-details{margin-top:12px;color:var(--muted)}summary{cursor:pointer;font-weight:700;color:var(--ink)}
-@media(max-width:480px){.wrap{padding:0 14px 48px}.hud{margin:0 -14px;padding-left:14px;padding-right:14px}.hud .brand,.brand{overflow:hidden;text-overflow:ellipsis;min-width:0}.hud-row>*{min-width:0}.brand{flex:1 1 0}.hud-tools{flex:0 0 auto;margin-top:0}.lang-toggle{flex:0 0 auto}.lang-toggle button{padding:6px 10px}}
-</style></head>
-<body><div class="wrap"><div class="hud"><div class="hud-row"><div class="brand"><b>MedVerse</b> · Clinical Mystery · Lower Respiratory Tract</div>
-<div class="hud-stats"><span class="stat score"><span class="dot"></span>Score <b id="score">0</b>/6</span></div></div>
-<div class="progress"><span id="p0"></span><span id="p1"></span><span id="p2"></span><span id="p3"></span><span id="p4"></span><span id="p5"></span></div><div class="hud-stage" id="stage-label">Read the case, then commit — options shuffle every run</div></div>
-<header class="hero"><div class="crumb"><span>MedVerse</span><span class="dot"></span><span>Pediatrics</span><span class="dot"></span><span class="here">mystery — Lower Respiratory Tract</span></div>
-<h1>Wheeze, Crackle, or Both?</h1><p class="lede">A wheezing infant and a febrile child with focal crackles walk in together. Six tricky questions to separate them.</p>
-<svg class="trace" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 32 H120 L145 12 L170 52 L195 32 H330 L355 8 L380 56 L405 32 H600"/></svg>
-<div class="legend"><span><b>Sources:</b> every medical claim is labelled.</span><span><span class="chip malzama">Malzama</span> from our Malzama, built from the course handout (Diseases of lower respiratory tract handout)</span><span><span class="chip standard">Standard external</span> standard external knowledge</span><span>Uncertain numbers are omitted, not guessed.</span></div></header>
-<section class="card case-card"><span class="tag rose">The case</span><p class="present">An infant with two days of coryza now breathes fast with wheeze, chest indrawing and poor feeding. In the next bed, an older child has high fever, cough, fast breathing and focal crackles with reduced air entry on one side.</p>
-<div class="vitals-strip"><span>Infant: wheeze + indrawing</span><span>Poor feeding</span><span>Older child: high fever</span><span>Focal crackles, one side</span></div></section>
-<section class="card how"><span class="tag teal">How it works</span><ol>
-<li><b>Commit first.</b> Each question locks when you answer — no changing your mind.</li>
-<li><b>Tricky by design.</b> Distractors are real neighbours of the answer, not jokes. Options shuffle on every load.</li>
-<li><b>Score:</b> one point per question. A perfect run is possible — the explanations teach the traps.</li></ol></section>
-<main id="stage"></main>
-<footer class="card" style="margin-top:28px"><p><b>MedVerse · Clinical Mystery — Lower Respiratory Tract.</b> Educational case, not medical advice. <span class="chip malzama">Malzama</span> course handout material · <span class="chip standard">Standard external</span> standard external knowledge.</p></footer>
-</div><script>
-var Q=[{"q": "Wheeze, indrawing and poor feeding in an infant after coryza most likely indicate…", "trap": "Trap: age + diffuse wheeze tells the story.", "opts": ["Bronchiolitis — viral small-airway inflammation", "Lobar pneumonia", "Croup", "Epiglottitis"], "ans": 0, "chip": "mal", "why": "Bronchiolitis inflames the small airways (bronchioles): oedema, mucus and debris obstruct them, causing wheeze, indrawing and feeding difficulty in infants."}, {"q": "Focal crackles, reduced air entry on one side, high fever and tachypnoea in an older child suggest…", "trap": "Trap: focal signs separate pneumonia from diffuse wheeze.", "opts": ["Bacterial pneumonia with consolidation", "Bronchiolitis", "Simple viral cold", "Asthma with no infection ever"], "ans": 0, "chip": "mal", "why": "Pneumonia is inflammation of lung parenchyma; focal signs plus fever and fast breathing point to consolidation rather than diffuse small-airway disease."}, {"q": "The mainstay of bronchiolitis treatment is…", "trap": "Trap: the tempting drugs are not the mainstay.", "opts": ["Supportive care — oxygen if needed, feeding support, monitoring", "Routine antibiotics for every infant", "Routine bronchodilators and steroids for all", "Immediate intubation for any wheeze"], "ans": 0, "chip": "mal", "why": "Bronchiolitis care is mainly supportive: oxygen, hydration/feeding support and observation for apnoea or fatigue. Antibiotics do not treat the virus."}, {"q": "Which sign in a breathless child most demands urgent escalation?", "trap": "Trap: grade by danger signs, not by noise.", "opts": ["Cyanosis, severe indrawing, inability to feed, or altered consciousness", "A loud cough", "Mild runny nose", "Wheeze audible only with a stethoscope"], "ans": 0, "chip": "std", "why": "Danger signs — cyanosis, severe work of breathing, poor feeding, drowsiness — mark severe disease needing urgent oxygen and senior help."}, {"q": "Why does pneumonia cause fast breathing?", "trap": "Trap: it is compensation, not just fever.", "opts": ["Consolidated lung exchanges gas poorly, so rate rises to compensate", "The lungs become larger and need more air", "Fever directly paralyses the diaphragm", "Children breathe fast only when anxious"], "ans": 0, "chip": "std", "why": "Fluid-filled alveoli cannot oxygenate blood well; tachypnoea (and indrawing in young children) compensates for stiff, poorly aerated lung."}, {"q": "An atypical pneumonia picture — insidious onset, dry cough, prominent constitutional symptoms in a school-age child — classically suggests…", "trap": "Trap: 'walking' pneumonia has different culprits.", "opts": ["Mycoplasma pneumoniae", "Streptococcus pneumoniae lobar consolidation only", "RSV bronchiolitis", "Croup"], "ans": 0, "chip": "mal", "why": "Mycoplasma (and Chlamydophila) cause atypical, insidious pneumonia in older children, unlike the abrupt focal picture of pneumococcal disease."}]; var MAL='<span class="chip malzama">Malzama</span>', STD='<span class="chip standard">Standard external</span>';
-var score=0, idx=0, answered=[];
-function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=a[i];a[i]=a[j];a[j]=x;}return a;}
-function upd(){document.getElementById('score').textContent=score;
- for(var i=0;i<Q.length;i++){var el=document.getElementById('p'+i);el.className=i<idx?'done':(i===idx?'now':'');}
- document.getElementById('stage-label').textContent=idx<Q.length?('Question '+(idx+1)+' of '+Q.length):'Verdict';}
-function render(){
- var st=document.getElementById('stage'); upd();
- if(idx>=Q.length){ var perfect=score===Q.length;
-  st.innerHTML='<section class="card score-hero" style="margin-top:28px"><span class="tag '+(perfect?'teal':'amber')+'">Verdict</span>'+
-  '<div class="score-big">'+score+' / '+Q.length+'</div><p class="verdict-line">'+(perfect?'Perfect run — every trap avoided.':score>=Q.length-2?'Strong. Review the misses below and the case is yours.':'The traps did their job. Read the review, then run it again — options will shuffle.')+'</p>'+
-  '<div class="btn-row"><button class="btn" onclick="location.reload()">Run it again (reshuffled)</button></div></section>'+
-  '<section style="margin-top:28px"><h2>Reasoning review</h2>'+Q.map(function(q,i){return '<div class="card review-item" style="margin-top:12px"><b>'+(i+1)+'. '+q.q+'</b><p>'+(answered[i]?'✓ ':'✗ ')+q.why+' '+(q.chip==='mal'?MAL:STD)+'</p></div>';}).join('')+'</section>';
-  window.scrollTo(0,0); return; }
- var q=Q[idx]; var opts=shuffle(q.opts.map(function(o,i){return {t:o,ok:i===q.ans};}));
- st.innerHTML='<section style="margin-top:28px"><div class="stage-head"><div class="no">Question '+(idx+1)+' of '+Q.length+'</div><h2>'+q.q+'</h2><p class="diff">⚠ '+q.trap+'</p></div>'+
- '<div class="grid">'+opts.map(function(o,i){return '<button class="opt" data-ok="'+(o.ok?1:0)+'"><span class="opt-title">'+o.t+'</span></button>';}).join('')+'</div>'+
- '<div id="fb"></div></section>';
- st.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){
-   var ok=b.dataset.ok==='1'; if(ok)score++; answered[idx]=ok;
-   st.querySelectorAll('.opt').forEach(function(x){x.disabled=true; if(x.dataset.ok==='1')x.classList.add('correct');});
-   if(!ok)b.classList.add('wrongpick');
-   document.getElementById('fb').innerHTML='<div class="card feedback"><span class="tag '+(ok?'teal':'rose')+'">'+(ok?'Correct +1':'Not quite')+'</span><p>'+q.why+' '+(q.chip==='mal'?MAL:STD)+'</p><div class="btn-row"><button class="btn" id="next">'+(idx+1<Q.length?'Next question':'See verdict')+'</button></div></div>';
-   upd(); document.getElementById('next').onclick=function(){idx++;render();window.scrollTo(0,0);};
- };});
+<script>
+"use strict";
+var STD='<span class="chip standard">Standard external</span>';
+var MAL='<span class="chip malzama">Malzama</span>';
+var CASE={"slug": "peds-lower-respiratory", "subject": "Pediatrics", "title": "Lower Respiratory Disorders", "caseTitle": "The wheeze that only lives on one side", "setting": "Paediatric ward referral", "presentation": "<p>A 20-month-old girl is referred for 'asthma not responding to inhalers'. For 5 weeks she has wheezed, coughed and had two courses of antibiotics for right-sided chest infections. She is now tachypnoeic with a persistent wheeze her parents can hear across the room.</p>", "vitals": ["Temp 37.8°C", "HR 138/min", "BP 90/55 mmHg", "RR 38/min", "SpO<sub>2</sub> 93% on air"], "stages": [{"title": "Stage 1 — History", "sub": "Which past event explains five weeks of 'asthma'?", "diff": "Hard", "pick": 4, "pickLabel": "Choose 4", "options": [{"id": "a", "title": "Sudden choking or coughing episode", "hint": "Ask what she was eating/doing when cough began", "pts": 5, "kind": "clue", "result": "<p>Five weeks ago she choked and coughed violently while eating peanuts at a family gathering, then seemed to settle.</p>", "why": "<p>A choking episode followed by persistent symptoms is foreign-body aspiration until proven otherwise.</p>"}, {"id": "b", "title": "Reflux and vomiting", "hint": "Ask about posseting and poor growth", "pts": 0, "kind": "low", "result": "<p>No significant reflux; growth was normal before this illness.</p>", "why": "<p>Reflux aspiration does not explain a sudden choking onset and fixed unilateral signs.</p>"}, {"id": "c", "title": "Barking cough at night", "hint": "Ask about croup-like cough", "pts": 0, "kind": "wrong", "result": "<p>No barking cough or stridor.</p>", "why": "<p>Croup is an upper-airway syndrome and does not fit.</p>"}, {"id": "d", "title": "Fever and coryzal prodrome", "hint": "Ask about viral illness before each episode", "pts": 0, "kind": "low", "result": "<p>Low-grade fever only during infections; no clear viral trigger each time.</p>", "why": "<p>Viral wheeze is episodic and bilateral, not a fixed one-sided wheeze for 5 weeks.</p>"}, {"id": "e", "title": "Family atopy and eczema", "hint": "Ask about asthma, eczema and allergies", "pts": 3, "kind": "useful", "result": "<p>Mother has mild asthma; the child has no eczema or food allergy.</p>", "why": "<p>Tempting asthma background, but it does not explain unilateral signs or the choking episode.</p>"}, {"id": "f", "title": "Pattern of infections", "hint": "Ask where infections keep recurring", "pts": 5, "kind": "clue", "result": "<p>Two pneumonias, both described as right-sided, with cough never fully clearing between.</p>", "why": "<p>Recurrent same-site infection suggests a retained obstructing object.</p>"}, {"id": "g", "title": "New food or drug exposure", "hint": "Ask about allergen-triggered episodes", "pts": 0, "kind": "wrong", "result": "<p>No exposure-linked episodes, rash or swelling.</p>", "why": "<p>Anaphylaxis is acute and systemic, not 5 weeks of unilateral wheeze.</p>"}, {"id": "h", "title": "Response to bronchodilators", "hint": "Ask whether inhalers/nebulisers help", "pts": 5, "kind": "clue", "result": "<p>Salbutamol barely changes the wheeze; steroids did not clear it either.</p>", "why": "<p>Poor bronchodilator response argues against asthma as the whole story.</p>"}], "no": "Stage 1 of 6"}, {"title": "Stage 2 — Examination", "sub": "Localise the wheeze.", "diff": "Hard", "pick": 3, "pickLabel": "Choose 3", "options": [{"id": "a", "title": "Diffuse bilateral wheeze", "hint": "Listen for widespread polyphonic wheeze", "pts": 0, "kind": "wrong", "result": "<p>Not diffuse; the left chest is comparatively clear.</p>", "why": "<p>Expecting asthma signs and stopping there misses localisation.</p>"}, {"id": "b", "title": "Wheeze character and distribution", "hint": "Monophonic versus polyphonic; localised versus diffuse", "pts": 6, "kind": "clue", "result": "<p>A localised monophonic wheeze over the right chest, same pitch throughout.</p>", "why": "<p>Monophonic localised wheeze is a foreign-body sign; asthma wheeze is diffuse and polyphonic.</p>"}, {"id": "c", "title": "Air entry side to side", "hint": "Compare right and left chest", "pts": 6, "kind": "clue", "result": "<p>Markedly reduced air entry over the right chest compared with the left.</p>", "why": "<p>Unilateral reduction localises obstruction to one bronchus.</p>"}, {"id": "d", "title": "Work of breathing", "hint": "Recession, accessory muscles, ability to feed/play", "pts": 2, "kind": "useful", "result": "<p>Mild recession and tachypnoea; she still plays between coughing bouts.</p>", "why": "<p>Important severity assessment, but it does not separate foreign body from asthma.</p>"}, {"id": "e", "title": "Tonsils and nasal discharge", "hint": "Upper respiratory examination", "pts": 0, "kind": "low", "result": "<p>Mild nasal discharge only.</p>", "why": "<p>Does not explain fixed unilateral lower-airway signs.</p>"}, {"id": "f", "title": "Rash, swelling and stridor", "hint": "Allergy and upper-airway signs", "pts": 0, "kind": "wrong", "result": "<p>No urticaria, angioedema or stridor.</p>", "why": "<p>Against anaphylaxis and croup, but not a high-yield pick.</p>"}, {"id": "g", "title": "Percussion and chest movement", "hint": "Hyperresonance and expansion", "pts": 6, "kind": "clue", "result": "<p>Right chest is hyperresonant with reduced movement, suggesting air trapping.</p>", "why": "<p>Ball-valve obstruction traps air distal to a partial bronchial blockage.</p>"}, {"id": "h", "title": "Clubbing and growth", "hint": "Chronic lung disease signs", "pts": 0, "kind": "low", "result": "<p>No clubbing; weight has plateaued only recently.</p>", "why": "<p>Five weeks is too short for clubbing to discriminate.</p>"}], "no": "Stage 2 of 6"}, {"title": "Stage 3 — Investigations", "sub": "Prove it without delaying definitive care.", "diff": "Hard", "pick": 4, "pickLabel": "Choose 4", "options": [{"id": "a", "title": "Rigid bronchoscopy with anaesthesia/ENT", "hint": "Direct visualisation and removal", "pts": 5, "kind": "clue", "result": "<p>Bronchoscopy finds peanut fragments with granulation tissue in the right main bronchus.</p>", "why": "<p>Definitive diagnosis and treatment in one procedure.</p>"}, {"id": "b", "title": "Barium swallow", "hint": "Oesophageal contrast study", "pts": 0, "kind": "wrong", "result": "<p>Not done.</p>", "why": "<p>Answers an oesophageal question; the obstruction is bronchial.</p>"}, {"id": "c", "title": "Viral PCR alone", "hint": "Respiratory virus screen", "pts": 0, "kind": "low", "result": "<p>Negative; management unchanged.</p>", "why": "<p>A virus does not explain 5 weeks of fixed unilateral wheeze.</p>"}, {"id": "d", "title": "Chest X-ray inspiratory/expiratory or decubitus", "hint": "Air trapping and mediastinal shift", "pts": 5, "kind": "clue", "result": "<p>Right lung hyperinflation with air trapping and mediastinal shift away on expiration; no radiopaque object seen.</p>", "why": "<p>Peanuts are radiolucent — indirect air-trapping signs are the clue, not a visible object.</p>"}, {"id": "e", "title": "Pulse oximetry / blood gas", "hint": "Gas exchange severity", "pts": 5, "kind": "clue", "result": "<p>SpO<sub>2</sub> 93% on air with increased work of breathing; no hypercapnia.</p>", "why": "<p>Stages severity and urgency for theatre.</p>"}, {"id": "f", "title": "CT chest if stable and diagnosis uncertain", "hint": "Air trapping and bronchial cut-off", "pts": 5, "kind": "clue", "result": "<p>CT (done while stable) shows right bronchial narrowing with distal air trapping.</p>", "why": "<p>Useful when X-ray is equivocal, provided it does not delay bronchoscopy in an unstable child.</p>"}, {"id": "g", "title": "Total IgE and allergy panel", "hint": "Atopy testing", "pts": 0, "kind": "low", "result": "<p>Not sent acutely.</p>", "why": "<p>Atopy does not explain unilateral air trapping after choking.</p>"}, {"id": "h", "title": "Sweat chloride test", "hint": "Cystic fibrosis screen", "pts": 0, "kind": "wrong", "result": "<p>Not indicated by this history.</p>", "why": "<p>CF causes diffuse chronic disease, not a sudden choking onset with one-sided signs.</p>"}], "no": "Stage 3 of 6"}], "rank": [{"id": "a", "label": "Asthma", "correctPos": 2, "pts": 4, "why": "Wheeze fits, but diffuse polyphonic wheeze and bronchodilator response are absent."}, {"id": "b", "label": "Viral croup", "correctPos": 6, "pts": 1, "why": "Upper-airway bark/stridor syndrome, not unilateral lower-airway wheeze."}, {"id": "c", "label": "Recurrent pneumonia alone", "correctPos": 3, "pts": 2, "why": "Infections are real but secondary to retained obstruction."}, {"id": "d", "label": "Bronchiolitis", "correctPos": 4, "pts": 2, "why": "Age overlaps, but 5-week unilateral course without viral prodrome does not fit."}, {"id": "e", "label": "Inhaled foreign body (peanut) in right bronchus", "correctPos": 1, "pts": 6, "why": "Choking episode, monophonic unilateral wheeze, air trapping and same-site infections."}, {"id": "f", "label": "Anaphylaxis", "correctPos": 5, "pts": 1, "why": "No trigger or systemic allergic signs."}], "diagnosis": {"title": "Diagnosis", "sub": "Name the retained problem.", "diff": "Hard", "options": [{"id": "a", "title": "Lobar pneumonia alone", "pts": 0, "kind": "wrong", "why": "Pneumonia is a complication, not the root cause."}, {"id": "b", "title": "Asthma exacerbation", "pts": 0, "kind": "wrong", "why": "Unilateral monophonic wheeze and poor inhaler response argue against it."}, {"id": "c", "title": "Croup", "pts": 0, "kind": "wrong", "why": "No bark or stridor; signs are lower-airway and unilateral."}, {"id": "d", "title": "Foreign-body aspiration with partial right bronchial obstruction", "pts": 10, "kind": "correct", "why": "Peanut fragments causing ball-valve air trapping and recurrent infection."}, {"id": "e", "title": "Anaphylaxis", "pts": 0, "kind": "wrong", "why": "No exposure or systemic features."}, {"id": "f", "title": "Bronchiolitis", "pts": 0, "kind": "wrong", "why": "Prolonged unilateral course after choking is not bronchiolitis."}]}, "precipitant": {"title": "Precipitant / cause", "sub": "How did this start?", "diff": "Hard", "options": [{"id": "a", "title": "Respiratory syncytial virus infection", "pts": 0, "kind": "wrong", "why": "No viral prodrome pattern and signs are unilateral."}, {"id": "b", "title": "Bacterial tonsillitis", "pts": 0, "kind": "wrong", "why": "Upper-airway infection does not trap air in one lung."}, {"id": "c", "title": "Cold-air exposure", "pts": 0, "kind": "wrong", "why": "A trigger for asthma symptoms, not retained obstruction."}, {"id": "d", "title": "Gastro-oesophageal reflux", "pts": 0, "kind": "wrong", "why": "No reflux story to explain choking onset."}, {"id": "e", "title": "Peanut aspiration during a choking episode while eating", "pts": 6, "kind": "correct", "why": "Documented onset 5 weeks ago."}, {"id": "f", "title": "House-dust-mite allergy", "pts": 0, "kind": "wrong", "why": "Does not cause fixed one-sided obstruction."}]}, "firstMove": {"title": "First move", "sub": "She is stable but hypoxaemic. Safest next step?", "diff": "Hard", "options": [{"id": "a", "title": "Antibiotics alone for another 2 weeks", "pts": 0, "kind": "wrong", "why": "Treats secondary infection while the cause remains."}, {"id": "b", "title": "Blind finger sweep of the mouth and throat", "pts": 0, "kind": "danger", "why": "Can push fragments deeper and obstruct the airway; object is bronchial, not oral."}, {"id": "c", "title": "Chest physiotherapy and vigorous coughing to dislodge it", "pts": 0, "kind": "wrong", "why": "Uncontrolled dislodgement can convert partial to complete obstruction."}, {"id": "d", "title": "Oral feeding test to see if she coughs", "pts": 0, "kind": "wrong", "why": "Risks further aspiration and delays bronchoscopy."}, {"id": "e", "title": "Keep nil by mouth, monitor with oxygen as needed, urgent rigid bronchoscopy with anaesthesia/ENT for removal", "pts": 12, "kind": "correct", "why": "Definitive removal under controlled conditions."}, {"id": "f", "title": "Discharge on inhalers and steroids as asthma", "pts": 0, "kind": "wrong", "why": "Repeats the failed pathway and leaves the foreign body in place."}]}, "verdictDx": "<p><b>Retained peanut foreign body</b> in the right main bronchus with ball-valve air trapping.</p>", "verdictSummary": "A choking episode, then fixed monophonic unilateral wheeze, reduced air entry and same-site pneumonias that inhalers never cleared.", "numbers": [["Duration", "<span class=\"chip malzama\">Malzama</span> Persistent unilateral wheeze after choking is foreign body until proven otherwise", "5 weeks"], ["SpO<sub>2</sub>", "<span class=\"chip external\">Standard external</span> Hypoxaemia stages urgency; stability decides imaging versus theatre speed", "93% on air"], ["Respiratory rate", "<span class=\"chip external\">Standard external</span> Tachypnoea for age signals increased work of breathing", "38/min"], ["X-ray object", "<span class=\"chip malzama\">Malzama</span> Organic foreign bodies are often radiolucent; look for air trapping", "No object seen; air trapping present"]], "traps": ["<p><b>Trap:</b> wheeze equals asthma. Ask whether it is diffuse or one-sided, and whether inhalers work.</p>", "<p><b>Trap:</b> normal-looking X-ray object search. Peanuts do not show up; air trapping does.</p>", "<p><b>Trap:</b> treating each pneumonia as a new event. Same site, same side — look for obstruction.</p>", "<p><b>Trap:</b> blind sweeps and physiotherapy. Controlled bronchoscopy removes it safely.</p>"]};
+var STAGES=CASE.stages;
+var RANK_ITEMS=CASE.rank;
+var DIAGNOSIS=CASE.diagnosis;
+var PRECIPITANT=CASE.precipitant;
+var FIRST_MOVE=CASE.firstMove;
+var state;
+function mulberry32(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function shuffled(arr){
+  var out = arr.slice(), rng = state.rng;
+  for (var i = out.length - 1; i > 0; i--){ var j = Math.floor(rng() * (i + 1)); var tmp = out[i]; out[i] = out[j]; out[j] = tmp; }
+  return out;
 }
-render();
-</script></body></html>
+function resetState(){
+  var seed = (Date.now() ^ Math.floor(Math.random() * 0xFFFFFFFF)) >>> 0;
+  state = { stage:0, score:0, clues:0, review:[], selected:{}, revealed:false,
+            rankOrder:[], dxPick:null, precipPick:null, movePick:null, phase:"intro",
+            seed:seed, rng:mulberry32(seed) };
+}
+resetState();
+
+var app = document.getElementById("app");
+function esc(s){ return s; }
+function updateHUD(){
+  document.getElementById("hud-clues").textContent = Math.min(10, state.clues) + " / 10";
+  document.getElementById("hud-score").textContent = state.score + " / 100";
+  var bars = document.getElementById("hud-progress").children;
+  var labels = ["The case file is open — diagnosis unknown.",
+    "Stage 1 of 6 · History", "Stage 2 of 6 · Examination", "Stage 3 of 6 · Investigations",
+    "Stage 4 of 6 · Rank the differential", "Stage 5 of 6 · Commit to a diagnosis",
+    "Stage 6 of 6 · The first move", "Verdict"];
+  var cur = state.phase === "intro" ? 0 : state.phase === "verdict" ? 7 : state.stage + 1;
+  for (var i = 0; i < 6; i++){
+    bars[i].className = i < cur - 1 || state.phase === "verdict" ? "done" : (i === cur - 1 ? "now" : "");
+  }
+  document.getElementById("hud-stage").textContent = labels[cur];
+}
+function scrollTop(){ window.scrollTo({top:0, behavior:"smooth"}); }
+function focusHead(){
+  var h = app.querySelector("[data-focus]");
+  if (h){ h.setAttribute("tabindex","-1"); h.focus({preventScroll:true}); }
+}
+function ptsBadge(pts, max){
+  var cls = pts === max ? "good" : (pts > 0 ? "mid" : "zero");
+  return '<span class="pts ' + cls + '">+' + pts + (max ? " / " + max : "") + ' pts</span>';
+}
+function kindTag(kind){
+  if (kind === "clue") return '<span class="clue-badge">★ Clue found</span>';
+  if (kind === "correct") return '<span class="clue-badge" style="color:var(--teal)">✓ Correct</span>';
+  if (kind === "useful") return '<span class="clue-badge" style="color:var(--blue)">Useful, not decisive</span>';
+  if (kind === "danger") return '<span class="clue-badge" style="color:var(--rose)">Dangerous</span>';
+  if (kind === "wrong") return '<span class="clue-badge" style="color:var(--rose)">Wrong</span>';
+  return '<span class="clue-badge" style="color:var(--amber)">Low yield</span>';
+}
+
+/* ---------------- intro ---------------- */
+function renderIntro(){
+  state.phase = "intro"; updateHUD();
+  app.innerHTML =
+  '<header class="hero">' +
+    '<nav class="crumb"><span>MedVerse</span><span class="dot"></span><span>Clinical Mystery</span><span class="dot"></span><span class="here">'+CASE.subject+' · '+CASE.title+'</span></nav>' +
+    '<h1 data-focus>'+CASE.caseTitle+'</h1>' +
+    '<p class="lede">One patient, one unknown diagnosis, six stages. You choose what to ask, what to examine and what to order — with limited moves, exactly like a real shift. Every choice is scored, and your reasoning is reviewed at the end.</p>' +
+    '<svg class="trace" viewBox="0 0 1000 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0,32 L60,32 Q90,2 120,32 Q150,62 180,32 L240,32 Q270,2 300,32 Q330,62 360,32 L420,32 Q450,2 480,32 Q510,62 540,32 L600,32 Q630,2 660,32 Q690,62 720,32 L780,32 Q810,2 840,32 Q870,62 900,32 L1000,32"/></svg>' +
+    '<div class="legend"><span><b>Every number carries its source:</b></span>' +
+    '<span><span class="chip malzama">Malzama</span> from our Malzama, built from the handout</span>' +
+    '<span><span class="chip standard">Standard external</span> a standard value from an external reference</span></div>' +
+  '</header>' +
+  '<article class="card case-card"><span class="tag rose">'+CASE.setting+' · diagnosis unknown</span><p class="present">'+CASE.presentation+'</p><div class="vitals-strip">'+CASE.vitals.map(function(v){return '<span>'+v+'</span>'}).join('')+'</div></article>' +
+  '<article class="card how"><h3>How the mystery runs</h3><ol>' +
+    '<li><b>History</b> — ask 4 of 8 questions.</li>' +
+    '<li><b>Examination</b> — perform 3 of 8 examinations.</li>' +
+    '<li><b>Investigations</b> — order 4 of 8 tests and read the results.</li>' +
+    '<li><b>Differential</b> — rank six diagnoses, most to least likely.</li>' +
+    '<li><b>Commit</b> — name the diagnosis and its precipitant.</li>' +
+    '<li><b>First move</b> — choose what you do before anything else.</li>' +
+  '</ol><p style="margin-top:10px">Ten clues are hidden in the first three stages — and some tricky options sound right while answering the wrong question. Options shuffle every playthrough. Score is out of 100, and difficulty rises as the case narrows. Wasted moves and dangerous moves cost you — the verdict explains every point.</p></article>' +
+  '<div class="btn-row"><button class="btn" id="start-btn" type="button">Open the case →</button></div>';
+  document.getElementById("start-btn").addEventListener("click", function(){
+    state.stage = 0; state.phase = "stage"; renderPickStage();
+  });
+  focusHead();
+}
+
+/* ---------------- stages 1–3: pick N of 6 ---------------- */
+function renderPickStage(){
+  var st = STAGES[state.stage];
+  state.selected = {}; state.revealed = false; state.phase = "stage"; updateHUD();
+  var html = '<div class="stage-head"><span class="no">' + st.no + '</span>' +
+    '<h2 data-focus>' + st.title + '</h2><p class="stage-sub">' + st.sub + '</p>' +
+    '<p class="diff">' + st.diff + '</p></div><div class="grid two" id="opts">';
+  shuffled(st.options).forEach(function(o){
+    html += '<button class="opt" type="button" data-id="' + o.id + '" aria-pressed="false">' +
+      '<span class="box" aria-hidden="true"></span><span><span class="opt-title">' + o.title + '</span>' +
+      '<span class="opt-hint">' + o.hint + '</span><span class="slot"></span></span></button>';
+  });
+  html += '</div><div id="after"></div>' +
+    '<div class="btn-row"><button class="btn" id="reveal-btn" type="button" disabled>Reveal results</button>' +
+    '<span class="pick-count" id="pick-count">Choose ' + st.pick + ' ' + st.pickLabel + ' — 0 selected</span></div>';
+  app.innerHTML = html; scrollTop(); focusHead();
+
+  var btns = app.querySelectorAll(".opt");
+  btns.forEach(function(b){
+    b.addEventListener("click", function(){
+      if (state.revealed) return;
+      var id = b.getAttribute("data-id");
+      if (state.selected[id]){ delete state.selected[id]; b.setAttribute("aria-pressed","false"); b.querySelector(".box").textContent = ""; }
+      else {
+        if (Object.keys(state.selected).length >= st.pick) return;
+        state.selected[id] = true; b.setAttribute("aria-pressed","true"); b.querySelector(".box").textContent = "✓";
+      }
+      var n = Object.keys(state.selected).length;
+      document.getElementById("pick-count").textContent =
+        n === st.pick ? st.pick + " selected — ready to reveal." :
+        "Choose " + st.pick + " " + st.pickLabel + " — " + n + " selected";
+      document.getElementById("reveal-btn").disabled = n !== st.pick;
+    });
+  });
+  document.getElementById("reveal-btn").addEventListener("click", function(){ revealPickStage(st); });
+}
+
+function revealPickStage(st){
+  state.revealed = true;
+  var gained = 0, maxStage = 0, missed = [];
+  st.options.forEach(function(o){ if (o.kind === "clue" || o.kind === "useful") maxStage += 0; });
+  maxStage = state.stage === 2 ? 20 : 18;
+  st.options.forEach(function(o){
+    var b = app.querySelector('.opt[data-id="' + o.id + '"]');
+    b.disabled = true;
+    if (state.selected[o.id]){
+      gained += o.pts;
+      if (o.kind === "clue" && state.stage <= 2) state.clues = Math.min(10, state.clues + 1);
+      b.classList.add("revealed-" + (o.kind === "clue" ? "clue" : o.kind === "useful" ? "useful" : o.kind === "wrong" ? "wrong" : "low"));
+      b.querySelector(".slot").innerHTML =
+        '<span class="result">' + o.result + '<br>' + o.why + '</span>' +
+        '<span class="verdict-line">' + kindTag(o.kind) + ptsBadge(o.pts) + '</span>';
+      state.review.push({ where: st.no.split("·")[0].trim() + " — " + st.title.split("—")[0].trim(),
+        what: o.title, why: o.why.replace(/<[^>]+>/g,""), pts: o.pts, kind: o.kind });
+    } else if (o.kind === "clue"){
+      missed.push(o);
+      state.review.push({ where: st.no.split("·")[0].trim() + " — not chosen",
+        what: "Missed clue: " + o.title, why: o.why.replace(/<[^>]+>/g,""), pts: 0, kind: "missed" });
+    }
+  });
+  state.score += gained; updateHUD();
+  var after = '<div class="stage-score"><span>Stage score <b>+' + gained + ' / ' + maxStage + '</b></span>' +
+    '<span>Clues so far <b>' + Math.min(10, state.clues) + ' / 10</b></span><span>Total <b>' + state.score + ' / 100</b></span></div>';
+  if (missed.length){
+    after += '<article class="card missed"><span class="tag amber">Clue' + (missed.length > 1 ? "s" : "") + ' left behind</span>' +
+      '<p>You did not choose:</p><ul>' +
+      missed.map(function(o){ return '<li><b>' + o.title + '</b> — ' + o.result.replace(/<[^>]+>/g,"") + '</li>'; }).join("") +
+      '</ul><p style="margin-top:8px">The case moves on without ' + (missed.length > 1 ? "them" : "it") + ', as real cases do.</p></article>';
+  }
+  document.getElementById("after").innerHTML = after;
+  var row = app.querySelector(".btn-row");
+  row.innerHTML = '<button class="btn" id="next-btn" type="button">' +
+    (state.stage < 2 ? "Continue →" : "Rank the differential →") + '</button>';
+  document.getElementById("next-btn").addEventListener("click", function(){
+    state.stage += 1;
+    if (state.stage <= 2) renderPickStage(); else renderRank();
+  });
+  document.getElementById("next-btn").focus();
+}
+
+/* ---------------- stage 4: ranking ---------------- */
+function renderRank(){
+  state.phase = "stage"; state.rankOrder = []; updateHUD();
+  var html = '<div class="stage-head"><span class="no">Stage 4 of 6</span>' +
+    '<h2 data-focus>Rank the differential</h2>' +
+    '<p class="stage-sub">Tap the six diagnoses in order, most likely first. Tap a ranked diagnosis again to remove it, or reset and start over. Points are awarded for each diagnosis placed in its exact position.</p>' +
+    '<p class="diff">Difficulty: harder — several of these are partly true, and only one explains everything.</p></div>' +
+    '<div class="rank-list" id="rank-slots" aria-label="Your ranking"></div>' +
+    '<div class="grid two" id="rank-opts">';
+  shuffled(RANK_ITEMS).forEach(function(it){
+    html += '<button class="opt" type="button" data-id="' + it.id + '" aria-pressed="false">' +
+      '<span class="box" aria-hidden="true"></span><span><span class="opt-title">' + it.label + '</span><span class="slot"></span></span></button>';
+  });
+  html += '</div><div id="after"></div>' +
+    '<div class="btn-row"><button class="btn" id="rank-submit" type="button" disabled>Lock in ranking</button>' +
+    '<button class="btn ghost" id="rank-reset" type="button">Reset order</button>' +
+    '<span class="pick-count" id="rank-count">Tap diagnoses in order — 0 of 6 ranked</span></div>';
+  app.innerHTML = html; scrollTop(); focusHead();
+
+  function drawSlots(){
+    var slots = document.getElementById("rank-slots"), s = "";
+    for (var i = 0; i < RANK_ITEMS.length; i++){
+      var it = RANK_ITEMS.filter(function(x){ return x.id === state.rankOrder[i]; })[0];
+      s += '<div class="rank-slot' + (it ? " filled" : "") + '"><span class="rn">' + (i + 1) + '</span>' +
+        (it ? it.label : '<span>Tap a diagnosis below…</span>') + '</div>';
+    }
+    slots.innerHTML = s;
+    app.querySelectorAll("#rank-opts .opt").forEach(function(b){
+      var idx = state.rankOrder.indexOf(b.getAttribute("data-id"));
+      b.setAttribute("aria-pressed", idx >= 0 ? "true" : "false");
+      b.querySelector(".box").textContent = idx >= 0 ? String(idx + 1) : "";
+    });
+    document.getElementById("rank-count").textContent =
+      state.rankOrder.length === RANK_ITEMS.length ? "All six ranked — ready to lock in." :
+      "Tap diagnoses in order — " + state.rankOrder.length + " of 6 ranked";
+    document.getElementById("rank-submit").disabled = state.rankOrder.length !== RANK_ITEMS.length;
+  }
+  app.querySelectorAll("#rank-opts .opt").forEach(function(b){
+    b.addEventListener("click", function(){
+      var id = b.getAttribute("data-id"), idx = state.rankOrder.indexOf(id);
+      if (idx >= 0) state.rankOrder.splice(idx, 1);
+      else if (state.rankOrder.length < RANK_ITEMS.length) state.rankOrder.push(id);
+      drawSlots();
+    });
+  });
+  document.getElementById("rank-reset").addEventListener("click", function(){ state.rankOrder = []; drawSlots(); });
+  document.getElementById("rank-submit").addEventListener("click", revealRank);
+  drawSlots();
+}
+
+function revealRank(){
+  var gained = 0;
+  RANK_ITEMS.forEach(function(it){
+    var pos = state.rankOrder.indexOf(it.id) + 1;
+    var pts = pos === it.correctPos ? it.pts : 0;
+    gained += pts;
+    var b = app.querySelector('#rank-opts .opt[data-id="' + it.id + '"]');
+    b.disabled = true;
+    b.classList.add(pts > 0 ? "revealed-clue" : "revealed-low");
+    b.querySelector(".slot").innerHTML =
+      '<span class="result">You ranked it <b>#' + pos + '</b>; it belongs at <b>#' + it.correctPos + '</b>. ' + it.why + '</span>' +
+      '<span class="verdict-line">' + (pts > 0 ? '<span class="clue-badge">✓ Correct position</span>' : '<span class="clue-badge" style="color:var(--amber)">Wrong position</span>') + ptsBadge(pts, it.pts) + '</span>';
+    state.review.push({ where:"Stage 4 — Differential", what: it.label + " ranked #" + pos + " (belongs #" + it.correctPos + ")",
+      why: it.why, pts: pts, kind: pts > 0 ? "clue" : "low" });
+  });
+  state.score += gained; updateHUD();
+  document.getElementById("after").innerHTML =
+    '<div class="stage-score"><span>Stage score <b>+' + gained + ' / 16</b></span>' +
+    '<span>Correct order: <b>'+RANK_ITEMS.slice().sort(function(a,b){return a.correctPos-b.correctPos}).map(function(x){return x.label}).join(' → ')+'</b></span>' +
+    '<span>Total <b>' + state.score + ' / 100</b></span></div>';
+  var row = app.querySelector(".btn-row");
+  row.innerHTML = '<button class="btn" id="next-btn" type="button">Commit to a diagnosis →</button>';
+  document.getElementById("next-btn").addEventListener("click", function(){ state.stage = 4; renderCommit(); });
+  document.getElementById("next-btn").focus();
+}
+
+/* ---------------- stages 5–6: single choice blocks ---------------- */
+function choiceBlock(block, groupId){
+  var html = '<div class="stage-head"><h2' + (groupId === "dx" ? " data-focus" : "") + '>' + block.title + '</h2>' +
+    '<p class="stage-sub">' + block.sub + '</p>' +
+    (block.diff ? '<p class="diff">' + block.diff + '</p>' : '') + '</div>' +
+    '<div class="grid two" id="' + groupId + '-opts">';
+  shuffled(block.options).forEach(function(o){
+    html += '<button class="opt" type="button" data-group="' + groupId + '" data-id="' + o.id + '" aria-pressed="false">' +
+      '<span class="box" aria-hidden="true"></span><span><span class="opt-title">' + o.title + '</span><span class="slot"></span></span></button>';
+  });
+  return html + '</div>';
+}
+function wireChoice(groupId, onPick){
+  app.querySelectorAll('[data-group="' + groupId + '"]').forEach(function(b){
+    b.addEventListener("click", function(){
+      app.querySelectorAll('[data-group="' + groupId + '"]').forEach(function(x){
+        x.setAttribute("aria-pressed","false"); x.querySelector(".box").textContent = "";
+      });
+      b.setAttribute("aria-pressed","true"); b.querySelector(".box").textContent = "✓";
+      onPick(b.getAttribute("data-id"));
+    });
+  });
+}
+function revealChoice(block, groupId, pickedId, where){
+  var gained = 0;
+  block.options.forEach(function(o){
+    var b = app.querySelector('[data-group="' + groupId + '"][data-id="' + o.id + '"]');
+    b.disabled = true;
+    if (o.id === pickedId){
+      gained = o.pts;
+      b.classList.add((o.kind === "clue" || o.kind === "correct") ? "revealed-clue" : "revealed-wrong");
+      b.querySelector(".slot").innerHTML = '<span class="result">' + o.why + '</span>' +
+        '<span class="verdict-line">' + kindTag(o.kind) + ptsBadge(o.pts) + '</span>';
+      state.review.push({ where: where, what: o.title, why: o.why.replace(/<[^>]+>/g,""), pts: o.pts, kind: o.kind });
+    } else if (o.kind === "clue" || o.kind === "correct"){
+      b.classList.add("revealed-useful");
+      b.querySelector(".slot").innerHTML = '<span class="result"><b>This was the answer.</b> ' + o.why + '</span>';
+    }
+  });
+  return gained;
+}
+
+function renderCommit(){
+  state.phase = "stage"; state.dxPick = null; state.precipPick = null; updateHUD();
+  app.innerHTML = '<div class="stage-head"><span class="no">Stage 5 of 6</span></div>' +
+    choiceBlock(DIAGNOSIS, "dx") + choiceBlock(PRECIPITANT, "precip") +
+    '<div id="after"></div>' +
+    '<div class="btn-row"><button class="btn" id="commit-btn" type="button" disabled>Commit</button>' +
+    '<span class="pick-count" id="commit-count">Choose a diagnosis and a precipitant.</span></div>';
+  scrollTop(); focusHead();
+  function check(){
+    var ready = state.dxPick && state.precipPick;
+    document.getElementById("commit-btn").disabled = !ready;
+    document.getElementById("commit-count").textContent = ready ? "Ready to commit — no changing after this." :
+      (!state.dxPick && !state.precipPick) ? "Choose a diagnosis and a precipitant." :
+      !state.dxPick ? "Now choose the diagnosis." : "Now choose the precipitant.";
+  }
+  wireChoice("dx", function(id){ state.dxPick = id; check(); });
+  wireChoice("precip", function(id){ state.precipPick = id; check(); });
+  document.getElementById("commit-btn").addEventListener("click", function(){
+    var gained = revealChoice(DIAGNOSIS, "dx", state.dxPick, "Stage 5 — Diagnosis") +
+                 revealChoice(PRECIPITANT, "precip", state.precipPick, "Stage 5 — Precipitant");
+    state.score += gained; updateHUD();
+    document.getElementById("after").innerHTML =
+      '<div class="stage-score"><span>Stage score <b>+' + gained + ' / 16</b></span><span>Total <b>' + state.score + ' / 100</b></span></div>';
+    var row = app.querySelector(".btn-row");
+    row.innerHTML = '<button class="btn" id="next-btn" type="button">The first move →</button>';
+    document.getElementById("next-btn").addEventListener("click", function(){ state.stage = 5; renderFirstMove(); });
+    document.getElementById("next-btn").focus();
+  });
+}
+
+function renderFirstMove(){
+  state.phase = "stage"; state.movePick = null; updateHUD();
+  app.innerHTML = '<div class="stage-head"><span class="no">Stage 6 of 6</span></div>' +
+    choiceBlock(FIRST_MOVE, "move") +
+    '<div id="after"></div>' +
+    '<div class="btn-row"><button class="btn" id="move-btn" type="button" disabled>Do it</button>' +
+    '<span class="pick-count" id="move-count">Choose your first move.</span></div>';
+  scrollTop();
+  var h = app.querySelector("h2"); h.setAttribute("tabindex","-1"); h.focus({preventScroll:true});
+  wireChoice("move", function(id){
+    state.movePick = id;
+    document.getElementById("move-btn").disabled = false;
+    document.getElementById("move-count").textContent = "Ready — the patient is waiting.";
+  });
+  document.getElementById("move-btn").addEventListener("click", function(){
+    var gained = revealChoice(FIRST_MOVE, "move", state.movePick, "Stage 6 — First move");
+    state.score += gained; updateHUD();
+    document.getElementById("after").innerHTML =
+      '<div class="stage-score"><span>Stage score <b>+' + gained + ' / 12</b></span><span>Total <b>' + state.score + ' / 100</b></span></div>';
+    var row = app.querySelector(".btn-row");
+    row.innerHTML = '<button class="btn" id="next-btn" type="button">See the verdict →</button>';
+    document.getElementById("next-btn").addEventListener("click", renderVerdict);
+    document.getElementById("next-btn").focus();
+  });
+}
+
+/* ---------------- verdict ---------------- */
+function renderVerdict(){
+  state.phase = "verdict"; updateHUD();
+  try{
+    var key = "medverse:mystery:"+CASE.slug;
+    var prev = JSON.parse(localStorage.getItem(key) || "{}");
+    localStorage.setItem(key, JSON.stringify({
+      bestScore: Math.max(prev.bestScore || 0, state.score),
+      bestClues: Math.max(prev.bestClues || 0, Math.min(10, state.clues)),
+      lastScore: state.score, lastClues: Math.min(10, state.clues),
+      plays: (prev.plays || 0) + 1, completedAt: new Date().toISOString()
+    }));
+  }catch(e){}
+  var s = state.score;
+  var grade = s >= 85 ? "Consultant-level reasoning" :
+              s >= 70 ? "Strong — the case was yours to lose" :
+              s >= 50 ? "Getting there — the clues were closer than they looked" :
+                        "Rebuild the approach — replay and spend moves on mechanism, not detours";
+  var reviewHtml = state.review.map(function(r){
+    var cls = r.pts > 0 ? (r.kind === "useful" ? "mid" : "good") : "zero";
+    return '<div class="review-item"><div class="body"><div class="where">' + r.where + '</div>' +
+      '<div class="what">' + r.what + '</div><div class="why">' + r.why + '</div></div>' +
+      '<span class="pts ' + cls + '">+' + r.pts + ' pts</span></div>';
+  }).join("");
+
+  app.innerHTML =
+  '<article class="card score-hero"><span class="tag teal">Verdict</span>' +
+    '<div class="score-big" data-focus>' + s + '<small> / 100</small></div>' +
+    '<div class="grade">' + grade + '</div>' +
+    '<p style="color:var(--muted);margin-top:6px">Clues found: <b style="color:var(--ink)">' + Math.min(10, state.clues) + ' / 10</b></p>' +
+    '<p class="dx">'+CASE.verdictDx+'</p>' +
+    '<p style="color:var(--muted);max-width:40rem;margin:10px auto 0">'+CASE.verdictSummary+'</p>' +
+  '</article>' +
+
+  '<h2 class="section-title">The numbers that made the diagnosis</h2>' +
+  '<div class="card table-card"><table><caption>Key findings against this patient — every threshold with its source</caption><thead><tr><th>Measure</th><th>Reference / threshold</th><th>This patient</th></tr></thead><tbody>'+CASE.numbers.map(function(r){return '<tr><th>'+r[0]+'</th><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'}).join('')+'</tbody></table></div>' +
+
+  '<h2 class="section-title">Traps this case was built on</h2><div class="grid two">'+CASE.traps.map(function(t){return '<article class="card trap"><span class="mark">!</span><p>'+t+'</p></article>'}).join('')+'</div>' +
+
+  '<h2 class="section-title">Reasoning review — every choice, every point</h2>' +
+  '<article class="card"><div class="review">' + reviewHtml + '</div></article>' +
+
+  '<div class="btn-row"><button class="btn" id="again-btn" type="button">Play again</button>' +
+  '<span class="pick-count">Same patient, sharper moves — options reshuffle every playthrough. Can you find all 10 clues?</span></div>';
+  scrollTop(); focusHead();
+  document.getElementById("again-btn").addEventListener("click", function(){
+    resetState(); renderIntro(); scrollTop();
+  });
+}
+
+renderIntro();
+</script>
+</body>
+</html>

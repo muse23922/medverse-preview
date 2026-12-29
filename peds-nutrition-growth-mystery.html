@@ -1,9 +1,13 @@
-<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"/>
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-<meta name="color-scheme" content="dark"/><link rel="icon" href="data:,"/>
-<title>MedVerse Clinical Mystery — Pediatrics: Nutrition &amp; Growth</title>
+<meta name="color-scheme" content="dark"/>
+<link rel="icon" href="data:,"/>
+<title>MedVerse Clinical Mystery — Pediatrics: Nutrition and Growth</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#0c1116; --bg2:#10171f; --panel:#141d26; --panel2:#18232e;
@@ -192,68 +196,426 @@
     html{scroll-behavior:auto}
     .trace path{animation:none; stroke-dashoffset:0}
   }
+*{overflow-wrap:anywhere}table{table-layout:fixed;width:100%}</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hud" role="region" aria-label="Game progress">
+    <div class="hud-row">
+      <span class="brand"><b>MedVerse</b><span class="brand-long"> · Clinical Mystery · Nutrition and Growth</span><span class="brand-short"> · Mystery</span></span>
+      <span class="hud-stats">
+        <span class="stat"><span class="dot"></span>Clues <b id="hud-clues">0 / 10</b></span>
+        <span class="stat score"><span class="dot"></span>Score <b id="hud-score">0 / 100</b></span>
+      </span>
+    </div>
+    <div class="progress" id="hud-progress" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="hud-stage" id="hud-stage">The case file is open — diagnosis unknown.</div>
+  </div>
 
-  @media (max-width:560px){
-    table{font-size:.86rem; table-layout:fixed}
-    th,td{padding:10px 8px; overflow-wrap:break-word}
-    caption{padding:12px 12px 4px}
-    td .val{white-space:normal}
-    td .chip{margin-inline-start:0}
-  }
+  <main id="app"></main>
 
+  <footer>
+    <p><a href="index.html" style="color:var(--teal);font-weight:700">← MedVerse home</a></p>
+    <p>MedVerse · Clinical Mystery — Pediatrics, Nutrition and Growth. A fictional patient, built for education only; real treatment decisions follow the patient's case and current guidelines.</p>
+    <p>Every medical number is labelled with its source: <span class="chip malzama">Malzama</span> from our Malzama, built from the handout, or <span class="chip standard">Standard external</span> a standard value from an external reference. The patient's own readings are part of the fictional case.</p>
+  </footer>
+</div>
 
-.lang-toggle{display:inline-flex;gap:6px}.lang-toggle button{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:6px 14px;font-weight:800}
-.lang-toggle button[aria-pressed="true"]{background:var(--teal-dim);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(79,179,169,.55)}
-.opt.correct{border-color:var(--teal)!important;background:var(--teal-dim)!important}
-.opt.wrongpick{border-color:var(--rose)!important;background:var(--rose-dim)!important}
-.opt:disabled{opacity:.92;cursor:default}
-.feedback{margin-top:14px}.hidden{display:none!important}
-.ar{direction:rtl;text-align:right;font-family:"Noto Naskh Arabic",serif;font-size:1.08rem}
-audio{width:100%;margin-top:10px}
-details{margin-top:12px;color:var(--muted)}summary{cursor:pointer;font-weight:700;color:var(--ink)}
-@media(max-width:480px){.wrap{padding:0 14px 48px}.hud{margin:0 -14px;padding-left:14px;padding-right:14px}.hud .brand,.brand{overflow:hidden;text-overflow:ellipsis;min-width:0}.hud-row>*{min-width:0}.brand{flex:1 1 0}.hud-tools{flex:0 0 auto;margin-top:0}.lang-toggle{flex:0 0 auto}.lang-toggle button{padding:6px 10px}}
-</style></head>
-<body><div class="wrap"><div class="hud"><div class="hud-row"><div class="brand"><b>MedVerse</b> · Clinical Mystery · Nutrition &amp; Growth</div>
-<div class="hud-stats"><span class="stat score"><span class="dot"></span>Score <b id="score">0</b>/6</span></div></div>
-<div class="progress"><span id="p0"></span><span id="p1"></span><span id="p2"></span><span id="p3"></span><span id="p4"></span><span id="p5"></span></div><div class="hud-stage" id="stage-label">Read the case, then commit — options shuffle every run</div></div>
-<header class="hero"><div class="crumb"><span>MedVerse</span><span class="dot"></span><span>Pediatrics</span><span class="dot"></span><span class="here">mystery — Nutrition &amp; Growth</span></div>
-<h1>The Chart That Stopped Climbing</h1><p class="lede">Wasting, stunting, oedema — three different stories on one growth chart. Six tricky questions.</p>
-<svg class="trace" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 32 H120 L145 12 L170 52 L195 32 H330 L355 8 L380 56 L405 32 H600"/></svg>
-<div class="legend"><span><b>Sources:</b> every medical claim is labelled.</span><span><span class="chip malzama">Malzama</span> from our Malzama, built from the course handout (Childhood Malnutrition / growth handouts)</span><span><span class="chip standard">Standard external</span> standard external knowledge</span><span>Uncertain numbers are omitted, not guessed.</span></div></header>
-<section class="card case-card"><span class="tag rose">The case</span><p class="present">A young child is brought for poor growth. Weight is very low for height with visible wasting of fat and muscle, no oedema, and the child looks like a 'little old man'. Another child in clinic has oedema of both feet, flaky skin changes and hair discolouration despite a less wasted look.</p>
-<div class="vitals-strip"><span>Severe wasting, no oedema</span><span>&#x27;Little old man&#x27; look</span><span>Child 2: bilateral foot oedema</span><span>Skin + hair changes</span></div></section>
-<section class="card how"><span class="tag teal">How it works</span><ol>
-<li><b>Commit first.</b> Each question locks when you answer — no changing your mind.</li>
-<li><b>Tricky by design.</b> Distractors are real neighbours of the answer, not jokes. Options shuffle on every load.</li>
-<li><b>Score:</b> one point per question. A perfect run is possible — the explanations teach the traps.</li></ol></section>
-<main id="stage"></main>
-<footer class="card" style="margin-top:28px"><p><b>MedVerse · Clinical Mystery — Nutrition &amp; Growth.</b> Educational case, not medical advice. <span class="chip malzama">Malzama</span> course handout material · <span class="chip standard">Standard external</span> standard external knowledge.</p></footer>
-</div><script>
-var Q=[{"q": "Severe wasting of fat and muscle with NO oedema is the picture of…", "trap": "Trap: oedema is the dividing line.", "opts": ["Marasmus — end result of starvation, all fat stores used", "Kwashiorkor", "Simple obesity", "Rickets alone"], "ans": 0, "chip": "mal", "why": "Marasmus: severe wasting of subcutaneous fat and muscle, no oedema or hair changes — the body has consumed its stores."}, {"q": "Nutritional oedema with skin and hair changes points to…", "trap": "Trap: the swollen child is not the well-fed child.", "opts": ["Kwashiorkor", "Marasmus", "Healthy catch-up growth", "Nephrotic syndrome in every case"], "ans": 0, "chip": "mal", "why": "Kwashiorkor combines muscle wasting with oedema, skin changes and hair changes; oedema can mask how malnourished the child truly is."}, {"q": "Wasting and stunting differ how?", "trap": "Trap: acute vs chronic — different measurements.", "opts": ["Wasting = low weight-for-height (acute); stunting = low height-for-age (chronic)", "Wasting = low height-for-age; stunting = low weight-for-height", "They are identical terms", "Stunting is measured by arm circumference only"], "ans": 0, "chip": "mal", "why": "Wasting reflects recent/acute undernutrition; stunting reflects chronic undernutrition over time. Both are judged against WHO growth standards."}, {"q": "Why can oedema make weight misleading in severe malnutrition?", "trap": "Trap: the scale can lie.", "opts": ["Retained fluid adds weight, hiding true tissue loss", "Oedema always means overfeeding", "Weight is never used in nutrition assessment", "Oedema only occurs in obesity"], "ans": 0, "chip": "std", "why": "Oedematous malnutrition inflates weight; assessment must include oedema check, visible wasting and arm circumference, not weight alone."}, {"q": "A malnourished child with poor appetite, oedema and medical complications should be…", "trap": "Trap: 'just feed more at home' can be dangerous.", "opts": ["Managed in hospital with careful, staged therapeutic feeding and complication screening", "Given a large high-protein meal immediately at home", "Given diuretics to remove oedema first", "Reassured and reviewed in a year"], "ans": 0, "chip": "std", "why": "Complicated severe acute malnutrition needs inpatient staged refeeding — rapid aggressive feeding risks refeeding complications — plus treatment of infection and deficiencies."}, {"q": "The single most useful habit for detecting growth faltering early is…", "trap": "Trap: one measurement is a snapshot; trend is the story.", "opts": ["Plotting serial measurements on a growth chart and watching the trajectory", "Weighing once a year only", "Comparing with the neighbour's child", "Measuring only when the child is ill"], "ans": 0, "chip": "std", "why": "Growth is a trajectory: flattening or crossing centiles over serial plots reveals faltering before severe malnutrition develops."}]; var MAL='<span class="chip malzama">Malzama</span>', STD='<span class="chip standard">Standard external</span>';
-var score=0, idx=0, answered=[];
-function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=a[i];a[i]=a[j];a[j]=x;}return a;}
-function upd(){document.getElementById('score').textContent=score;
- for(var i=0;i<Q.length;i++){var el=document.getElementById('p'+i);el.className=i<idx?'done':(i===idx?'now':'');}
- document.getElementById('stage-label').textContent=idx<Q.length?('Question '+(idx+1)+' of '+Q.length):'Verdict';}
-function render(){
- var st=document.getElementById('stage'); upd();
- if(idx>=Q.length){ var perfect=score===Q.length;
-  st.innerHTML='<section class="card score-hero" style="margin-top:28px"><span class="tag '+(perfect?'teal':'amber')+'">Verdict</span>'+
-  '<div class="score-big">'+score+' / '+Q.length+'</div><p class="verdict-line">'+(perfect?'Perfect run — every trap avoided.':score>=Q.length-2?'Strong. Review the misses below and the case is yours.':'The traps did their job. Read the review, then run it again — options will shuffle.')+'</p>'+
-  '<div class="btn-row"><button class="btn" onclick="location.reload()">Run it again (reshuffled)</button></div></section>'+
-  '<section style="margin-top:28px"><h2>Reasoning review</h2>'+Q.map(function(q,i){return '<div class="card review-item" style="margin-top:12px"><b>'+(i+1)+'. '+q.q+'</b><p>'+(answered[i]?'✓ ':'✗ ')+q.why+' '+(q.chip==='mal'?MAL:STD)+'</p></div>';}).join('')+'</section>';
-  window.scrollTo(0,0); return; }
- var q=Q[idx]; var opts=shuffle(q.opts.map(function(o,i){return {t:o,ok:i===q.ans};}));
- st.innerHTML='<section style="margin-top:28px"><div class="stage-head"><div class="no">Question '+(idx+1)+' of '+Q.length+'</div><h2>'+q.q+'</h2><p class="diff">⚠ '+q.trap+'</p></div>'+
- '<div class="grid">'+opts.map(function(o,i){return '<button class="opt" data-ok="'+(o.ok?1:0)+'"><span class="opt-title">'+o.t+'</span></button>';}).join('')+'</div>'+
- '<div id="fb"></div></section>';
- st.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){
-   var ok=b.dataset.ok==='1'; if(ok)score++; answered[idx]=ok;
-   st.querySelectorAll('.opt').forEach(function(x){x.disabled=true; if(x.dataset.ok==='1')x.classList.add('correct');});
-   if(!ok)b.classList.add('wrongpick');
-   document.getElementById('fb').innerHTML='<div class="card feedback"><span class="tag '+(ok?'teal':'rose')+'">'+(ok?'Correct +1':'Not quite')+'</span><p>'+q.why+' '+(q.chip==='mal'?MAL:STD)+'</p><div class="btn-row"><button class="btn" id="next">'+(idx+1<Q.length?'Next question':'See verdict')+'</button></div></div>';
-   upd(); document.getElementById('next').onclick=function(){idx++;render();window.scrollTo(0,0);};
- };});
+<script>
+"use strict";
+var STD='<span class="chip standard">Standard external</span>';
+var MAL='<span class="chip malzama">Malzama</span>';
+var CASE={"slug": "peds-nutrition-growth", "subject": "Pediatrics", "title": "Nutrition and Growth", "caseTitle": "Swollen feet, fading hair, and a child who stopped smiling", "setting": "Paediatric nutrition ward", "presentation": "<p>An 18-month-old boy is brought in with swelling of both feet and face, miserable apathy and peeling skin. His mother says he was weaned a few months ago and has had diarrhoea and measles since. He no longer plays and barely eats.</p>", "vitals": ["Temp 35.8°C", "HR 118/min", "BP 82/50 mmHg", "RR 30/min", "SpO<sub>2</sub> 97% on air"], "stages": [{"title": "Stage 1 — History", "sub": "Which feeding and illness questions matter?", "diff": "Hard", "pick": 4, "pickLabel": "Choose 4", "options": [{"id": "a", "title": "Recurrent infections and immunisations", "hint": "Infection burden and vaccine cover", "pts": 3, "kind": "useful", "result": "<p>Repeated chest and ear infections; measles vaccine was missed.</p>", "why": "<p>Supportive of malnutrition-related immune suppression, but diet and oedema pattern discriminate more.</p>"}, {"id": "b", "title": "Salt intake and family kidney disease", "hint": "Renal background", "pts": 0, "kind": "low", "result": "<p>Low-salt family diet; no kidney disease in the family.</p>", "why": "<p>Does not explain hair, skin, apathy and wasting.</p>"}, {"id": "c", "title": "Cow's-milk allergy symptoms", "hint": "Blood in stool, eczema after milk", "pts": 0, "kind": "wrong", "result": "<p>No blood in stool or milk-linked eczema; he receives almost no milk.</p>", "why": "<p>Allergy does not explain oedematous malnutrition after low-protein weaning.</p>"}, {"id": "d", "title": "Weaning diet in detail", "hint": "What replaced breast milk, and how much protein", "pts": 5, "kind": "clue", "result": "<p>Weaned onto diluted starchy porridge and tea, with almost no milk, egg or meat.</p>", "why": "<p>A low-protein, energy-poor weaning diet is the nutritional substrate for kwashiorkor.</p>"}, {"id": "e", "title": "Fever and cough today", "hint": "Acute infection screen by history", "pts": 0, "kind": "low", "result": "<p>No fever today; he feels cold rather than hot.</p>", "why": "<p>Hypothermia in severe malnutrition is itself a danger sign and can mask infection.</p>"}, {"id": "f", "title": "Recent measles and diarrhoea", "hint": "Infections and appetite loss", "pts": 5, "kind": "clue", "result": "<p>Measles 6 weeks ago, then persistent diarrhoea and complete loss of appetite.</p>", "why": "<p>Infection and diarrhoea precipitate decompensation in severe malnutrition.</p>"}, {"id": "g", "title": "Swelling, hair and skin changes", "hint": "Order and distribution of oedema; hair/skin change", "pts": 5, "kind": "clue", "result": "<p>Feet swelled first, then face; hair turned reddish and sparse, skin began peeling in patches.</p>", "why": "<p>Oedema with hair and skin change is the kwashiorkor pattern, not simple renal oedema.</p>"}, {"id": "h", "title": "Foamy urine and urine volume", "hint": "Nephrotic-syndrome questions", "pts": 0, "kind": "wrong", "result": "<p>Urine is not frothy and volume is normal.</p>", "why": "<p>Nephrotic syndrome is the oedema trap; proteinuria history is absent.</p>"}], "no": "Stage 1 of 6"}, {"title": "Stage 2 — Examination", "sub": "Separate nutritional oedema from renal and cardiac oedema.", "diff": "Hard", "pick": 3, "pickLabel": "Choose 3", "options": [{"id": "a", "title": "Lymphadenopathy and fever", "hint": "Infection/inflammation signs", "pts": 0, "kind": "low", "result": "<p>No bulky nodes and no fever.</p>", "why": "<p>Absence of fever does not exclude infection in severe malnutrition.</p>"}, {"id": "b", "title": "Liver, mood and temperature", "hint": "Hepatomegaly, apathy, hypothermia", "pts": 6, "kind": "clue", "result": "<p>Soft hepatomegaly, profound apathy/irritability and hypothermia.</p>", "why": "<p>Fatty liver, apathy and hypothermia complete the decompensated malnutrition picture.</p>"}, {"id": "c", "title": "Mouth and vitamin signs", "hint": "Angular stomatitis, glossitis, eye signs", "pts": 2, "kind": "useful", "result": "<p>Angular stomatitis and a smooth tongue; no Bitot spots.</p>", "why": "<p>Tempting micronutrient detail, but oedema, hair/skin and wasting decide the syndrome.</p>"}, {"id": "d", "title": "Ascites and jaundice", "hint": "Liver failure signs", "pts": 0, "kind": "low", "result": "<p>Mild abdominal distension from hepatomegaly; no jaundice or shifting dullness.</p>", "why": "<p>Primary liver failure is not the pattern here.</p>"}, {"id": "e", "title": "Oedema with muscle wasting and MUAC", "hint": "Distribution of oedema, wasting, mid-upper-arm circumference", "pts": 6, "kind": "clue", "result": "<p>Bilateral pitting oedema of feet, legs and face with wasted buttocks and upper arms; MUAC is <b>10.8 cm</b>.</p>", "why": "<p>Oedema masking severe wasting is oedematous severe acute malnutrition.</p>"}, {"id": "f", "title": "Hair and skin", "hint": "Colour, pluckability and dermatosis", "pts": 6, "kind": "clue", "result": "<p>Reddish, sparse, easily pluckable hair and 'flaky paint' peeling dermatosis over legs and buttocks.</p>", "why": "<p>Hair depigmentation and flaky-paint skin are classic kwashiorkor signs.</p>"}, {"id": "g", "title": "Blood pressure and urine froth", "hint": "Hypertension of renal disease", "pts": 0, "kind": "wrong", "result": "<p>BP is low-normal and urine is not frothy.</p>", "why": "<p>Against nephrotic/renal oedema as the main cause.</p>"}, {"id": "h", "title": "Gallop, crackles and raised JVP", "hint": "Cardiac failure signs", "pts": 0, "kind": "wrong", "result": "<p>No gallop or crackles; neck veins are flat.</p>", "why": "<p>Cardiac oedema does not explain dermatosis, hair change and wasting.</p>"}], "no": "Stage 2 of 6"}, {"title": "Stage 3 — Investigations", "sub": "Confirm severity and exclude the oedema mimics.", "diff": "Hard", "pick": 4, "pickLabel": "Choose 4", "options": [{"id": "a", "title": "Albumin / total protein", "hint": "Protein status", "pts": 5, "kind": "clue", "result": "<p>Serum albumin is markedly low.</p>", "why": "<p>Hypoalbuminaemia contributes to oedema in kwashiorkor, alongside capillary and sodium-handling changes.</p>"}, {"id": "b", "title": "Sweat chloride test", "hint": "Cystic fibrosis screen", "pts": 0, "kind": "wrong", "result": "<p>Not indicated.</p>", "why": "<p>CF malabsorption does not explain this weaning, hair, skin and oedema story.</p>"}, {"id": "c", "title": "Liver enzymes alone", "hint": "Hepatic panel", "pts": 0, "kind": "low", "result": "<p>Mildly abnormal transaminases.</p>", "why": "<p>Non-specific in malnutrition and fatty liver; it does not separate the oedema causes.</p>"}, {"id": "d", "title": "Electrolytes, phosphate, magnesium and glucose", "hint": "Refeeding and danger electrolytes", "pts": 5, "kind": "clue", "result": "<p>Low potassium, magnesium and phosphate; glucose is low.</p>", "why": "<p>These decide cautious feeding and correction; rapid feeding can precipitate refeeding syndrome.</p>"}, {"id": "e", "title": "Complement and ANA", "hint": "Autoimmune renal screen", "pts": 0, "kind": "wrong", "result": "<p>Not sent as first-line tests.</p>", "why": "<p>No heavy proteinuria, hypertension or rash pattern to justify chasing lupus nephritis first.</p>"}, {"id": "f", "title": "Renal ultrasound", "hint": "Kidney size and structure", "pts": 0, "kind": "low", "result": "<p>Normal-sized kidneys.</p>", "why": "<p>Partly reassuring but does not diagnose nutritional oedema or guide first feeding.</p>"}, {"id": "g", "title": "Urinalysis for protein", "hint": "Exclude nephrotic proteinuria", "pts": 5, "kind": "clue", "result": "<p>Only trace protein; no heavy proteinuria.</p>", "why": "<p>This separates kwashiorkor oedema from nephrotic syndrome.</p>"}, {"id": "h", "title": "FBC and infection screen", "hint": "Anaemia and occult infection", "pts": 5, "kind": "clue", "result": "<p>Anaemia is present; cultures and urine testing are sent and antibiotics started on clinical suspicion.</p>", "why": "<p>Infection in severe malnutrition is often occult and hypothermia can hide fever.</p>"}], "no": "Stage 3 of 6"}], "rank": [{"id": "a", "label": "Marasmus", "correctPos": 3, "pts": 2, "why": "Severe wasting fits, but oedema, dermatosis and hair change define the oedematous form."}, {"id": "b", "label": "Nephrotic syndrome", "correctPos": 2, "pts": 4, "why": "Oedema and low albumin overlap, but no heavy proteinuria and hair/skin/wasting are unexplained."}, {"id": "c", "label": "Kwashiorkor (oedematous severe acute malnutrition)", "correctPos": 1, "pts": 6, "why": "Low-protein weaning, oedema with wasting, hair/skin change, hepatomegaly and apathy."}, {"id": "d", "label": "Protein-losing enteropathy", "correctPos": 4, "pts": 2, "why": "Diarrhoea and low albumin overlap; diet history and classic skin/hair signs favour kwashiorkor."}, {"id": "e", "label": "Heart failure", "correctPos": 6, "pts": 1, "why": "Oedema overlaps; no gallop, crackles or raised venous pressure."}, {"id": "f", "label": "Chronic liver failure", "correctPos": 5, "pts": 1, "why": "Hepatomegaly and low albumin overlap without jaundice or portal-hypertension pattern."}], "diagnosis": {"title": "Diagnosis", "sub": "Name the nutritional syndrome.", "diff": "Hard", "options": [{"id": "a", "title": "Marasmus without oedema", "pts": 0, "kind": "wrong", "why": "He has oedema, dermatosis and hair change — the oedematous form."}, {"id": "b", "title": "Heart failure", "pts": 0, "kind": "wrong", "why": "No cardiac signs to explain this syndrome."}, {"id": "c", "title": "Kwashiorkor — oedematous severe acute malnutrition", "pts": 10, "kind": "correct", "why": "Oedema with wasting, flaky-paint dermatosis, hair depigmentation, hepatomegaly and apathy after low-protein weaning."}, {"id": "d", "title": "Nephrotic syndrome", "pts": 0, "kind": "wrong", "why": "No heavy proteinuria or frothy urine; nutritional signs dominate."}, {"id": "e", "title": "Chronic liver failure", "pts": 0, "kind": "wrong", "why": "Fatty hepatomegaly of malnutrition, not primary liver failure."}, {"id": "f", "title": "Cow's-milk protein allergy", "pts": 0, "kind": "wrong", "why": "Almost no milk intake and a classic malnutrition picture."}]}, "precipitant": {"title": "Precipitant / cause", "sub": "What tipped him into decompensation?", "diff": "Hard", "options": [{"id": "a", "title": "Excess salt intake", "pts": 0, "kind": "wrong", "why": "Family diet is low in salt and signs are nutritional."}, {"id": "b", "title": "Streptococcal throat infection causing nephritis", "pts": 0, "kind": "wrong", "why": "No heavy proteinuria, hypertension or haematuria pattern."}, {"id": "c", "title": "Food allergen exposure", "pts": 0, "kind": "wrong", "why": "No allergen-linked pattern."}, {"id": "d", "title": "High-protein diet excess", "pts": 0, "kind": "wrong", "why": "His diet is protein-poor, not excessive."}, {"id": "e", "title": "Vitamin D deficiency alone", "pts": 0, "kind": "wrong", "why": "Rickets does not explain oedema, dermatosis and hair depigmentation."}, {"id": "f", "title": "Low-protein weaning diet, then measles and persistent diarrhoea", "pts": 6, "kind": "correct", "why": "All three are documented."}]}, "firstMove": {"title": "First move", "sub": "He is hypothermic, hypoglycaemic and oedematous. Safest opening bundle?", "diff": "Hard", "options": [{"id": "a", "title": "Immediate high-protein milk loads to catch up growth", "pts": 0, "kind": "wrong", "why": "Rapid high-protein/high-energy feeding risks refeeding syndrome and cardiac failure."}, {"id": "b", "title": "Albumin infusion to normalise the blood result", "pts": 0, "kind": "wrong", "why": "Treating the number does not treat malnutrition and risks fluid overload."}, {"id": "c", "title": "Discharge with diet advice only", "pts": 0, "kind": "wrong", "why": "Hypothermia, hypoglycaemia and oedematous malnutrition need inpatient stabilisation."}, {"id": "d", "title": "Treat/prevent hypoglycaemia and hypothermia, screen and treat infection, correct electrolytes cautiously, start cautious low-protein frequent therapeutic feeds, no diuretic or early iron", "pts": 12, "kind": "correct", "why": "Stabilisation before rehabilitation feeding avoids refeeding and fluid-overload deaths."}, {"id": "e", "title": "Iron transfusion protocol on day one for anaemia", "pts": 0, "kind": "wrong", "why": "Early iron in severe malnutrition with infection risk is avoided; anaemia is managed cautiously."}, {"id": "f", "title": "Furosemide to remove oedema quickly", "pts": 0, "kind": "danger", "why": "Oedema here is not fluid overload; diuresis can worsen electrolyte and circulatory collapse."}]}, "verdictDx": "<p><b>Kwashiorkor</b> — oedematous severe acute malnutrition after low-protein weaning, precipitated by measles and diarrhoea.</p>", "verdictSummary": "Oedema hiding wasting, flaky-paint skin, reddish pluckable hair, hepatomegaly and apathy, without heavy proteinuria.", "numbers": [["MUAC", "<span class=\"chip external\">Standard external</span> Mid-upper-arm circumference below the severe-malnutrition cut-off is a danger sign", "10.8 cm"], ["Temperature", "<span class=\"chip malzama\">Malzama</span> Hypothermia is a danger sign in severe malnutrition and masks infection", "35.8°C"], ["Albumin", "<span class=\"chip malzama\">Malzama</span> Markedly low albumin accompanies kwashiorkor oedema", "Markedly low"], ["Urine protein", "<span class=\"chip malzama\">Malzama</span> Absent heavy proteinuria separates kwashiorkor from nephrotic syndrome", "Trace only"]], "traps": ["<p><b>Trap:</b> oedema plus low albumin equals nephrotic syndrome. Check urine protein — and look at hair, skin and wasting.</p>", "<p><b>Trap:</b> diuresing nutritional oedema. It is not cardiac fluid overload.</p>", "<p><b>Trap:</b> feeding fast to catch up. Refeeding shifts can kill; stabilise first, feed cautiously.</p>", "<p><b>Trap:</b> no fever means no infection. Hypothermia hides sepsis in severe malnutrition.</p>"]};
+var STAGES=CASE.stages;
+var RANK_ITEMS=CASE.rank;
+var DIAGNOSIS=CASE.diagnosis;
+var PRECIPITANT=CASE.precipitant;
+var FIRST_MOVE=CASE.firstMove;
+var state;
+function mulberry32(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function shuffled(arr){
+  var out = arr.slice(), rng = state.rng;
+  for (var i = out.length - 1; i > 0; i--){ var j = Math.floor(rng() * (i + 1)); var tmp = out[i]; out[i] = out[j]; out[j] = tmp; }
+  return out;
 }
-render();
-</script></body></html>
+function resetState(){
+  var seed = (Date.now() ^ Math.floor(Math.random() * 0xFFFFFFFF)) >>> 0;
+  state = { stage:0, score:0, clues:0, review:[], selected:{}, revealed:false,
+            rankOrder:[], dxPick:null, precipPick:null, movePick:null, phase:"intro",
+            seed:seed, rng:mulberry32(seed) };
+}
+resetState();
+
+var app = document.getElementById("app");
+function esc(s){ return s; }
+function updateHUD(){
+  document.getElementById("hud-clues").textContent = Math.min(10, state.clues) + " / 10";
+  document.getElementById("hud-score").textContent = state.score + " / 100";
+  var bars = document.getElementById("hud-progress").children;
+  var labels = ["The case file is open — diagnosis unknown.",
+    "Stage 1 of 6 · History", "Stage 2 of 6 · Examination", "Stage 3 of 6 · Investigations",
+    "Stage 4 of 6 · Rank the differential", "Stage 5 of 6 · Commit to a diagnosis",
+    "Stage 6 of 6 · The first move", "Verdict"];
+  var cur = state.phase === "intro" ? 0 : state.phase === "verdict" ? 7 : state.stage + 1;
+  for (var i = 0; i < 6; i++){
+    bars[i].className = i < cur - 1 || state.phase === "verdict" ? "done" : (i === cur - 1 ? "now" : "");
+  }
+  document.getElementById("hud-stage").textContent = labels[cur];
+}
+function scrollTop(){ window.scrollTo({top:0, behavior:"smooth"}); }
+function focusHead(){
+  var h = app.querySelector("[data-focus]");
+  if (h){ h.setAttribute("tabindex","-1"); h.focus({preventScroll:true}); }
+}
+function ptsBadge(pts, max){
+  var cls = pts === max ? "good" : (pts > 0 ? "mid" : "zero");
+  return '<span class="pts ' + cls + '">+' + pts + (max ? " / " + max : "") + ' pts</span>';
+}
+function kindTag(kind){
+  if (kind === "clue") return '<span class="clue-badge">★ Clue found</span>';
+  if (kind === "correct") return '<span class="clue-badge" style="color:var(--teal)">✓ Correct</span>';
+  if (kind === "useful") return '<span class="clue-badge" style="color:var(--blue)">Useful, not decisive</span>';
+  if (kind === "danger") return '<span class="clue-badge" style="color:var(--rose)">Dangerous</span>';
+  if (kind === "wrong") return '<span class="clue-badge" style="color:var(--rose)">Wrong</span>';
+  return '<span class="clue-badge" style="color:var(--amber)">Low yield</span>';
+}
+
+/* ---------------- intro ---------------- */
+function renderIntro(){
+  state.phase = "intro"; updateHUD();
+  app.innerHTML =
+  '<header class="hero">' +
+    '<nav class="crumb"><span>MedVerse</span><span class="dot"></span><span>Clinical Mystery</span><span class="dot"></span><span class="here">'+CASE.subject+' · '+CASE.title+'</span></nav>' +
+    '<h1 data-focus>'+CASE.caseTitle+'</h1>' +
+    '<p class="lede">One patient, one unknown diagnosis, six stages. You choose what to ask, what to examine and what to order — with limited moves, exactly like a real shift. Every choice is scored, and your reasoning is reviewed at the end.</p>' +
+    '<svg class="trace" viewBox="0 0 1000 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0,32 L60,32 Q90,2 120,32 Q150,62 180,32 L240,32 Q270,2 300,32 Q330,62 360,32 L420,32 Q450,2 480,32 Q510,62 540,32 L600,32 Q630,2 660,32 Q690,62 720,32 L780,32 Q810,2 840,32 Q870,62 900,32 L1000,32"/></svg>' +
+    '<div class="legend"><span><b>Every number carries its source:</b></span>' +
+    '<span><span class="chip malzama">Malzama</span> from our Malzama, built from the handout</span>' +
+    '<span><span class="chip standard">Standard external</span> a standard value from an external reference</span></div>' +
+  '</header>' +
+  '<article class="card case-card"><span class="tag rose">'+CASE.setting+' · diagnosis unknown</span><p class="present">'+CASE.presentation+'</p><div class="vitals-strip">'+CASE.vitals.map(function(v){return '<span>'+v+'</span>'}).join('')+'</div></article>' +
+  '<article class="card how"><h3>How the mystery runs</h3><ol>' +
+    '<li><b>History</b> — ask 4 of 8 questions.</li>' +
+    '<li><b>Examination</b> — perform 3 of 8 examinations.</li>' +
+    '<li><b>Investigations</b> — order 4 of 8 tests and read the results.</li>' +
+    '<li><b>Differential</b> — rank six diagnoses, most to least likely.</li>' +
+    '<li><b>Commit</b> — name the diagnosis and its precipitant.</li>' +
+    '<li><b>First move</b> — choose what you do before anything else.</li>' +
+  '</ol><p style="margin-top:10px">Ten clues are hidden in the first three stages — and some tricky options sound right while answering the wrong question. Options shuffle every playthrough. Score is out of 100, and difficulty rises as the case narrows. Wasted moves and dangerous moves cost you — the verdict explains every point.</p></article>' +
+  '<div class="btn-row"><button class="btn" id="start-btn" type="button">Open the case →</button></div>';
+  document.getElementById("start-btn").addEventListener("click", function(){
+    state.stage = 0; state.phase = "stage"; renderPickStage();
+  });
+  focusHead();
+}
+
+/* ---------------- stages 1–3: pick N of 6 ---------------- */
+function renderPickStage(){
+  var st = STAGES[state.stage];
+  state.selected = {}; state.revealed = false; state.phase = "stage"; updateHUD();
+  var html = '<div class="stage-head"><span class="no">' + st.no + '</span>' +
+    '<h2 data-focus>' + st.title + '</h2><p class="stage-sub">' + st.sub + '</p>' +
+    '<p class="diff">' + st.diff + '</p></div><div class="grid two" id="opts">';
+  shuffled(st.options).forEach(function(o){
+    html += '<button class="opt" type="button" data-id="' + o.id + '" aria-pressed="false">' +
+      '<span class="box" aria-hidden="true"></span><span><span class="opt-title">' + o.title + '</span>' +
+      '<span class="opt-hint">' + o.hint + '</span><span class="slot"></span></span></button>';
+  });
+  html += '</div><div id="after"></div>' +
+    '<div class="btn-row"><button class="btn" id="reveal-btn" type="button" disabled>Reveal results</button>' +
+    '<span class="pick-count" id="pick-count">Choose ' + st.pick + ' ' + st.pickLabel + ' — 0 selected</span></div>';
+  app.innerHTML = html; scrollTop(); focusHead();
+
+  var btns = app.querySelectorAll(".opt");
+  btns.forEach(function(b){
+    b.addEventListener("click", function(){
+      if (state.revealed) return;
+      var id = b.getAttribute("data-id");
+      if (state.selected[id]){ delete state.selected[id]; b.setAttribute("aria-pressed","false"); b.querySelector(".box").textContent = ""; }
+      else {
+        if (Object.keys(state.selected).length >= st.pick) return;
+        state.selected[id] = true; b.setAttribute("aria-pressed","true"); b.querySelector(".box").textContent = "✓";
+      }
+      var n = Object.keys(state.selected).length;
+      document.getElementById("pick-count").textContent =
+        n === st.pick ? st.pick + " selected — ready to reveal." :
+        "Choose " + st.pick + " " + st.pickLabel + " — " + n + " selected";
+      document.getElementById("reveal-btn").disabled = n !== st.pick;
+    });
+  });
+  document.getElementById("reveal-btn").addEventListener("click", function(){ revealPickStage(st); });
+}
+
+function revealPickStage(st){
+  state.revealed = true;
+  var gained = 0, maxStage = 0, missed = [];
+  st.options.forEach(function(o){ if (o.kind === "clue" || o.kind === "useful") maxStage += 0; });
+  maxStage = state.stage === 2 ? 20 : 18;
+  st.options.forEach(function(o){
+    var b = app.querySelector('.opt[data-id="' + o.id + '"]');
+    b.disabled = true;
+    if (state.selected[o.id]){
+      gained += o.pts;
+      if (o.kind === "clue" && state.stage <= 2) state.clues = Math.min(10, state.clues + 1);
+      b.classList.add("revealed-" + (o.kind === "clue" ? "clue" : o.kind === "useful" ? "useful" : o.kind === "wrong" ? "wrong" : "low"));
+      b.querySelector(".slot").innerHTML =
+        '<span class="result">' + o.result + '<br>' + o.why + '</span>' +
+        '<span class="verdict-line">' + kindTag(o.kind) + ptsBadge(o.pts) + '</span>';
+      state.review.push({ where: st.no.split("·")[0].trim() + " — " + st.title.split("—")[0].trim(),
+        what: o.title, why: o.why.replace(/<[^>]+>/g,""), pts: o.pts, kind: o.kind });
+    } else if (o.kind === "clue"){
+      missed.push(o);
+      state.review.push({ where: st.no.split("·")[0].trim() + " — not chosen",
+        what: "Missed clue: " + o.title, why: o.why.replace(/<[^>]+>/g,""), pts: 0, kind: "missed" });
+    }
+  });
+  state.score += gained; updateHUD();
+  var after = '<div class="stage-score"><span>Stage score <b>+' + gained + ' / ' + maxStage + '</b></span>' +
+    '<span>Clues so far <b>' + Math.min(10, state.clues) + ' / 10</b></span><span>Total <b>' + state.score + ' / 100</b></span></div>';
+  if (missed.length){
+    after += '<article class="card missed"><span class="tag amber">Clue' + (missed.length > 1 ? "s" : "") + ' left behind</span>' +
+      '<p>You did not choose:</p><ul>' +
+      missed.map(function(o){ return '<li><b>' + o.title + '</b> — ' + o.result.replace(/<[^>]+>/g,"") + '</li>'; }).join("") +
+      '</ul><p style="margin-top:8px">The case moves on without ' + (missed.length > 1 ? "them" : "it") + ', as real cases do.</p></article>';
+  }
+  document.getElementById("after").innerHTML = after;
+  var row = app.querySelector(".btn-row");
+  row.innerHTML = '<button class="btn" id="next-btn" type="button">' +
+    (state.stage < 2 ? "Continue →" : "Rank the differential →") + '</button>';
+  document.getElementById("next-btn").addEventListener("click", function(){
+    state.stage += 1;
+    if (state.stage <= 2) renderPickStage(); else renderRank();
+  });
+  document.getElementById("next-btn").focus();
+}
+
+/* ---------------- stage 4: ranking ---------------- */
+function renderRank(){
+  state.phase = "stage"; state.rankOrder = []; updateHUD();
+  var html = '<div class="stage-head"><span class="no">Stage 4 of 6</span>' +
+    '<h2 data-focus>Rank the differential</h2>' +
+    '<p class="stage-sub">Tap the six diagnoses in order, most likely first. Tap a ranked diagnosis again to remove it, or reset and start over. Points are awarded for each diagnosis placed in its exact position.</p>' +
+    '<p class="diff">Difficulty: harder — several of these are partly true, and only one explains everything.</p></div>' +
+    '<div class="rank-list" id="rank-slots" aria-label="Your ranking"></div>' +
+    '<div class="grid two" id="rank-opts">';
+  shuffled(RANK_ITEMS).forEach(function(it){
+    html += '<button class="opt" type="button" data-id="' + it.id + '" aria-pressed="false">' +
+      '<span class="box" aria-hidden="true"></span><span><span class="opt-title">' + it.label + '</span><span class="slot"></span></span></button>';
+  });
+  html += '</div><div id="after"></div>' +
+    '<div class="btn-row"><button class="btn" id="rank-submit" type="button" disabled>Lock in ranking</button>' +
+    '<button class="btn ghost" id="rank-reset" type="button">Reset order</button>' +
+    '<span class="pick-count" id="rank-count">Tap diagnoses in order — 0 of 6 ranked</span></div>';
+  app.innerHTML = html; scrollTop(); focusHead();
+
+  function drawSlots(){
+    var slots = document.getElementById("rank-slots"), s = "";
+    for (var i = 0; i < RANK_ITEMS.length; i++){
+      var it = RANK_ITEMS.filter(function(x){ return x.id === state.rankOrder[i]; })[0];
+      s += '<div class="rank-slot' + (it ? " filled" : "") + '"><span class="rn">' + (i + 1) + '</span>' +
+        (it ? it.label : '<span>Tap a diagnosis below…</span>') + '</div>';
+    }
+    slots.innerHTML = s;
+    app.querySelectorAll("#rank-opts .opt").forEach(function(b){
+      var idx = state.rankOrder.indexOf(b.getAttribute("data-id"));
+      b.setAttribute("aria-pressed", idx >= 0 ? "true" : "false");
+      b.querySelector(".box").textContent = idx >= 0 ? String(idx + 1) : "";
+    });
+    document.getElementById("rank-count").textContent =
+      state.rankOrder.length === RANK_ITEMS.length ? "All six ranked — ready to lock in." :
+      "Tap diagnoses in order — " + state.rankOrder.length + " of 6 ranked";
+    document.getElementById("rank-submit").disabled = state.rankOrder.length !== RANK_ITEMS.length;
+  }
+  app.querySelectorAll("#rank-opts .opt").forEach(function(b){
+    b.addEventListener("click", function(){
+      var id = b.getAttribute("data-id"), idx = state.rankOrder.indexOf(id);
+      if (idx >= 0) state.rankOrder.splice(idx, 1);
+      else if (state.rankOrder.length < RANK_ITEMS.length) state.rankOrder.push(id);
+      drawSlots();
+    });
+  });
+  document.getElementById("rank-reset").addEventListener("click", function(){ state.rankOrder = []; drawSlots(); });
+  document.getElementById("rank-submit").addEventListener("click", revealRank);
+  drawSlots();
+}
+
+function revealRank(){
+  var gained = 0;
+  RANK_ITEMS.forEach(function(it){
+    var pos = state.rankOrder.indexOf(it.id) + 1;
+    var pts = pos === it.correctPos ? it.pts : 0;
+    gained += pts;
+    var b = app.querySelector('#rank-opts .opt[data-id="' + it.id + '"]');
+    b.disabled = true;
+    b.classList.add(pts > 0 ? "revealed-clue" : "revealed-low");
+    b.querySelector(".slot").innerHTML =
+      '<span class="result">You ranked it <b>#' + pos + '</b>; it belongs at <b>#' + it.correctPos + '</b>. ' + it.why + '</span>' +
+      '<span class="verdict-line">' + (pts > 0 ? '<span class="clue-badge">✓ Correct position</span>' : '<span class="clue-badge" style="color:var(--amber)">Wrong position</span>') + ptsBadge(pts, it.pts) + '</span>';
+    state.review.push({ where:"Stage 4 — Differential", what: it.label + " ranked #" + pos + " (belongs #" + it.correctPos + ")",
+      why: it.why, pts: pts, kind: pts > 0 ? "clue" : "low" });
+  });
+  state.score += gained; updateHUD();
+  document.getElementById("after").innerHTML =
+    '<div class="stage-score"><span>Stage score <b>+' + gained + ' / 16</b></span>' +
+    '<span>Correct order: <b>'+RANK_ITEMS.slice().sort(function(a,b){return a.correctPos-b.correctPos}).map(function(x){return x.label}).join(' → ')+'</b></span>' +
+    '<span>Total <b>' + state.score + ' / 100</b></span></div>';
+  var row = app.querySelector(".btn-row");
+  row.innerHTML = '<button class="btn" id="next-btn" type="button">Commit to a diagnosis →</button>';
+  document.getElementById("next-btn").addEventListener("click", function(){ state.stage = 4; renderCommit(); });
+  document.getElementById("next-btn").focus();
+}
+
+/* ---------------- stages 5–6: single choice blocks ---------------- */
+function choiceBlock(block, groupId){
+  var html = '<div class="stage-head"><h2' + (groupId === "dx" ? " data-focus" : "") + '>' + block.title + '</h2>' +
+    '<p class="stage-sub">' + block.sub + '</p>' +
+    (block.diff ? '<p class="diff">' + block.diff + '</p>' : '') + '</div>' +
+    '<div class="grid two" id="' + groupId + '-opts">';
+  shuffled(block.options).forEach(function(o){
+    html += '<button class="opt" type="button" data-group="' + groupId + '" data-id="' + o.id + '" aria-pressed="false">' +
+      '<span class="box" aria-hidden="true"></span><span><span class="opt-title">' + o.title + '</span><span class="slot"></span></span></button>';
+  });
+  return html + '</div>';
+}
+function wireChoice(groupId, onPick){
+  app.querySelectorAll('[data-group="' + groupId + '"]').forEach(function(b){
+    b.addEventListener("click", function(){
+      app.querySelectorAll('[data-group="' + groupId + '"]').forEach(function(x){
+        x.setAttribute("aria-pressed","false"); x.querySelector(".box").textContent = "";
+      });
+      b.setAttribute("aria-pressed","true"); b.querySelector(".box").textContent = "✓";
+      onPick(b.getAttribute("data-id"));
+    });
+  });
+}
+function revealChoice(block, groupId, pickedId, where){
+  var gained = 0;
+  block.options.forEach(function(o){
+    var b = app.querySelector('[data-group="' + groupId + '"][data-id="' + o.id + '"]');
+    b.disabled = true;
+    if (o.id === pickedId){
+      gained = o.pts;
+      b.classList.add((o.kind === "clue" || o.kind === "correct") ? "revealed-clue" : "revealed-wrong");
+      b.querySelector(".slot").innerHTML = '<span class="result">' + o.why + '</span>' +
+        '<span class="verdict-line">' + kindTag(o.kind) + ptsBadge(o.pts) + '</span>';
+      state.review.push({ where: where, what: o.title, why: o.why.replace(/<[^>]+>/g,""), pts: o.pts, kind: o.kind });
+    } else if (o.kind === "clue" || o.kind === "correct"){
+      b.classList.add("revealed-useful");
+      b.querySelector(".slot").innerHTML = '<span class="result"><b>This was the answer.</b> ' + o.why + '</span>';
+    }
+  });
+  return gained;
+}
+
+function renderCommit(){
+  state.phase = "stage"; state.dxPick = null; state.precipPick = null; updateHUD();
+  app.innerHTML = '<div class="stage-head"><span class="no">Stage 5 of 6</span></div>' +
+    choiceBlock(DIAGNOSIS, "dx") + choiceBlock(PRECIPITANT, "precip") +
+    '<div id="after"></div>' +
+    '<div class="btn-row"><button class="btn" id="commit-btn" type="button" disabled>Commit</button>' +
+    '<span class="pick-count" id="commit-count">Choose a diagnosis and a precipitant.</span></div>';
+  scrollTop(); focusHead();
+  function check(){
+    var ready = state.dxPick && state.precipPick;
+    document.getElementById("commit-btn").disabled = !ready;
+    document.getElementById("commit-count").textContent = ready ? "Ready to commit — no changing after this." :
+      (!state.dxPick && !state.precipPick) ? "Choose a diagnosis and a precipitant." :
+      !state.dxPick ? "Now choose the diagnosis." : "Now choose the precipitant.";
+  }
+  wireChoice("dx", function(id){ state.dxPick = id; check(); });
+  wireChoice("precip", function(id){ state.precipPick = id; check(); });
+  document.getElementById("commit-btn").addEventListener("click", function(){
+    var gained = revealChoice(DIAGNOSIS, "dx", state.dxPick, "Stage 5 — Diagnosis") +
+                 revealChoice(PRECIPITANT, "precip", state.precipPick, "Stage 5 — Precipitant");
+    state.score += gained; updateHUD();
+    document.getElementById("after").innerHTML =
+      '<div class="stage-score"><span>Stage score <b>+' + gained + ' / 16</b></span><span>Total <b>' + state.score + ' / 100</b></span></div>';
+    var row = app.querySelector(".btn-row");
+    row.innerHTML = '<button class="btn" id="next-btn" type="button">The first move →</button>';
+    document.getElementById("next-btn").addEventListener("click", function(){ state.stage = 5; renderFirstMove(); });
+    document.getElementById("next-btn").focus();
+  });
+}
+
+function renderFirstMove(){
+  state.phase = "stage"; state.movePick = null; updateHUD();
+  app.innerHTML = '<div class="stage-head"><span class="no">Stage 6 of 6</span></div>' +
+    choiceBlock(FIRST_MOVE, "move") +
+    '<div id="after"></div>' +
+    '<div class="btn-row"><button class="btn" id="move-btn" type="button" disabled>Do it</button>' +
+    '<span class="pick-count" id="move-count">Choose your first move.</span></div>';
+  scrollTop();
+  var h = app.querySelector("h2"); h.setAttribute("tabindex","-1"); h.focus({preventScroll:true});
+  wireChoice("move", function(id){
+    state.movePick = id;
+    document.getElementById("move-btn").disabled = false;
+    document.getElementById("move-count").textContent = "Ready — the patient is waiting.";
+  });
+  document.getElementById("move-btn").addEventListener("click", function(){
+    var gained = revealChoice(FIRST_MOVE, "move", state.movePick, "Stage 6 — First move");
+    state.score += gained; updateHUD();
+    document.getElementById("after").innerHTML =
+      '<div class="stage-score"><span>Stage score <b>+' + gained + ' / 12</b></span><span>Total <b>' + state.score + ' / 100</b></span></div>';
+    var row = app.querySelector(".btn-row");
+    row.innerHTML = '<button class="btn" id="next-btn" type="button">See the verdict →</button>';
+    document.getElementById("next-btn").addEventListener("click", renderVerdict);
+    document.getElementById("next-btn").focus();
+  });
+}
+
+/* ---------------- verdict ---------------- */
+function renderVerdict(){
+  state.phase = "verdict"; updateHUD();
+  try{
+    var key = "medverse:mystery:"+CASE.slug;
+    var prev = JSON.parse(localStorage.getItem(key) || "{}");
+    localStorage.setItem(key, JSON.stringify({
+      bestScore: Math.max(prev.bestScore || 0, state.score),
+      bestClues: Math.max(prev.bestClues || 0, Math.min(10, state.clues)),
+      lastScore: state.score, lastClues: Math.min(10, state.clues),
+      plays: (prev.plays || 0) + 1, completedAt: new Date().toISOString()
+    }));
+  }catch(e){}
+  var s = state.score;
+  var grade = s >= 85 ? "Consultant-level reasoning" :
+              s >= 70 ? "Strong — the case was yours to lose" :
+              s >= 50 ? "Getting there — the clues were closer than they looked" :
+                        "Rebuild the approach — replay and spend moves on mechanism, not detours";
+  var reviewHtml = state.review.map(function(r){
+    var cls = r.pts > 0 ? (r.kind === "useful" ? "mid" : "good") : "zero";
+    return '<div class="review-item"><div class="body"><div class="where">' + r.where + '</div>' +
+      '<div class="what">' + r.what + '</div><div class="why">' + r.why + '</div></div>' +
+      '<span class="pts ' + cls + '">+' + r.pts + ' pts</span></div>';
+  }).join("");
+
+  app.innerHTML =
+  '<article class="card score-hero"><span class="tag teal">Verdict</span>' +
+    '<div class="score-big" data-focus>' + s + '<small> / 100</small></div>' +
+    '<div class="grade">' + grade + '</div>' +
+    '<p style="color:var(--muted);margin-top:6px">Clues found: <b style="color:var(--ink)">' + Math.min(10, state.clues) + ' / 10</b></p>' +
+    '<p class="dx">'+CASE.verdictDx+'</p>' +
+    '<p style="color:var(--muted);max-width:40rem;margin:10px auto 0">'+CASE.verdictSummary+'</p>' +
+  '</article>' +
+
+  '<h2 class="section-title">The numbers that made the diagnosis</h2>' +
+  '<div class="card table-card"><table><caption>Key findings against this patient — every threshold with its source</caption><thead><tr><th>Measure</th><th>Reference / threshold</th><th>This patient</th></tr></thead><tbody>'+CASE.numbers.map(function(r){return '<tr><th>'+r[0]+'</th><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'}).join('')+'</tbody></table></div>' +
+
+  '<h2 class="section-title">Traps this case was built on</h2><div class="grid two">'+CASE.traps.map(function(t){return '<article class="card trap"><span class="mark">!</span><p>'+t+'</p></article>'}).join('')+'</div>' +
+
+  '<h2 class="section-title">Reasoning review — every choice, every point</h2>' +
+  '<article class="card"><div class="review">' + reviewHtml + '</div></article>' +
+
+  '<div class="btn-row"><button class="btn" id="again-btn" type="button">Play again</button>' +
+  '<span class="pick-count">Same patient, sharper moves — options reshuffle every playthrough. Can you find all 10 clues?</span></div>';
+  scrollTop(); focusHead();
+  document.getElementById("again-btn").addEventListener("click", function(){
+    resetState(); renderIntro(); scrollTop();
+  });
+}
+
+renderIntro();
+</script>
+</body>
+</html>

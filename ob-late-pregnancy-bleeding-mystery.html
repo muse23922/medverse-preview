@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="dark"/>
 <link rel="icon" href="data:,"/>
-<title>MedVerse Clinical Mystery — OB/GYN: Late Pregnancy Bleeding</title>
+<title>MedVerse Clinical Mystery — Obstetrics: Late Pregnancy Bleeding</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -196,129 +196,426 @@
     html{scroll-behavior:auto}
     .trace path{animation:none; stroke-dashoffset:0}
   }
-
-  @media (max-width:560px){
-    table{font-size:.86rem; table-layout:fixed}
-    th,td{padding:10px 8px; overflow-wrap:break-word}
-    caption{padding:12px 12px 4px}
-    td .val{white-space:normal}
-    td .chip{margin-inline-start:0}
-  }
-
-  .crosslinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-  .crosslinks a{color:var(--teal);font-weight:700;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:var(--panel)}
-  .crosslinks a:hover{border-color:var(--teal)}
-  audio{width:100%;max-width:560px}
-</style>
+*{overflow-wrap:anywhere}table{table-layout:fixed;width:100%}</style>
 </head>
 <body>
-
 <div class="wrap">
   <div class="hud" role="region" aria-label="Game progress">
     <div class="hud-row">
-      <span class="brand"><b>MedVerse</b><span class="brand-long"> · Clinical Mystery · OB/GYN</span><span class="brand-short"> · Mystery</span></span>
+      <span class="brand"><b>MedVerse</b><span class="brand-long"> · Clinical Mystery · Late Pregnancy Bleeding</span><span class="brand-short"> · Mystery</span></span>
       <span class="hud-stats">
-        <span class="stat"><span class="dot"></span>Questions <b id="hud-clues">0 / 10</b></span>
+        <span class="stat"><span class="dot"></span>Clues <b id="hud-clues">0 / 10</b></span>
         <span class="stat score"><span class="dot"></span>Score <b id="hud-score">0 / 100</b></span>
       </span>
     </div>
-    <div class="progress" id="hud-progress" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-    <div class="hud-stage" id="hud-stage"></div>
+    <div class="progress" id="hud-progress" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="hud-stage" id="hud-stage">The case file is open — diagnosis unknown.</div>
   </div>
+
   <main id="app"></main>
+
   <footer>
-    <p><b>MedVerse · Clinical Mystery — Late Pregnancy Bleeding.</b> A fictional case, built for education only; real decisions follow the patient&rsquo;s case and current guidelines.</p>
-    <p>Sources: <span class="chip malzama">Malzama</span> OB/GYN course handouts — <i>Late pregnancy bleeding</i> and <i>Bleeding in late pregnancy</i> case scenarios (handouts-old archive). Every number below is from those handouts; the patients&rsquo; own readings are part of the fictional cases.</p>
+    <p><a href="index.html" style="color:var(--teal);font-weight:700">← MedVerse home</a></p>
+    <p>MedVerse · Clinical Mystery — Obstetrics, Late Pregnancy Bleeding. A fictional patient, built for education only; real treatment decisions follow the patient's case and current guidelines.</p>
+    <p>Every medical number is labelled with its source: <span class="chip malzama">Malzama</span> from our Malzama, built from the handout, or <span class="chip standard">Standard external</span> a standard value from an external reference. The patient's own readings are part of the fictional case.</p>
   </footer>
 </div>
+
 <script>
 "use strict";
-var MAL='<span class="chip malzama">Malzama</span>', STD='<span class="chip standard">Standard external</span>';
-var DATA={"subject": "OB/GYN", "title": "Late Pregnancy Bleeding", "caseTitle": "Painful or Painless — the Bleeding That Sorts Itself", "lede": "After 20 weeks, one question splits the differential: does it hurt? Ten tricky questions on abruption, previa, vasa previa, accreta and rupture — and the examination you must never do first.", "caseText": "Two women arrive the same night. One, at 31 weeks after a road traffic accident, has sudden moderate bleeding with intense, constant uterine pain and frequent contractions. The other, also 31 weeks, woke in a pool of blood with no pain and no contractions, and the fetus lies transverse. Same gestation, opposite stories.", "vitals": ["Fictional cases", "Both 31 weeks", "One painful, one painless", "Transverse lie in the painless case"], "legend": "<div class=\"legend\" aria-label=\"Source legend\"><span><b>Sources:</b> every medical claim is labelled.</span><span><span class=\"chip malzama\">Malzama</span> from the course material</span><span><span class=\"chip standard\">Standard external</span> standard knowledge beyond it</span></div>", "cross": "<nav class=\"crosslinks\" aria-label=\"Other modes for this topic\"><a href=\"ob-late-pregnancy-bleeding-osce.html\">AI OSCE — Late Pregnancy Bleeding</a><a href=\"ob-late-pregnancy-bleeding-explain.html\">Explain the Impossible — Late Pregnancy Bleeding</a><a href=\"index.html\">MedVerse home</a></nav>", "verdict": "Pain sorts late bleeding: <span>painful = abruption or rupture; painless = previa, vasa previa or local cause</span> — and ultrasound comes before any digital examination.", "traps": ["<b>Never do a digital examination before ultrasound rules out placenta previa</b> — the examining finger can provoke the haemorrhage.", "<b>Concealed abruption:</b> little visible blood with a rising fundal height and a tender, irritable uterus is worse, not better.", "<b>Vasa previa bleeds the fetus, not the mother:</b> painless bleeding after membrane rupture with fetal bradycardia and a stable mother."], "questions": [{"q": "Late pregnancy bleeding is defined as vaginal bleeding after:", "sub": "", "options": ["12 weeks", "20 weeks", "28 weeks", "The onset of labour"], "correct": 1, "why": "Definition: vaginal bleeding after 20 weeks&rsquo; gestation. Prevalence is under 5%, but prematurity and perinatal mortality quadruple when it occurs.", "chip": "mal"}, {"q": "Painful late bleeding with a normally implanted placenta, constant uterine pain and DIC risk. Diagnosis?", "sub": "", "options": ["Placenta previa", "Abruptio placentae", "Vasa previa", "Cervical polyp"], "correct": 1, "why": "Abruption triad: late-trimester painful bleeding, normal placental implantation, and DIC. It is the most common cause of painful late-trimester bleeding, associated with previous abruption, hypertension and blunt trauma.", "chip": "mal"}, {"q": "Painless bleeding, placenta over the lower uterine segment, transverse lie, non-tender uterus. Diagnosis?", "sub": "", "options": ["Abruptio placentae", "Uterine rupture", "Placenta previa", "Vasa previa"], "correct": 2, "why": "Previa triad: late-trimester bleeding, lower-segment implantation, no pain. The uterus is nontender and nonirritable, and abnormal lie is a clue.", "chip": "mal"}, {"q": "Before any digital or speculum examination in late pregnancy bleeding, you must:", "sub": "", "options": ["Give oxytocin to contract the uterus", "Perform ultrasound to rule out placenta previa and locate the placenta", "Check cervical dilation to grade severity", "Rupture the membranes to see the fluid"], "correct": 1, "why": "Never perform digital or speculum examination until ultrasound rules out placenta previa. Initial workup: vitals, fetal heart tones/status, CBC, DIC screen, type and cross-match, and sonogram for placental location.", "chip": "mal"}, {"q": "Bleeding is minimal externally, but fundal height is rising, uterus is tender and irritable, and the mother is shocked out of proportion to visible loss. Explanation?", "sub": "", "options": ["Placenta previa with concealed bleeding", "Concealed abruption — retroplacental haematoma retained within the uterus", "Vasa previa", "Normal Braxton Hicks contractions"], "correct": 1, "why": "In concealed abruption the retroplacental haematoma remains within the uterus, increasing fundal height over time. Visible blood underestimates loss.", "chip": "mal"}, {"q": "Amniotomy is followed by sudden bright-red painless bleeding and fetal bradycardia, while the mother&rsquo;s vitals stay normal. Diagnosis and action?", "sub": "", "options": ["Abruption — observe", "Vasa previa — immediate caesarean delivery, the bleeding is fetal", "Previa — digital examination to confirm", "Cord prolapse — replace the cord and wait"], "correct": 1, "why": "Vasa previa triad: membrane rupture, painless vaginal bleeding, fetal bradycardia. Fetal vessels cross the membranes over the internal os; rupture causes fetal exsanguination, so immediate caesarean is essential.", "chip": "mal"}, {"q": "Previous classical caesarean scar, sudden abdominal pain, profuse bleeding, fetal bradycardia, contractions stop and the fetal head loses station. Diagnosis?", "sub": "", "options": ["Placenta previa", "Abruptio placentae", "Uterine rupture", "Vasa previa"], "correct": 2, "why": "Uterine rupture: painful late bleeding with a previous uterine incision and high perinatal mortality. Findings include vaginal bleeding, loss of fetal heart signal, abdominal pain and loss of station; confirmation is surgical exploration.", "chip": "mal"}, {"q": "Placenta previa over a previous uterine scar, with villi invading into myometrium but not to serosa. This is:", "sub": "", "options": ["Placenta accreta", "Placenta increta", "Placenta percreta", "Vasa previa"], "correct": 1, "why": "Depth decides: accreta invades deeper decidua basalis without penetrating myometrium, increta invades myometrium short of serosa/bladder, percreta reaches serosa or bladder. Previa over a scar risks intractable bleeding requiring caesarean hysterectomy.", "chip": "mal"}, {"q": "Stable mother and fetus, preterm, painless bleeding now settled, previa confirmed on scan. Best management?", "sub": "", "options": ["Immediate caesarean regardless of gestation", "Conservative in-hospital observation, confirm implantation by sonogram, replace blood loss as needed, plan scheduled caesarean after fetal lung maturity (usually around 36 weeks in the handout)", "Discharge home with no follow-up", "Induce labour vaginally"], "correct": 1, "why": "Preterm and stable: conservative in-hospital observation. Emergency caesarean is for maternal or fetal jeopardy after stabilisation; scheduled caesarean follows confirmed fetal lung maturity.", "chip": "mal"}, {"q": "Severe abruption with fetal death and DIC. Which management principle does the handout stress?", "sub": "", "options": ["Emergency caesarean is always mandatory even with a dead fetus", "Stabilise the mother, correct coagulopathy, and avoid caesarean if the fetus is dead; vaginal delivery is preferred in that setting", "Observe at home until labour starts", "Digital examination to assess progress hourly"], "correct": 1, "why": "Emergency caesarean is for maternal or fetal jeopardy once the mother is stabilised; the handout explicitly says avoid caesarean delivery if the fetus is dead. Severe abruption risks haemorrhagic shock, acute tubular necrosis and DIC from tissue thromboplastin release.", "chip": "mal"}]};
+var STD='<span class="chip standard">Standard external</span>';
+var MAL='<span class="chip malzama">Malzama</span>';
+var CASE={"slug": "ob-late-pregnancy-bleeding", "subject": "Obstetrics", "title": "Late Pregnancy Bleeding", "caseTitle": "Bright-red bleeding at 34 weeks, waking in a pool of blood", "setting": "Emergency department, 02:00 — pads soaked, she is frightened but not in pain", "presentation": "A 35-year-old, gravida 4 para 3 with <b>one previous caesarean section</b>, at <b>34 weeks</b> woke to <b>painless bright-red vaginal bleeding</b> soaking two pads. She had a smaller painless bleed at 31 weeks that settled. Fetal movements are present. She has had no scan since 20 weeks, when the placenta was described as 'low' and follow-up was missed.", "vitals": ["BP 112/70 mmHg", "HR 96/min", "RR 18/min", "SpO₂ 99% air", "Temp 36.9 °C"], "stages": [{"title": "Stage 1 · History", "sub": "Ask what separates previa, abruption, vasa previa and rupture", "diff": "Hard", "pick": 4, "pickLabel": "Pick 4 questions", "options": [{"id": "s1a", "title": "Pain: constant severe pain, contractions, or painless onset?", "hint": "Previa vs abruption", "pts": 5, "kind": "clue", "result": "Bleeding started painlessly in sleep; only mild tightening since.", "why": "Painless bright-red bleeding is classic for placenta previa; abruption is typically painful with a tender, tense uterus."}, {"id": "s1b", "title": "Previous caesarean / uterine surgery, prior previa, multiparity?", "hint": "Risk factors", "pts": 5, "kind": "clue", "result": "One previous caesarean, para 3, low placenta at 20-week scan.", "why": "Prior caesarean, multiparity and a known low placenta strongly raise previa (and accreta spectrum) risk."}, {"id": "s1c", "title": "Membranes ruptured? Bleeding started with rupture and fetal distress?", "hint": "Vasa previa screen", "pts": 5, "kind": "clue", "result": "Membranes intact; bleeding came first, movements normal.", "why": "Vasa previa classically bleeds at membrane rupture with rapid fetal compromise — not this sequence."}, {"id": "s1d", "title": "Did intercourse or a vaginal exam trigger it? Should we examine to check?", "hint": "Exam trap", "pts": 0, "kind": "wrong", "result": "No trigger; she asks if you will 'check inside'.", "why": "Trap: a digital vaginal exam can provoke catastrophic bleeding in previa — history of a trigger does not make exam safe."}, {"id": "s1e", "title": "Trauma, fall, abdominal blow, cocaine use, hypertension?", "hint": "Abruption risks", "pts": 3, "kind": "useful", "result": "No trauma or drug use; BP previously normal.", "why": "Useful against abruption, but absence of risks does not exclude it — pain/uterine findings matter more."}, {"id": "s1f", "title": "Colour of blood hour by hour and clot size in cm?", "hint": "Detail trap", "pts": 0, "kind": "wrong", "result": "Bright red with small clots.", "why": "Bright red was already the clue; measuring clots does not localise the placenta."}, {"id": "s1g", "title": "Fever, discharge, urinary symptoms?", "hint": "Infection / local cause", "pts": 0, "kind": "wrong", "result": "No fever or discharge.", "why": "Does not separate previa from abruption in heavy late bleeding."}, {"id": "s1h", "title": "Last meal and exact time of last fetal movement to the minute?", "hint": "Anaesthetic detail", "pts": 0, "kind": "wrong", "result": "Ate 5 hours ago; movements present.", "why": "Relevant later for theatre, but not the discriminating history for the bleeding source."}], "no": "Stage 1 of 6"}, {"title": "Stage 2 · Examination", "sub": "Examine without provoking the bleed", "diff": "Hard", "pick": 3, "pickLabel": "Pick 3 examinations", "options": [{"id": "s2a", "title": "ABCs, pulse/BP, pallor, capillary refill, ongoing loss estimate", "hint": "Stability first", "pts": 6, "kind": "clue", "result": "Currently stable but HR 96; bleeding slowed, pads weighed/recorded.", "why": "Late bleeding can decompensate suddenly — stability assessment and resuscitation readiness come before definitive imaging."}, {"id": "s2b", "title": "Abdominal exam: uterine tone/tenderness, lie/presentation, contractions", "hint": "Soft vs woody uterus", "pts": 6, "kind": "clue", "result": "Uterus soft, non-tender, not tense; oblique lie, head not engaged.", "why": "Soft non-tender uterus + malpresentation/high head fits previa; abruption gives a tense, tender 'woody' uterus."}, {"id": "s2c", "title": "Digital vaginal examination to feel the presenting part / os", "hint": "DANGEROUS trap", "pts": 0, "kind": "wrong", "result": "NOT done.", "why": "Trap with teeth: digital exam in suspected previa can dislodge placenta and cause massive haemorrhage. No vaginal exam until previa is excluded by scan."}, {"id": "s2d", "title": "Fetal heart auscultation / CTG", "hint": "Fetal wellbeing", "pts": 6, "kind": "clue", "result": "Fetal heart present, CTG reassuring at present.", "why": "Reassuring CTG argues against vasa previa/abruption with fetal compromise, but does not remove the need for urgent localisation."}, {"id": "s2e", "title": "Speculum exam immediately in ED before scan/resuscitation", "hint": "Sequence trap", "pts": 0, "kind": "wrong", "result": "Deferred until senior review, IV access, blood available and scan plan.", "why": "A speculum can also provoke bleeding and is not first before resuscitation and placental localisation in heavy bleeding."}, {"id": "s2f", "title": "Fundal height alone to diagnose the cause", "hint": "Size trap", "pts": 2, "kind": "useful", "result": "Fundus appropriate for 34 weeks.", "why": "Useful for growth, but fundal height does not localise placenta or diagnose abruption."}, {"id": "s2g", "title": "Breast exam and oedema check", "hint": "Distraction", "pts": 0, "kind": "wrong", "result": "Mild ankle oedema, BP normal.", "why": "Does not discriminate the source of late bleeding."}, {"id": "s2h", "title": "Rectal examination", "hint": "Wrong orifice", "pts": 0, "kind": "wrong", "result": "Not indicated.", "why": "No role in late pregnancy bleeding and delays resuscitation/scan."}], "no": "Stage 2 of 6"}, {"title": "Stage 3 · Investigations", "sub": "Localise the placenta and prepare for haemorrhage", "diff": "Hard", "pick": 4, "pickLabel": "Pick 4 investigations", "options": [{"id": "s3a", "title": "Urgent ultrasound (transabdominal, then transvaginal if needed by trained operator) for placental site", "hint": "Decisive test", "pts": 5, "kind": "clue", "result": "Placenta covering the internal os — major placenta previa; fetus alive, oblique lie.", "why": "Scan localises the placenta without a digital exam and confirms previa as the bleeding source."}, {"id": "s3b", "title": "CBC, group & crossmatch, coagulation screen", "hint": "Haemorrhage readiness", "pts": 5, "kind": "clue", "result": "Hb borderline, blood crossmatched and available, coagulation normal.", "why": "Previa can bleed catastrophically; grouped/crossmatched blood must be ready before theatre or further bleeding."}, {"id": "s3c", "title": "Large-bore IV access ×2 and continuous maternal/fetal monitoring", "hint": "Resuscitation bundle", "pts": 5, "kind": "clue", "result": "Two large-bore cannulae, fluids/blood on standby, CTG ongoing.", "why": "This is treatment-enabling investigation/monitoring: access and surveillance precede any transfer or procedure."}, {"id": "s3d", "title": "Kleihauer test as the test that diagnoses previa", "hint": "Wrong test", "pts": 0, "kind": "wrong", "result": "Kleihauer quantifies fetomaternal haemorrhage; it does not localise placenta.", "why": "Trap: useful for anti-D dosing in Rh-negative patients in some settings, not for diagnosing previa."}, {"id": "s3e", "title": "Blood group / Rh status and antibody screen", "hint": "Anti-D / transfusion", "pts": 5, "kind": "clue", "result": "Group known, antibody screen sent.", "why": "Essential with bleeding and possible caesarean/transfusion; Rh status guides anti-D per protocol."}, {"id": "s3f", "title": "MRI as first test in active heavy bleeding", "hint": "Delay trap", "pts": 0, "kind": "wrong", "result": "MRI can help accreta assessment when stable/planned, not as first test while bleeding.", "why": "Trap: delaying resuscitation/scan for MRI in active bleeding is unsafe."}, {"id": "s3g", "title": "D-dimer to diagnose abruption/DIC", "hint": "Non-specific", "pts": 0, "kind": "wrong", "result": "D-dimer raised in pregnancy and bleeding.", "why": "Does not diagnose abruption or previa; coagulation screen/fibrinogen and clinical picture matter."}, {"id": "s3h", "title": "Urine dipstick alone to explain bleeding", "hint": "Distraction", "pts": 0, "kind": "wrong", "result": "Trace blood in urine sample contaminated by vaginal bleeding.", "why": "Contamination makes this misleading; it does not localise the placenta."}], "no": "Stage 3 of 6"}], "rank": [{"id": "r1", "label": "Placenta previa", "correctPos": 1, "pts": 6, "why": "Painless bright-red bleeding, prior caesarean/multiparity, low placenta at 20 weeks, soft non-tender uterus, malpresentation, scan covering os."}, {"id": "r2", "label": "Placental abruption", "correctPos": 2, "pts": 4, "why": "Late bleeding fits, but painless onset, soft non-tender uterus and reassuring CTG argue against."}, {"id": "r3", "label": "Vasa previa", "correctPos": 3, "pts": 2, "why": "Bleeding without membrane rupture and with reassuring fetal heart makes it unlikely."}, {"id": "r4", "label": "Uterine rupture", "correctPos": 4, "pts": 2, "why": "Previous caesarean raises it, but no severe pain, shock, loss of station or fetal distress."}, {"id": "r5", "label": "Local cervical/vaginal cause", "correctPos": 5, "pts": 1, "why": "Can bleed, but volume, recurrence and low placenta/scan findings point to previa."}, {"id": "r6", "label": "Bloody show of labour", "correctPos": 6, "pts": 1, "why": "Mild tightening only; volume far exceeds a show and placenta covers os."}], "diagnosis": {"title": "Diagnosis", "sub": "Source of bleeding?", "diff": "Hard", "options": [{"id": "d1", "title": "Placental abruption", "pts": 0, "kind": "wrong", "why": "Abruption is typically painful with tense tender uterus and often fetal compromise — opposite pattern here."}, {"id": "d2", "title": "Vasa previa", "pts": 0, "kind": "wrong", "why": "Bleeds at membrane rupture with rapid fetal bradycardia; membranes intact, CTG reassuring."}, {"id": "d3", "title": "Major placenta previa", "pts": 10, "kind": "clue", "why": "Painless bright-red recurrent bleeding, soft uterus, malpresentation, prior caesarean and scan showing placenta covering internal os."}, {"id": "d4", "title": "Uterine rupture", "pts": 0, "kind": "wrong", "why": "No severe pain, shock or fetal distress despite prior caesarean."}, {"id": "d5", "title": "Cervical polyp / cervicitis", "pts": 0, "kind": "wrong", "why": "Cannot explain recurrent heavy painless bleeding with placenta covering os."}, {"id": "d6", "title": "Normal bloody show", "pts": 0, "kind": "wrong", "why": "Two soaked pads at 34 weeks is antepartum haemorrhage, not a show."}]}, "precipitant": {"title": "Predisposing factor", "sub": "What most predisposed her?", "diff": "Hard", "options": [{"id": "p1", "title": "Previous caesarean section (with multiparity)", "pts": 6, "kind": "clue", "why": "Prior caesarean/uterine scar and multiparity increase previa and accreta-spectrum risk; low placenta was already noted."}, {"id": "p2", "title": "Hypertension causing decidual vasculopathy", "pts": 0, "kind": "wrong", "why": "That predisposes to abruption; her BP is normal and pattern is painless."}, {"id": "p3", "title": "Abdominal trauma", "pts": 0, "kind": "wrong", "why": "No trauma history; trauma points to abruption."}, {"id": "p4", "title": "Membrane rupture tearing fetal vessels", "pts": 0, "kind": "wrong", "why": "That is vasa previa; membranes are intact."}, {"id": "p5", "title": "Cervical incompetence", "pts": 0, "kind": "wrong", "why": "Causes painless mid-trimester dilation, not placenta covering os at 34 weeks."}, {"id": "p6", "title": "Iron deficiency", "pts": 0, "kind": "wrong", "why": "Consequence/risk with bleeding, not the cause of placental site."}]}, "firstMove": {"title": "First move", "sub": "In ED now, before anything else?", "diff": "Hard", "options": [{"id": "f1", "title": "Digital vaginal exam to assess os and presenting part", "pts": 0, "kind": "wrong", "why": "DANGEROUS: can provoke massive haemorrhage in previa. No digital exam until previa excluded by scan."}, {"id": "f2", "title": "ABCs + large-bore IV access, bloods/group & crossmatch, maternal + fetal monitoring, urgent ultrasound, senior obstetric/anaesthetic alert — no vaginal exam", "pts": 12, "kind": "clue", "why": "Resuscitation-ready assessment and placental localisation without provoking bleeding; admit, keep nil-by-mouth as advised, plan steroids/delivery timing with seniors per gestation and bleeding."}, {"id": "f3", "title": "Discharge home because bleeding slowed and CTG is reassuring", "pts": 0, "kind": "wrong", "why": "Previa rebleeds unpredictably and heavily; she needs admission and a delivery plan."}, {"id": "f4", "title": "Induce labour vaginally to deliver quickly", "pts": 0, "kind": "wrong", "why": "Placenta covering os blocks vaginal delivery and induction can cause catastrophic bleeding."}, {"id": "f5", "title": "Give a tocolytic and send for outpatient scan next week", "pts": 0, "kind": "wrong", "why": "Delays localisation/resuscitation in recurrent antepartum haemorrhage."}, {"id": "f6", "title": "Pack the vagina tightly in ED", "pts": 0, "kind": "wrong", "why": "Packing does not treat previa and can mask/provoke bleeding; resuscitation and senior theatre planning are needed."}]}, "verdictDx": "Major placenta previa with recurrent antepartum haemorrhage at 34 weeks", "verdictSummary": "Painless bright-red bleeding, a soft non-tender uterus, oblique lie, prior caesarean/multiparity and a previously low placenta point to previa; ultrasound confirms placenta covering the internal os. The lethal trap is digital vaginal examination. First move is resuscitation-ready care: ABCs, large-bore access, CBC/group & crossmatch/coagulation, maternal-fetal monitoring, urgent placental localisation and senior obstetric/anaesthetic involvement, with admission and planned caesarean timing — never discharge or vaginal induction.", "numbers": [["Gestation / bleeding type", "<span class='chip'>Malzama</span> painless bright-red APH → previa; painful tender uterus → abruption", "34 weeks, painless bright-red, soft uterus"], ["Placental site", "<span class='chip'>Standard</span> placenta covering internal os = major previa", "Covering internal os on scan"], ["Vaginal exam", "<span class='chip'>Standard</span> no digital exam until previa excluded", "Exam withheld"], ["Blood readiness", "<span class='chip'>Standard</span> group & crossmatch in APH", "Crossmatched blood available"]], "traps": ["No digital vaginal exam in suspected previa — it can trigger catastrophic bleeding.", "Bleeding slowing down does not make previa safe for discharge.", "Prior caesarean + previa = think accreta spectrum and plan with seniors/blood available.", "A reassuring CTG does not exclude previa; it only reassures about the fetus now."]};
+var STAGES=CASE.stages;
+var RANK_ITEMS=CASE.rank;
+var DIAGNOSIS=CASE.diagnosis;
+var PRECIPITANT=CASE.precipitant;
+var FIRST_MOVE=CASE.firstMove;
 var state;
-function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-function shuffled(arr){var o=arr.slice();for(var i=o.length-1;i>0;i--){var j=Math.floor(state.rng()*(i+1));var x=o[i];o[i]=o[j];o[j]=x}return o}
-function reset(){var seed=(Date.now()^Math.floor(Math.random()*0xFFFFFFFF))>>>0;
- state={i:0,score:0,phase:"intro",sel:null,review:[],rng:mulberry32(seed),order:[]};
- state.order=DATA.questions.map(function(q){return shuffled(q.options.map(function(_,k){return k}))});}
-var app=document.getElementById("app");
-function hud(){document.getElementById("hud-score").textContent=state.score+" / 100";
- document.getElementById("hud-clues").textContent=(state.phase==="verdict"?DATA.questions.length:state.i)+" / "+DATA.questions.length;
- var bars=document.getElementById("hud-progress").children;
- for(var k=0;k<bars.length;k++)bars[k].className=(state.phase==="verdict"||k<state.i)?"done":(k===state.i&&state.phase!=="intro"?"now":"");
- document.getElementById("hud-stage").textContent=state.phase==="intro"?"Read the case, then commit — options shuffle every run.":
-  state.phase==="verdict"?"Verdict — every choice reviewed.":"Question "+(state.i+1)+" of "+DATA.questions.length+" · tricky on purpose";}
-function focusHead(){var h=app.querySelector("[data-focus]");if(h){h.setAttribute("tabindex","-1");h.focus({preventScroll:true})}}
-function goTop(){window.scrollTo({top:0,behavior:"smooth"});focusHead()}
-function grade(s){return s>=90?"Examiner-proof":s>=75?"Strong — traps mostly dodged":s>=60?"Passing, but the traps bit":"The traps won this round — review and rerun"}
-function render(){
- hud();
- if(state.phase==="intro"){
-  app.innerHTML='<header class="hero"><div class="crumb"><span>MedVerse</span><span class="dot"></span><span>'+DATA.subject+'</span><span class="dot"></span><span class="here">Clinical Mystery — '+DATA.title+'</span></div>'
-  +'<h1 data-focus>'+DATA.caseTitle+'</h1><p class="lede">'+DATA.lede+'</p>'
-  +'<svg class="trace" viewBox="0 0 900 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 H180 L205 14 L232 52 L258 34 H470 L495 10 L525 56 L550 34 H900"/></svg>'
-  +DATA.legend
-  +'<div class="card case-card"><span class="tag rose">The case</span><p class="present">'+DATA.caseText+'</p><div class="vitals-strip">'
-  +DATA.vitals.map(function(v){return '<span>'+v+'</span>'}).join("")+'</div></div>'
-  +'<div class="card how"><span class="tag teal">How the mystery runs</span><ol>'
-  +'<li><b>10 tricky questions</b>, 10 points each — distractors are real exam traps, not filler.</li>'
-  +'<li><b>Options shuffle</b> on every run and every restart, so letters never memorise the answer.</li>'
-  +'<li><b>Commit, then learn</b> — each reveal explains why the trap was tempting.</li></ol>'
-  +'<div class="btn-row"><button class="btn" id="start-btn" type="button">Start the mystery</button></div></div>'+DATA.cross+'</header>';
-  document.getElementById("start-btn").addEventListener("click",function(){state.phase="q";render();goTop()});
-  return;
- }
- if(state.phase==="verdict"){
-  var rows=state.review.map(function(r,k){
-   return '<div class="review-item"><div class="body"><div class="where">Question '+(k+1)+'</div><div class="what">'+r.q+'</div>'
-   +'<div class="why">You chose: <b>'+r.picked+'</b>'+(r.ok?"":' · Correct: <b>'+r.correct+'</b>')+'<br>'+r.why+(r.chip==="mal"?MAL:STD)+'</div></div>'
-   +'<span class="pts '+(r.ok?"good":"zero")+'">'+(r.ok?"+10":"0")+' pts</span></div>'}).join("");
-  app.innerHTML='<div class="card score-hero"><div class="score-big" data-focus>'+state.score+'<small> / 100</small></div>'
-  +'<div class="grade">'+grade(state.score)+'</div><p class="dx">'+DATA.verdict+'</p>'
-  +'<div class="btn-row" style="justify-content:center"><button class="btn" id="again-btn" type="button">Rerun — options reshuffle</button></div></div>'
-  +'<h2 class="section-title">Traps this case was built on</h2><div class="grid">'
-  +DATA.traps.map(function(t){return '<div class="card"><div class="trap"><span class="mark">!</span><p>'+t+'</p></div></div>'}).join("")+'</div>'
-  +'<h2 class="section-title">Reasoning review — every choice, every point</h2><div class="card review">'+rows+'</div>'+DATA.cross;
-  document.getElementById("again-btn").addEventListener("click",function(){reset();state.phase="q";render();goTop()});
-  return;
- }
- var q=DATA.questions[state.i], ord=state.order[state.i];
- var letters=["A","B","C","D","E"];
- app.innerHTML='<div class="stage-head"><span class="no">Question '+(state.i+1)+' of '+DATA.questions.length+'</span>'
-  +'<h2 data-focus>'+q.q+'</h2><p class="stage-sub">'+(q.sub||"One best answer. The wrong options are wrong for a reason worth knowing.")+'</p>'
-  +'<span class="diff">Tricky — read every option before committing.</span></div>'
-  +'<div class="grid" id="opts" role="group" aria-label="Answer options">'
-  +ord.map(function(oi,pos){return '<button class="opt" type="button" data-oi="'+oi+'" aria-pressed="false"><span class="box">'+letters[pos]+'</span><span><span class="opt-title">'+q.options[oi]+'</span><span class="result" hidden></span></span></button>'}).join("")
-  +'</div><div class="btn-row"><button class="btn" id="commit-btn" type="button" disabled>Commit answer</button>'
-  +'<span class="pick-count" id="pick-count">Pick one option</span></div>'
-  +'<div id="after"></div>';
- var btns=app.querySelectorAll("#opts .opt");
- btns.forEach(function(b){b.addEventListener("click",function(){
-   state.sel=parseInt(b.getAttribute("data-oi"),10);
-   btns.forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
-   document.getElementById("commit-btn").disabled=false;
-   document.getElementById("pick-count").textContent="Committed answers cannot be changed";
- })});
- document.getElementById("commit-btn").addEventListener("click",function(){
-   var ok=state.sel===q.correct; if(ok)state.score+=10;
-   state.review.push({q:q.q,picked:q.options[state.sel],correct:q.options[q.correct],ok:ok,why:q.why,chip:q.chip});
-   btns.forEach(function(b){b.disabled=true;var oi=parseInt(b.getAttribute("data-oi"),10);
-     if(oi===q.correct)b.classList.add("revealed-clue");
-     if(oi===state.sel&&!ok)b.classList.add("revealed-wrong");
-     if(oi===q.correct||oi===state.sel){var r=b.querySelector(".result");r.hidden=false;
-       r.innerHTML=(oi===q.correct?"<b>Correct.</b> ":"<b>Your pick — the trap.</b> ")+(oi===q.correct?q.why:"")+(oi===q.correct?(q.chip==="mal"?MAL:STD):"");}
-   });
-   this.disabled=true; document.getElementById("pick-count").textContent=ok?"+10 pts":"0 pts — see the correct option";
-   hud();
-   var last=state.i===DATA.questions.length-1;
-   document.getElementById("after").innerHTML='<div class="stage-score"><span>Score so far <b>'+state.score+' / 100</b></span>'
-    +'<button class="btn" id="next-btn" type="button" style="margin-inline-start:auto">'+(last?"See the verdict":"Next question")+'</button></div>';
-   document.getElementById("next-btn").addEventListener("click",function(){
-     if(last){state.phase="verdict"}else{state.i++;state.sel=null} render();goTop()});
-   document.getElementById("next-btn").focus();
- });
+function mulberry32(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function shuffled(arr){
+  var out = arr.slice(), rng = state.rng;
+  for (var i = out.length - 1; i > 0; i--){ var j = Math.floor(rng() * (i + 1)); var tmp = out[i]; out[i] = out[j]; out[j] = tmp; }
+  return out;
 }
-reset();render();
+function resetState(){
+  var seed = (Date.now() ^ Math.floor(Math.random() * 0xFFFFFFFF)) >>> 0;
+  state = { stage:0, score:0, clues:0, review:[], selected:{}, revealed:false,
+            rankOrder:[], dxPick:null, precipPick:null, movePick:null, phase:"intro",
+            seed:seed, rng:mulberry32(seed) };
+}
+resetState();
+
+var app = document.getElementById("app");
+function esc(s){ return s; }
+function updateHUD(){
+  document.getElementById("hud-clues").textContent = Math.min(10, state.clues) + " / 10";
+  document.getElementById("hud-score").textContent = state.score + " / 100";
+  var bars = document.getElementById("hud-progress").children;
+  var labels = ["The case file is open — diagnosis unknown.",
+    "Stage 1 of 6 · History", "Stage 2 of 6 · Examination", "Stage 3 of 6 · Investigations",
+    "Stage 4 of 6 · Rank the differential", "Stage 5 of 6 · Commit to a diagnosis",
+    "Stage 6 of 6 · The first move", "Verdict"];
+  var cur = state.phase === "intro" ? 0 : state.phase === "verdict" ? 7 : state.stage + 1;
+  for (var i = 0; i < 6; i++){
+    bars[i].className = i < cur - 1 || state.phase === "verdict" ? "done" : (i === cur - 1 ? "now" : "");
+  }
+  document.getElementById("hud-stage").textContent = labels[cur];
+}
+function scrollTop(){ window.scrollTo({top:0, behavior:"smooth"}); }
+function focusHead(){
+  var h = app.querySelector("[data-focus]");
+  if (h){ h.setAttribute("tabindex","-1"); h.focus({preventScroll:true}); }
+}
+function ptsBadge(pts, max){
+  var cls = pts === max ? "good" : (pts > 0 ? "mid" : "zero");
+  return '<span class="pts ' + cls + '">+' + pts + (max ? " / " + max : "") + ' pts</span>';
+}
+function kindTag(kind){
+  if (kind === "clue") return '<span class="clue-badge">★ Clue found</span>';
+  if (kind === "correct") return '<span class="clue-badge" style="color:var(--teal)">✓ Correct</span>';
+  if (kind === "useful") return '<span class="clue-badge" style="color:var(--blue)">Useful, not decisive</span>';
+  if (kind === "danger") return '<span class="clue-badge" style="color:var(--rose)">Dangerous</span>';
+  if (kind === "wrong") return '<span class="clue-badge" style="color:var(--rose)">Wrong</span>';
+  return '<span class="clue-badge" style="color:var(--amber)">Low yield</span>';
+}
+
+/* ---------------- intro ---------------- */
+function renderIntro(){
+  state.phase = "intro"; updateHUD();
+  app.innerHTML =
+  '<header class="hero">' +
+    '<nav class="crumb"><span>MedVerse</span><span class="dot"></span><span>Clinical Mystery</span><span class="dot"></span><span class="here">'+CASE.subject+' · '+CASE.title+'</span></nav>' +
+    '<h1 data-focus>'+CASE.caseTitle+'</h1>' +
+    '<p class="lede">One patient, one unknown diagnosis, six stages. You choose what to ask, what to examine and what to order — with limited moves, exactly like a real shift. Every choice is scored, and your reasoning is reviewed at the end.</p>' +
+    '<svg class="trace" viewBox="0 0 1000 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0,32 L60,32 Q90,2 120,32 Q150,62 180,32 L240,32 Q270,2 300,32 Q330,62 360,32 L420,32 Q450,2 480,32 Q510,62 540,32 L600,32 Q630,2 660,32 Q690,62 720,32 L780,32 Q810,2 840,32 Q870,62 900,32 L1000,32"/></svg>' +
+    '<div class="legend"><span><b>Every number carries its source:</b></span>' +
+    '<span><span class="chip malzama">Malzama</span> from our Malzama, built from the handout</span>' +
+    '<span><span class="chip standard">Standard external</span> a standard value from an external reference</span></div>' +
+  '</header>' +
+  '<article class="card case-card"><span class="tag rose">'+CASE.setting+' · diagnosis unknown</span><p class="present">'+CASE.presentation+'</p><div class="vitals-strip">'+CASE.vitals.map(function(v){return '<span>'+v+'</span>'}).join('')+'</div></article>' +
+  '<article class="card how"><h3>How the mystery runs</h3><ol>' +
+    '<li><b>History</b> — ask 4 of 8 questions.</li>' +
+    '<li><b>Examination</b> — perform 3 of 8 examinations.</li>' +
+    '<li><b>Investigations</b> — order 4 of 8 tests and read the results.</li>' +
+    '<li><b>Differential</b> — rank six diagnoses, most to least likely.</li>' +
+    '<li><b>Commit</b> — name the diagnosis and its precipitant.</li>' +
+    '<li><b>First move</b> — choose what you do before anything else.</li>' +
+  '</ol><p style="margin-top:10px">Ten clues are hidden in the first three stages — and some tricky options sound right while answering the wrong question. Options shuffle every playthrough. Score is out of 100, and difficulty rises as the case narrows. Wasted moves and dangerous moves cost you — the verdict explains every point.</p></article>' +
+  '<div class="btn-row"><button class="btn" id="start-btn" type="button">Open the case →</button></div>';
+  document.getElementById("start-btn").addEventListener("click", function(){
+    state.stage = 0; state.phase = "stage"; renderPickStage();
+  });
+  focusHead();
+}
+
+/* ---------------- stages 1–3: pick N of 6 ---------------- */
+function renderPickStage(){
+  var st = STAGES[state.stage];
+  state.selected = {}; state.revealed = false; state.phase = "stage"; updateHUD();
+  var html = '<div class="stage-head"><span class="no">' + st.no + '</span>' +
+    '<h2 data-focus>' + st.title + '</h2><p class="stage-sub">' + st.sub + '</p>' +
+    '<p class="diff">' + st.diff + '</p></div><div class="grid two" id="opts">';
+  shuffled(st.options).forEach(function(o){
+    html += '<button class="opt" type="button" data-id="' + o.id + '" aria-pressed="false">' +
+      '<span class="box" aria-hidden="true"></span><span><span class="opt-title">' + o.title + '</span>' +
+      '<span class="opt-hint">' + o.hint + '</span><span class="slot"></span></span></button>';
+  });
+  html += '</div><div id="after"></div>' +
+    '<div class="btn-row"><button class="btn" id="reveal-btn" type="button" disabled>Reveal results</button>' +
+    '<span class="pick-count" id="pick-count">Choose ' + st.pick + ' ' + st.pickLabel + ' — 0 selected</span></div>';
+  app.innerHTML = html; scrollTop(); focusHead();
+
+  var btns = app.querySelectorAll(".opt");
+  btns.forEach(function(b){
+    b.addEventListener("click", function(){
+      if (state.revealed) return;
+      var id = b.getAttribute("data-id");
+      if (state.selected[id]){ delete state.selected[id]; b.setAttribute("aria-pressed","false"); b.querySelector(".box").textContent = ""; }
+      else {
+        if (Object.keys(state.selected).length >= st.pick) return;
+        state.selected[id] = true; b.setAttribute("aria-pressed","true"); b.querySelector(".box").textContent = "✓";
+      }
+      var n = Object.keys(state.selected).length;
+      document.getElementById("pick-count").textContent =
+        n === st.pick ? st.pick + " selected — ready to reveal." :
+        "Choose " + st.pick + " " + st.pickLabel + " — " + n + " selected";
+      document.getElementById("reveal-btn").disabled = n !== st.pick;
+    });
+  });
+  document.getElementById("reveal-btn").addEventListener("click", function(){ revealPickStage(st); });
+}
+
+function revealPickStage(st){
+  state.revealed = true;
+  var gained = 0, maxStage = 0, missed = [];
+  st.options.forEach(function(o){ if (o.kind === "clue" || o.kind === "useful") maxStage += 0; });
+  maxStage = state.stage === 2 ? 20 : 18;
+  st.options.forEach(function(o){
+    var b = app.querySelector('.opt[data-id="' + o.id + '"]');
+    b.disabled = true;
+    if (state.selected[o.id]){
+      gained += o.pts;
+      if (o.kind === "clue" && state.stage <= 2) state.clues = Math.min(10, state.clues + 1);
+      b.classList.add("revealed-" + (o.kind === "clue" ? "clue" : o.kind === "useful" ? "useful" : o.kind === "wrong" ? "wrong" : "low"));
+      b.querySelector(".slot").innerHTML =
+        '<span class="result">' + o.result + '<br>' + o.why + '</span>' +
+        '<span class="verdict-line">' + kindTag(o.kind) + ptsBadge(o.pts) + '</span>';
+      state.review.push({ where: st.no.split("·")[0].trim() + " — " + st.title.split("—")[0].trim(),
+        what: o.title, why: o.why.replace(/<[^>]+>/g,""), pts: o.pts, kind: o.kind });
+    } else if (o.kind === "clue"){
+      missed.push(o);
+      state.review.push({ where: st.no.split("·")[0].trim() + " — not chosen",
+        what: "Missed clue: " + o.title, why: o.why.replace(/<[^>]+>/g,""), pts: 0, kind: "missed" });
+    }
+  });
+  state.score += gained; updateHUD();
+  var after = '<div class="stage-score"><span>Stage score <b>+' + gained + ' / ' + maxStage + '</b></span>' +
+    '<span>Clues so far <b>' + Math.min(10, state.clues) + ' / 10</b></span><span>Total <b>' + state.score + ' / 100</b></span></div>';
+  if (missed.length){
+    after += '<article class="card missed"><span class="tag amber">Clue' + (missed.length > 1 ? "s" : "") + ' left behind</span>' +
+      '<p>You did not choose:</p><ul>' +
+      missed.map(function(o){ return '<li><b>' + o.title + '</b> — ' + o.result.replace(/<[^>]+>/g,"") + '</li>'; }).join("") +
+      '</ul><p style="margin-top:8px">The case moves on without ' + (missed.length > 1 ? "them" : "it") + ', as real cases do.</p></article>';
+  }
+  document.getElementById("after").innerHTML = after;
+  var row = app.querySelector(".btn-row");
+  row.innerHTML = '<button class="btn" id="next-btn" type="button">' +
+    (state.stage < 2 ? "Continue →" : "Rank the differential →") + '</button>';
+  document.getElementById("next-btn").addEventListener("click", function(){
+    state.stage += 1;
+    if (state.stage <= 2) renderPickStage(); else renderRank();
+  });
+  document.getElementById("next-btn").focus();
+}
+
+/* ---------------- stage 4: ranking ---------------- */
+function renderRank(){
+  state.phase = "stage"; state.rankOrder = []; updateHUD();
+  var html = '<div class="stage-head"><span class="no">Stage 4 of 6</span>' +
+    '<h2 data-focus>Rank the differential</h2>' +
+    '<p class="stage-sub">Tap the six diagnoses in order, most likely first. Tap a ranked diagnosis again to remove it, or reset and start over. Points are awarded for each diagnosis placed in its exact position.</p>' +
+    '<p class="diff">Difficulty: harder — several of these are partly true, and only one explains everything.</p></div>' +
+    '<div class="rank-list" id="rank-slots" aria-label="Your ranking"></div>' +
+    '<div class="grid two" id="rank-opts">';
+  shuffled(RANK_ITEMS).forEach(function(it){
+    html += '<button class="opt" type="button" data-id="' + it.id + '" aria-pressed="false">' +
+      '<span class="box" aria-hidden="true"></span><span><span class="opt-title">' + it.label + '</span><span class="slot"></span></span></button>';
+  });
+  html += '</div><div id="after"></div>' +
+    '<div class="btn-row"><button class="btn" id="rank-submit" type="button" disabled>Lock in ranking</button>' +
+    '<button class="btn ghost" id="rank-reset" type="button">Reset order</button>' +
+    '<span class="pick-count" id="rank-count">Tap diagnoses in order — 0 of 6 ranked</span></div>';
+  app.innerHTML = html; scrollTop(); focusHead();
+
+  function drawSlots(){
+    var slots = document.getElementById("rank-slots"), s = "";
+    for (var i = 0; i < RANK_ITEMS.length; i++){
+      var it = RANK_ITEMS.filter(function(x){ return x.id === state.rankOrder[i]; })[0];
+      s += '<div class="rank-slot' + (it ? " filled" : "") + '"><span class="rn">' + (i + 1) + '</span>' +
+        (it ? it.label : '<span>Tap a diagnosis below…</span>') + '</div>';
+    }
+    slots.innerHTML = s;
+    app.querySelectorAll("#rank-opts .opt").forEach(function(b){
+      var idx = state.rankOrder.indexOf(b.getAttribute("data-id"));
+      b.setAttribute("aria-pressed", idx >= 0 ? "true" : "false");
+      b.querySelector(".box").textContent = idx >= 0 ? String(idx + 1) : "";
+    });
+    document.getElementById("rank-count").textContent =
+      state.rankOrder.length === RANK_ITEMS.length ? "All six ranked — ready to lock in." :
+      "Tap diagnoses in order — " + state.rankOrder.length + " of 6 ranked";
+    document.getElementById("rank-submit").disabled = state.rankOrder.length !== RANK_ITEMS.length;
+  }
+  app.querySelectorAll("#rank-opts .opt").forEach(function(b){
+    b.addEventListener("click", function(){
+      var id = b.getAttribute("data-id"), idx = state.rankOrder.indexOf(id);
+      if (idx >= 0) state.rankOrder.splice(idx, 1);
+      else if (state.rankOrder.length < RANK_ITEMS.length) state.rankOrder.push(id);
+      drawSlots();
+    });
+  });
+  document.getElementById("rank-reset").addEventListener("click", function(){ state.rankOrder = []; drawSlots(); });
+  document.getElementById("rank-submit").addEventListener("click", revealRank);
+  drawSlots();
+}
+
+function revealRank(){
+  var gained = 0;
+  RANK_ITEMS.forEach(function(it){
+    var pos = state.rankOrder.indexOf(it.id) + 1;
+    var pts = pos === it.correctPos ? it.pts : 0;
+    gained += pts;
+    var b = app.querySelector('#rank-opts .opt[data-id="' + it.id + '"]');
+    b.disabled = true;
+    b.classList.add(pts > 0 ? "revealed-clue" : "revealed-low");
+    b.querySelector(".slot").innerHTML =
+      '<span class="result">You ranked it <b>#' + pos + '</b>; it belongs at <b>#' + it.correctPos + '</b>. ' + it.why + '</span>' +
+      '<span class="verdict-line">' + (pts > 0 ? '<span class="clue-badge">✓ Correct position</span>' : '<span class="clue-badge" style="color:var(--amber)">Wrong position</span>') + ptsBadge(pts, it.pts) + '</span>';
+    state.review.push({ where:"Stage 4 — Differential", what: it.label + " ranked #" + pos + " (belongs #" + it.correctPos + ")",
+      why: it.why, pts: pts, kind: pts > 0 ? "clue" : "low" });
+  });
+  state.score += gained; updateHUD();
+  document.getElementById("after").innerHTML =
+    '<div class="stage-score"><span>Stage score <b>+' + gained + ' / 16</b></span>' +
+    '<span>Correct order: <b>'+RANK_ITEMS.slice().sort(function(a,b){return a.correctPos-b.correctPos}).map(function(x){return x.label}).join(' → ')+'</b></span>' +
+    '<span>Total <b>' + state.score + ' / 100</b></span></div>';
+  var row = app.querySelector(".btn-row");
+  row.innerHTML = '<button class="btn" id="next-btn" type="button">Commit to a diagnosis →</button>';
+  document.getElementById("next-btn").addEventListener("click", function(){ state.stage = 4; renderCommit(); });
+  document.getElementById("next-btn").focus();
+}
+
+/* ---------------- stages 5–6: single choice blocks ---------------- */
+function choiceBlock(block, groupId){
+  var html = '<div class="stage-head"><h2' + (groupId === "dx" ? " data-focus" : "") + '>' + block.title + '</h2>' +
+    '<p class="stage-sub">' + block.sub + '</p>' +
+    (block.diff ? '<p class="diff">' + block.diff + '</p>' : '') + '</div>' +
+    '<div class="grid two" id="' + groupId + '-opts">';
+  shuffled(block.options).forEach(function(o){
+    html += '<button class="opt" type="button" data-group="' + groupId + '" data-id="' + o.id + '" aria-pressed="false">' +
+      '<span class="box" aria-hidden="true"></span><span><span class="opt-title">' + o.title + '</span><span class="slot"></span></span></button>';
+  });
+  return html + '</div>';
+}
+function wireChoice(groupId, onPick){
+  app.querySelectorAll('[data-group="' + groupId + '"]').forEach(function(b){
+    b.addEventListener("click", function(){
+      app.querySelectorAll('[data-group="' + groupId + '"]').forEach(function(x){
+        x.setAttribute("aria-pressed","false"); x.querySelector(".box").textContent = "";
+      });
+      b.setAttribute("aria-pressed","true"); b.querySelector(".box").textContent = "✓";
+      onPick(b.getAttribute("data-id"));
+    });
+  });
+}
+function revealChoice(block, groupId, pickedId, where){
+  var gained = 0;
+  block.options.forEach(function(o){
+    var b = app.querySelector('[data-group="' + groupId + '"][data-id="' + o.id + '"]');
+    b.disabled = true;
+    if (o.id === pickedId){
+      gained = o.pts;
+      b.classList.add((o.kind === "clue" || o.kind === "correct") ? "revealed-clue" : "revealed-wrong");
+      b.querySelector(".slot").innerHTML = '<span class="result">' + o.why + '</span>' +
+        '<span class="verdict-line">' + kindTag(o.kind) + ptsBadge(o.pts) + '</span>';
+      state.review.push({ where: where, what: o.title, why: o.why.replace(/<[^>]+>/g,""), pts: o.pts, kind: o.kind });
+    } else if (o.kind === "clue" || o.kind === "correct"){
+      b.classList.add("revealed-useful");
+      b.querySelector(".slot").innerHTML = '<span class="result"><b>This was the answer.</b> ' + o.why + '</span>';
+    }
+  });
+  return gained;
+}
+
+function renderCommit(){
+  state.phase = "stage"; state.dxPick = null; state.precipPick = null; updateHUD();
+  app.innerHTML = '<div class="stage-head"><span class="no">Stage 5 of 6</span></div>' +
+    choiceBlock(DIAGNOSIS, "dx") + choiceBlock(PRECIPITANT, "precip") +
+    '<div id="after"></div>' +
+    '<div class="btn-row"><button class="btn" id="commit-btn" type="button" disabled>Commit</button>' +
+    '<span class="pick-count" id="commit-count">Choose a diagnosis and a precipitant.</span></div>';
+  scrollTop(); focusHead();
+  function check(){
+    var ready = state.dxPick && state.precipPick;
+    document.getElementById("commit-btn").disabled = !ready;
+    document.getElementById("commit-count").textContent = ready ? "Ready to commit — no changing after this." :
+      (!state.dxPick && !state.precipPick) ? "Choose a diagnosis and a precipitant." :
+      !state.dxPick ? "Now choose the diagnosis." : "Now choose the precipitant.";
+  }
+  wireChoice("dx", function(id){ state.dxPick = id; check(); });
+  wireChoice("precip", function(id){ state.precipPick = id; check(); });
+  document.getElementById("commit-btn").addEventListener("click", function(){
+    var gained = revealChoice(DIAGNOSIS, "dx", state.dxPick, "Stage 5 — Diagnosis") +
+                 revealChoice(PRECIPITANT, "precip", state.precipPick, "Stage 5 — Precipitant");
+    state.score += gained; updateHUD();
+    document.getElementById("after").innerHTML =
+      '<div class="stage-score"><span>Stage score <b>+' + gained + ' / 16</b></span><span>Total <b>' + state.score + ' / 100</b></span></div>';
+    var row = app.querySelector(".btn-row");
+    row.innerHTML = '<button class="btn" id="next-btn" type="button">The first move →</button>';
+    document.getElementById("next-btn").addEventListener("click", function(){ state.stage = 5; renderFirstMove(); });
+    document.getElementById("next-btn").focus();
+  });
+}
+
+function renderFirstMove(){
+  state.phase = "stage"; state.movePick = null; updateHUD();
+  app.innerHTML = '<div class="stage-head"><span class="no">Stage 6 of 6</span></div>' +
+    choiceBlock(FIRST_MOVE, "move") +
+    '<div id="after"></div>' +
+    '<div class="btn-row"><button class="btn" id="move-btn" type="button" disabled>Do it</button>' +
+    '<span class="pick-count" id="move-count">Choose your first move.</span></div>';
+  scrollTop();
+  var h = app.querySelector("h2"); h.setAttribute("tabindex","-1"); h.focus({preventScroll:true});
+  wireChoice("move", function(id){
+    state.movePick = id;
+    document.getElementById("move-btn").disabled = false;
+    document.getElementById("move-count").textContent = "Ready — the patient is waiting.";
+  });
+  document.getElementById("move-btn").addEventListener("click", function(){
+    var gained = revealChoice(FIRST_MOVE, "move", state.movePick, "Stage 6 — First move");
+    state.score += gained; updateHUD();
+    document.getElementById("after").innerHTML =
+      '<div class="stage-score"><span>Stage score <b>+' + gained + ' / 12</b></span><span>Total <b>' + state.score + ' / 100</b></span></div>';
+    var row = app.querySelector(".btn-row");
+    row.innerHTML = '<button class="btn" id="next-btn" type="button">See the verdict →</button>';
+    document.getElementById("next-btn").addEventListener("click", renderVerdict);
+    document.getElementById("next-btn").focus();
+  });
+}
+
+/* ---------------- verdict ---------------- */
+function renderVerdict(){
+  state.phase = "verdict"; updateHUD();
+  try{
+    var key = "medverse:mystery:"+CASE.slug;
+    var prev = JSON.parse(localStorage.getItem(key) || "{}");
+    localStorage.setItem(key, JSON.stringify({
+      bestScore: Math.max(prev.bestScore || 0, state.score),
+      bestClues: Math.max(prev.bestClues || 0, Math.min(10, state.clues)),
+      lastScore: state.score, lastClues: Math.min(10, state.clues),
+      plays: (prev.plays || 0) + 1, completedAt: new Date().toISOString()
+    }));
+  }catch(e){}
+  var s = state.score;
+  var grade = s >= 85 ? "Consultant-level reasoning" :
+              s >= 70 ? "Strong — the case was yours to lose" :
+              s >= 50 ? "Getting there — the clues were closer than they looked" :
+                        "Rebuild the approach — replay and spend moves on mechanism, not detours";
+  var reviewHtml = state.review.map(function(r){
+    var cls = r.pts > 0 ? (r.kind === "useful" ? "mid" : "good") : "zero";
+    return '<div class="review-item"><div class="body"><div class="where">' + r.where + '</div>' +
+      '<div class="what">' + r.what + '</div><div class="why">' + r.why + '</div></div>' +
+      '<span class="pts ' + cls + '">+' + r.pts + ' pts</span></div>';
+  }).join("");
+
+  app.innerHTML =
+  '<article class="card score-hero"><span class="tag teal">Verdict</span>' +
+    '<div class="score-big" data-focus>' + s + '<small> / 100</small></div>' +
+    '<div class="grade">' + grade + '</div>' +
+    '<p style="color:var(--muted);margin-top:6px">Clues found: <b style="color:var(--ink)">' + Math.min(10, state.clues) + ' / 10</b></p>' +
+    '<p class="dx">'+CASE.verdictDx+'</p>' +
+    '<p style="color:var(--muted);max-width:40rem;margin:10px auto 0">'+CASE.verdictSummary+'</p>' +
+  '</article>' +
+
+  '<h2 class="section-title">The numbers that made the diagnosis</h2>' +
+  '<div class="card table-card"><table><caption>Key findings against this patient — every threshold with its source</caption><thead><tr><th>Measure</th><th>Reference / threshold</th><th>This patient</th></tr></thead><tbody>'+CASE.numbers.map(function(r){return '<tr><th>'+r[0]+'</th><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'}).join('')+'</tbody></table></div>' +
+
+  '<h2 class="section-title">Traps this case was built on</h2><div class="grid two">'+CASE.traps.map(function(t){return '<article class="card trap"><span class="mark">!</span><p>'+t+'</p></article>'}).join('')+'</div>' +
+
+  '<h2 class="section-title">Reasoning review — every choice, every point</h2>' +
+  '<article class="card"><div class="review">' + reviewHtml + '</div></article>' +
+
+  '<div class="btn-row"><button class="btn" id="again-btn" type="button">Play again</button>' +
+  '<span class="pick-count">Same patient, sharper moves — options reshuffle every playthrough. Can you find all 10 clues?</span></div>';
+  scrollTop(); focusHead();
+  document.getElementById("again-btn").addEventListener("click", function(){
+    resetState(); renderIntro(); scrollTop();
+  });
+}
+
+renderIntro();
 </script>
 </body>
 </html>

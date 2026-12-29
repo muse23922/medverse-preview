@@ -1,178 +1,621 @@
-<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"/>
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-<meta name="color-scheme" content="dark"/><link rel="icon" href="data:,"/>
-<title>MedVerse Clinical Mystery — Psychiatry: Signs &amp;amp; Symptoms</title>
+<meta name="color-scheme" content="dark"/>
+<link rel="icon" href="data:,"/>
+<title>MedVerse Clinical Mystery — Psychiatry: Signs &amp; Symptoms</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0c1116;--bg2:#10171f;--panel:#141d26;--panel2:#18232e;--line:#263442;--line-soft:#1d2936;--ink:#edf3f6;--muted:#a7b6c1;--faint:#8fa3b1;--teal:#4fb3a9;--teal-dim:#17332f;--amber:#d9a45b;--amber-dim:#352a18;--rose:#d97b7b;--rose-dim:#372022;--blue:#7fa8c9;--radius:18px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;color:var(--ink);background:radial-gradient(900px 480px at 85% -120px,rgba(79,179,169,.14),transparent 60%),radial-gradient(700px 420px at 0% 300px,rgba(127,168,201,.08),transparent 60%),var(--bg);font-family:"Manrope",system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.65}
-.wrap{max-width:1020px;margin:0 auto;padding:0 18px 56px}
-button{font:inherit;cursor:pointer;min-height:44px}button:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
-.chip{display:inline-flex;align-items:center;gap:5px;vertical-align:middle;font-size:.72rem;font-weight:700;line-height:1;padding:4px 8px;border-radius:999px;border:1px solid;white-space:nowrap;margin-inline-start:6px;direction:ltr}
-.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
-.chip.malzama{color:var(--teal);background:var(--teal-dim);border-color:rgba(79,179,169,.4)}
-.chip.standard{color:var(--amber);background:var(--amber-dim);border-color:rgba(217,164,91,.4)}
-.hud{position:sticky;top:0;z-index:20;margin:0 -18px;padding:12px 18px 10px;background:rgba(12,17,22,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
-.hud-row{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
-.brand{color:var(--faint);font-size:.88rem;font-weight:600}.brand b{color:var(--teal)}
-.hud-stats{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.stat{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:.88rem;color:var(--muted);font-weight:600}
-.stat b{color:var(--ink)}.stat .dot{width:8px;height:8px;border-radius:50%;background:var(--teal)}
-.progress{display:flex;gap:6px;margin-top:10px}.progress span{flex:1;height:6px;border-radius:999px;background:var(--line-soft)}
-.progress span.done{background:var(--teal)}.progress span.now{background:var(--amber)}
-.hero{padding:30px 0 6px}.crumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--faint);font-size:.85rem;margin-bottom:12px}
-.crumb .dot{width:4px;height:4px;border-radius:50%;background:var(--faint)}.crumb .here{color:var(--teal);font-weight:700}
-h1{font-size:clamp(1.9rem,5.6vw,3rem);line-height:1.2;margin:0 0 8px;font-weight:800}h1 .accent{color:var(--teal)}
-.lede{color:var(--muted);max-width:46rem;margin:0;font-size:1.02rem}.lede b{color:var(--ink)}
-.trace{display:block;width:100%;height:52px;margin-top:16px}.trace path{stroke:var(--teal);stroke-width:2.5;fill:none;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 3s ease forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-.legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:14px;padding:14px 16px;background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;font-size:.9rem;color:var(--muted)}
-.legend b{color:var(--ink)}
-.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line-soft);border-radius:var(--radius);padding:18px;margin-top:16px}
-.card h3{margin:0 0 8px;font-size:1.08rem}.card p{margin:6px 0;color:var(--muted)}
-.tag{display:inline-block;font-size:.78rem;font-weight:800;padding:3px 10px;border-radius:999px;margin-bottom:10px}
-.tag.rose{color:var(--rose);background:var(--rose-dim)}.tag.amber{color:var(--amber);background:var(--amber-dim)}
-.tag.teal{color:var(--teal);background:var(--teal-dim)}.tag.blue{color:var(--blue);background:rgba(127,168,201,.12)}
-.case-card{border-color:rgba(217,123,123,.35)}.present{font-size:1.1rem;color:var(--ink);line-height:1.65}
-.patient{display:flex;gap:12px;align-items:flex-start;margin-top:16px}
-.avatar{flex:0 0 auto;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--amber-dim);color:var(--amber);border:1px solid rgba(217,164,91,.4)}
-.patient.examiner .avatar{background:var(--teal-dim);color:var(--teal);border-color:rgba(79,179,169,.4)}
-.bubble{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line-soft);border-radius:16px;padding:14px 16px;color:var(--muted)}
-.bubble .who{display:block;font-size:.8rem;font-weight:800;color:var(--faint);margin-bottom:4px}
-.bubble [dir=rtl]{color:var(--ink);font-weight:600}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:14px;border:1px solid rgba(79,179,169,.5);background:var(--teal-dim);color:var(--ink);font-weight:800}
-.btn:disabled{opacity:.45;cursor:not-allowed}.btn.ghost{background:transparent;border-color:var(--line);color:var(--muted)}
-.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}.pick-count{color:var(--faint);font-size:.92rem;font-weight:600}
-.stage-head{margin-top:28px}.stage-head .no{color:var(--teal);font-weight:800;font-size:.9rem}
-h2{font-size:1.45rem;margin:2px 0 4px;line-height:1.35}.stage-sub{color:var(--muted);margin:0;max-width:46rem}
-.diff{font-size:.85rem;color:var(--amber);font-weight:700}
-.grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px}
-.opt{text-align:start;width:100%;color:var(--ink);background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line-soft);border-radius:var(--radius);padding:16px 18px;display:flex;gap:12px;align-items:flex-start;line-height:1.55}
-.opt:hover:not(:disabled){border-color:var(--line)}
-.opt .box{flex:0 0 auto;width:26px;height:26px;border-radius:8px;margin-top:2px;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:.85rem;color:var(--teal);background:var(--bg2)}
-.opt .opt-title{font-weight:700;display:block}.opt .opt-hint{color:var(--faint);font-size:.92rem;display:block;margin-top:2px}
-.opt .ar-q{display:block;color:var(--ink);font-weight:700;margin-top:4px}.opt .en-q{display:block;color:var(--faint);font-size:.88rem;margin-top:2px}
-.opt[aria-pressed=true]{border-color:var(--teal);background:linear-gradient(180deg,#1a2b30,var(--panel))}
-.opt[aria-pressed=true] .box{background:var(--teal-dim);border-color:var(--teal)}
-.opt:disabled{cursor:default;opacity:1}
-.opt.revealed-clue{border-color:rgba(79,179,169,.55)}.opt.revealed-useful{border-color:rgba(127,168,201,.5)}
-.opt.revealed-low{border-color:rgba(217,164,91,.45)}.opt.revealed-wrong{border-color:rgba(217,123,123,.55)}
-.opt .result{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line-soft);color:var(--muted);display:block}
-.opt .result b{color:var(--ink)}
-.pts{font-weight:800;font-size:.85rem;padding:3px 10px;border-radius:999px;display:inline-block;margin-top:8px}
-.pts.good{color:var(--teal);background:var(--teal-dim)}.pts.mid{color:var(--blue);background:rgba(127,168,201,.12)}
-.pts.zero{color:var(--amber);background:var(--amber-dim)}.pts.neg{color:var(--rose);background:var(--rose-dim)}
-.stage-score{margin-top:16px;padding:14px 16px;background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;color:var(--muted)}
-.stage-score b{color:var(--ink)}
-.score-hero{text-align:center;padding:30px 18px;margin-top:24px;border-color:rgba(79,179,169,.4)}
-.score-big{font-size:clamp(3rem,10vw,4.6rem);font-weight:800;line-height:1;color:var(--teal)}
-.score-big small{font-size:1.3rem;color:var(--faint)}
-.dx{font-size:1.2rem;font-weight:800;line-height:1.55;margin-top:14px}.dx span{color:var(--teal)}
-.trap{display:flex;gap:12px;align-items:flex-start;margin-top:12px;color:var(--muted)}.trap b{color:var(--ink)}
-.trap .mark{flex:0 0 auto;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--rose-dim);color:var(--rose);font-weight:800}
-.lang-toggle{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
-.lang-toggle button{background:transparent;border:0;color:var(--muted);padding:6px 14px;font-weight:800;min-height:36px}
-.lang-toggle button[aria-pressed=true]{background:var(--teal-dim);color:var(--ink)}
-.audio-box{margin-top:16px;padding:14px 16px;border:1px solid rgba(79,179,169,.4);border-radius:14px;background:var(--panel)}
-.audio-label{display:block;font-size:.9rem;font-weight:700;color:var(--muted);margin-bottom:8px}
-.audio-box audio{width:100%;height:40px;display:block}.voice-note{color:var(--faint);font-size:.88rem}
-.term{direction:ltr;unicode-bidi:isolate;font-weight:700;color:var(--ink)}
-body.mix{font-family:"Manrope","Noto Naskh Arabic",system-ui,sans-serif}
-.chain{margin:10px 0 0;padding-inline-start:22px;color:var(--muted)}.chain li{margin:7px 0}.chain b{color:var(--ink)}
-.say-it{margin-top:14px;padding:14px 16px;border-inline-start:4px solid var(--teal);background:var(--bg2);border-radius:12px;color:var(--muted)}
-.say-it b{color:var(--ink)}
-.reveal{display:none}.reveal.open{display:block;animation:fade .5s ease}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
-.verdict{margin-top:14px;padding:13px 16px;border-radius:14px;color:var(--muted)}
-.verdict.good{background:var(--teal-dim)}.verdict.miss{background:var(--amber-dim)}.verdict b{color:var(--ink)}
-.opt.right{border-color:var(--teal)}.opt.wrong{border-color:var(--rose)}
-footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line-soft);color:var(--faint);font-size:.9rem}
-footer p{margin:4px 0}footer a{color:var(--teal);font-weight:700}
-@media(min-width:760px){.wrap{padding:0 28px 64px}.hud{margin-inline:-28px;padding-inline:28px}.grid.two{grid-template-columns:1fr 1fr}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.trace path{animation:none;stroke-dashoffset:0}.reveal.open{animation:none}}
-</style></head>
-<body><div class="wrap">
-<div class="hud" role="region" aria-label="Progress"><div class="hud-row">
-<span class="brand"><b>MedVerse</b> · Clinical Mystery · Psychiatry</span>
-<span class="hud-stats"><span class="stat"><span class="dot"></span>Score <b id="hud-score">0 / 100</b></span></span></div>
-<div class="progress" id="hud-progress" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-<div class="hud-stage" id="hud-stage" style="color:var(--faint);font-size:.8rem;margin-top:6px;font-weight:600"></div></div>
-<main id="app"></main>
-<footer><p><a href="index.html">← MedVerse home</a> · <a href="psych-signs-mystery.html">Mystery</a> · <a href="psych-signs-osce.html">OSCE</a> · <a href="psych-signs-explain.html">Explain</a></p>
-<p><b>MedVerse · Clinical Mystery — Psychiatry: Signs &amp; Symptoms.</b> A fictional patient, built for education only — not medical advice. If you or someone you know is in crisis, seek urgent help from local emergency services or a trusted clinician — support works and you do not have to face it alone.</p>
-<p>Sources: <span class="chip malzama">Malzama</span> topic from the Malzama / course material · <span class="chip standard">Standard external</span> standard reference beyond it. No invented numbers and no doses are given.</p></footer>
-</div><script>var DATA={"hudStart": "The case file is open — name the phenomena before you name the disease.", "hudEnd": "Verdict time.", "h1": "The man who heard<br/>a <span class='accent'>commentary.</span>", "lede": "A young man is brought by his brother. Before any diagnosis, psychiatry asks a sharper question: <b>what exactly is the phenomenon?</b> Hallucination or illusion? Delusion or obsession? Get the words right and the diagnosis follows.", "caseTag": "The case — first presentation", "caseText": "Karim, 24, a former engineering student, has withdrawn over several months. He says neighbours <b>comment on everything he does</b> through the wall, that thoughts are being <b>put into his head</b> by a device, and that the TV presenter <b>sent him a personal message</b> last night. He has stopped studying, speaks little, and shows almost no facial expression. His brother asks: “Is he possessed, doctor — or is this an illness?”", "how": "<ol class='chain'><li><b>Investigate</b> — each stage, pick the 3 moves that matter most. Tricky options sound thorough.</li><li><b>Clues and costs</b> — sharp moves earn points; wasted or dangerous moves cost you.</li><li><b>Verdict</b> — the diagnosis, the traps, and the take-home, with every claim source-labelled.</li></ol>", "startLabel": "Open the case file", "stages": [{"no": "Stage 1 of 4", "title": "Pin down the perception", "sub": "He “hears” the neighbours. The exact phenomenology decides everything — pick the 3 questions that separate hallucination, illusion and normal perception.", "diff": "Difficulty: warm-up — but the traps use the right words for the wrong phenomenon.", "pick": 3, "options": [{"id": "voice-nature", "title": "Ask exactly what he hears, and whether others hear it", "hint": "“What do the voices say? Do they come through your ears, like my voice now?”", "pts": 10, "kind": "clue", "result": "<b>Clear voices, heard through his ears, commenting on his actions in the third person</b> — “now he is making tea, now he is lying.” Nobody else hears them.", "why": "A perception <b>without a stimulus</b>, experienced as real and external, is a <b>hallucination</b>. Third-person running commentary is a classic Schneiderian first-rank symptom.{MAL}"}, {"id": "illusion-check", "title": "Test whether a real sound is being misread", "hint": "“Is it worse when the fan or traffic is running? Could it be those sounds?”", "pts": 8, "kind": "clue", "result": "<b>No.</b> The voices are clearest in silence and have full sentences with his name in them.", "why": "Misinterpreting a <b>real</b> stimulus is an <b>illusion</b> — common in delirium and tiredness. Ruling it out sharpens the hallucination.{MAL}"}, {"id": "insight-voice", "title": "Ask whether he believes the voices are real", "hint": "“Do you think these could be your own thoughts, or an illness?”", "pts": 7, "kind": "clue", "result": "<b>“They are real, doctor. You just can't hear them because they target me.”</b> No doubt at all.", "why": "A hallucination held with <b>full conviction and no insight</b> points to psychosis; retained insight (“I know it isn't real”) suggests a different, often organic or dissociative, picture.{STD}"}, {"id": "possession", "title": "Agree it may be possession and refer to a sheikh first", "hint": "“Many families try that first — come back if it fails.”", "pts": -5, "kind": "wrong", "result": "<b>His brother looks relieved; Karim gets no assessment for months.</b>", "why": "Respecting beliefs matters, but <b>delaying assessment</b> of a first psychotic episode worsens outcomes. Explore the family's explanation <em>and</em> assess — both, not either/or.{STD}"}, {"id": "argue", "title": "Argue the voices cannot exist", "hint": "“Walls don't talk. Think logically.”", "pts": -5, "kind": "wrong", "result": "<b>Karim clams up and stops answering.</b>", "why": "Direct confrontation destroys rapport and never argues a delusion away. Curious, non-judgmental exploration gets the phenomenology.{MAL}"}, {"id": "volume", "title": "Ask only how loud the voices are", "hint": "“On a scale of loudness, where are they?”", "pts": 0, "kind": "low", "result": "“Normal speaking volume.” <b>True, and almost useless.</b>", "why": "Loudness does not classify the phenomenon. Content, person (second vs third), commands and insight do.{STD}"}]}, {"no": "Stage 2 of 4", "title": "Classify the beliefs", "sub": "Thoughts “put into his head”, a message from the TV. Pick the 3 moves that name these phenomena precisely.", "diff": "Difficulty: rising — delusion, obsession and overvalued idea all feel “fixed”. Only one fits.", "pick": 3, "options": [{"id": "insertion", "title": "Name the thought insertion", "hint": "“Do the thoughts feel like yours, or placed there from outside?”", "pts": 10, "kind": "clue", "result": "<b>“They arrive finished, like a file copied in. They are not mine.”</b>", "why": "<b>Thought insertion</b> — a passivity phenomenon and first-rank symptom: the boundary between self and world is breached.{MAL}"}, {"id": "reference", "title": "Name the idea of reference", "hint": "“Was the TV message meant for everyone, or specially for you?”", "pts": 8, "kind": "clue", "result": "<b>“The presenter looked at me and said my street's name. It was a warning for me.”</b>", "why": "Neutral events given <b>special personal meaning</b> = delusion of reference. Ask what exactly was said — vagueness hides it.{MAL}"}, {"id": "delusion-test", "title": "Test fixity, falsity and cultural fit", "hint": "“What would convince you otherwise? Do people around you share this belief?”", "pts": 7, "kind": "clue", "result": "<b>Nothing would convince him; nobody around him believes it; it dominates his day.</b>", "why": "A <b>delusion</b> is a fixed false belief, held despite evidence, out of keeping with culture and background. All three legs matter.{MAL}"}, {"id": "obsession", "title": "Call it an obsession because it repeats", "hint": "“The same thought keeps coming back, so it's obsessive.”", "pts": 0, "kind": "low", "result": "<b>It repeats — but he does not resist it or see it as his own unwanted thought.</b>", "why": "Obsessions are <b>ego-dystonic</b>: recognised as one's own, intrusive and resisted. Karim's belief is ego-syntonic and externally attributed — delusional, not obsessional.{STD}"}, {"id": "overvalued", "title": "Call it an overvalued idea", "hint": "“He just cares about this a lot.”", "pts": 0, "kind": "low", "result": "<b>It is not an understandable, culturally shared preoccupation — it is bizarre and self-referential.</b>", "why": "Overvalued ideas are understandable given personality and culture (e.g. a grievance pursued for years). Bizarre passivity phenomena are not.{STD}"}, {"id": "reassure-tv", "title": "Reassure him the TV cannot send messages", "hint": "“Broadcasts go to everyone, Karim.”", "pts": -5, "kind": "wrong", "result": "<b>“That's what they want you to think.”</b> The belief absorbs your reassurance.", "why": "Reassurance feeds delusional systems. Record the belief verbatim; do not debate it.{MAL}"}]}, {"no": "Stage 3 of 4", "title": "Read the rest of the examination", "sub": "He speaks little and shows no expression. Pick the 3 findings that complete the picture — and exclude mimics.", "diff": "Difficulty: the quiet symptoms are the ones students forget — and examiners love.", "pick": 3, "options": [{"id": "negative", "title": "Assess negative symptoms", "hint": "Avolition, alogia, anhedonia, affective flattening, asociality.", "pts": 10, "kind": "clue", "result": "<b>Flat affect, poverty of speech, no motivation, no pleasure, no friends.</b> Present for months, before the voices peaked.", "why": "<b>Negative symptoms</b> — things <em>subtracted</em> from normal function — predict disability more than voices do, and respond less to medication.{MAL}"}, {"id": "thought-form", "title": "Listen to the form of his speech", "hint": "Rate, rhythm, coherence — not just content.", "pts": 8, "kind": "clue", "result": "<b>Answers drift off the question and lose the thread</b> (loosening of associations), though grammar is intact.", "why": "<b>Formal thought disorder</b> is about <em>how</em> thoughts connect, not what they contain. Content = delusions; form = derailment, tangentiality, word salad.{MAL}"}, {"id": "organic", "title": "Screen for organic and substance causes", "hint": "Fever, confusion, head injury, cannabis or stimulant use, seizures.", "pts": 7, "kind": "clue", "result": "<b>Alert, oriented, afebrile, no substances, no seizures.</b> Onset was gradual over months.", "why": "First-episode psychosis still needs an <b>organic screen</b> — delirium, substances, thyroid and neurological disease can all mimic it. Clear consciousness argues against delirium.{STD}"}, {"id": "catatonia-label", "title": "Label his stillness catatonia", "hint": "“He barely moves — that's catatonia.”", "pts": 0, "kind": "low", "result": "<b>He moves normally when asked; no posturing, waxy flexibility or mutism.</b>", "why": "Catatonia is a specific motor syndrome (stupor, posturing, echophenomena), not simply being withdrawn. Naming it wrongly misdirects treatment.{STD}"}, {"id": "depression-only", "title": "Call the flatness depression and stop there", "hint": "“Low mood explains withdrawal.”", "pts": 0, "kind": "low", "result": "<b>He denies sadness or guilt; the flatness came with the voices and passivity phenomena.</b>", "why": "Depression can flatten affect, but stopping there misses first-rank symptoms. Mood and psychosis must both be examined, every time.{MAL}"}, {"id": "iq", "title": "Order an IQ test to explain the withdrawal", "hint": "“Maybe he just can't cope with engineering.”", "pts": -5, "kind": "wrong", "result": "<b>Weeks pass; the psychosis is untreated.</b>", "why": "A low-yield detour. Function <em>declined</em> from a previous level — that decline is the clue, not ability.{STD}"}]}, {"no": "Stage 4 of 4", "title": "Formulate and act", "sub": "You have the phenomena. Pick the 3 moves that turn description into safe management.", "diff": "Difficulty: final — the dangerous option sounds kind.", "pick": 3, "options": [{"id": "formulation", "title": "Formulate: first-episode psychosis, likely schizophrenia spectrum", "hint": "Summarise phenomena, duration, function, risks and unknowns for the team.", "pts": 10, "kind": "clue", "result": "<b>Months of negative symptoms + third-person hallucinations + thought insertion + delusions of reference, with functional decline.</b>", "why": "Phenomenology first, label second: the pattern fits a <b>schizophrenia-spectrum psychosis</b>; duration and exclusion of mood/organic causes confirm it over time.{MAL}"}, {"id": "risk", "title": "Assess risk to self and others, calmly and directly", "hint": "Voices' content and commands, intent, protective factors, vulnerability.", "pts": 8, "kind": "clue", "result": "<b>No command hallucinations, no intent to harm; he is frightened and neglecting meals.</b> Brother is supportive.", "why": "Risk assessment is part of every psychosis assessment — including <b>self-neglect and vulnerability</b>, not only violence. Ask directly; asking does not plant ideas.{STD}"}, {"id": "refer", "title": "Urgent psychiatric referral + family psychoeducation", "hint": "Explain illness model without mocking beliefs; agree a follow-up plan.", "pts": 7, "kind": "clue", "result": "<b>The family accepts referral when the explanation respects their faith and names the illness.</b>", "why": "Early intervention improves outcomes in first-episode psychosis; family engagement is treatment, not an extra.{STD}"}, {"id": "send-home", "title": "Send him home — he is quiet and not violent", "hint": "“Come back if it gets worse.”", "pts": -5, "kind": "wrong", "result": "<b>Quiet psychosis is still psychosis.</b> He stops eating properly within weeks.", "why": "Absence of violence is not absence of illness or risk. Self-neglect and deterioration are risks too.{STD}"}, {"id": "sedate", "title": "Sedate him heavily so the voices stop today", "hint": "A large calming dose, no assessment.", "pts": -5, "kind": "wrong", "result": "<b>He sleeps; nothing is assessed, and trust is lost.</b>", "why": "Sedation is not treatment of psychosis and obscures examination. Antipsychotic treatment follows assessment, with monitoring.{MAL}"}, {"id": "promise", "title": "Promise the voices will disappear within days", "hint": "“Take this and you'll be cured by Friday.”", "pts": 0, "kind": "low", "result": "<b>When they don't, the family concludes doctors lie.</b>", "why": "Honest timelines preserve alliance. Response is gradual and partial for many; negative symptoms especially so.{STD}"}]}], "verdictDx": "Diagnosis: <span>first-episode psychosis — schizophrenia spectrum</span>, built from named phenomena.", "verdictText": "Third-person auditory hallucinations, thought insertion and delusions of reference are positive symptoms; flat affect, alogia and avolition are negative symptoms; loosening of associations is formal thought disorder.{MAL} Naming each phenomenon correctly is what separates a description from a diagnosis.", "traps": ["<b>Illusion vs hallucination:</b> an illusion misreads a real stimulus; a hallucination has no stimulus at all.{MAL}", "<b>Obsession vs delusion:</b> obsessions are resisted and recognised as one's own; delusions are believed and often externally attributed.{STD}", "<b>Quiet ≠ well:</b> negative symptoms and self-neglect carry risk even without agitation or violence.{STD}"], "takeHome": "<ol class='chain'><li>Classify perception (hallucination / illusion), belief (delusion / obsession / overvalued idea), thought form, mood, cognition and insight — every time.{MAL}</li><li>First-rank symptoms (third-person voices, passivity, thought insertion) point strongly to schizophrenia-spectrum psychosis.{MAL}</li><li>Always screen organic/substance causes and assess risk, including self-neglect.{STD}</li></ol>", "subject": "Psychiatry", "title": "Signs &amp; Symptoms", "mode": "Clinical Mystery", "trace": "<svg class=\"trace\" viewBox=\"0 0 1000 64\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M0,32 L60,32 Q90,2 120,32 Q150,62 180,32 L240,32 Q270,2 300,32 Q330,62 360,32 L420,32 Q450,2 480,32 Q510,62 540,32 L600,32 Q630,2 660,32 Q690,62 720,32 L780,32 Q810,2 840,32 Q870,62 900,32 L1000,32\"/></svg>", "legend": "<div class=\"legend\"><span><b>Every claim carries its source:</b></span><span><span class=\"chip malzama\">Malzama</span> topic from the Malzama / course material</span><span><span class=\"chip standard\">Standard external</span> standard reference beyond it — no invented numbers, no doses</span></div>"};
+  :root{
+    --bg:#0c1116; --bg2:#10171f; --panel:#141d26; --panel2:#18232e;
+    --line:#263442; --line-soft:#1d2936;
+    --ink:#edf3f6; --muted:#a7b6c1; --faint:#7e919f;
+    --teal:#4fb3a9; --teal-dim:#17332f; --amber:#d9a45b; --amber-dim:#352a18;
+    --rose:#d97b7b; --rose-dim:#372022; --blue:#7fa8c9;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink);
+    background:
+      radial-gradient(900px 480px at 85% -120px, rgba(79,179,169,.14), transparent 60%),
+      radial-gradient(700px 420px at 0% 240px, rgba(127,168,201,.08), transparent 60%),
+      var(--bg);
+    font-family:"Manrope", system-ui, sans-serif;
+    font-size:16px; line-height:1.7;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  .wrap{max-width:1020px; margin:0 auto; padding:0 18px 56px}
+  button{font:inherit; cursor:pointer; min-height:44px}
+  button:focus-visible, a:focus-visible{outline:2px solid var(--teal); outline-offset:2px}
+  [tabindex="-1"]:focus{outline:none}
+
+  /* ---------- source chips ---------- */
+  .chip{display:inline-flex; align-items:center; gap:5px; vertical-align:middle;
+    font-size:.72rem; font-weight:700; line-height:1; padding:4px 8px; border-radius:999px;
+    border:1px solid; white-space:nowrap; margin-inline-start:6px}
+  .chip::before{content:""; width:6px; height:6px; border-radius:50%; background:currentColor}
+  .chip.malzama{color:var(--teal); background:var(--teal-dim); border-color:rgba(79,179,169,.4)}
+  .chip.standard{color:var(--amber); background:var(--amber-dim); border-color:rgba(217,164,91,.4)}
+  .val{font-weight:800; color:var(--ink); white-space:nowrap}
+  .unit{color:var(--faint); font-size:.85em}
+
+  /* ---------- HUD ---------- */
+  .hud{position:sticky; top:0; z-index:20; margin:0 -18px; padding:12px 18px 10px;
+    background:rgba(12,17,22,.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--line-soft)}
+  .hud-row{display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center; justify-content:space-between}
+  .hud .brand{color:var(--faint); font-size:.85rem; font-weight:600; white-space:nowrap}
+  .hud .brand .brand-long{display:none}
+  @media (min-width:560px){ .hud .brand .brand-long{display:inline} .hud .brand .brand-short{display:none} }
+  .hud .brand b{color:var(--teal)}
+  .hud-stats{display:flex; gap:8px; flex-wrap:wrap}
+  .stat{display:inline-flex; align-items:center; gap:7px; padding:5px 12px; border-radius:999px;
+    border:1px solid var(--line); background:var(--panel); font-size:.88rem; color:var(--muted); font-weight:600}
+  .stat b{color:var(--ink); font-weight:800}
+  .stat .dot{width:8px;height:8px;border-radius:50%;background:var(--amber)}
+  .stat.score .dot{background:var(--teal)}
+  .progress{display:flex; gap:6px; margin-top:10px}
+  .progress span{flex:1; height:6px; border-radius:999px; background:var(--line-soft)}
+  .progress span.done{background:var(--teal)}
+  .progress span.now{background:var(--amber)}
+  .hud-stage{color:var(--faint); font-size:.8rem; margin-top:6px; font-weight:600}
+
+  /* ---------- hero / intro ---------- */
+  .hero{padding:30px 0 6px}
+  .crumb{display:flex; flex-wrap:wrap; gap:8px; align-items:center; color:var(--faint); font-size:.85rem; margin-bottom:12px}
+  .crumb .dot{width:4px;height:4px;border-radius:50%;background:var(--faint)}
+  .crumb .here{color:var(--teal); font-weight:700}
+  h1{font-size:clamp(1.9rem,5.6vw,3.1rem); line-height:1.2; margin:0 0 8px; font-weight:800}
+  .lede{color:var(--muted); max-width:44rem; margin:0; font-size:1.02rem}
+  .trace{display:block; width:100%; height:64px; margin-top:18px}
+  .trace path{stroke:var(--teal); stroke-width:2.5; fill:none; stroke-linecap:round;
+    stroke-dasharray:1400; stroke-dashoffset:1400; animation:draw 3.2s ease forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .legend{display:flex; flex-wrap:wrap; gap:10px 22px; margin-top:14px; padding:14px 16px;
+    background:var(--panel); border:1px solid var(--line-soft); border-radius:14px; font-size:.9rem; color:var(--muted)}
+  .legend b{color:var(--ink)}
+
+  .card{background:linear-gradient(180deg,var(--panel2),var(--panel)); border:1px solid var(--line-soft);
+    border-radius:var(--radius); padding:18px}
+  .card h3{margin:0 0 8px; font-size:1.08rem}
+  .card p{margin:0; color:var(--muted)}
+  .tag{display:inline-block; font-size:.78rem; font-weight:800; padding:3px 10px; border-radius:999px; margin-bottom:10px}
+  .tag.rose{color:var(--rose); background:var(--rose-dim)}
+  .tag.amber{color:var(--amber); background:var(--amber-dim)}
+  .tag.teal{color:var(--teal); background:var(--teal-dim)}
+  .tag.blue{color:var(--blue); background:rgba(127,168,201,.12)}
+
+  .case-card{margin-top:22px; border-color:rgba(217,123,123,.35)}
+  .case-card .present{font-size:1.12rem; color:var(--ink); line-height:1.65}
+  .vitals-strip{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}
+  .vitals-strip span{border:1px solid var(--line); border-radius:999px; padding:5px 12px; font-size:.88rem; color:var(--muted)}
+  .how{margin-top:14px}
+  .how ol{margin:8px 0 0; padding-inline-start:22px; color:var(--muted)}
+  .how li{margin:5px 0}
+  .how b{color:var(--ink)}
+
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:12px 22px; border-radius:14px; border:1px solid rgba(79,179,169,.5);
+    background:var(--teal-dim); color:var(--ink); font-weight:800; font-size:1rem}
+  .btn:hover:not(:disabled){border-color:var(--teal)}
+  .btn:disabled{opacity:.45; cursor:not-allowed}
+  .btn.ghost{background:transparent; border-color:var(--line); color:var(--muted); font-weight:700}
+  .btn-row{display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; align-items:center}
+  .pick-count{color:var(--faint); font-size:.92rem; font-weight:600}
+
+  /* ---------- stage ---------- */
+  .stage-head{margin-top:28px}
+  .stage-head .no{color:var(--teal); font-weight:800; font-size:.9rem}
+  h2{font-size:1.5rem; margin:2px 0 4px; line-height:1.35}
+  .stage-sub{color:var(--muted); margin:0 0 6px; max-width:46rem}
+  .diff{font-size:.82rem; color:var(--amber); font-weight:700}
+  .grid{display:grid; grid-template-columns:1fr; gap:14px; margin-top:16px}
+  .opt{text-align:start; width:100%; color:var(--ink);
+    background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line-soft); border-radius:var(--radius); padding:16px 18px;
+    display:flex; gap:12px; align-items:flex-start; line-height:1.55}
+  .opt:hover:not(:disabled){border-color:var(--line)}
+  .opt .box{flex:0 0 auto; width:26px; height:26px; border-radius:8px; margin-top:2px;
+    border:1.5px solid var(--line); display:grid; place-items:center;
+    font-weight:800; font-size:.85rem; color:var(--teal); background:var(--bg2)}
+  .opt .opt-title{font-weight:700; display:block}
+  .opt .opt-hint{color:var(--faint); font-size:.9rem; display:block; margin-top:2px}
+  .opt[aria-pressed="true"]{border-color:var(--teal); background:linear-gradient(180deg,#1a2b30,var(--panel))}
+  .opt[aria-pressed="true"] .box{background:var(--teal-dim); border-color:var(--teal)}
+  .opt:disabled{cursor:default; opacity:1}
+  .opt.revealed-clue{border-color:rgba(79,179,169,.55)}
+  .opt.revealed-useful{border-color:rgba(127,168,201,.5)}
+  .opt.revealed-low{border-color:rgba(217,164,91,.45)}
+  .opt.revealed-wrong{border-color:rgba(217,123,123,.55)}
+  .opt .result{margin-top:10px; padding-top:10px; border-top:1px dashed var(--line-soft); color:var(--muted); display:block}
+  .opt .result b{color:var(--ink)}
+  .opt .verdict-line{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:10px}
+  .pts{font-weight:800; font-size:.85rem; padding:3px 10px; border-radius:999px}
+  .pts.good{color:var(--teal); background:var(--teal-dim)}
+  .pts.mid{color:var(--blue); background:rgba(127,168,201,.12)}
+  .pts.zero{color:var(--amber); background:var(--amber-dim)}
+  .clue-badge{font-weight:800; font-size:.8rem; color:var(--amber)}
+  .missed{margin-top:16px; border-color:rgba(217,164,91,.4)}
+  .missed ul{margin:8px 0 0; padding-inline-start:20px; color:var(--muted)}
+  .missed b{color:var(--ink)}
+  .stage-score{margin-top:16px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;
+    padding:14px 16px; background:var(--panel); border:1px solid var(--line-soft); border-radius:14px; color:var(--muted)}
+  .stage-score b{color:var(--ink)}
+
+  /* ranking */
+  .rank-list{display:grid; gap:10px; margin-top:16px}
+  .rank-slot{display:flex; gap:12px; align-items:center; padding:12px 16px; border-radius:14px;
+    border:1.5px dashed #3d556b; color:var(--muted); background:rgba(127,168,201,.05);
+    min-height:52px; font-weight:700}
+  .rank-slot.filled{border-style:solid; border-color:rgba(79,179,169,.5); color:var(--ink); background:var(--panel)}
+  .rank-slot .rn{flex:0 0 auto; width:30px; height:30px; border-radius:9px; display:grid; place-items:center;
+    background:var(--teal-dim); color:var(--teal); font-weight:800}
+  .rank-slot .pts{margin-inline-start:auto}
+
+  /* verdict */
+  .score-hero{text-align:center; padding:30px 18px; margin-top:24px; border-color:rgba(79,179,169,.4)}
+  .score-big{font-size:clamp(3rem,10vw,4.6rem); font-weight:800; line-height:1; color:var(--teal)}
+  .score-big small{font-size:1.3rem; color:var(--faint); font-weight:700}
+  .grade{font-size:1.15rem; font-weight:800; margin-top:8px}
+  .dx{font-size:1.25rem; font-weight:800; line-height:1.5; margin-top:14px}
+  .dx span{color:var(--teal)}
+  .table-card{padding:6px 0; overflow:hidden; margin-top:14px}
+  table{width:100%; border-collapse:collapse; font-size:.96rem}
+  caption{text-align:start; padding:12px 18px 4px; color:var(--faint); font-size:.88rem}
+  th,td{padding:12px 14px; text-align:start; vertical-align:top; border-top:1px solid var(--line-soft)}
+  thead th{border-top:0; color:var(--muted); font-size:.88rem}
+  tbody th{color:var(--ink)}
+  td{color:var(--muted)}
+  td .cell{display:flex; flex-direction:column; align-items:flex-start; gap:4px}
+  .trap{display:flex; gap:12px; align-items:flex-start}
+  .trap .mark{flex:0 0 auto; width:30px; height:30px; border-radius:9px; display:grid; place-items:center;
+    background:var(--rose-dim); color:var(--rose); font-weight:800; margin-top:3px}
+  .review{margin-top:14px; display:grid; gap:0}
+  .review-item{display:flex; gap:12px; align-items:flex-start; padding:13px 2px; border-top:1px solid var(--line-soft)}
+  .review-item:first-child{border-top:0}
+  .review-item .body{flex:1; min-width:0}
+  .review-item .where{color:var(--faint); font-size:.8rem; font-weight:700}
+  .review-item .what{font-weight:700}
+  .review-item .why{color:var(--muted); font-size:.93rem}
+  .review-item .pts{flex:0 0 auto; margin-top:2px}
+  .section-title{margin-top:34px}
+  footer{margin-top:48px; padding-top:20px; border-top:1px solid var(--line-soft); color:var(--faint); font-size:.9rem}
+  footer p{margin:4px 0}
+
+  @media (min-width:760px){
+    .wrap{padding:0 28px 64px}
+    .hud{margin-inline:-28px; padding-inline:28px}
+    .grid.two{grid-template-columns:1fr 1fr}
+    td .cell{flex-direction:row; align-items:center; gap:8px; flex-wrap:wrap}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .trace path{animation:none; stroke-dashoffset:0}
+  }
+*{overflow-wrap:anywhere}table{table-layout:fixed;width:100%}</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hud" role="region" aria-label="Game progress">
+    <div class="hud-row">
+      <span class="brand"><b>MedVerse</b><span class="brand-long"> · Clinical Mystery · Signs &amp; Symptoms</span><span class="brand-short"> · Mystery</span></span>
+      <span class="hud-stats">
+        <span class="stat"><span class="dot"></span>Clues <b id="hud-clues">0 / 10</b></span>
+        <span class="stat score"><span class="dot"></span>Score <b id="hud-score">0 / 100</b></span>
+      </span>
+    </div>
+    <div class="progress" id="hud-progress" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="hud-stage" id="hud-stage">The case file is open — diagnosis unknown.</div>
+  </div>
+
+  <main id="app"></main>
+
+  <footer>
+    <p><a href="index.html" style="color:var(--teal);font-weight:700">← MedVerse home</a></p>
+    <p>MedVerse · Clinical Mystery — Psychiatry, Signs &amp; Symptoms. A fictional patient, built for education only; real treatment decisions follow the patient's case and current guidelines.</p>
+    <p>Every medical number is labelled with its source: <span class="chip malzama">Malzama</span> from our Malzama, built from the handout, or <span class="chip standard">Standard external</span> a standard value from an external reference. The patient's own readings are part of the fictional case.</p>
+  </footer>
+</div>
+
+<script>
 "use strict";
-var MAL='<span class="chip malzama">Malzama</span>',STD='<span class="chip standard">Standard external</span>';
-function chipify(s){return String(s).split("{MAL}").join(MAL).split("{STD}").join(STD)}
-var state={stage:-1,score:0,selected:{},revealed:false};
-function shuffled(a){var o=a.slice();for(var i=o.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=o[i];o[i]=o[j];o[j]=t}return o}
-function maxScore(){var m=0;DATA.stages.forEach(function(st){var p=st.options.map(function(o){return o.pts}).sort(function(a,b){return b-a});for(var i=0;i<st.pick;i++)m+=Math.max(0,p[i])});return m}
-function hud(){document.getElementById('hud-score').textContent=state.score+' / '+maxScore();
- var seg=document.querySelectorAll('#hud-progress span');
- seg.forEach(function(s,i){s.className=i<state.stage?'done':(i===state.stage?'now':'')});
- document.getElementById('hud-stage').textContent=state.stage<0?DATA.hudStart:(state.stage>=DATA.stages.length?DATA.hudEnd:DATA.stages[state.stage].no+' — '+DATA.stages[state.stage].title)}
+var STD='<span class="chip standard">Standard external</span>';
+var MAL='<span class="chip malzama">Malzama</span>';
+var CASE={"slug": "psych-signs", "subject": "Psychiatry", "title": "Signs & Symptoms", "caseTitle": "The Woman Who Picked at the Sheets", "setting": "Orthopaedic ward, 02:40, third night after hip fracture surgery", "presentation": "78-year-old retired teacher, previously sharp and living alone, is shouting that insects are crawling over the bed. She plucks at the sheets, tries to climb out, then dozes mid-sentence. By morning she is drowsy and barely remembers the night. Her daughter insists: 'This is not her — but could it be dementia starting?' The night nurse asks you to prescribe something to settle her.", "vitals": ["BP 148/86", "HR 104", "RR 20", "Temp 37.8°C", "SpO2 94% air"], "stages": [{"title": "Stage 1 — History", "sub": "Choose the questions that separate a sudden brain failure from a chronic one. Answers are revealed as you pick.", "diff": "Hard", "pick": 4, "pickLabel": "Pick 4 questions", "options": [{"id": "h1", "title": "Baseline & timeline from daughter", "hint": "Collateral: what was she like last week?", "pts": 5, "kind": "clue", "result": "Daughter: fully independent, doing crosswords and shopping alone 5 days ago. Confusion began abruptly on post-op day 1 and fluctuates hour to hour.", "why": "Acute onset + fluctuation + previously intact baseline is delirium until proven otherwise, not dementia."}, {"id": "h2", "title": "Family history of dementia", "hint": "Her mother had Alzheimer's at 85", "pts": 0, "kind": "wrong", "result": "Mother developed Alzheimer's in her mid-80s. Daughter fears 'it has started in Mum too.'", "why": "A family history is a seductive anchor. Dementia does not begin overnight after surgery."}, {"id": "h3", "title": "New medicines since admission", "hint": "What was started in the last 72 hours?", "pts": 5, "kind": "clue", "result": "Started since surgery: tramadol, a bladder anticholinergic for urgency, and a sedating antihistamine at night. Her usual thiazide was continued despite poor intake.", "why": "New anticholinergic/opioid load in an older post-op patient is a classic precipitant stack."}, {"id": "h4", "title": "Alcohol & sedative use", "hint": "Daily drinking? Last drink when?", "pts": 3, "kind": "useful", "result": "One small glass of wine with dinner; none since admission 4 days ago. No tremor, sweating or seizures.", "why": "Useful to exclude withdrawal, but the dose and absence of autonomic storm make it unlikely here."}, {"id": "h5", "title": "Pain, urine & bowels", "hint": "The unglamorous trio", "pts": 5, "kind": "clue", "result": "Pain 8/10 when moved, has not opened bowels in 4 days, bladder scan yesterday 'not done'. She is grimacing and restless between dozes.", "why": "Pain, constipation and retention are top reversible drivers of post-op delirium — and easy to miss at 02:40."}, {"id": "h6", "title": "Mood over past months", "hint": "Depression with pseudodementia?", "pts": 0, "kind": "low", "result": "No low mood, anhedonia or weight loss before the fall. She was planning a trip with friends.", "why": "Depressive pseudodementia evolves over weeks-months with mood symptoms first; absent here."}, {"id": "h7", "title": "Previous psychotic episodes", "hint": "Any lifelong psychiatric history?", "pts": 0, "kind": "low", "result": "No psychiatric history, no prior hallucinations, never on antipsychotics.", "why": "First 'psychosis' at 78 with clouded consciousness is medical until proven otherwise."}, {"id": "h8", "title": "Ask her why insects are there", "hint": "Explore the belief in detail", "pts": 0, "kind": "wrong", "result": "She mumbles about insects, loses the thread, then stares past you. No fixed systematised belief emerges.", "why": "Chasing delusional content wastes the window; the sign that matters is inattention, not the insects."}], "no": "Stage 1 of 6"}, {"title": "Stage 2 — Examination / MSE", "sub": "Examine the signs that discriminate. Observation counts as much as answers.", "diff": "Hard", "pick": 3, "pickLabel": "Pick 3 examinations", "options": [{"id": "e1", "title": "Attention: months backwards / digit span", "hint": "The core bedside test", "pts": 6, "kind": "clue", "result": "Cannot recite months backwards past October; digit span 3 forwards. She drifts off mid-task.", "why": "Inattention is the cardinal sign of delirium. In dementia attention is relatively preserved early; in schizophrenia it is not this globally impaired."}, {"id": "e2", "title": "Level & fluctuation of consciousness", "hint": "Alert, drowsy, hyperalert?", "pts": 6, "kind": "clue", "result": "Drowsy, eyes closing, then suddenly hyperalert and agitated when a trolley passes. GCS fluctuates 13-15.", "why": "Clouded, fluctuating consciousness separates delirium from primary psychosis and dementia."}, {"id": "e3", "title": "Orientation & recent memory", "hint": "Time, place, person", "pts": 2, "kind": "useful", "result": "Disoriented to time and place, knows her name, cannot register 3 objects. Daughter says this is entirely new.", "why": "Useful, but disorientation alone occurs in dementia too — attention and course discriminate better."}, {"id": "e4", "title": "Hallucination modality & behaviour", "hint": "What does she see/hear/do?", "pts": 6, "kind": "clue", "result": "Vivid visual hallucinations of insects, picking at bedclothes (carphology), misidentifies nurse as her sister. No voices commenting.", "why": "Visual hallucinations + picking + misidentification point to delirium; auditory running commentary points elsewhere."}, {"id": "e5", "title": "Formal thought disorder screen", "hint": "Tangentiality, neologisms?", "pts": 0, "kind": "wrong", "result": "Speech is rambling and incoherent when drowsy, but no neologisms, clang associations or loosening when briefly lucid.", "why": "Incoherence from clouded consciousness is not schizophrenic formal thought disorder."}, {"id": "e6", "title": "Full neurological exam for focal signs", "hint": "Weakness, pupils, tone", "pts": 0, "kind": "low", "result": "No focal weakness, pupils equal/reactive, no meningism, plantars down. Mild asterixis not seen.", "why": "Worth doing, but a normal focal exam does not exclude delirium — most causes are systemic."}, {"id": "e7", "title": "Mood & affect rating", "hint": "Is this mania or depression?", "pts": 0, "kind": "wrong", "result": "Affect is fearful and labile, swinging with her confusion; no elation, pressure of speech or sustained low mood.", "why": "Labile fear in a confused patient is not a primary mood episode."}, {"id": "e8", "title": "Insight & judgement interview", "hint": "Does she know she is ill?", "pts": 0, "kind": "low", "result": "No insight; insists she must get up to 'feed the cat' at home.", "why": "Lack of insight is non-specific across delirium, dementia and psychosis."}], "no": "Stage 2 of 6"}, {"title": "Stage 3 — Investigations", "sub": "Pick tests that find a reversible cause, not tests that decorate the notes.", "diff": "Hard", "pick": 4, "pickLabel": "Pick 4 investigations", "options": [{"id": "i1", "title": "Bedside: glucose, SpO2, bladder scan, pain score", "hint": "Minutes, not hours", "pts": 5, "kind": "clue", "result": "Glucose normal, SpO2 94%, bladder scan 850 mL — acute urinary retention. Pain uncontrolled on movement.", "why": "Retention alone can drive delirium; bedside causes are found at the bedside."}, {"id": "i2", "title": "Bloods: FBC, U&E, calcium, LFT, CRP", "hint": "The metabolic screen", "pts": 5, "kind": "clue", "result": "Na 128 (was 138), urea raised, CRP 96, Hb stable, calcium normal. Poor oral intake since surgery.", "why": "Hyponatraemia + dehydration + inflammation: a multifactorial delirium, not a single magic cause."}, {"id": "i3", "title": "Septic screen: cultures, urinalysis, CXR if indicated", "hint": "Infection hunt, targeted", "pts": 5, "kind": "clue", "result": "Temp 37.8, urine cloudy with nitrites, chest clear, wound clean. Cultures sent before antibiotics.", "why": "Infection is a common precipitant, but a positive dipstick alone in an older adult does not prove UTI — correlate clinically."}, {"id": "i4", "title": "ECG", "hint": "Rate, rhythm, QT, ischaemia", "pts": 5, "kind": "clue", "result": "Sinus tachycardia 104, no ischaemia, QTc borderline prolonged.", "why": "Needed before any sedating drug and to exclude silent MI as a precipitant in an older post-op patient."}, {"id": "i5", "title": "CT head immediately, before anything else", "hint": "Rule out stroke/bleed first?", "pts": 0, "kind": "wrong", "result": "CT (done later) shows only age-related atrophy, no bleed or infarct.", "why": "CT is for focal signs, head injury, anticoagulation or failure to improve — scanning first delays treating retention, pain and sepsis."}, {"id": "i6", "title": "MRI brain + lumbar puncture tonight", "hint": "Full neuro work-up", "pts": 0, "kind": "wrong", "result": "Not done; no fever >38.5, no meningism, no seizures.", "why": "Over-investigation in a frail delirious patient adds risk and delay without a meningoencephalitis picture."}, {"id": "i7", "title": "Vitamin B12, folate, TFTs, syphilis serology", "hint": "Dementia screen now", "pts": 0, "kind": "low", "result": "Sent as routine; results days away and would not change tonight's management.", "why": "A dementia screen does not diagnose tonight's acute confusion."}, {"id": "i8", "title": "EEG", "hint": "Look for epileptic activity", "pts": 0, "kind": "low", "result": "Not indicated: no witnessed seizures, no episodic unresponsiveness pattern.", "why": "EEG is for suspected non-convulsive seizures, not routine delirium."}], "no": "Stage 3 of 6"}], "rank": [{"id": "r1", "label": "Delirium (multifactorial, post-operative)", "correctPos": 1, "pts": 5, "why": "Acute, fluctuating, inattentive, clouded — textbook delirium."}, {"id": "r2", "label": "Dementia (new Alzheimer's disease)", "correctPos": 4, "pts": 2, "why": "Chronic and insidious; cannot explain overnight onset after intact baseline."}, {"id": "r3", "label": "Alcohol withdrawal delirium", "correctPos": 3, "pts": 3, "why": "Possible in any confused inpatient, but intake was minimal and no autonomic storm."}, {"id": "r4", "label": "Late-onset schizophrenia / delusional disorder", "correctPos": 6, "pts": 1, "why": "Clear consciousness and systematised delusions expected; visual hallucinations and clouding argue against."}, {"id": "r5", "label": "Depression with psychotic features", "correctPos": 5, "pts": 1, "why": "No preceding mood syndrome; consciousness would be clear."}, {"id": "r6", "label": "Sepsis/metabolic encephalopathy as the driver of the delirium", "correctPos": 2, "pts": 4, "why": "Not a rival diagnosis — the mechanism. Ranked second because treating it treats the delirium."}], "diagnosis": {"title": "Diagnosis", "sub": "What best explains the whole picture?", "diff": "Hard", "options": [{"id": "d1", "title": "Dementia, newly unmasked by hospital", "hint": "Daughter's fear", "pts": 0, "kind": "wrong", "result": "Wrong.", "why": "Hospital unmasks dementia by removing routines, but attention and consciousness are not this impaired and onset is not overnight."}, {"id": "d2", "title": "Hyperactive/mixed delirium", "hint": "Acute brain failure", "pts": 10, "kind": "clue", "result": "Correct.", "why": "Acute onset, fluctuation, inattention, clouded consciousness, visual hallucinations and multiple precipitants."}, {"id": "d3", "title": "Late-onset schizophrenia", "hint": "First psychosis at 78", "pts": 0, "kind": "wrong", "result": "Wrong.", "why": "Primary psychosis has clear consciousness and predominantly auditory hallucinations."}, {"id": "d4", "title": "Mania with psychotic features", "hint": "Agitated, sleepless, shouting", "pts": 0, "kind": "wrong", "result": "Wrong.", "why": "No elation, grandiosity or pressure of speech; she is drowsy between outbursts."}, {"id": "d5", "title": "Conversion / functional disorder", "hint": "No focal neurology", "pts": 0, "kind": "wrong", "result": "Wrong.", "why": "Dangerous label in an older post-op patient with objective inattention and metabolic derangement."}, {"id": "d6", "title": "Normal post-anaesthetic grogginess", "hint": "Day 3 after surgery", "pts": 0, "kind": "wrong", "result": "Wrong.", "why": "Anaesthetic effects do not fluctuate with hallucinations on day 3."}]}, "precipitant": {"title": "Precipitant", "sub": "What tipped her into this state?", "diff": "Hard", "options": [{"id": "p1", "title": "Her mother's Alzheimer's gene switching on", "hint": "Family history", "pts": 0, "kind": "wrong", "result": "Wrong.", "why": "Genes do not switch on the night after hip surgery."}, {"id": "p2", "title": "A stack: retention + pain + constipation + anticholinergic/opioid medicines + hyponatraemia/infection", "hint": "Multifactorial", "pts": 6, "kind": "clue", "result": "Correct.", "why": "Delirium in older adults is usually multifactorial; hunting one cause misses the rest."}, {"id": "p3", "title": "Grief about losing independence", "hint": "Psychological reaction", "pts": 0, "kind": "low", "result": "Wrong.", "why": "Distress is real but does not cause inattention and clouded consciousness."}, {"id": "p4", "title": "Alcohol withdrawal", "hint": "No wine for 4 days", "pts": 0, "kind": "wrong", "result": "Wrong.", "why": "Intake too low, no tremor/autonomic hyperactivity pattern."}, {"id": "p5", "title": "The anaesthetic itself, still in her system", "hint": "Day 3", "pts": 0, "kind": "wrong", "result": "Wrong.", "why": "Too late and wrong pattern."}, {"id": "p6", "title": "Sleep deprivation alone", "hint": "Noisy ward", "pts": 0, "kind": "low", "result": "Wrong.", "why": "Contributes, but alone does not explain this severity."}]}, "firstMove": {"title": "First move", "sub": "It is 02:40 and she is climbing out of bed. First move?", "diff": "Hard", "options": [{"id": "f1", "title": "Sedate her so the ward can sleep, review tomorrow", "hint": "Quick quiet", "pts": 0, "kind": "wrong", "result": "Dangerous.", "why": "Sedation without treating causes worsens delirium, falls and mortality; benzodiazepines especially prolong it (except withdrawal)."}, {"id": "f2", "title": "Physical restraints + catheter + dark side room alone", "hint": "Keep her safe by force", "pts": 0, "kind": "wrong", "result": "Dangerous.", "why": "Restraints increase agitation and injury; isolation worsens delirium."}, {"id": "f3", "title": "Stay with her, ABCs, relieve retention/pain, stop culprit medicines, treat infection/metabolic causes, reorient, 1:1 nursing, involve daughter", "hint": "Treat causes + safety", "pts": 12, "kind": "clue", "result": "Correct.", "why": "Delirium care is cause-hunting plus calm, lit, orienting environment and supervision — drugs only if severe distress/risk despite this, specialist-guided, no dose guessing."}, {"id": "f4", "title": "Start an antipsychotic as the main treatment", "hint": "She is hallucinating", "pts": 0, "kind": "wrong", "result": "Wrong as first move.", "why": "Antipsychotics do not treat delirium itself and carry stroke/mortality risk in older adults; reserved for severe risk/distress."}, {"id": "f5", "title": "Discharge planning: book memory clinic in 3 months", "hint": "It is dementia pathway", "pts": 0, "kind": "wrong", "result": "Wrong.", "why": "Misses a medical emergency with reversible causes."}, {"id": "f6", "title": "Lumbar puncture before any treatment", "hint": "Exclude meningitis first", "pts": 0, "kind": "wrong", "result": "Wrong.", "why": "No meningism/high fever; delays cause treatment."}]}, "verdictDx": "Multifactorial post-operative delirium", "verdictSummary": "Acute fluctuating inattention with clouded consciousness and visual hallucinations in a previously intact 78-year-old is delirium, driven by retention, pain, constipation, anticholinergic/opioid load, hyponatraemia and probable infection. Treat every reversible cause, keep her safe and oriented, and avoid sedation/restraint as substitutes for care.", "numbers": [["Attention — months backwards", "<span class=\"chip\">CAM</span> Inattention = core feature", "Fails after October; digit span 3"], ["Serum sodium", "<span class=\"chip\">Reference</span> 135–145 mmol/L", "128 mmol/L (was 138)"], ["Bladder scan", "<span class=\"chip\">Retention</span> Large residual needs relief", "850 mL"], ["Course", "<span class=\"chip\">Delirium</span> Hours–days, fluctuating", "Day 1 post-op, worse at night"]], "traps": ["Anchoring on family dementia history and calling overnight confusion 'dementia starting'.", "Treating the hallucination with sedation/antipsychotic before hunting retention, pain, medicines and sepsis.", "Calling incoherent drowsy speech 'formal thought disorder' and diagnosing schizophrenia.", "Ordering CT/LP first while a full bladder, uncontrolled pain and culprit drugs keep driving the delirium."], "clues": [{"id": "clue1", "text": "Previously independent, confused overnight", "pts": 2}, {"id": "clue2", "text": "Worse at night, drowsy by day", "pts": 2}, {"id": "clue3", "text": "Visual hallucinations + picking at sheets", "pts": 2}, {"id": "clue4", "text": "Cannot sustain attention", "pts": 2}, {"id": "clue5", "text": "New anticholinergic/opioid medicines + retention/pain", "pts": 2}]};
+var STAGES=CASE.stages;
+var RANK_ITEMS=CASE.rank;
+var DIAGNOSIS=CASE.diagnosis;
+var PRECIPITANT=CASE.precipitant;
+var FIRST_MOVE=CASE.firstMove;
+var state;
+function mulberry32(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function shuffled(arr){
+  var out = arr.slice(), rng = state.rng;
+  for (var i = out.length - 1; i > 0; i--){ var j = Math.floor(rng() * (i + 1)); var tmp = out[i]; out[i] = out[j]; out[j] = tmp; }
+  return out;
+}
+function resetState(){
+  var seed = (Date.now() ^ Math.floor(Math.random() * 0xFFFFFFFF)) >>> 0;
+  state = { stage:0, score:0, clues:0, review:[], selected:{}, revealed:false,
+            rankOrder:[], dxPick:null, precipPick:null, movePick:null, phase:"intro",
+            seed:seed, rng:mulberry32(seed) };
+}
+resetState();
+
+var app = document.getElementById("app");
+function esc(s){ return s; }
+function updateHUD(){
+  document.getElementById("hud-clues").textContent = Math.min(10, state.clues) + " / 10";
+  document.getElementById("hud-score").textContent = state.score + " / 100";
+  var bars = document.getElementById("hud-progress").children;
+  var labels = ["The case file is open — diagnosis unknown.",
+    "Stage 1 of 6 · History", "Stage 2 of 6 · Examination", "Stage 3 of 6 · Investigations",
+    "Stage 4 of 6 · Rank the differential", "Stage 5 of 6 · Commit to a diagnosis",
+    "Stage 6 of 6 · The first move", "Verdict"];
+  var cur = state.phase === "intro" ? 0 : state.phase === "verdict" ? 7 : state.stage + 1;
+  for (var i = 0; i < 6; i++){
+    bars[i].className = i < cur - 1 || state.phase === "verdict" ? "done" : (i === cur - 1 ? "now" : "");
+  }
+  document.getElementById("hud-stage").textContent = labels[cur];
+}
+function scrollTop(){ window.scrollTo({top:0, behavior:"smooth"}); }
+function focusHead(){
+  var h = app.querySelector("[data-focus]");
+  if (h){ h.setAttribute("tabindex","-1"); h.focus({preventScroll:true}); }
+}
+function ptsBadge(pts, max){
+  var cls = pts === max ? "good" : (pts > 0 ? "mid" : "zero");
+  return '<span class="pts ' + cls + '">+' + pts + (max ? " / " + max : "") + ' pts</span>';
+}
+function kindTag(kind){
+  if (kind === "clue") return '<span class="clue-badge">★ Clue found</span>';
+  if (kind === "correct") return '<span class="clue-badge" style="color:var(--teal)">✓ Correct</span>';
+  if (kind === "useful") return '<span class="clue-badge" style="color:var(--blue)">Useful, not decisive</span>';
+  if (kind === "danger") return '<span class="clue-badge" style="color:var(--rose)">Dangerous</span>';
+  if (kind === "wrong") return '<span class="clue-badge" style="color:var(--rose)">Wrong</span>';
+  return '<span class="clue-badge" style="color:var(--amber)">Low yield</span>';
+}
+
+/* ---------------- intro ---------------- */
 function renderIntro(){
- document.getElementById('app').innerHTML=
- '<header class="hero"><div class="crumb"><span>MedVerse</span><span class="dot"></span><span>'+DATA.subject+'</span><span class="dot"></span><span class="here">'+DATA.mode+' — '+DATA.title+'</span></div>'+
- '<h1>'+DATA.h1+'</h1><p class="lede">'+DATA.lede+'</p>'+DATA.trace+DATA.legend+'</header>'+
- (DATA.patient?'<div class="patient"><div class="avatar" aria-hidden="true">'+DATA.patient.avatar+'</div><div class="bubble"><span class="who">'+DATA.patient.who+'</span><span dir="rtl" lang="ar">«'+DATA.patient.ar+'»</span><br>'+DATA.patient.en+'</div></div>':'')+
- '<section class="card case-card"><span class="tag rose">'+DATA.caseTag+'</span><p class="present">'+chipify(DATA.caseText)+'</p></section>'+
- '<section class="card"><span class="tag teal">How this works</span>'+DATA.how+'</section>'+
- '<div class="btn-row"><button class="btn" id="start" type="button">'+DATA.startLabel+'</button><span class="pick-count">Options shuffle every playthrough — tricky options sound thorough.</span></div>';
- document.getElementById('start').onclick=function(){state.stage=0;renderStage()};
- hud();
+  state.phase = "intro"; updateHUD();
+  app.innerHTML =
+  '<header class="hero">' +
+    '<nav class="crumb"><span>MedVerse</span><span class="dot"></span><span>Clinical Mystery</span><span class="dot"></span><span class="here">'+CASE.subject+' · '+CASE.title+'</span></nav>' +
+    '<h1 data-focus>'+CASE.caseTitle+'</h1>' +
+    '<p class="lede">One patient, one unknown diagnosis, six stages. You choose what to ask, what to examine and what to order — with limited moves, exactly like a real shift. Every choice is scored, and your reasoning is reviewed at the end.</p>' +
+    '<svg class="trace" viewBox="0 0 1000 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0,32 L60,32 Q90,2 120,32 Q150,62 180,32 L240,32 Q270,2 300,32 Q330,62 360,32 L420,32 Q450,2 480,32 Q510,62 540,32 L600,32 Q630,2 660,32 Q690,62 720,32 L780,32 Q810,2 840,32 Q870,62 900,32 L1000,32"/></svg>' +
+    '<div class="legend"><span><b>Every number carries its source:</b></span>' +
+    '<span><span class="chip malzama">Malzama</span> from our Malzama, built from the handout</span>' +
+    '<span><span class="chip standard">Standard external</span> a standard value from an external reference</span></div>' +
+  '</header>' +
+  '<article class="card case-card"><span class="tag rose">'+CASE.setting+' · diagnosis unknown</span><p class="present">'+CASE.presentation+'</p><div class="vitals-strip">'+CASE.vitals.map(function(v){return '<span>'+v+'</span>'}).join('')+'</div></article>' +
+  '<article class="card how"><h3>How the mystery runs</h3><ol>' +
+    '<li><b>History</b> — ask 4 of 8 questions.</li>' +
+    '<li><b>Examination</b> — perform 3 of 8 examinations.</li>' +
+    '<li><b>Investigations</b> — order 4 of 8 tests and read the results.</li>' +
+    '<li><b>Differential</b> — rank six diagnoses, most to least likely.</li>' +
+    '<li><b>Commit</b> — name the diagnosis and its precipitant.</li>' +
+    '<li><b>First move</b> — choose what you do before anything else.</li>' +
+  '</ol><p style="margin-top:10px">Ten clues are hidden in the first three stages — and some tricky options sound right while answering the wrong question. Options shuffle every playthrough. Score is out of 100, and difficulty rises as the case narrows. Wasted moves and dangerous moves cost you — the verdict explains every point.</p></article>' +
+  '<div class="btn-row"><button class="btn" id="start-btn" type="button">Open the case →</button></div>';
+  document.getElementById("start-btn").addEventListener("click", function(){
+    state.stage = 0; state.phase = "stage"; renderPickStage();
+  });
+  focusHead();
 }
-function renderStage(){
- var st=DATA.stages[state.stage];state.selected={};state.revealed=false;
- var html='<div class="stage-head"><span class="no">'+st.no+'</span><h2>'+st.title+'</h2><p class="stage-sub">'+chipify(st.sub)+'</p><p class="diff">'+st.diff+'</p></div>';
- if(st.bubble)html+='<div class="patient'+(st.bubble.examiner?' examiner':'')+'"><div class="avatar" aria-hidden="true">'+st.bubble.avatar+'</div><div class="bubble"><span class="who">'+st.bubble.who+'</span>'+(st.bubble.ar?'<span dir="rtl" lang="ar">«'+st.bubble.ar+'»</span><br>':'')+st.bubble.en+'</div></div>';
- html+='<div class="grid two">';
- shuffled(st.options).forEach(function(o){
-   var hint=o.ar?'<span class="ar-q" dir="rtl" lang="ar">«'+o.ar+'»</span><span class="en-q">Examiner (English): '+o.hint+'</span>':'<span class="opt-hint">'+o.hint+'</span>';
-   html+='<button class="opt" type="button" data-id="'+o.id+'" aria-pressed="false"><span class="box" aria-hidden="true"></span><span style="flex:1;min-width:0"><span class="opt-title">'+o.title+'</span>'+hint+'<span class="slot"></span></span></button>';
- });
- html+='</div><div class="btn-row"><button class="btn" id="submit" type="button" disabled>Lock in my '+st.pick+' choices</button><span class="pick-count" id="pick-count">Pick '+st.pick+' of '+st.options.length+'</span></div><div id="after"></div>';
- document.getElementById('app').innerHTML=html;hud();window.scrollTo({top:0,behavior:'smooth'});
- document.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){
-   if(state.revealed)return;var id=b.getAttribute('data-id');
-   if(state.selected[id]){delete state.selected[id];b.setAttribute('aria-pressed','false');b.querySelector('.box').textContent='';}
-   else{if(Object.keys(state.selected).length>=st.pick)return;state.selected[id]=true;b.setAttribute('aria-pressed','true');b.querySelector('.box').textContent='✓';}
-   var n=Object.keys(state.selected).length;
-   document.getElementById('submit').disabled=n!==st.pick;
-   document.getElementById('pick-count').textContent=n+' / '+st.pick+' picked';
- }});
- document.getElementById('submit').onclick=function(){reveal(st)};
+
+/* ---------------- stages 1–3: pick N of 6 ---------------- */
+function renderPickStage(){
+  var st = STAGES[state.stage];
+  state.selected = {}; state.revealed = false; state.phase = "stage"; updateHUD();
+  var html = '<div class="stage-head"><span class="no">' + st.no + '</span>' +
+    '<h2 data-focus>' + st.title + '</h2><p class="stage-sub">' + st.sub + '</p>' +
+    '<p class="diff">' + st.diff + '</p></div><div class="grid two" id="opts">';
+  shuffled(st.options).forEach(function(o){
+    html += '<button class="opt" type="button" data-id="' + o.id + '" aria-pressed="false">' +
+      '<span class="box" aria-hidden="true"></span><span><span class="opt-title">' + o.title + '</span>' +
+      '<span class="opt-hint">' + o.hint + '</span><span class="slot"></span></span></button>';
+  });
+  html += '</div><div id="after"></div>' +
+    '<div class="btn-row"><button class="btn" id="reveal-btn" type="button" disabled>Reveal results</button>' +
+    '<span class="pick-count" id="pick-count">Choose ' + st.pick + ' ' + st.pickLabel + ' — 0 selected</span></div>';
+  app.innerHTML = html; scrollTop(); focusHead();
+
+  var btns = app.querySelectorAll(".opt");
+  btns.forEach(function(b){
+    b.addEventListener("click", function(){
+      if (state.revealed) return;
+      var id = b.getAttribute("data-id");
+      if (state.selected[id]){ delete state.selected[id]; b.setAttribute("aria-pressed","false"); b.querySelector(".box").textContent = ""; }
+      else {
+        if (Object.keys(state.selected).length >= st.pick) return;
+        state.selected[id] = true; b.setAttribute("aria-pressed","true"); b.querySelector(".box").textContent = "✓";
+      }
+      var n = Object.keys(state.selected).length;
+      document.getElementById("pick-count").textContent =
+        n === st.pick ? st.pick + " selected — ready to reveal." :
+        "Choose " + st.pick + " " + st.pickLabel + " — " + n + " selected";
+      document.getElementById("reveal-btn").disabled = n !== st.pick;
+    });
+  });
+  document.getElementById("reveal-btn").addEventListener("click", function(){ revealPickStage(st); });
 }
-function reveal(st){
- state.revealed=true;var gained=0;
- document.querySelectorAll('.opt').forEach(function(b){
-   var o=st.options.filter(function(x){return x.id===b.getAttribute('data-id')})[0];
-   var picked=!!state.selected[o.id];b.disabled=true;
-   b.classList.add('revealed-'+o.kind);
-   if(picked)gained+=o.pts;
-   var cls=o.pts>=7?'good':o.pts>0?'mid':o.pts<0?'neg':'zero';
-   b.querySelector('.slot').innerHTML='<span class="result">'+chipify(o.result)+'<br>'+chipify(o.why)+'</span><span class="pts '+cls+'">'+(picked?(o.pts>0?'+':'')+o.pts+' pts':'not picked · worth '+o.pts)+'</span>';
- });
- state.score+=gained;
- var last=state.stage===DATA.stages.length-1;
- document.getElementById('after').innerHTML='<div class="stage-score">This stage: <b>'+(gained>0?'+':'')+gained+' pts</b> · Running total <b>'+state.score+' / '+maxScore()+'</b></div>'+
- '<div class="btn-row"><button class="btn" id="next" type="button">'+(last?'See the verdict':'Next stage')+'</button></div>';
- document.getElementById('submit').disabled=true;hud();
- document.getElementById('next').onclick=function(){state.stage++;if(state.stage>=DATA.stages.length)renderVerdict();else renderStage()};
- document.getElementById('after').scrollIntoView({behavior:'smooth',block:'nearest'});
+
+function revealPickStage(st){
+  state.revealed = true;
+  var gained = 0, maxStage = 0, missed = [];
+  st.options.forEach(function(o){ if (o.kind === "clue" || o.kind === "useful") maxStage += 0; });
+  maxStage = state.stage === 2 ? 20 : 18;
+  st.options.forEach(function(o){
+    var b = app.querySelector('.opt[data-id="' + o.id + '"]');
+    b.disabled = true;
+    if (state.selected[o.id]){
+      gained += o.pts;
+      if (o.kind === "clue" && state.stage <= 2) state.clues = Math.min(10, state.clues + 1);
+      b.classList.add("revealed-" + (o.kind === "clue" ? "clue" : o.kind === "useful" ? "useful" : o.kind === "wrong" ? "wrong" : "low"));
+      b.querySelector(".slot").innerHTML =
+        '<span class="result">' + o.result + '<br>' + o.why + '</span>' +
+        '<span class="verdict-line">' + kindTag(o.kind) + ptsBadge(o.pts) + '</span>';
+      state.review.push({ where: st.no.split("·")[0].trim() + " — " + st.title.split("—")[0].trim(),
+        what: o.title, why: o.why.replace(/<[^>]+>/g,""), pts: o.pts, kind: o.kind });
+    } else if (o.kind === "clue"){
+      missed.push(o);
+      state.review.push({ where: st.no.split("·")[0].trim() + " — not chosen",
+        what: "Missed clue: " + o.title, why: o.why.replace(/<[^>]+>/g,""), pts: 0, kind: "missed" });
+    }
+  });
+  state.score += gained; updateHUD();
+  var after = '<div class="stage-score"><span>Stage score <b>+' + gained + ' / ' + maxStage + '</b></span>' +
+    '<span>Clues so far <b>' + Math.min(10, state.clues) + ' / 10</b></span><span>Total <b>' + state.score + ' / 100</b></span></div>';
+  if (missed.length){
+    after += '<article class="card missed"><span class="tag amber">Clue' + (missed.length > 1 ? "s" : "") + ' left behind</span>' +
+      '<p>You did not choose:</p><ul>' +
+      missed.map(function(o){ return '<li><b>' + o.title + '</b> — ' + o.result.replace(/<[^>]+>/g,"") + '</li>'; }).join("") +
+      '</ul><p style="margin-top:8px">The case moves on without ' + (missed.length > 1 ? "them" : "it") + ', as real cases do.</p></article>';
+  }
+  document.getElementById("after").innerHTML = after;
+  var row = app.querySelector(".btn-row");
+  row.innerHTML = '<button class="btn" id="next-btn" type="button">' +
+    (state.stage < 2 ? "Continue →" : "Rank the differential →") + '</button>';
+  document.getElementById("next-btn").addEventListener("click", function(){
+    state.stage += 1;
+    if (state.stage <= 2) renderPickStage(); else renderRank();
+  });
+  document.getElementById("next-btn").focus();
 }
+
+/* ---------------- stage 4: ranking ---------------- */
+function renderRank(){
+  state.phase = "stage"; state.rankOrder = []; updateHUD();
+  var html = '<div class="stage-head"><span class="no">Stage 4 of 6</span>' +
+    '<h2 data-focus>Rank the differential</h2>' +
+    '<p class="stage-sub">Tap the six diagnoses in order, most likely first. Tap a ranked diagnosis again to remove it, or reset and start over. Points are awarded for each diagnosis placed in its exact position.</p>' +
+    '<p class="diff">Difficulty: harder — several of these are partly true, and only one explains everything.</p></div>' +
+    '<div class="rank-list" id="rank-slots" aria-label="Your ranking"></div>' +
+    '<div class="grid two" id="rank-opts">';
+  shuffled(RANK_ITEMS).forEach(function(it){
+    html += '<button class="opt" type="button" data-id="' + it.id + '" aria-pressed="false">' +
+      '<span class="box" aria-hidden="true"></span><span><span class="opt-title">' + it.label + '</span><span class="slot"></span></span></button>';
+  });
+  html += '</div><div id="after"></div>' +
+    '<div class="btn-row"><button class="btn" id="rank-submit" type="button" disabled>Lock in ranking</button>' +
+    '<button class="btn ghost" id="rank-reset" type="button">Reset order</button>' +
+    '<span class="pick-count" id="rank-count">Tap diagnoses in order — 0 of 6 ranked</span></div>';
+  app.innerHTML = html; scrollTop(); focusHead();
+
+  function drawSlots(){
+    var slots = document.getElementById("rank-slots"), s = "";
+    for (var i = 0; i < RANK_ITEMS.length; i++){
+      var it = RANK_ITEMS.filter(function(x){ return x.id === state.rankOrder[i]; })[0];
+      s += '<div class="rank-slot' + (it ? " filled" : "") + '"><span class="rn">' + (i + 1) + '</span>' +
+        (it ? it.label : '<span>Tap a diagnosis below…</span>') + '</div>';
+    }
+    slots.innerHTML = s;
+    app.querySelectorAll("#rank-opts .opt").forEach(function(b){
+      var idx = state.rankOrder.indexOf(b.getAttribute("data-id"));
+      b.setAttribute("aria-pressed", idx >= 0 ? "true" : "false");
+      b.querySelector(".box").textContent = idx >= 0 ? String(idx + 1) : "";
+    });
+    document.getElementById("rank-count").textContent =
+      state.rankOrder.length === RANK_ITEMS.length ? "All six ranked — ready to lock in." :
+      "Tap diagnoses in order — " + state.rankOrder.length + " of 6 ranked";
+    document.getElementById("rank-submit").disabled = state.rankOrder.length !== RANK_ITEMS.length;
+  }
+  app.querySelectorAll("#rank-opts .opt").forEach(function(b){
+    b.addEventListener("click", function(){
+      var id = b.getAttribute("data-id"), idx = state.rankOrder.indexOf(id);
+      if (idx >= 0) state.rankOrder.splice(idx, 1);
+      else if (state.rankOrder.length < RANK_ITEMS.length) state.rankOrder.push(id);
+      drawSlots();
+    });
+  });
+  document.getElementById("rank-reset").addEventListener("click", function(){ state.rankOrder = []; drawSlots(); });
+  document.getElementById("rank-submit").addEventListener("click", revealRank);
+  drawSlots();
+}
+
+function revealRank(){
+  var gained = 0;
+  RANK_ITEMS.forEach(function(it){
+    var pos = state.rankOrder.indexOf(it.id) + 1;
+    var pts = pos === it.correctPos ? it.pts : 0;
+    gained += pts;
+    var b = app.querySelector('#rank-opts .opt[data-id="' + it.id + '"]');
+    b.disabled = true;
+    b.classList.add(pts > 0 ? "revealed-clue" : "revealed-low");
+    b.querySelector(".slot").innerHTML =
+      '<span class="result">You ranked it <b>#' + pos + '</b>; it belongs at <b>#' + it.correctPos + '</b>. ' + it.why + '</span>' +
+      '<span class="verdict-line">' + (pts > 0 ? '<span class="clue-badge">✓ Correct position</span>' : '<span class="clue-badge" style="color:var(--amber)">Wrong position</span>') + ptsBadge(pts, it.pts) + '</span>';
+    state.review.push({ where:"Stage 4 — Differential", what: it.label + " ranked #" + pos + " (belongs #" + it.correctPos + ")",
+      why: it.why, pts: pts, kind: pts > 0 ? "clue" : "low" });
+  });
+  state.score += gained; updateHUD();
+  document.getElementById("after").innerHTML =
+    '<div class="stage-score"><span>Stage score <b>+' + gained + ' / 16</b></span>' +
+    '<span>Correct order: <b>'+RANK_ITEMS.slice().sort(function(a,b){return a.correctPos-b.correctPos}).map(function(x){return x.label}).join(' → ')+'</b></span>' +
+    '<span>Total <b>' + state.score + ' / 100</b></span></div>';
+  var row = app.querySelector(".btn-row");
+  row.innerHTML = '<button class="btn" id="next-btn" type="button">Commit to a diagnosis →</button>';
+  document.getElementById("next-btn").addEventListener("click", function(){ state.stage = 4; renderCommit(); });
+  document.getElementById("next-btn").focus();
+}
+
+/* ---------------- stages 5–6: single choice blocks ---------------- */
+function choiceBlock(block, groupId){
+  var html = '<div class="stage-head"><h2' + (groupId === "dx" ? " data-focus" : "") + '>' + block.title + '</h2>' +
+    '<p class="stage-sub">' + block.sub + '</p>' +
+    (block.diff ? '<p class="diff">' + block.diff + '</p>' : '') + '</div>' +
+    '<div class="grid two" id="' + groupId + '-opts">';
+  shuffled(block.options).forEach(function(o){
+    html += '<button class="opt" type="button" data-group="' + groupId + '" data-id="' + o.id + '" aria-pressed="false">' +
+      '<span class="box" aria-hidden="true"></span><span><span class="opt-title">' + o.title + '</span><span class="slot"></span></span></button>';
+  });
+  return html + '</div>';
+}
+function wireChoice(groupId, onPick){
+  app.querySelectorAll('[data-group="' + groupId + '"]').forEach(function(b){
+    b.addEventListener("click", function(){
+      app.querySelectorAll('[data-group="' + groupId + '"]').forEach(function(x){
+        x.setAttribute("aria-pressed","false"); x.querySelector(".box").textContent = "";
+      });
+      b.setAttribute("aria-pressed","true"); b.querySelector(".box").textContent = "✓";
+      onPick(b.getAttribute("data-id"));
+    });
+  });
+}
+function revealChoice(block, groupId, pickedId, where){
+  var gained = 0;
+  block.options.forEach(function(o){
+    var b = app.querySelector('[data-group="' + groupId + '"][data-id="' + o.id + '"]');
+    b.disabled = true;
+    if (o.id === pickedId){
+      gained = o.pts;
+      b.classList.add((o.kind === "clue" || o.kind === "correct") ? "revealed-clue" : "revealed-wrong");
+      b.querySelector(".slot").innerHTML = '<span class="result">' + o.why + '</span>' +
+        '<span class="verdict-line">' + kindTag(o.kind) + ptsBadge(o.pts) + '</span>';
+      state.review.push({ where: where, what: o.title, why: o.why.replace(/<[^>]+>/g,""), pts: o.pts, kind: o.kind });
+    } else if (o.kind === "clue" || o.kind === "correct"){
+      b.classList.add("revealed-useful");
+      b.querySelector(".slot").innerHTML = '<span class="result"><b>This was the answer.</b> ' + o.why + '</span>';
+    }
+  });
+  return gained;
+}
+
+function renderCommit(){
+  state.phase = "stage"; state.dxPick = null; state.precipPick = null; updateHUD();
+  app.innerHTML = '<div class="stage-head"><span class="no">Stage 5 of 6</span></div>' +
+    choiceBlock(DIAGNOSIS, "dx") + choiceBlock(PRECIPITANT, "precip") +
+    '<div id="after"></div>' +
+    '<div class="btn-row"><button class="btn" id="commit-btn" type="button" disabled>Commit</button>' +
+    '<span class="pick-count" id="commit-count">Choose a diagnosis and a precipitant.</span></div>';
+  scrollTop(); focusHead();
+  function check(){
+    var ready = state.dxPick && state.precipPick;
+    document.getElementById("commit-btn").disabled = !ready;
+    document.getElementById("commit-count").textContent = ready ? "Ready to commit — no changing after this." :
+      (!state.dxPick && !state.precipPick) ? "Choose a diagnosis and a precipitant." :
+      !state.dxPick ? "Now choose the diagnosis." : "Now choose the precipitant.";
+  }
+  wireChoice("dx", function(id){ state.dxPick = id; check(); });
+  wireChoice("precip", function(id){ state.precipPick = id; check(); });
+  document.getElementById("commit-btn").addEventListener("click", function(){
+    var gained = revealChoice(DIAGNOSIS, "dx", state.dxPick, "Stage 5 — Diagnosis") +
+                 revealChoice(PRECIPITANT, "precip", state.precipPick, "Stage 5 — Precipitant");
+    state.score += gained; updateHUD();
+    document.getElementById("after").innerHTML =
+      '<div class="stage-score"><span>Stage score <b>+' + gained + ' / 16</b></span><span>Total <b>' + state.score + ' / 100</b></span></div>';
+    var row = app.querySelector(".btn-row");
+    row.innerHTML = '<button class="btn" id="next-btn" type="button">The first move →</button>';
+    document.getElementById("next-btn").addEventListener("click", function(){ state.stage = 5; renderFirstMove(); });
+    document.getElementById("next-btn").focus();
+  });
+}
+
+function renderFirstMove(){
+  state.phase = "stage"; state.movePick = null; updateHUD();
+  app.innerHTML = '<div class="stage-head"><span class="no">Stage 6 of 6</span></div>' +
+    choiceBlock(FIRST_MOVE, "move") +
+    '<div id="after"></div>' +
+    '<div class="btn-row"><button class="btn" id="move-btn" type="button" disabled>Do it</button>' +
+    '<span class="pick-count" id="move-count">Choose your first move.</span></div>';
+  scrollTop();
+  var h = app.querySelector("h2"); h.setAttribute("tabindex","-1"); h.focus({preventScroll:true});
+  wireChoice("move", function(id){
+    state.movePick = id;
+    document.getElementById("move-btn").disabled = false;
+    document.getElementById("move-count").textContent = "Ready — the patient is waiting.";
+  });
+  document.getElementById("move-btn").addEventListener("click", function(){
+    var gained = revealChoice(FIRST_MOVE, "move", state.movePick, "Stage 6 — First move");
+    state.score += gained; updateHUD();
+    document.getElementById("after").innerHTML =
+      '<div class="stage-score"><span>Stage score <b>+' + gained + ' / 12</b></span><span>Total <b>' + state.score + ' / 100</b></span></div>';
+    var row = app.querySelector(".btn-row");
+    row.innerHTML = '<button class="btn" id="next-btn" type="button">See the verdict →</button>';
+    document.getElementById("next-btn").addEventListener("click", renderVerdict);
+    document.getElementById("next-btn").focus();
+  });
+}
+
+/* ---------------- verdict ---------------- */
 function renderVerdict(){
- var m=maxScore(),pct=Math.round(100*state.score/m);
- var grade=pct>=85?'Consultant-level reasoning.':pct>=65?'Strong — the traps nearly had you.':pct>=45?'Getting there — review the traps below.':'The tricky options won this round — replay and hunt them.';
- var html='<section class="card score-hero"><div class="score-big">'+state.score+'<small> / '+m+'</small></div><p class="dx">'+grade+'</p><p class="dx">'+chipify(DATA.verdictDx)+'</p><p style="color:var(--muted)">'+chipify(DATA.verdictText)+'</p></section>';
- html+='<section class="card"><span class="tag rose">The traps that catch people</span>';
- DATA.traps.forEach(function(t){html+='<div class="trap"><span class="mark" aria-hidden="true">!</span><span>'+chipify(t)+'</span></div>'});
- html+='</section><section class="card"><span class="tag teal">Take-home</span>'+DATA.takeHome+'</section>';
- html+='<div class="btn-row"><button class="btn" id="replay" type="button">Play again — options reshuffle</button><a class="btn ghost" href="index.html" style="text-decoration:none">MedVerse home</a></div>';
- document.getElementById('app').innerHTML=html;hud();window.scrollTo({top:0,behavior:'smooth'});
- document.getElementById('replay').onclick=function(){state={stage:-1,score:0,selected:{},revealed:false};renderIntro()};
+  state.phase = "verdict"; updateHUD();
+  try{
+    var key = "medverse:mystery:"+CASE.slug;
+    var prev = JSON.parse(localStorage.getItem(key) || "{}");
+    localStorage.setItem(key, JSON.stringify({
+      bestScore: Math.max(prev.bestScore || 0, state.score),
+      bestClues: Math.max(prev.bestClues || 0, Math.min(10, state.clues)),
+      lastScore: state.score, lastClues: Math.min(10, state.clues),
+      plays: (prev.plays || 0) + 1, completedAt: new Date().toISOString()
+    }));
+  }catch(e){}
+  var s = state.score;
+  var grade = s >= 85 ? "Consultant-level reasoning" :
+              s >= 70 ? "Strong — the case was yours to lose" :
+              s >= 50 ? "Getting there — the clues were closer than they looked" :
+                        "Rebuild the approach — replay and spend moves on mechanism, not detours";
+  var reviewHtml = state.review.map(function(r){
+    var cls = r.pts > 0 ? (r.kind === "useful" ? "mid" : "good") : "zero";
+    return '<div class="review-item"><div class="body"><div class="where">' + r.where + '</div>' +
+      '<div class="what">' + r.what + '</div><div class="why">' + r.why + '</div></div>' +
+      '<span class="pts ' + cls + '">+' + r.pts + ' pts</span></div>';
+  }).join("");
+
+  app.innerHTML =
+  '<article class="card score-hero"><span class="tag teal">Verdict</span>' +
+    '<div class="score-big" data-focus>' + s + '<small> / 100</small></div>' +
+    '<div class="grade">' + grade + '</div>' +
+    '<p style="color:var(--muted);margin-top:6px">Clues found: <b style="color:var(--ink)">' + Math.min(10, state.clues) + ' / 10</b></p>' +
+    '<p class="dx">'+CASE.verdictDx+'</p>' +
+    '<p style="color:var(--muted);max-width:40rem;margin:10px auto 0">'+CASE.verdictSummary+'</p>' +
+  '</article>' +
+
+  '<h2 class="section-title">The numbers that made the diagnosis</h2>' +
+  '<div class="card table-card"><table><caption>Key findings against this patient — every threshold with its source</caption><thead><tr><th>Measure</th><th>Reference / threshold</th><th>This patient</th></tr></thead><tbody>'+CASE.numbers.map(function(r){return '<tr><th>'+r[0]+'</th><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'}).join('')+'</tbody></table></div>' +
+
+  '<h2 class="section-title">Traps this case was built on</h2><div class="grid two">'+CASE.traps.map(function(t){return '<article class="card trap"><span class="mark">!</span><p>'+t+'</p></article>'}).join('')+'</div>' +
+
+  '<h2 class="section-title">Reasoning review — every choice, every point</h2>' +
+  '<article class="card"><div class="review">' + reviewHtml + '</div></article>' +
+
+  '<div class="btn-row"><button class="btn" id="again-btn" type="button">Play again</button>' +
+  '<span class="pick-count">Same patient, sharper moves — options reshuffle every playthrough. Can you find all 10 clues?</span></div>';
+  scrollTop(); focusHead();
+  document.getElementById("again-btn").addEventListener("click", function(){
+    resetState(); renderIntro(); scrollTop();
+  });
 }
+
 renderIntro();
-</script></body></html>
+</script>
+</body>
+</html>

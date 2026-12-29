@@ -1,9 +1,13 @@
-<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"/>
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-<meta name="color-scheme" content="dark"/><link rel="icon" href="data:,"/>
+<meta name="color-scheme" content="dark"/>
+<link rel="icon" href="data:,"/>
 <title>MedVerse Clinical Mystery — Internal Medicine: Pituitary Disorders</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#0c1116; --bg2:#10171f; --panel:#141d26; --panel2:#18232e;
@@ -192,68 +196,426 @@
     html{scroll-behavior:auto}
     .trace path{animation:none; stroke-dashoffset:0}
   }
+*{overflow-wrap:anywhere}table{table-layout:fixed;width:100%}</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hud" role="region" aria-label="Game progress">
+    <div class="hud-row">
+      <span class="brand"><b>MedVerse</b><span class="brand-long"> · Clinical Mystery · Pituitary Disorders</span><span class="brand-short"> · Mystery</span></span>
+      <span class="hud-stats">
+        <span class="stat"><span class="dot"></span>Clues <b id="hud-clues">0 / 10</b></span>
+        <span class="stat score"><span class="dot"></span>Score <b id="hud-score">0 / 100</b></span>
+      </span>
+    </div>
+    <div class="progress" id="hud-progress" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="hud-stage" id="hud-stage">The case file is open — diagnosis unknown.</div>
+  </div>
 
-  @media (max-width:560px){
-    table{font-size:.86rem; table-layout:fixed}
-    th,td{padding:10px 8px; overflow-wrap:break-word}
-    caption{padding:12px 12px 4px}
-    td .val{white-space:normal}
-    td .chip{margin-inline-start:0}
-  }
+  <main id="app"></main>
 
+  <footer>
+    <p><a href="index.html" style="color:var(--teal);font-weight:700">← MedVerse home</a></p>
+    <p>MedVerse · Clinical Mystery — Internal Medicine, Pituitary Disorders. A fictional patient, built for education only; real treatment decisions follow the patient's case and current guidelines.</p>
+    <p>Every medical number is labelled with its source: <span class="chip malzama">Malzama</span> from our Malzama, built from the handout, or <span class="chip standard">Standard external</span> a standard value from an external reference. The patient's own readings are part of the fictional case.</p>
+  </footer>
+</div>
 
-.lang-toggle{display:inline-flex;gap:6px}.lang-toggle button{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:6px 14px;font-weight:800}
-.lang-toggle button[aria-pressed="true"]{background:var(--teal-dim);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(79,179,169,.55)}
-.opt.correct{border-color:var(--teal)!important;background:var(--teal-dim)!important}
-.opt.wrongpick{border-color:var(--rose)!important;background:var(--rose-dim)!important}
-.opt:disabled{opacity:.92;cursor:default}
-.feedback{margin-top:14px}.hidden{display:none!important}
-.ar{direction:rtl;text-align:right;font-family:"Noto Naskh Arabic",serif;font-size:1.08rem}
-audio{width:100%;margin-top:10px}
-details{margin-top:12px;color:var(--muted)}summary{cursor:pointer;font-weight:700;color:var(--ink)}
-@media(max-width:480px){.wrap{padding:0 14px 48px}.hud{margin:0 -14px;padding-left:14px;padding-right:14px}.hud .brand,.brand{overflow:hidden;text-overflow:ellipsis;min-width:0}.hud-row>*{min-width:0}.brand{flex:1 1 0}.hud-tools{flex:0 0 auto;margin-top:0}.lang-toggle{flex:0 0 auto}.lang-toggle button{padding:6px 10px}}
-</style></head>
-<body><div class="wrap"><div class="hud"><div class="hud-row"><div class="brand"><b>MedVerse</b> · Clinical Mystery · Pituitary Disorders</div>
-<div class="hud-stats"><span class="stat score"><span class="dot"></span>Score <b id="score">0</b>/6</span></div></div>
-<div class="progress"><span id="p0"></span><span id="p1"></span><span id="p2"></span><span id="p3"></span><span id="p4"></span><span id="p5"></span></div><div class="hud-stage" id="stage-label">Read the case, then commit — options shuffle every run</div></div>
-<header class="hero"><div class="crumb"><span>MedVerse</span><span class="dot"></span><span>Internal Medicine</span><span class="dot"></span><span class="here">mystery — Pituitary Disorders</span></div>
-<h1>The Conductor Loses the Orchestra</h1><p class="lede">One tiny gland, many hormones, and a tumour that can steal side vision. Six tricky questions.</p>
-<svg class="trace" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 32 H120 L145 12 L170 52 L195 32 H330 L355 8 L380 56 L405 32 H600"/></svg>
-<div class="legend"><span><b>Sources:</b> every medical claim is labelled.</span><span><span class="chip malzama">Malzama</span> from our Malzama, built from the course handout (Pituitary Disorders handout)</span><span><span class="chip standard">Standard external</span> standard external knowledge</span><span>Uncertain numbers are omitted, not guessed.</span></div></header>
-<section class="card case-card"><span class="tag rose">The case</span><p class="present">An adult reports headaches, bumping into door frames on both sides, enlarging hands and jaw, sweating, and snoring. Old photographs show a changing face. Examination suggests acromegaly; visual fields show loss of the outer halves in both eyes.</p>
-<div class="vitals-strip"><span>Bitemporal visual loss</span><span>Enlarging hands / jaw</span><span>Headache</span><span>Sweating</span><span>Snoring / sleep apnoea</span></div></section>
-<section class="card how"><span class="tag teal">How it works</span><ol>
-<li><b>Commit first.</b> Each question locks when you answer — no changing your mind.</li>
-<li><b>Tricky by design.</b> Distractors are real neighbours of the answer, not jokes. Options shuffle on every load.</li>
-<li><b>Score:</b> one point per question. A perfect run is possible — the explanations teach the traps.</li></ol></section>
-<main id="stage"></main>
-<footer class="card" style="margin-top:28px"><p><b>MedVerse · Clinical Mystery — Pituitary Disorders.</b> Educational case, not medical advice. <span class="chip malzama">Malzama</span> course handout material · <span class="chip standard">Standard external</span> standard external knowledge.</p></footer>
-</div><script>
-var Q=[{"q": "Bitemporal hemianopia from a pituitary mass happens because the tumour presses on…", "trap": "Trap: name the crossing fibres, not the eye itself.", "opts": ["The optic chiasm, where nasal retinal fibres cross", "Both optic nerves behind the eyes", "The occipital cortex", "The cavernous sinus only"], "ans": 0, "chip": "mal", "why": "The pituitary sits below the optic chiasm; upward growth compresses crossing nasal fibres, losing the temporal (outer) field in both eyes."}, {"q": "In acromegaly, the screening biochemistry is best approached with…", "trap": "Trap: growth hormone pulses — a single random level misleads.", "opts": ["IGF-1, with GH suppression testing to confirm", "A single random growth hormone level alone", "Prolactin alone", "TSH alone"], "ans": 0, "chip": "mal", "why": "GH is pulsatile; IGF-1 integrates its effect and is the screening test, with glucose-suppression of GH used for confirmation."}, {"q": "The commonest functioning pituitary adenoma secretes…", "trap": "Trap: the commonest is not the one in this case.", "opts": ["Prolactin", "Growth hormone", "ACTH", "TSH"], "ans": 0, "chip": "mal", "why": "Prolactinomas are the commonest functioning pituitary tumours, causing galactorrhoea and hypogonadism; GH-secreting tumours cause acromegaly."}, {"q": "A patient with a pituitary tumour has low free T4 with a normal/low TSH. Interpretation?", "trap": "Trap: 'normal TSH' does not exclude hypothyroidism here.", "opts": ["Secondary hypothyroidism from TSH deficiency — treat guided by free T4", "Primary hypothyroidism — TSH must rise", "Euthyroid; no action needed", "Thyrotoxicosis"], "ans": 0, "chip": "mal", "why": "Mass effect can cause hypopituitarism. With TSH deficiency, T4/T3 are low while TSH is normal or low, so free T4 guides replacement."}, {"q": "Sudden severe headache, visual loss and collapse in a patient with a pituitary adenoma suggests…", "trap": "Trap: this is the pituitary emergency.", "opts": ["Pituitary apoplexy — haemorrhage/infarction of the tumour", "Migraine with aura, reassure", "Simple sinusitis", "Hypoglycaemia from excess insulin secretion by the tumour"], "ans": 0, "chip": "std", "why": "Apoplexy presents abruptly with headache, visual disturbance and acute hypopituitarism, especially cortisol deficiency — an emergency."}, {"q": "Why do patients with acromegaly often present late?", "trap": "Trap: the disease changes faces slowly — patients adapt.", "opts": ["Changes are insidious over years; old photographs reveal them", "Symptoms start abruptly but are always ignored", "It only affects internal organs", "It causes no visible change"], "ans": 0, "chip": "mal", "why": "Acromegaly evolves slowly; enlarging hands, jaw and facial change are noticed by comparing old photos, and cardiovascular disease is a major cause of mortality."}]; var MAL='<span class="chip malzama">Malzama</span>', STD='<span class="chip standard">Standard external</span>';
-var score=0, idx=0, answered=[];
-function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=a[i];a[i]=a[j];a[j]=x;}return a;}
-function upd(){document.getElementById('score').textContent=score;
- for(var i=0;i<Q.length;i++){var el=document.getElementById('p'+i);el.className=i<idx?'done':(i===idx?'now':'');}
- document.getElementById('stage-label').textContent=idx<Q.length?('Question '+(idx+1)+' of '+Q.length):'Verdict';}
-function render(){
- var st=document.getElementById('stage'); upd();
- if(idx>=Q.length){ var perfect=score===Q.length;
-  st.innerHTML='<section class="card score-hero" style="margin-top:28px"><span class="tag '+(perfect?'teal':'amber')+'">Verdict</span>'+
-  '<div class="score-big">'+score+' / '+Q.length+'</div><p class="verdict-line">'+(perfect?'Perfect run — every trap avoided.':score>=Q.length-2?'Strong. Review the misses below and the case is yours.':'The traps did their job. Read the review, then run it again — options will shuffle.')+'</p>'+
-  '<div class="btn-row"><button class="btn" onclick="location.reload()">Run it again (reshuffled)</button></div></section>'+
-  '<section style="margin-top:28px"><h2>Reasoning review</h2>'+Q.map(function(q,i){return '<div class="card review-item" style="margin-top:12px"><b>'+(i+1)+'. '+q.q+'</b><p>'+(answered[i]?'✓ ':'✗ ')+q.why+' '+(q.chip==='mal'?MAL:STD)+'</p></div>';}).join('')+'</section>';
-  window.scrollTo(0,0); return; }
- var q=Q[idx]; var opts=shuffle(q.opts.map(function(o,i){return {t:o,ok:i===q.ans};}));
- st.innerHTML='<section style="margin-top:28px"><div class="stage-head"><div class="no">Question '+(idx+1)+' of '+Q.length+'</div><h2>'+q.q+'</h2><p class="diff">⚠ '+q.trap+'</p></div>'+
- '<div class="grid">'+opts.map(function(o,i){return '<button class="opt" data-ok="'+(o.ok?1:0)+'"><span class="opt-title">'+o.t+'</span></button>';}).join('')+'</div>'+
- '<div id="fb"></div></section>';
- st.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){
-   var ok=b.dataset.ok==='1'; if(ok)score++; answered[idx]=ok;
-   st.querySelectorAll('.opt').forEach(function(x){x.disabled=true; if(x.dataset.ok==='1')x.classList.add('correct');});
-   if(!ok)b.classList.add('wrongpick');
-   document.getElementById('fb').innerHTML='<div class="card feedback"><span class="tag '+(ok?'teal':'rose')+'">'+(ok?'Correct +1':'Not quite')+'</span><p>'+q.why+' '+(q.chip==='mal'?MAL:STD)+'</p><div class="btn-row"><button class="btn" id="next">'+(idx+1<Q.length?'Next question':'See verdict')+'</button></div></div>';
-   upd(); document.getElementById('next').onclick=function(){idx++;render();window.scrollTo(0,0);};
- };});
+<script>
+"use strict";
+var STD='<span class="chip standard">Standard external</span>';
+var MAL='<span class="chip malzama">Malzama</span>';
+var CASE={"slug": "im-pituitary", "subject": "Internal Medicine", "title": "Pituitary Disorders", "caseTitle": "Thunderclap headache, fading vision, falling pressure", "setting": "Emergency department — resuscitation bay", "presentation": "<p>A 46-year-old man arrives with a sudden, maximal-at-onset headache, vomiting and blurred vision. He is pale, nauseated and hypotensive. The first thought in the room is subarachnoid haemorrhage — but his story started long before today.</p>", "vitals": ["Temp 36.8°C", "HR 104/min", "BP 92/58 mmHg", "RR 20/min", "SpO<sub>2</sub> 98% on air"], "stages": [{"title": "Stage 1 — History", "sub": "Which background questions change the differential?", "diff": "Hard", "pick": 4, "pickLabel": "Choose 4", "options": [{"id": "a", "title": "Migraine aura history", "hint": "Ask about prior visual aura and migraine", "pts": 0, "kind": "low", "result": "<p>No migraine history; visual loss is persistent, not a marching aura.</p>", "why": "<p>Migraine does not explain hypotension or months of field loss.</p>"}, {"id": "b", "title": "Libido, erections, energy and cold tolerance", "hint": "Ask about months of hypopituitarism symptoms", "pts": 5, "kind": "clue", "result": "<p>Eight months of low libido, erectile dysfunction, fatigue, weight gain and feeling cold.</p>", "why": "<p>Chronic pituitary hormone failure preceded the acute event.</p>"}, {"id": "c", "title": "Head trauma", "hint": "Ask about a recent blow to the head", "pts": 0, "kind": "wrong", "result": "<p>No trauma.</p>", "why": "<p>Traumatic haemorrhage is absent; spontaneous apoplexy in an adenoma fits better.</p>"}, {"id": "d", "title": "Peripheral vision over months", "hint": "Ask about bumping into objects or missing side vision", "pts": 5, "kind": "clue", "result": "<p>He has been clipping door frames and missing cars at junctions for months.</p>", "why": "<p>Progressive bitemporal field loss points to a sellar mass compressing the chiasm.</p>"}, {"id": "e", "title": "Polyuria and polydipsia", "hint": "Ask about huge urine volumes and thirst", "pts": 0, "kind": "low", "result": "<p>No polyuria or excessive thirst.</p>", "why": "<p>Diabetes insipidus is uncommon at apoplexy presentation and is not his story.</p>"}, {"id": "f", "title": "Fever, neck stiffness and rash", "hint": "Ask about meningitis features", "pts": 0, "kind": "wrong", "result": "<p>No fever, rash or neck stiffness before arrival.</p>", "why": "<p>Meningitis is a textbook headache trap; the chronic visual and endocrine story is not explained by it.</p>"}, {"id": "g", "title": "Headache pattern before today", "hint": "Ask about prior headaches", "pts": 3, "kind": "useful", "result": "<p>Dull frontal headaches for months, never like today's thunderclap pain.</p>", "why": "<p>Supportive of a growing sellar lesion, but less discriminating than vision and hormone symptoms.</p>"}, {"id": "h", "title": "New medicines and blood pressure", "hint": "Ask about anticoagulants and recent severe hypertension", "pts": 5, "kind": "clue", "result": "<p>He started anticoagulation 10 days ago for a leg DVT; yesterday his home BP was very high.</p>", "why": "<p>Anticoagulation and pressure surge are recognised precipitants in a pituitary macroadenoma.</p>"}], "no": "Stage 1 of 6"}, {"title": "Stage 2 — Examination", "sub": "Pick findings that localise the lesion.", "diff": "Hard", "pick": 3, "pickLabel": "Choose 3", "options": [{"id": "a", "title": "Visual fields and acuity", "hint": "Confrontation fields and acuity each eye", "pts": 6, "kind": "clue", "result": "<p>Reduced acuity with a dense bitemporal hemianopia, worse on the left.</p>", "why": "<p>Chiasmal compression localises to the sella and signals threatened vision.</p>"}, {"id": "b", "title": "Fundoscopy", "hint": "Look for papilloedema or subhyaloid haemorrhage", "pts": 2, "kind": "useful", "result": "<p>No papilloedema; discs look pale.</p>", "why": "<p>Tempting in thunderclap headache, but normal fundoscopy does not exclude apoplexy or SAH.</p>"}, {"id": "c", "title": "Goitre and tremor", "hint": "Thyroid examination", "pts": 0, "kind": "low", "result": "<p>No goitre or tremor.</p>", "why": "<p>Primary thyroid disease does not explain field loss and ophthalmoplegia.</p>"}, {"id": "d", "title": "Limb power and reflexes", "hint": "Focal neurology screen", "pts": 0, "kind": "low", "result": "<p>Power and reflexes are symmetric and normal.</p>", "why": "<p>No hemispheric lesion pattern; the lesion is sellar.</p>"}, {"id": "e", "title": "Neck stiffness", "hint": "Passive neck flexion", "pts": 0, "kind": "wrong", "result": "<p>Supple neck; pain is frontal and retro-orbital.</p>", "why": "<p>Absence of meningism lowers meningitis priority.</p>"}, {"id": "f", "title": "Cushingoid features", "hint": "Moon face, striae, proximal weakness", "pts": 0, "kind": "wrong", "result": "<p>Absent; he looks pale and hypopituitary, not Cushingoid.</p>", "why": "<p>ACTH excess is the opposite of his acute ACTH failure.</p>"}, {"id": "g", "title": "BP, skin and body hair", "hint": "Assess adrenal failure and chronic hypopituitarism", "pts": 6, "kind": "clue", "result": "<p>Hypotensive, pale dry skin, reduced body hair and small soft testes.</p>", "why": "<p>Acute ACTH failure on chronic hypopituitarism explains collapse better than pain alone.</p>"}, {"id": "h", "title": "Eye movements and pupils", "hint": "Look for ophthalmoplegia and ptosis", "pts": 6, "kind": "clue", "result": "<p>Left ptosis with impaired adduction, elevation and abduction; pupil sluggish.</p>", "why": "<p>Cavernous sinus cranial nerve involvement from lateral expansion/haemorrhage.</p>"}], "no": "Stage 2 of 6"}, {"title": "Stage 3 — Investigations", "sub": "Confirm the lesion and the hormone emergency.", "diff": "Hard", "pick": 4, "pickLabel": "Choose 4", "options": [{"id": "a", "title": "CT head as the only test", "hint": "Non-contrast CT and stop there", "pts": 0, "kind": "wrong", "result": "<p>CT hints at a sellar mass but cannot characterise apoplexy or chiasmal compression well.</p>", "why": "<p>Partly true imaging that answers the wrong question and delays MRI and steroids.</p>"}, {"id": "b", "title": "Full pituitary profile", "hint": "Free T4/TSH, testosterone/LH/FSH, prolactin, IGF-1", "pts": 5, "kind": "clue", "result": "<p>Low free T4 with inappropriately normal TSH, low testosterone with low gonadotropins; prolactin only mildly raised.</p>", "why": "<p>Central hypothyroidism and hypogonadism confirm hypopituitarism; mild prolactin rise fits stalk effect.</p>"}, {"id": "c", "title": "Cerebral angiography first", "hint": "Look for an aneurysm", "pts": 0, "kind": "low", "result": "<p>No aneurysm pathway is activated before sellar imaging and steroids.</p>", "why": "<p>SAH was the opening trap; field loss, ophthalmoplegia and hypopituitarism localise elsewhere.</p>"}, {"id": "d", "title": "Prolactin alone to diagnose prolactinoma", "hint": "Single hormone test", "pts": 0, "kind": "wrong", "result": "<p>Prolactin is only mildly elevated.</p>", "why": "<p>Stalk compression raises prolactin modestly; calling this a prolactinoma misses apoplexy and adrenal failure.</p>"}, {"id": "e", "title": "Electrolytes, glucose and FBC", "hint": "Metabolic consequences", "pts": 5, "kind": "clue", "result": "<p>Hyponatraemia and borderline low glucose; haemoglobin stable.</p>", "why": "<p>Fits cortisol deficiency and guides fluids and monitoring.</p>"}, {"id": "f", "title": "Lumbar puncture for thunderclap headache", "hint": "CSF for blood / infection", "pts": 0, "kind": "danger", "result": "<p>Not performed.</p>", "why": "<p>With a sellar mass, visual loss and hypotension, LP delays steroids/MRI and adds risk without discriminating apoplexy.</p>"}, {"id": "g", "title": "Urgent MRI pituitary with contrast", "hint": "Sellar imaging", "pts": 5, "kind": "clue", "result": "<p>Large pituitary macroadenoma with acute haemorrhage/infarction, chiasmal compression and cavernous sinus extension.</p>", "why": "<p>This is pituitary apoplexy until proven otherwise, with vision at risk.</p>"}, {"id": "h", "title": "Cortisol and ACTH (draw, do not wait)", "hint": "Adrenal axis", "pts": 5, "kind": "clue", "result": "<p>Cortisol is inappropriately low for a hypotensive, acutely ill man; ACTH is low.</p>", "why": "<p>Secondary adrenal insufficiency is the immediate life threat.</p>"}], "no": "Stage 3 of 6"}], "rank": [{"id": "a", "label": "Migraine with aura", "correctPos": 6, "pts": 1, "why": "Cannot explain persistent field loss, ptosis or hypotension."}, {"id": "b", "label": "Pituitary apoplexy in a macroadenoma", "correctPos": 1, "pts": 6, "why": "Thunderclap headache plus field loss, ophthalmoplegia, hypotension and chronic hypopituitarism."}, {"id": "c", "label": "Aneurysmal subarachnoid haemorrhage", "correctPos": 2, "pts": 4, "why": "Thunderclap headache fits, but months of bitemporal loss and endocrine failure do not."}, {"id": "d", "label": "Cavernous sinus thrombosis", "correctPos": 4, "pts": 2, "why": "Ophthalmoplegia fits, but bitemporal hemianopia and hypopituitarism point to sella."}, {"id": "e", "label": "Pituitary macroadenoma without apoplexy", "correctPos": 5, "pts": 1, "why": "Explains chronic signs, not today's thunderclap pain and collapse."}, {"id": "f", "label": "Bacterial meningitis", "correctPos": 3, "pts": 2, "why": "Headache and vomiting overlap; no fever or meningism, and vision/endocrine signs are unexplained."}], "diagnosis": {"title": "Diagnosis", "sub": "Name the acute event and its substrate.", "diff": "Hard", "options": [{"id": "a", "title": "Prolactinoma without apoplexy", "pts": 0, "kind": "wrong", "why": "Prolactin is only mildly raised and the presentation is acute collapse with visual loss."}, {"id": "b", "title": "Bacterial meningitis", "pts": 0, "kind": "wrong", "why": "No fever or meningism and a clear sellar mass with hormone failure."}, {"id": "c", "title": "Aneurysmal subarachnoid haemorrhage", "pts": 0, "kind": "wrong", "why": "Headache alone misleads; the sellar syndrome is decisive."}, {"id": "d", "title": "Hypertensive emergency alone", "pts": 0, "kind": "wrong", "why": "Pressure surge may precipitate apoplexy; it is not the whole diagnosis."}, {"id": "e", "title": "Pituitary apoplexy in a macroadenoma with secondary adrenal insufficiency", "pts": 10, "kind": "correct", "why": "Haemorrhage/infarction in a macroadenoma with chiasmal and cavernous sinus compression."}, {"id": "f", "title": "Cavernous sinus thrombosis", "pts": 0, "kind": "wrong", "why": "Does not explain bitemporal hemianopia or chronic hypopituitarism."}]}, "precipitant": {"title": "Precipitant", "sub": "What most plausibly triggered the bleed/infarct?", "diff": "Hard", "options": [{"id": "a", "title": "Excess desmopressin", "pts": 0, "kind": "wrong", "why": "No desmopressin use and no diabetes insipidus story."}, {"id": "b", "title": "Recent anticoagulation with a blood-pressure surge in a macroadenoma", "pts": 6, "kind": "correct", "why": "Both are in his recent history."}, {"id": "c", "title": "Radiation to the pituitary last week", "pts": 0, "kind": "wrong", "why": "No radiotherapy history."}, {"id": "d", "title": "Head trauma yesterday", "pts": 0, "kind": "wrong", "why": "No trauma occurred."}, {"id": "e", "title": "Stopping levothyroxine", "pts": 0, "kind": "wrong", "why": "He was not on levothyroxine; central hypothyroidism was undiagnosed."}, {"id": "f", "title": "Pregnancy and delivery blood loss", "pts": 0, "kind": "wrong", "why": "Not applicable; that is Sheehan syndrome in a different patient."}]}, "firstMove": {"title": "First move", "sub": "Vision is threatened and BP is low. Safest opening bundle?", "diff": "Hard", "options": [{"id": "a", "title": "Bromocriptine and discharge for clinic MRI", "pts": 0, "kind": "wrong", "why": "Mild prolactin rise is stalk effect; vision and adrenal failure need emergency care."}, {"id": "b", "title": "Levothyroxine first, steroids later if needed", "pts": 0, "kind": "wrong", "why": "Thyroid hormone before cortisol can precipitate adrenal crisis."}, {"id": "c", "title": "Thrombolysis for presumed stroke", "pts": 0, "kind": "wrong", "why": "No hemispheric stroke pattern; haemorrhage in the sella is the lesion."}, {"id": "d", "title": "Analgesia only and observe overnight", "pts": 0, "kind": "wrong", "why": "Hypotension and visual loss can progress to blindness and death."}, {"id": "e", "title": "Resuscitate, draw cortisol then immediate stress-dose hydrocortisone and fluids, urgent MRI, neurosurgery/endocrine/ophthalmology", "pts": 12, "kind": "correct", "why": "Steroids treat the life threat while imaging and specialists address threatened vision."}, {"id": "f", "title": "Lumbar puncture before steroids or MRI", "pts": 0, "kind": "danger", "why": "Delays life-saving steroids and sellar imaging in a hypotensive patient with a mass."}]}, "verdictDx": "<p><b>Pituitary apoplexy</b> in a macroadenoma, with secondary adrenal insufficiency and threatened vision.</p>", "verdictSummary": "Months of hypopituitarism and bitemporal field loss localised the lesion; thunderclap headache, ophthalmoplegia and hypotension marked apoplexy.", "numbers": [["Blood pressure", "<span class=\"chip malzama\">Malzama</span> Hypotension signals ACTH/cortisol failure in apoplexy", "92/58 mmHg"], ["Visual fields", "<span class=\"chip malzama\">Malzama</span> Bitemporal hemianopia localises to the optic chiasm", "Dense bitemporal loss"], ["Cortisol", "<span class=\"chip malzama\">Malzama</span> Inappropriately low cortisol in acute illness needs immediate cover", "Low for stress state"], ["Sodium", "<span class=\"chip malzama\">Malzama</span> Hyponatraemia accompanies cortisol deficiency", "Low (patient result)"]], "traps": ["<p><b>Trap:</b> thunderclap equals SAH. Ask about months of vision and libido before anchoring.</p>", "<p><b>Trap:</b> mild prolactin rise equals prolactinoma. Stalk effect is the classic decoy.</p>", "<p><b>Trap:</b> levothyroxine before hydrocortisone. Cortisol first in hypopituitarism.</p>", "<p><b>Trap:</b> LP to 'rule out' SAH while steroids and MRI wait.</p>"]};
+var STAGES=CASE.stages;
+var RANK_ITEMS=CASE.rank;
+var DIAGNOSIS=CASE.diagnosis;
+var PRECIPITANT=CASE.precipitant;
+var FIRST_MOVE=CASE.firstMove;
+var state;
+function mulberry32(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function shuffled(arr){
+  var out = arr.slice(), rng = state.rng;
+  for (var i = out.length - 1; i > 0; i--){ var j = Math.floor(rng() * (i + 1)); var tmp = out[i]; out[i] = out[j]; out[j] = tmp; }
+  return out;
 }
-render();
-</script></body></html>
+function resetState(){
+  var seed = (Date.now() ^ Math.floor(Math.random() * 0xFFFFFFFF)) >>> 0;
+  state = { stage:0, score:0, clues:0, review:[], selected:{}, revealed:false,
+            rankOrder:[], dxPick:null, precipPick:null, movePick:null, phase:"intro",
+            seed:seed, rng:mulberry32(seed) };
+}
+resetState();
+
+var app = document.getElementById("app");
+function esc(s){ return s; }
+function updateHUD(){
+  document.getElementById("hud-clues").textContent = Math.min(10, state.clues) + " / 10";
+  document.getElementById("hud-score").textContent = state.score + " / 100";
+  var bars = document.getElementById("hud-progress").children;
+  var labels = ["The case file is open — diagnosis unknown.",
+    "Stage 1 of 6 · History", "Stage 2 of 6 · Examination", "Stage 3 of 6 · Investigations",
+    "Stage 4 of 6 · Rank the differential", "Stage 5 of 6 · Commit to a diagnosis",
+    "Stage 6 of 6 · The first move", "Verdict"];
+  var cur = state.phase === "intro" ? 0 : state.phase === "verdict" ? 7 : state.stage + 1;
+  for (var i = 0; i < 6; i++){
+    bars[i].className = i < cur - 1 || state.phase === "verdict" ? "done" : (i === cur - 1 ? "now" : "");
+  }
+  document.getElementById("hud-stage").textContent = labels[cur];
+}
+function scrollTop(){ window.scrollTo({top:0, behavior:"smooth"}); }
+function focusHead(){
+  var h = app.querySelector("[data-focus]");
+  if (h){ h.setAttribute("tabindex","-1"); h.focus({preventScroll:true}); }
+}
+function ptsBadge(pts, max){
+  var cls = pts === max ? "good" : (pts > 0 ? "mid" : "zero");
+  return '<span class="pts ' + cls + '">+' + pts + (max ? " / " + max : "") + ' pts</span>';
+}
+function kindTag(kind){
+  if (kind === "clue") return '<span class="clue-badge">★ Clue found</span>';
+  if (kind === "correct") return '<span class="clue-badge" style="color:var(--teal)">✓ Correct</span>';
+  if (kind === "useful") return '<span class="clue-badge" style="color:var(--blue)">Useful, not decisive</span>';
+  if (kind === "danger") return '<span class="clue-badge" style="color:var(--rose)">Dangerous</span>';
+  if (kind === "wrong") return '<span class="clue-badge" style="color:var(--rose)">Wrong</span>';
+  return '<span class="clue-badge" style="color:var(--amber)">Low yield</span>';
+}
+
+/* ---------------- intro ---------------- */
+function renderIntro(){
+  state.phase = "intro"; updateHUD();
+  app.innerHTML =
+  '<header class="hero">' +
+    '<nav class="crumb"><span>MedVerse</span><span class="dot"></span><span>Clinical Mystery</span><span class="dot"></span><span class="here">'+CASE.subject+' · '+CASE.title+'</span></nav>' +
+    '<h1 data-focus>'+CASE.caseTitle+'</h1>' +
+    '<p class="lede">One patient, one unknown diagnosis, six stages. You choose what to ask, what to examine and what to order — with limited moves, exactly like a real shift. Every choice is scored, and your reasoning is reviewed at the end.</p>' +
+    '<svg class="trace" viewBox="0 0 1000 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0,32 L60,32 Q90,2 120,32 Q150,62 180,32 L240,32 Q270,2 300,32 Q330,62 360,32 L420,32 Q450,2 480,32 Q510,62 540,32 L600,32 Q630,2 660,32 Q690,62 720,32 L780,32 Q810,2 840,32 Q870,62 900,32 L1000,32"/></svg>' +
+    '<div class="legend"><span><b>Every number carries its source:</b></span>' +
+    '<span><span class="chip malzama">Malzama</span> from our Malzama, built from the handout</span>' +
+    '<span><span class="chip standard">Standard external</span> a standard value from an external reference</span></div>' +
+  '</header>' +
+  '<article class="card case-card"><span class="tag rose">'+CASE.setting+' · diagnosis unknown</span><p class="present">'+CASE.presentation+'</p><div class="vitals-strip">'+CASE.vitals.map(function(v){return '<span>'+v+'</span>'}).join('')+'</div></article>' +
+  '<article class="card how"><h3>How the mystery runs</h3><ol>' +
+    '<li><b>History</b> — ask 4 of 8 questions.</li>' +
+    '<li><b>Examination</b> — perform 3 of 8 examinations.</li>' +
+    '<li><b>Investigations</b> — order 4 of 8 tests and read the results.</li>' +
+    '<li><b>Differential</b> — rank six diagnoses, most to least likely.</li>' +
+    '<li><b>Commit</b> — name the diagnosis and its precipitant.</li>' +
+    '<li><b>First move</b> — choose what you do before anything else.</li>' +
+  '</ol><p style="margin-top:10px">Ten clues are hidden in the first three stages — and some tricky options sound right while answering the wrong question. Options shuffle every playthrough. Score is out of 100, and difficulty rises as the case narrows. Wasted moves and dangerous moves cost you — the verdict explains every point.</p></article>' +
+  '<div class="btn-row"><button class="btn" id="start-btn" type="button">Open the case →</button></div>';
+  document.getElementById("start-btn").addEventListener("click", function(){
+    state.stage = 0; state.phase = "stage"; renderPickStage();
+  });
+  focusHead();
+}
+
+/* ---------------- stages 1–3: pick N of 6 ---------------- */
+function renderPickStage(){
+  var st = STAGES[state.stage];
+  state.selected = {}; state.revealed = false; state.phase = "stage"; updateHUD();
+  var html = '<div class="stage-head"><span class="no">' + st.no + '</span>' +
+    '<h2 data-focus>' + st.title + '</h2><p class="stage-sub">' + st.sub + '</p>' +
+    '<p class="diff">' + st.diff + '</p></div><div class="grid two" id="opts">';
+  shuffled(st.options).forEach(function(o){
+    html += '<button class="opt" type="button" data-id="' + o.id + '" aria-pressed="false">' +
+      '<span class="box" aria-hidden="true"></span><span><span class="opt-title">' + o.title + '</span>' +
+      '<span class="opt-hint">' + o.hint + '</span><span class="slot"></span></span></button>';
+  });
+  html += '</div><div id="after"></div>' +
+    '<div class="btn-row"><button class="btn" id="reveal-btn" type="button" disabled>Reveal results</button>' +
+    '<span class="pick-count" id="pick-count">Choose ' + st.pick + ' ' + st.pickLabel + ' — 0 selected</span></div>';
+  app.innerHTML = html; scrollTop(); focusHead();
+
+  var btns = app.querySelectorAll(".opt");
+  btns.forEach(function(b){
+    b.addEventListener("click", function(){
+      if (state.revealed) return;
+      var id = b.getAttribute("data-id");
+      if (state.selected[id]){ delete state.selected[id]; b.setAttribute("aria-pressed","false"); b.querySelector(".box").textContent = ""; }
+      else {
+        if (Object.keys(state.selected).length >= st.pick) return;
+        state.selected[id] = true; b.setAttribute("aria-pressed","true"); b.querySelector(".box").textContent = "✓";
+      }
+      var n = Object.keys(state.selected).length;
+      document.getElementById("pick-count").textContent =
+        n === st.pick ? st.pick + " selected — ready to reveal." :
+        "Choose " + st.pick + " " + st.pickLabel + " — " + n + " selected";
+      document.getElementById("reveal-btn").disabled = n !== st.pick;
+    });
+  });
+  document.getElementById("reveal-btn").addEventListener("click", function(){ revealPickStage(st); });
+}
+
+function revealPickStage(st){
+  state.revealed = true;
+  var gained = 0, maxStage = 0, missed = [];
+  st.options.forEach(function(o){ if (o.kind === "clue" || o.kind === "useful") maxStage += 0; });
+  maxStage = state.stage === 2 ? 20 : 18;
+  st.options.forEach(function(o){
+    var b = app.querySelector('.opt[data-id="' + o.id + '"]');
+    b.disabled = true;
+    if (state.selected[o.id]){
+      gained += o.pts;
+      if (o.kind === "clue" && state.stage <= 2) state.clues = Math.min(10, state.clues + 1);
+      b.classList.add("revealed-" + (o.kind === "clue" ? "clue" : o.kind === "useful" ? "useful" : o.kind === "wrong" ? "wrong" : "low"));
+      b.querySelector(".slot").innerHTML =
+        '<span class="result">' + o.result + '<br>' + o.why + '</span>' +
+        '<span class="verdict-line">' + kindTag(o.kind) + ptsBadge(o.pts) + '</span>';
+      state.review.push({ where: st.no.split("·")[0].trim() + " — " + st.title.split("—")[0].trim(),
+        what: o.title, why: o.why.replace(/<[^>]+>/g,""), pts: o.pts, kind: o.kind });
+    } else if (o.kind === "clue"){
+      missed.push(o);
+      state.review.push({ where: st.no.split("·")[0].trim() + " — not chosen",
+        what: "Missed clue: " + o.title, why: o.why.replace(/<[^>]+>/g,""), pts: 0, kind: "missed" });
+    }
+  });
+  state.score += gained; updateHUD();
+  var after = '<div class="stage-score"><span>Stage score <b>+' + gained + ' / ' + maxStage + '</b></span>' +
+    '<span>Clues so far <b>' + Math.min(10, state.clues) + ' / 10</b></span><span>Total <b>' + state.score + ' / 100</b></span></div>';
+  if (missed.length){
+    after += '<article class="card missed"><span class="tag amber">Clue' + (missed.length > 1 ? "s" : "") + ' left behind</span>' +
+      '<p>You did not choose:</p><ul>' +
+      missed.map(function(o){ return '<li><b>' + o.title + '</b> — ' + o.result.replace(/<[^>]+>/g,"") + '</li>'; }).join("") +
+      '</ul><p style="margin-top:8px">The case moves on without ' + (missed.length > 1 ? "them" : "it") + ', as real cases do.</p></article>';
+  }
+  document.getElementById("after").innerHTML = after;
+  var row = app.querySelector(".btn-row");
+  row.innerHTML = '<button class="btn" id="next-btn" type="button">' +
+    (state.stage < 2 ? "Continue →" : "Rank the differential →") + '</button>';
+  document.getElementById("next-btn").addEventListener("click", function(){
+    state.stage += 1;
+    if (state.stage <= 2) renderPickStage(); else renderRank();
+  });
+  document.getElementById("next-btn").focus();
+}
+
+/* ---------------- stage 4: ranking ---------------- */
+function renderRank(){
+  state.phase = "stage"; state.rankOrder = []; updateHUD();
+  var html = '<div class="stage-head"><span class="no">Stage 4 of 6</span>' +
+    '<h2 data-focus>Rank the differential</h2>' +
+    '<p class="stage-sub">Tap the six diagnoses in order, most likely first. Tap a ranked diagnosis again to remove it, or reset and start over. Points are awarded for each diagnosis placed in its exact position.</p>' +
+    '<p class="diff">Difficulty: harder — several of these are partly true, and only one explains everything.</p></div>' +
+    '<div class="rank-list" id="rank-slots" aria-label="Your ranking"></div>' +
+    '<div class="grid two" id="rank-opts">';
+  shuffled(RANK_ITEMS).forEach(function(it){
+    html += '<button class="opt" type="button" data-id="' + it.id + '" aria-pressed="false">' +
+      '<span class="box" aria-hidden="true"></span><span><span class="opt-title">' + it.label + '</span><span class="slot"></span></span></button>';
+  });
+  html += '</div><div id="after"></div>' +
+    '<div class="btn-row"><button class="btn" id="rank-submit" type="button" disabled>Lock in ranking</button>' +
+    '<button class="btn ghost" id="rank-reset" type="button">Reset order</button>' +
+    '<span class="pick-count" id="rank-count">Tap diagnoses in order — 0 of 6 ranked</span></div>';
+  app.innerHTML = html; scrollTop(); focusHead();
+
+  function drawSlots(){
+    var slots = document.getElementById("rank-slots"), s = "";
+    for (var i = 0; i < RANK_ITEMS.length; i++){
+      var it = RANK_ITEMS.filter(function(x){ return x.id === state.rankOrder[i]; })[0];
+      s += '<div class="rank-slot' + (it ? " filled" : "") + '"><span class="rn">' + (i + 1) + '</span>' +
+        (it ? it.label : '<span>Tap a diagnosis below…</span>') + '</div>';
+    }
+    slots.innerHTML = s;
+    app.querySelectorAll("#rank-opts .opt").forEach(function(b){
+      var idx = state.rankOrder.indexOf(b.getAttribute("data-id"));
+      b.setAttribute("aria-pressed", idx >= 0 ? "true" : "false");
+      b.querySelector(".box").textContent = idx >= 0 ? String(idx + 1) : "";
+    });
+    document.getElementById("rank-count").textContent =
+      state.rankOrder.length === RANK_ITEMS.length ? "All six ranked — ready to lock in." :
+      "Tap diagnoses in order — " + state.rankOrder.length + " of 6 ranked";
+    document.getElementById("rank-submit").disabled = state.rankOrder.length !== RANK_ITEMS.length;
+  }
+  app.querySelectorAll("#rank-opts .opt").forEach(function(b){
+    b.addEventListener("click", function(){
+      var id = b.getAttribute("data-id"), idx = state.rankOrder.indexOf(id);
+      if (idx >= 0) state.rankOrder.splice(idx, 1);
+      else if (state.rankOrder.length < RANK_ITEMS.length) state.rankOrder.push(id);
+      drawSlots();
+    });
+  });
+  document.getElementById("rank-reset").addEventListener("click", function(){ state.rankOrder = []; drawSlots(); });
+  document.getElementById("rank-submit").addEventListener("click", revealRank);
+  drawSlots();
+}
+
+function revealRank(){
+  var gained = 0;
+  RANK_ITEMS.forEach(function(it){
+    var pos = state.rankOrder.indexOf(it.id) + 1;
+    var pts = pos === it.correctPos ? it.pts : 0;
+    gained += pts;
+    var b = app.querySelector('#rank-opts .opt[data-id="' + it.id + '"]');
+    b.disabled = true;
+    b.classList.add(pts > 0 ? "revealed-clue" : "revealed-low");
+    b.querySelector(".slot").innerHTML =
+      '<span class="result">You ranked it <b>#' + pos + '</b>; it belongs at <b>#' + it.correctPos + '</b>. ' + it.why + '</span>' +
+      '<span class="verdict-line">' + (pts > 0 ? '<span class="clue-badge">✓ Correct position</span>' : '<span class="clue-badge" style="color:var(--amber)">Wrong position</span>') + ptsBadge(pts, it.pts) + '</span>';
+    state.review.push({ where:"Stage 4 — Differential", what: it.label + " ranked #" + pos + " (belongs #" + it.correctPos + ")",
+      why: it.why, pts: pts, kind: pts > 0 ? "clue" : "low" });
+  });
+  state.score += gained; updateHUD();
+  document.getElementById("after").innerHTML =
+    '<div class="stage-score"><span>Stage score <b>+' + gained + ' / 16</b></span>' +
+    '<span>Correct order: <b>'+RANK_ITEMS.slice().sort(function(a,b){return a.correctPos-b.correctPos}).map(function(x){return x.label}).join(' → ')+'</b></span>' +
+    '<span>Total <b>' + state.score + ' / 100</b></span></div>';
+  var row = app.querySelector(".btn-row");
+  row.innerHTML = '<button class="btn" id="next-btn" type="button">Commit to a diagnosis →</button>';
+  document.getElementById("next-btn").addEventListener("click", function(){ state.stage = 4; renderCommit(); });
+  document.getElementById("next-btn").focus();
+}
+
+/* ---------------- stages 5–6: single choice blocks ---------------- */
+function choiceBlock(block, groupId){
+  var html = '<div class="stage-head"><h2' + (groupId === "dx" ? " data-focus" : "") + '>' + block.title + '</h2>' +
+    '<p class="stage-sub">' + block.sub + '</p>' +
+    (block.diff ? '<p class="diff">' + block.diff + '</p>' : '') + '</div>' +
+    '<div class="grid two" id="' + groupId + '-opts">';
+  shuffled(block.options).forEach(function(o){
+    html += '<button class="opt" type="button" data-group="' + groupId + '" data-id="' + o.id + '" aria-pressed="false">' +
+      '<span class="box" aria-hidden="true"></span><span><span class="opt-title">' + o.title + '</span><span class="slot"></span></span></button>';
+  });
+  return html + '</div>';
+}
+function wireChoice(groupId, onPick){
+  app.querySelectorAll('[data-group="' + groupId + '"]').forEach(function(b){
+    b.addEventListener("click", function(){
+      app.querySelectorAll('[data-group="' + groupId + '"]').forEach(function(x){
+        x.setAttribute("aria-pressed","false"); x.querySelector(".box").textContent = "";
+      });
+      b.setAttribute("aria-pressed","true"); b.querySelector(".box").textContent = "✓";
+      onPick(b.getAttribute("data-id"));
+    });
+  });
+}
+function revealChoice(block, groupId, pickedId, where){
+  var gained = 0;
+  block.options.forEach(function(o){
+    var b = app.querySelector('[data-group="' + groupId + '"][data-id="' + o.id + '"]');
+    b.disabled = true;
+    if (o.id === pickedId){
+      gained = o.pts;
+      b.classList.add((o.kind === "clue" || o.kind === "correct") ? "revealed-clue" : "revealed-wrong");
+      b.querySelector(".slot").innerHTML = '<span class="result">' + o.why + '</span>' +
+        '<span class="verdict-line">' + kindTag(o.kind) + ptsBadge(o.pts) + '</span>';
+      state.review.push({ where: where, what: o.title, why: o.why.replace(/<[^>]+>/g,""), pts: o.pts, kind: o.kind });
+    } else if (o.kind === "clue" || o.kind === "correct"){
+      b.classList.add("revealed-useful");
+      b.querySelector(".slot").innerHTML = '<span class="result"><b>This was the answer.</b> ' + o.why + '</span>';
+    }
+  });
+  return gained;
+}
+
+function renderCommit(){
+  state.phase = "stage"; state.dxPick = null; state.precipPick = null; updateHUD();
+  app.innerHTML = '<div class="stage-head"><span class="no">Stage 5 of 6</span></div>' +
+    choiceBlock(DIAGNOSIS, "dx") + choiceBlock(PRECIPITANT, "precip") +
+    '<div id="after"></div>' +
+    '<div class="btn-row"><button class="btn" id="commit-btn" type="button" disabled>Commit</button>' +
+    '<span class="pick-count" id="commit-count">Choose a diagnosis and a precipitant.</span></div>';
+  scrollTop(); focusHead();
+  function check(){
+    var ready = state.dxPick && state.precipPick;
+    document.getElementById("commit-btn").disabled = !ready;
+    document.getElementById("commit-count").textContent = ready ? "Ready to commit — no changing after this." :
+      (!state.dxPick && !state.precipPick) ? "Choose a diagnosis and a precipitant." :
+      !state.dxPick ? "Now choose the diagnosis." : "Now choose the precipitant.";
+  }
+  wireChoice("dx", function(id){ state.dxPick = id; check(); });
+  wireChoice("precip", function(id){ state.precipPick = id; check(); });
+  document.getElementById("commit-btn").addEventListener("click", function(){
+    var gained = revealChoice(DIAGNOSIS, "dx", state.dxPick, "Stage 5 — Diagnosis") +
+                 revealChoice(PRECIPITANT, "precip", state.precipPick, "Stage 5 — Precipitant");
+    state.score += gained; updateHUD();
+    document.getElementById("after").innerHTML =
+      '<div class="stage-score"><span>Stage score <b>+' + gained + ' / 16</b></span><span>Total <b>' + state.score + ' / 100</b></span></div>';
+    var row = app.querySelector(".btn-row");
+    row.innerHTML = '<button class="btn" id="next-btn" type="button">The first move →</button>';
+    document.getElementById("next-btn").addEventListener("click", function(){ state.stage = 5; renderFirstMove(); });
+    document.getElementById("next-btn").focus();
+  });
+}
+
+function renderFirstMove(){
+  state.phase = "stage"; state.movePick = null; updateHUD();
+  app.innerHTML = '<div class="stage-head"><span class="no">Stage 6 of 6</span></div>' +
+    choiceBlock(FIRST_MOVE, "move") +
+    '<div id="after"></div>' +
+    '<div class="btn-row"><button class="btn" id="move-btn" type="button" disabled>Do it</button>' +
+    '<span class="pick-count" id="move-count">Choose your first move.</span></div>';
+  scrollTop();
+  var h = app.querySelector("h2"); h.setAttribute("tabindex","-1"); h.focus({preventScroll:true});
+  wireChoice("move", function(id){
+    state.movePick = id;
+    document.getElementById("move-btn").disabled = false;
+    document.getElementById("move-count").textContent = "Ready — the patient is waiting.";
+  });
+  document.getElementById("move-btn").addEventListener("click", function(){
+    var gained = revealChoice(FIRST_MOVE, "move", state.movePick, "Stage 6 — First move");
+    state.score += gained; updateHUD();
+    document.getElementById("after").innerHTML =
+      '<div class="stage-score"><span>Stage score <b>+' + gained + ' / 12</b></span><span>Total <b>' + state.score + ' / 100</b></span></div>';
+    var row = app.querySelector(".btn-row");
+    row.innerHTML = '<button class="btn" id="next-btn" type="button">See the verdict →</button>';
+    document.getElementById("next-btn").addEventListener("click", renderVerdict);
+    document.getElementById("next-btn").focus();
+  });
+}
+
+/* ---------------- verdict ---------------- */
+function renderVerdict(){
+  state.phase = "verdict"; updateHUD();
+  try{
+    var key = "medverse:mystery:"+CASE.slug;
+    var prev = JSON.parse(localStorage.getItem(key) || "{}");
+    localStorage.setItem(key, JSON.stringify({
+      bestScore: Math.max(prev.bestScore || 0, state.score),
+      bestClues: Math.max(prev.bestClues || 0, Math.min(10, state.clues)),
+      lastScore: state.score, lastClues: Math.min(10, state.clues),
+      plays: (prev.plays || 0) + 1, completedAt: new Date().toISOString()
+    }));
+  }catch(e){}
+  var s = state.score;
+  var grade = s >= 85 ? "Consultant-level reasoning" :
+              s >= 70 ? "Strong — the case was yours to lose" :
+              s >= 50 ? "Getting there — the clues were closer than they looked" :
+                        "Rebuild the approach — replay and spend moves on mechanism, not detours";
+  var reviewHtml = state.review.map(function(r){
+    var cls = r.pts > 0 ? (r.kind === "useful" ? "mid" : "good") : "zero";
+    return '<div class="review-item"><div class="body"><div class="where">' + r.where + '</div>' +
+      '<div class="what">' + r.what + '</div><div class="why">' + r.why + '</div></div>' +
+      '<span class="pts ' + cls + '">+' + r.pts + ' pts</span></div>';
+  }).join("");
+
+  app.innerHTML =
+  '<article class="card score-hero"><span class="tag teal">Verdict</span>' +
+    '<div class="score-big" data-focus>' + s + '<small> / 100</small></div>' +
+    '<div class="grade">' + grade + '</div>' +
+    '<p style="color:var(--muted);margin-top:6px">Clues found: <b style="color:var(--ink)">' + Math.min(10, state.clues) + ' / 10</b></p>' +
+    '<p class="dx">'+CASE.verdictDx+'</p>' +
+    '<p style="color:var(--muted);max-width:40rem;margin:10px auto 0">'+CASE.verdictSummary+'</p>' +
+  '</article>' +
+
+  '<h2 class="section-title">The numbers that made the diagnosis</h2>' +
+  '<div class="card table-card"><table><caption>Key findings against this patient — every threshold with its source</caption><thead><tr><th>Measure</th><th>Reference / threshold</th><th>This patient</th></tr></thead><tbody>'+CASE.numbers.map(function(r){return '<tr><th>'+r[0]+'</th><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'}).join('')+'</tbody></table></div>' +
+
+  '<h2 class="section-title">Traps this case was built on</h2><div class="grid two">'+CASE.traps.map(function(t){return '<article class="card trap"><span class="mark">!</span><p>'+t+'</p></article>'}).join('')+'</div>' +
+
+  '<h2 class="section-title">Reasoning review — every choice, every point</h2>' +
+  '<article class="card"><div class="review">' + reviewHtml + '</div></article>' +
+
+  '<div class="btn-row"><button class="btn" id="again-btn" type="button">Play again</button>' +
+  '<span class="pick-count">Same patient, sharper moves — options reshuffle every playthrough. Can you find all 10 clues?</span></div>';
+  scrollTop(); focusHead();
+  document.getElementById("again-btn").addEventListener("click", function(){
+    resetState(); renderIntro(); scrollTop();
+  });
+}
+
+renderIntro();
+</script>
+</body>
+</html>

@@ -1,178 +1,621 @@
-<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"/>
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-<meta name="color-scheme" content="dark"/><link rel="icon" href="data:,"/>
-<title>MedVerse Clinical Mystery — Psychiatry: Interview &amp;amp; MSE</title>
+<meta name="color-scheme" content="dark"/>
+<link rel="icon" href="data:,"/>
+<title>MedVerse Clinical Mystery — Psychiatry: Psychiatric Interview &amp; MSE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0c1116;--bg2:#10171f;--panel:#141d26;--panel2:#18232e;--line:#263442;--line-soft:#1d2936;--ink:#edf3f6;--muted:#a7b6c1;--faint:#8fa3b1;--teal:#4fb3a9;--teal-dim:#17332f;--amber:#d9a45b;--amber-dim:#352a18;--rose:#d97b7b;--rose-dim:#372022;--blue:#7fa8c9;--radius:18px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;color:var(--ink);background:radial-gradient(900px 480px at 85% -120px,rgba(79,179,169,.14),transparent 60%),radial-gradient(700px 420px at 0% 300px,rgba(127,168,201,.08),transparent 60%),var(--bg);font-family:"Manrope",system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.65}
-.wrap{max-width:1020px;margin:0 auto;padding:0 18px 56px}
-button{font:inherit;cursor:pointer;min-height:44px}button:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
-.chip{display:inline-flex;align-items:center;gap:5px;vertical-align:middle;font-size:.72rem;font-weight:700;line-height:1;padding:4px 8px;border-radius:999px;border:1px solid;white-space:nowrap;margin-inline-start:6px;direction:ltr}
-.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
-.chip.malzama{color:var(--teal);background:var(--teal-dim);border-color:rgba(79,179,169,.4)}
-.chip.standard{color:var(--amber);background:var(--amber-dim);border-color:rgba(217,164,91,.4)}
-.hud{position:sticky;top:0;z-index:20;margin:0 -18px;padding:12px 18px 10px;background:rgba(12,17,22,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
-.hud-row{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
-.brand{color:var(--faint);font-size:.88rem;font-weight:600}.brand b{color:var(--teal)}
-.hud-stats{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.stat{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:.88rem;color:var(--muted);font-weight:600}
-.stat b{color:var(--ink)}.stat .dot{width:8px;height:8px;border-radius:50%;background:var(--teal)}
-.progress{display:flex;gap:6px;margin-top:10px}.progress span{flex:1;height:6px;border-radius:999px;background:var(--line-soft)}
-.progress span.done{background:var(--teal)}.progress span.now{background:var(--amber)}
-.hero{padding:30px 0 6px}.crumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--faint);font-size:.85rem;margin-bottom:12px}
-.crumb .dot{width:4px;height:4px;border-radius:50%;background:var(--faint)}.crumb .here{color:var(--teal);font-weight:700}
-h1{font-size:clamp(1.9rem,5.6vw,3rem);line-height:1.2;margin:0 0 8px;font-weight:800}h1 .accent{color:var(--teal)}
-.lede{color:var(--muted);max-width:46rem;margin:0;font-size:1.02rem}.lede b{color:var(--ink)}
-.trace{display:block;width:100%;height:52px;margin-top:16px}.trace path{stroke:var(--teal);stroke-width:2.5;fill:none;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 3s ease forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-.legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:14px;padding:14px 16px;background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;font-size:.9rem;color:var(--muted)}
-.legend b{color:var(--ink)}
-.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line-soft);border-radius:var(--radius);padding:18px;margin-top:16px}
-.card h3{margin:0 0 8px;font-size:1.08rem}.card p{margin:6px 0;color:var(--muted)}
-.tag{display:inline-block;font-size:.78rem;font-weight:800;padding:3px 10px;border-radius:999px;margin-bottom:10px}
-.tag.rose{color:var(--rose);background:var(--rose-dim)}.tag.amber{color:var(--amber);background:var(--amber-dim)}
-.tag.teal{color:var(--teal);background:var(--teal-dim)}.tag.blue{color:var(--blue);background:rgba(127,168,201,.12)}
-.case-card{border-color:rgba(217,123,123,.35)}.present{font-size:1.1rem;color:var(--ink);line-height:1.65}
-.patient{display:flex;gap:12px;align-items:flex-start;margin-top:16px}
-.avatar{flex:0 0 auto;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--amber-dim);color:var(--amber);border:1px solid rgba(217,164,91,.4)}
-.patient.examiner .avatar{background:var(--teal-dim);color:var(--teal);border-color:rgba(79,179,169,.4)}
-.bubble{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line-soft);border-radius:16px;padding:14px 16px;color:var(--muted)}
-.bubble .who{display:block;font-size:.8rem;font-weight:800;color:var(--faint);margin-bottom:4px}
-.bubble [dir=rtl]{color:var(--ink);font-weight:600}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:14px;border:1px solid rgba(79,179,169,.5);background:var(--teal-dim);color:var(--ink);font-weight:800}
-.btn:disabled{opacity:.45;cursor:not-allowed}.btn.ghost{background:transparent;border-color:var(--line);color:var(--muted)}
-.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}.pick-count{color:var(--faint);font-size:.92rem;font-weight:600}
-.stage-head{margin-top:28px}.stage-head .no{color:var(--teal);font-weight:800;font-size:.9rem}
-h2{font-size:1.45rem;margin:2px 0 4px;line-height:1.35}.stage-sub{color:var(--muted);margin:0;max-width:46rem}
-.diff{font-size:.85rem;color:var(--amber);font-weight:700}
-.grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px}
-.opt{text-align:start;width:100%;color:var(--ink);background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line-soft);border-radius:var(--radius);padding:16px 18px;display:flex;gap:12px;align-items:flex-start;line-height:1.55}
-.opt:hover:not(:disabled){border-color:var(--line)}
-.opt .box{flex:0 0 auto;width:26px;height:26px;border-radius:8px;margin-top:2px;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:.85rem;color:var(--teal);background:var(--bg2)}
-.opt .opt-title{font-weight:700;display:block}.opt .opt-hint{color:var(--faint);font-size:.92rem;display:block;margin-top:2px}
-.opt .ar-q{display:block;color:var(--ink);font-weight:700;margin-top:4px}.opt .en-q{display:block;color:var(--faint);font-size:.88rem;margin-top:2px}
-.opt[aria-pressed=true]{border-color:var(--teal);background:linear-gradient(180deg,#1a2b30,var(--panel))}
-.opt[aria-pressed=true] .box{background:var(--teal-dim);border-color:var(--teal)}
-.opt:disabled{cursor:default;opacity:1}
-.opt.revealed-clue{border-color:rgba(79,179,169,.55)}.opt.revealed-useful{border-color:rgba(127,168,201,.5)}
-.opt.revealed-low{border-color:rgba(217,164,91,.45)}.opt.revealed-wrong{border-color:rgba(217,123,123,.55)}
-.opt .result{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line-soft);color:var(--muted);display:block}
-.opt .result b{color:var(--ink)}
-.pts{font-weight:800;font-size:.85rem;padding:3px 10px;border-radius:999px;display:inline-block;margin-top:8px}
-.pts.good{color:var(--teal);background:var(--teal-dim)}.pts.mid{color:var(--blue);background:rgba(127,168,201,.12)}
-.pts.zero{color:var(--amber);background:var(--amber-dim)}.pts.neg{color:var(--rose);background:var(--rose-dim)}
-.stage-score{margin-top:16px;padding:14px 16px;background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;color:var(--muted)}
-.stage-score b{color:var(--ink)}
-.score-hero{text-align:center;padding:30px 18px;margin-top:24px;border-color:rgba(79,179,169,.4)}
-.score-big{font-size:clamp(3rem,10vw,4.6rem);font-weight:800;line-height:1;color:var(--teal)}
-.score-big small{font-size:1.3rem;color:var(--faint)}
-.dx{font-size:1.2rem;font-weight:800;line-height:1.55;margin-top:14px}.dx span{color:var(--teal)}
-.trap{display:flex;gap:12px;align-items:flex-start;margin-top:12px;color:var(--muted)}.trap b{color:var(--ink)}
-.trap .mark{flex:0 0 auto;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--rose-dim);color:var(--rose);font-weight:800}
-.lang-toggle{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
-.lang-toggle button{background:transparent;border:0;color:var(--muted);padding:6px 14px;font-weight:800;min-height:36px}
-.lang-toggle button[aria-pressed=true]{background:var(--teal-dim);color:var(--ink)}
-.audio-box{margin-top:16px;padding:14px 16px;border:1px solid rgba(79,179,169,.4);border-radius:14px;background:var(--panel)}
-.audio-label{display:block;font-size:.9rem;font-weight:700;color:var(--muted);margin-bottom:8px}
-.audio-box audio{width:100%;height:40px;display:block}.voice-note{color:var(--faint);font-size:.88rem}
-.term{direction:ltr;unicode-bidi:isolate;font-weight:700;color:var(--ink)}
-body.mix{font-family:"Manrope","Noto Naskh Arabic",system-ui,sans-serif}
-.chain{margin:10px 0 0;padding-inline-start:22px;color:var(--muted)}.chain li{margin:7px 0}.chain b{color:var(--ink)}
-.say-it{margin-top:14px;padding:14px 16px;border-inline-start:4px solid var(--teal);background:var(--bg2);border-radius:12px;color:var(--muted)}
-.say-it b{color:var(--ink)}
-.reveal{display:none}.reveal.open{display:block;animation:fade .5s ease}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
-.verdict{margin-top:14px;padding:13px 16px;border-radius:14px;color:var(--muted)}
-.verdict.good{background:var(--teal-dim)}.verdict.miss{background:var(--amber-dim)}.verdict b{color:var(--ink)}
-.opt.right{border-color:var(--teal)}.opt.wrong{border-color:var(--rose)}
-footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line-soft);color:var(--faint);font-size:.9rem}
-footer p{margin:4px 0}footer a{color:var(--teal);font-weight:700}
-@media(min-width:760px){.wrap{padding:0 28px 64px}.hud{margin-inline:-28px;padding-inline:28px}.grid.two{grid-template-columns:1fr 1fr}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.trace path{animation:none;stroke-dashoffset:0}.reveal.open{animation:none}}
-</style></head>
-<body><div class="wrap">
-<div class="hud" role="region" aria-label="Progress"><div class="hud-row">
-<span class="brand"><b>MedVerse</b> · Clinical Mystery · Psychiatry</span>
-<span class="hud-stats"><span class="stat"><span class="dot"></span>Score <b id="hud-score">0 / 100</b></span></span></div>
-<div class="progress" id="hud-progress" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-<div class="hud-stage" id="hud-stage" style="color:var(--faint);font-size:.8rem;margin-top:6px;font-weight:600"></div></div>
-<main id="app"></main>
-<footer><p><a href="index.html">← MedVerse home</a> · <a href="psych-interview-mystery.html">Mystery</a> · <a href="psych-interview-osce.html">OSCE</a> · <a href="psych-interview-explain.html">Explain</a></p>
-<p><b>MedVerse · Clinical Mystery — Psychiatry: Interview &amp; MSE.</b> A fictional patient, built for education only — not medical advice. A good interview is itself therapeutic: people disclose more, and risk becomes visible, when they feel heard and not judged.</p>
-<p>Sources: <span class="chip malzama">Malzama</span> topic from the Malzama / course material · <span class="chip standard">Standard external</span> standard reference beyond it. No invented numbers and no doses are given.</p></footer>
-</div><script>var DATA={"hudStart": "The case file is open — the interview is the investigation.", "hudEnd": "Verdict time.", "h1": "The patient who<br/>said <span class='accent'>almost nothing.</span>", "lede": "No scan diagnoses most psychiatric illness. The instrument is the <b>interview</b> — and the <b>mental state examination</b> is its structured snapshot. Use both badly and the case stays silent; use them well and it speaks.", "caseTag": "The case — first clinic visit", "caseText": "Salma, 31, a teacher, sits with her coat on, eyes down, answering “fine” to everything. Her sister says she has <b>stopped sleeping, stopped marking homework, and cries in the kitchen</b> — but Salma insists nothing is wrong. You have one appointment to understand what is happening.", "how": "<ol class='chain'><li><b>Investigate</b> — each stage, pick the 3 moves that matter most. Tricky options sound thorough.</li><li><b>Clues and costs</b> — sharp moves earn points; wasted or dangerous moves cost you.</li><li><b>Verdict</b> — the diagnosis, the traps, and the take-home, with every claim source-labelled.</li></ol>", "startLabel": "Open the case file", "stages": [{"no": "Stage 1 of 4", "title": "Open the interview", "sub": "First minutes decide disclosure. Pick the 3 opening moves that work.", "diff": "Difficulty: warm-up — the traps are all “efficient”.", "pick": 3, "options": [{"id": "rapport", "title": "Introduce yourself, role, confidentiality and its limits", "hint": "Who you are, why she is here, what stays private and when safety overrides it.", "pts": 10, "kind": "clue", "result": "<b>She looks up for the first time: “So my sister won't hear everything?”</b>", "why": "Confidentiality with stated limits builds trust and is ethically required before sensitive disclosure.{MAL}"}, {"id": "open", "title": "Start open: “Tell me what's been happening”", "hint": "Then silence. Let her choose the first thread.", "pts": 8, "kind": "clue", "result": "<b>After a pause: “I just… can't sleep. And everything feels heavy.”</b>", "why": "Open questions yield richer, less biased material than a checklist fired at a guarded patient.{MAL}"}, {"id": "empathy", "title": "Name the difficulty empathically", "hint": "“Coming here looks hard. Many people feel that.”", "pts": 7, "kind": "clue", "result": "<b>Tears — and then real answers.</b>", "why": "Empathy is a clinical tool, not decoration: it increases disclosure and accuracy.{STD}"}, {"id": "checklist", "title": "Fire the symptom checklist immediately", "hint": "Sleep? Appetite? Libido? Concentration? Next!", "pts": 0, "kind": "low", "result": "<b>“Fine. Fine. Fine.”</b> Data without meaning.", "why": "Closed questions have a place later; leading with them to a guarded patient produces false negatives.{MAL}"}, {"id": "sister", "title": "Interview the sister instead — she talks more", "hint": "Collateral only; Salma waits outside.", "pts": -5, "kind": "wrong", "result": "<b>Salma leaves feeling talked about, not talked with.</b>", "why": "Collateral supplements the patient's account; replacing it destroys alliance and misses subjective symptoms.{STD}"}, {"id": "reassure-early", "title": "Reassure before assessing: “I'm sure it's nothing”", "hint": "Calm her down first, assess later.", "pts": -5, "kind": "wrong", "result": "<b>She agrees it's nothing — and stops telling you anything.</b>", "why": "Premature reassurance closes disclosure and can miss risk.{STD}"}]}, {"no": "Stage 2 of 4", "title": "Take the history in structure", "sub": "Presenting complaint is the doorway, not the house. Pick the 3 history blocks that matter most here.", "diff": "Difficulty: rising — every block sounds important; three change management.", "pick": 3, "options": [{"id": "hpc", "title": "History of presenting complaint in her words", "hint": "Onset, course, triggers, sleep, appetite, energy, pleasure, function.", "pts": 10, "kind": "clue", "result": "<b>Three months of low mood, anhedonia, early waking, weight loss, cannot teach.</b>", "why": "A chronological HPC with biological and functional impact is the spine of psychiatric history.{MAL}"}, {"id": "past-psych", "title": "Past psychiatric history and treatment response", "hint": "Previous episodes, admissions, medication, what helped or harmed.", "pts": 8, "kind": "clue", "result": "<b>One similar episode after childbirth, treated briefly, never followed up.</b>", "why": "Past episodes predict course and treatment choice; postpartum onset is a key clue.{STD}"}, {"id": "risk-hist", "title": "Risk and protective factors, asked directly", "hint": "Thoughts of harming herself, intent, plans in general terms, reasons for living, support.", "pts": 7, "kind": "clue", "result": "<b>Passive thoughts that others would be better off without her; no intent; children are her anchor.</b>", "why": "Direct, calm risk enquiry is safe and necessary; protective factors are part of the assessment, not an afterthought.{STD}"}, {"id": "family-tree", "title": "Three-generation pedigree before her symptoms", "hint": "Grandparents' occupations included.", "pts": 0, "kind": "low", "result": "<b>Interesting, and the appointment ends.</b>", "why": "Family history matters, but sequencing matters more: her story first.{MAL}"}, {"id": "labs-first", "title": "Order every lab before asking about mood", "hint": "Bloods will explain “fine”.", "pts": 0, "kind": "low", "result": "<b>Normal results, unknown patient.</b>", "why": "Organic screen follows history; it does not replace it.{STD}"}, {"id": "leading", "title": "Lead her: “You're depressed because of work, right?”", "hint": "Supply the formulation for her to confirm.", "pts": -5, "kind": "wrong", "result": "<b>She nods politely. You learn your own theory.</b>", "why": "Leading questions manufacture agreement and bury the real triggers.{MAL}"}]}, {"no": "Stage 3 of 4", "title": "Do the MSE properly", "sub": "The mental state examination is a snapshot of now. Pick the 3 domains students most often fumble.", "diff": "Difficulty: MSE headings are easy to list and easy to do badly.", "pick": 3, "options": [{"id": "mse-appearance", "title": "Appearance, behaviour, speech — observed, not assumed", "hint": "Dress, eye contact, psychomotor speed, rate/volume/quantity of speech.", "pts": 10, "kind": "clue", "result": "<b>Unkempt coat indoors, poor eye contact, slowed movements, quiet sparse speech.</b>", "why": "MSE starts before she speaks: appearance and psychomotor state are data.{MAL}"}, {"id": "mse-mood-affect", "title": "Mood (subjective) vs affect (observed)", "hint": "“How is your mood?” vs range, reactivity, congruence of expression.", "pts": 8, "kind": "clue", "result": "<b>Mood “heavy, empty”; affect flat and tearful, congruent with mood.</b>", "why": "Mood is what she reports; affect is what you observe. Examiners test the distinction every time.{MAL}"}, {"id": "mse-thought-perception", "title": "Thought content/form, perception, cognition, insight", "hint": "Delusions, obsessions, hallucinations, orientation/memory, insight grading.", "pts": 7, "kind": "clue", "result": "<b>Guilty ruminations, no delusions or hallucinations, cognition intact, partial insight.</b>", "why": "Complete MSE excludes psychosis and organic mimics while grading insight.{MAL}"}, {"id": "mse-mood-only", "title": "Record mood only — “depressed”", "hint": "One word covers the examination.", "pts": 0, "kind": "low", "result": "<b>No evidence, no exclusion, no baseline.</b>", "why": "MSE without domains cannot be compared at follow-up or defended in viva.{STD}"}, {"id": "mse-judgement-guess", "title": "Judge insight by whether she agrees with you", "hint": "Disagreement = no insight.", "pts": -5, "kind": "wrong", "result": "<b>She recognises illness and suffering but fears medication — that is partial insight.</b>", "why": "Insight has components: recognising illness, recognising symptoms, accepting treatment need.{STD}"}, {"id": "mse-cognition-skip", "title": "Skip cognition — she is a teacher", "hint": "Intelligent people don't need screening.", "pts": 0, "kind": "low", "result": "<b>Depression itself impairs concentration; organic causes hide behind jobs.</b>", "why": "Brief cognition screening belongs in every MSE.{MAL}"}]}, {"no": "Stage 4 of 4", "title": "Formulate and close safely", "sub": "Pick the 3 closing moves that turn an interview into care.", "diff": "Difficulty: final — kindness without structure fails.", "pick": 3, "options": [{"id": "formulate", "title": "Formulate biopsychosocially and share it", "hint": "Predisposing, precipitating, perpetuating, protective factors.", "pts": 10, "kind": "clue", "result": "<b>Postpartum vulnerability + workload stress + insomnia cycle; sister and children protect.</b>", "why": "The 4Ps formulation turns a story into a treatment map.{MAL}"}, {"id": "safety-plan", "title": "Agree a safety and follow-up plan", "hint": "Warning signs, coping steps, contacts, next appointment date.", "pts": 8, "kind": "clue", "result": "<b>She leaves with a written plan and a date, not just advice.</b>", "why": "Safety planning is collaborative and concrete; vague “come back if worse” is not a plan.{STD}"}, {"id": "summary-check", "title": "Summarise and check: “Have I understood?”", "hint": "Invite correction before closing.", "pts": 7, "kind": "clue", "result": "<b>“Yes — except the crying started before work got bad.”</b> Timeline corrected.", "why": "Summarising checks accuracy and signals she was heard.{MAL}"}, {"id": "diagnose-instant", "title": "Announce a definite diagnosis in minute two", "hint": "Certainty impresses patients.", "pts": -5, "kind": "wrong", "result": "<b>Wrong label, closed mind, missed postpartum history.</b>", "why": "Diagnosis follows full assessment; early certainty is a bias trap.{STD}"}, {"id": "no-followup", "title": "No follow-up — she can call if needed", "hint": "Open door, no date.", "pts": -5, "kind": "wrong", "result": "<b>Depression erodes the very initiative needed to call.</b>", "why": "Booked follow-up is part of risk management.{STD}"}, {"id": "notes-only", "title": "Write notes silently for the last ten minutes", "hint": "Documentation over dialogue.", "pts": 0, "kind": "low", "result": "<b>Perfect notes, unheard patient.</b>", "why": "Explain note-taking; keep eye contact and closing dialogue.{MAL}"}]}], "verdictDx": "Verdict: <span>a depressive episode, found by interview and MSE</span> — no scan required.", "verdictText": "Open questions, structured history, a complete MSE and a biopsychosocial formulation turned “fine” into a treatable picture with a safety plan.{MAL}", "traps": ["<b>Mood vs affect:</b> mood is reported, affect is observed — never merge them.{MAL}", "<b>Premature reassurance</b> and leading questions both manufacture false “fine”s.{STD}", "<b>Insight is graded</b> in components; disagreement with you is not its definition.{STD}"], "takeHome": "<ol class='chain'><li>Rapport, confidentiality limits, open questions, empathy — then structure.{MAL}</li><li>History: HPC, past psychiatric, medical, substances, personal, family, premorbid, risk.{MAL}</li><li>MSE: appearance/behaviour, speech, mood/affect, thought, perception, cognition, insight.{MAL}</li><li>Close with formulation, safety plan, summary-check and a follow-up date.{STD}</li></ol>", "subject": "Psychiatry", "title": "Interview &amp; MSE", "mode": "Clinical Mystery", "trace": "<svg class=\"trace\" viewBox=\"0 0 1000 64\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M0,32 L60,32 Q90,2 120,32 Q150,62 180,32 L240,32 Q270,2 300,32 Q330,62 360,32 L420,32 Q450,2 480,32 Q510,62 540,32 L600,32 Q630,2 660,32 Q690,62 720,32 L780,32 Q810,2 840,32 Q870,62 900,32 L1000,32\"/></svg>", "legend": "<div class=\"legend\"><span><b>Every claim carries its source:</b></span><span><span class=\"chip malzama\">Malzama</span> topic from the Malzama / course material</span><span><span class=\"chip standard\">Standard external</span> standard reference beyond it — no invented numbers, no doses</span></div>"};
+  :root{
+    --bg:#0c1116; --bg2:#10171f; --panel:#141d26; --panel2:#18232e;
+    --line:#263442; --line-soft:#1d2936;
+    --ink:#edf3f6; --muted:#a7b6c1; --faint:#7e919f;
+    --teal:#4fb3a9; --teal-dim:#17332f; --amber:#d9a45b; --amber-dim:#352a18;
+    --rose:#d97b7b; --rose-dim:#372022; --blue:#7fa8c9;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink);
+    background:
+      radial-gradient(900px 480px at 85% -120px, rgba(79,179,169,.14), transparent 60%),
+      radial-gradient(700px 420px at 0% 240px, rgba(127,168,201,.08), transparent 60%),
+      var(--bg);
+    font-family:"Manrope", system-ui, sans-serif;
+    font-size:16px; line-height:1.7;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  .wrap{max-width:1020px; margin:0 auto; padding:0 18px 56px}
+  button{font:inherit; cursor:pointer; min-height:44px}
+  button:focus-visible, a:focus-visible{outline:2px solid var(--teal); outline-offset:2px}
+  [tabindex="-1"]:focus{outline:none}
+
+  /* ---------- source chips ---------- */
+  .chip{display:inline-flex; align-items:center; gap:5px; vertical-align:middle;
+    font-size:.72rem; font-weight:700; line-height:1; padding:4px 8px; border-radius:999px;
+    border:1px solid; white-space:nowrap; margin-inline-start:6px}
+  .chip::before{content:""; width:6px; height:6px; border-radius:50%; background:currentColor}
+  .chip.malzama{color:var(--teal); background:var(--teal-dim); border-color:rgba(79,179,169,.4)}
+  .chip.standard{color:var(--amber); background:var(--amber-dim); border-color:rgba(217,164,91,.4)}
+  .val{font-weight:800; color:var(--ink); white-space:nowrap}
+  .unit{color:var(--faint); font-size:.85em}
+
+  /* ---------- HUD ---------- */
+  .hud{position:sticky; top:0; z-index:20; margin:0 -18px; padding:12px 18px 10px;
+    background:rgba(12,17,22,.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--line-soft)}
+  .hud-row{display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center; justify-content:space-between}
+  .hud .brand{color:var(--faint); font-size:.85rem; font-weight:600; white-space:nowrap}
+  .hud .brand .brand-long{display:none}
+  @media (min-width:560px){ .hud .brand .brand-long{display:inline} .hud .brand .brand-short{display:none} }
+  .hud .brand b{color:var(--teal)}
+  .hud-stats{display:flex; gap:8px; flex-wrap:wrap}
+  .stat{display:inline-flex; align-items:center; gap:7px; padding:5px 12px; border-radius:999px;
+    border:1px solid var(--line); background:var(--panel); font-size:.88rem; color:var(--muted); font-weight:600}
+  .stat b{color:var(--ink); font-weight:800}
+  .stat .dot{width:8px;height:8px;border-radius:50%;background:var(--amber)}
+  .stat.score .dot{background:var(--teal)}
+  .progress{display:flex; gap:6px; margin-top:10px}
+  .progress span{flex:1; height:6px; border-radius:999px; background:var(--line-soft)}
+  .progress span.done{background:var(--teal)}
+  .progress span.now{background:var(--amber)}
+  .hud-stage{color:var(--faint); font-size:.8rem; margin-top:6px; font-weight:600}
+
+  /* ---------- hero / intro ---------- */
+  .hero{padding:30px 0 6px}
+  .crumb{display:flex; flex-wrap:wrap; gap:8px; align-items:center; color:var(--faint); font-size:.85rem; margin-bottom:12px}
+  .crumb .dot{width:4px;height:4px;border-radius:50%;background:var(--faint)}
+  .crumb .here{color:var(--teal); font-weight:700}
+  h1{font-size:clamp(1.9rem,5.6vw,3.1rem); line-height:1.2; margin:0 0 8px; font-weight:800}
+  .lede{color:var(--muted); max-width:44rem; margin:0; font-size:1.02rem}
+  .trace{display:block; width:100%; height:64px; margin-top:18px}
+  .trace path{stroke:var(--teal); stroke-width:2.5; fill:none; stroke-linecap:round;
+    stroke-dasharray:1400; stroke-dashoffset:1400; animation:draw 3.2s ease forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .legend{display:flex; flex-wrap:wrap; gap:10px 22px; margin-top:14px; padding:14px 16px;
+    background:var(--panel); border:1px solid var(--line-soft); border-radius:14px; font-size:.9rem; color:var(--muted)}
+  .legend b{color:var(--ink)}
+
+  .card{background:linear-gradient(180deg,var(--panel2),var(--panel)); border:1px solid var(--line-soft);
+    border-radius:var(--radius); padding:18px}
+  .card h3{margin:0 0 8px; font-size:1.08rem}
+  .card p{margin:0; color:var(--muted)}
+  .tag{display:inline-block; font-size:.78rem; font-weight:800; padding:3px 10px; border-radius:999px; margin-bottom:10px}
+  .tag.rose{color:var(--rose); background:var(--rose-dim)}
+  .tag.amber{color:var(--amber); background:var(--amber-dim)}
+  .tag.teal{color:var(--teal); background:var(--teal-dim)}
+  .tag.blue{color:var(--blue); background:rgba(127,168,201,.12)}
+
+  .case-card{margin-top:22px; border-color:rgba(217,123,123,.35)}
+  .case-card .present{font-size:1.12rem; color:var(--ink); line-height:1.65}
+  .vitals-strip{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}
+  .vitals-strip span{border:1px solid var(--line); border-radius:999px; padding:5px 12px; font-size:.88rem; color:var(--muted)}
+  .how{margin-top:14px}
+  .how ol{margin:8px 0 0; padding-inline-start:22px; color:var(--muted)}
+  .how li{margin:5px 0}
+  .how b{color:var(--ink)}
+
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:12px 22px; border-radius:14px; border:1px solid rgba(79,179,169,.5);
+    background:var(--teal-dim); color:var(--ink); font-weight:800; font-size:1rem}
+  .btn:hover:not(:disabled){border-color:var(--teal)}
+  .btn:disabled{opacity:.45; cursor:not-allowed}
+  .btn.ghost{background:transparent; border-color:var(--line); color:var(--muted); font-weight:700}
+  .btn-row{display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; align-items:center}
+  .pick-count{color:var(--faint); font-size:.92rem; font-weight:600}
+
+  /* ---------- stage ---------- */
+  .stage-head{margin-top:28px}
+  .stage-head .no{color:var(--teal); font-weight:800; font-size:.9rem}
+  h2{font-size:1.5rem; margin:2px 0 4px; line-height:1.35}
+  .stage-sub{color:var(--muted); margin:0 0 6px; max-width:46rem}
+  .diff{font-size:.82rem; color:var(--amber); font-weight:700}
+  .grid{display:grid; grid-template-columns:1fr; gap:14px; margin-top:16px}
+  .opt{text-align:start; width:100%; color:var(--ink);
+    background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line-soft); border-radius:var(--radius); padding:16px 18px;
+    display:flex; gap:12px; align-items:flex-start; line-height:1.55}
+  .opt:hover:not(:disabled){border-color:var(--line)}
+  .opt .box{flex:0 0 auto; width:26px; height:26px; border-radius:8px; margin-top:2px;
+    border:1.5px solid var(--line); display:grid; place-items:center;
+    font-weight:800; font-size:.85rem; color:var(--teal); background:var(--bg2)}
+  .opt .opt-title{font-weight:700; display:block}
+  .opt .opt-hint{color:var(--faint); font-size:.9rem; display:block; margin-top:2px}
+  .opt[aria-pressed="true"]{border-color:var(--teal); background:linear-gradient(180deg,#1a2b30,var(--panel))}
+  .opt[aria-pressed="true"] .box{background:var(--teal-dim); border-color:var(--teal)}
+  .opt:disabled{cursor:default; opacity:1}
+  .opt.revealed-clue{border-color:rgba(79,179,169,.55)}
+  .opt.revealed-useful{border-color:rgba(127,168,201,.5)}
+  .opt.revealed-low{border-color:rgba(217,164,91,.45)}
+  .opt.revealed-wrong{border-color:rgba(217,123,123,.55)}
+  .opt .result{margin-top:10px; padding-top:10px; border-top:1px dashed var(--line-soft); color:var(--muted); display:block}
+  .opt .result b{color:var(--ink)}
+  .opt .verdict-line{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:10px}
+  .pts{font-weight:800; font-size:.85rem; padding:3px 10px; border-radius:999px}
+  .pts.good{color:var(--teal); background:var(--teal-dim)}
+  .pts.mid{color:var(--blue); background:rgba(127,168,201,.12)}
+  .pts.zero{color:var(--amber); background:var(--amber-dim)}
+  .clue-badge{font-weight:800; font-size:.8rem; color:var(--amber)}
+  .missed{margin-top:16px; border-color:rgba(217,164,91,.4)}
+  .missed ul{margin:8px 0 0; padding-inline-start:20px; color:var(--muted)}
+  .missed b{color:var(--ink)}
+  .stage-score{margin-top:16px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;
+    padding:14px 16px; background:var(--panel); border:1px solid var(--line-soft); border-radius:14px; color:var(--muted)}
+  .stage-score b{color:var(--ink)}
+
+  /* ranking */
+  .rank-list{display:grid; gap:10px; margin-top:16px}
+  .rank-slot{display:flex; gap:12px; align-items:center; padding:12px 16px; border-radius:14px;
+    border:1.5px dashed #3d556b; color:var(--muted); background:rgba(127,168,201,.05);
+    min-height:52px; font-weight:700}
+  .rank-slot.filled{border-style:solid; border-color:rgba(79,179,169,.5); color:var(--ink); background:var(--panel)}
+  .rank-slot .rn{flex:0 0 auto; width:30px; height:30px; border-radius:9px; display:grid; place-items:center;
+    background:var(--teal-dim); color:var(--teal); font-weight:800}
+  .rank-slot .pts{margin-inline-start:auto}
+
+  /* verdict */
+  .score-hero{text-align:center; padding:30px 18px; margin-top:24px; border-color:rgba(79,179,169,.4)}
+  .score-big{font-size:clamp(3rem,10vw,4.6rem); font-weight:800; line-height:1; color:var(--teal)}
+  .score-big small{font-size:1.3rem; color:var(--faint); font-weight:700}
+  .grade{font-size:1.15rem; font-weight:800; margin-top:8px}
+  .dx{font-size:1.25rem; font-weight:800; line-height:1.5; margin-top:14px}
+  .dx span{color:var(--teal)}
+  .table-card{padding:6px 0; overflow:hidden; margin-top:14px}
+  table{width:100%; border-collapse:collapse; font-size:.96rem}
+  caption{text-align:start; padding:12px 18px 4px; color:var(--faint); font-size:.88rem}
+  th,td{padding:12px 14px; text-align:start; vertical-align:top; border-top:1px solid var(--line-soft)}
+  thead th{border-top:0; color:var(--muted); font-size:.88rem}
+  tbody th{color:var(--ink)}
+  td{color:var(--muted)}
+  td .cell{display:flex; flex-direction:column; align-items:flex-start; gap:4px}
+  .trap{display:flex; gap:12px; align-items:flex-start}
+  .trap .mark{flex:0 0 auto; width:30px; height:30px; border-radius:9px; display:grid; place-items:center;
+    background:var(--rose-dim); color:var(--rose); font-weight:800; margin-top:3px}
+  .review{margin-top:14px; display:grid; gap:0}
+  .review-item{display:flex; gap:12px; align-items:flex-start; padding:13px 2px; border-top:1px solid var(--line-soft)}
+  .review-item:first-child{border-top:0}
+  .review-item .body{flex:1; min-width:0}
+  .review-item .where{color:var(--faint); font-size:.8rem; font-weight:700}
+  .review-item .what{font-weight:700}
+  .review-item .why{color:var(--muted); font-size:.93rem}
+  .review-item .pts{flex:0 0 auto; margin-top:2px}
+  .section-title{margin-top:34px}
+  footer{margin-top:48px; padding-top:20px; border-top:1px solid var(--line-soft); color:var(--faint); font-size:.9rem}
+  footer p{margin:4px 0}
+
+  @media (min-width:760px){
+    .wrap{padding:0 28px 64px}
+    .hud{margin-inline:-28px; padding-inline:28px}
+    .grid.two{grid-template-columns:1fr 1fr}
+    td .cell{flex-direction:row; align-items:center; gap:8px; flex-wrap:wrap}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .trace path{animation:none; stroke-dashoffset:0}
+  }
+*{overflow-wrap:anywhere}table{table-layout:fixed;width:100%}</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hud" role="region" aria-label="Game progress">
+    <div class="hud-row">
+      <span class="brand"><b>MedVerse</b><span class="brand-long"> · Clinical Mystery · Psychiatric Interview &amp; MSE</span><span class="brand-short"> · Mystery</span></span>
+      <span class="hud-stats">
+        <span class="stat"><span class="dot"></span>Clues <b id="hud-clues">0 / 10</b></span>
+        <span class="stat score"><span class="dot"></span>Score <b id="hud-score">0 / 100</b></span>
+      </span>
+    </div>
+    <div class="progress" id="hud-progress" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="hud-stage" id="hud-stage">The case file is open — diagnosis unknown.</div>
+  </div>
+
+  <main id="app"></main>
+
+  <footer>
+    <p><a href="index.html" style="color:var(--teal);font-weight:700">← MedVerse home</a></p>
+    <p>MedVerse · Clinical Mystery — Psychiatry, Psychiatric Interview &amp; MSE. A fictional patient, built for education only; real treatment decisions follow the patient's case and current guidelines.</p>
+    <p>Every medical number is labelled with its source: <span class="chip malzama">Malzama</span> from our Malzama, built from the handout, or <span class="chip standard">Standard external</span> a standard value from an external reference. The patient's own readings are part of the fictional case.</p>
+  </footer>
+</div>
+
+<script>
 "use strict";
-var MAL='<span class="chip malzama">Malzama</span>',STD='<span class="chip standard">Standard external</span>';
-function chipify(s){return String(s).split("{MAL}").join(MAL).split("{STD}").join(STD)}
-var state={stage:-1,score:0,selected:{},revealed:false};
-function shuffled(a){var o=a.slice();for(var i=o.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=o[i];o[i]=o[j];o[j]=t}return o}
-function maxScore(){var m=0;DATA.stages.forEach(function(st){var p=st.options.map(function(o){return o.pts}).sort(function(a,b){return b-a});for(var i=0;i<st.pick;i++)m+=Math.max(0,p[i])});return m}
-function hud(){document.getElementById('hud-score').textContent=state.score+' / '+maxScore();
- var seg=document.querySelectorAll('#hud-progress span');
- seg.forEach(function(s,i){s.className=i<state.stage?'done':(i===state.stage?'now':'')});
- document.getElementById('hud-stage').textContent=state.stage<0?DATA.hudStart:(state.stage>=DATA.stages.length?DATA.hudEnd:DATA.stages[state.stage].no+' — '+DATA.stages[state.stage].title)}
+var STD='<span class="chip standard">Standard external</span>';
+var MAL='<span class="chip malzama">Malzama</span>';
+var CASE={"slug": "psych-interview", "subject": "Psychiatry", "title": "Psychiatric Interview & MSE", "caseTitle": "The Man Who Said He Was Fine", "setting": "GP surgery, late afternoon; referral reads 'low mood — ?counselling'", "presentation": "34-year-old delivery driver smiles, shakes your hand firmly and says, 'I'm fine, doctor, my wife worries too much.' He has lost weight, his shirt is untucked, and he answers questions about sleep with a shrug: 'Two, three hours, then my head starts.' He mentions, almost as a joke, that his brother 'would get my tools, he'd actually use them.' His appointment was booked by his wife. He keeps glancing at the door.", "vitals": ["BP 132/84", "HR 88", "RR 16", "Temp 36.7°C", "SpO2 99% air"], "stages": [{"title": "Stage 1 — History", "sub": "He says he is fine. Choose questions that get past the smile. Answers revealed as you pick.", "diff": "Hard", "pick": 4, "pickLabel": "Pick 4 questions", "options": [{"id": "h1", "title": "Open start + his own account: 'What has been hardest lately?'", "hint": "Let him set the agenda", "pts": 5, "kind": "clue", "result": "Long pause. 'Work cut my shifts. Then me and Sara... she took the kids to her mum's. House is quiet.' Eyes fill; he laughs it off.", "why": "Open questions + silence reveal what closed checklists miss. His agenda is loss, not 'low mood'."}, {"id": "h2", "title": "Direct risk enquiry: thoughts of harming himself, intent, ambivalence, reasons for living", "hint": "Ask plainly, without detail-seeking", "pts": 5, "kind": "clue", "result": "Admits thoughts most nights that 'they'd be better off without me', sometimes stronger. Ambivalent: 'Kids stop me. But some nights that feels far away.' No wish to discuss specifics; you do not press for them.", "why": "Direct, calm enquiry does not plant ideas — it opens disclosure. Intent + ambivalence + protective factors stratify risk; method details are never needed here."}, {"id": "h3", "title": "Core mood symptoms & duration: mood, anhedonia, energy, appetite, concentration", "hint": "The syndrome, timed", "pts": 5, "kind": "clue", "result": "Six weeks of low mood most days, nothing enjoyable, exhausted, appetite gone (lost 6 kg), cannot concentrate on routes he knows by heart.", "why": "A sustained syndrome >2 weeks with biological features is a depressive episode, not a bad week."}, {"id": "h4", "title": "Reassure him it is probably stress and ask about his back pain", "hint": "Keep it light, he seems fine", "pts": 0, "kind": "wrong", "result": "He nods gratefully, talks about his back for five minutes, and prepares to leave.", "why": "Colluding with 'I'm fine' is the trap this case is built on. Somatic focus can be the presentation, not the problem."}, {"id": "h5", "title": "Past episodes, past self-harm, what helped before", "hint": "History predicts risk", "pts": 0, "kind": "low", "result": "One depressive episode at 26 after his father's death, treated briefly. One episode of self-harm as a teenager, long ago, no details sought. 'Talking helped, eventually.'", "why": "Past episodes/self-harm raise current risk and inform what treatment he may accept."}, {"id": "h6", "title": "Alcohol, substances, sleep, daily functioning", "hint": "Drivers and consequences", "pts": 3, "kind": "useful", "result": "Drinking most evenings 'to switch off', more than before; awake from 03:00 ruminating; off work sick, not washing or cooking some days, stopped football.", "why": "Alcohol + insomnia + functional collapse amplify risk and are treatment targets."}, {"id": "h7", "title": "Promise absolute confidentiality whatever he tells you", "hint": "Build trust first", "pts": 0, "kind": "wrong", "result": "He relaxes visibly — until you later have to break the promise to keep him safe.", "why": "Never promise absolute confidentiality. Explain limits early: safety overrides secrecy."}, {"id": "h8", "title": "Ask his wife's opinion instead of his", "hint": "She booked it, she knows", "pts": 0, "kind": "wrong", "result": "'Ask her, she'll tell you I'm useless.' He shuts down.", "why": "Collateral matters, but replacing his voice with hers destroys alliance and misses his internal state."}], "no": "Stage 1 of 6"}, {"title": "Stage 2 — Examination / MSE", "sub": "Observe and examine systematically; MSE is data, not decoration.", "diff": "Hard", "pick": 3, "pickLabel": "Pick 3 examinations", "options": [{"id": "e1", "title": "Appearance, behaviour, rapport, eye contact", "hint": "First 60 seconds", "pts": 6, "kind": "clue", "result": "Unkempt, weight loss evident, psychomotor slowing, poor eye contact, tearful then masking with humour, rapport fragile but present.", "why": "Objective signs contradict 'I'm fine' — MSE catches what self-report minimises."}, {"id": "e2", "title": "Speech: rate, volume, latency, content", "hint": "How, not just what", "pts": 6, "kind": "clue", "result": "Quiet, slow, long latencies, monosyllabic at first, poverty of content; no pressure, no flight of ideas.", "why": "Depressive speech pattern; also excludes mania/psychosis patterns."}, {"id": "e3", "title": "Mood (subjective) vs affect (objective), reactivity", "hint": "Two different data points", "pts": 6, "kind": "clue", "result": "Mood 'fine, just tired'; affect flat, constricted, non-reactive — does not brighten with humour or talk of kids.", "why": "Mood/affect incongruence is a clue he is minimising; non-reactivity supports melancholic features."}, {"id": "e4", "title": "Thought content: guilt, hopelessness, nihilism, delusions", "hint": "Themes of depression", "pts": 2, "kind": "useful", "result": "Guilt ('I've let them down'), hopelessness ('can't see it getting better'), no nihilistic or persecutory delusions, no hallucinations.", "why": "Useful for severity/psychotic features; risk enquiry in Stage 1 was the higher-yield pick."}, {"id": "e5", "title": "Cognition: orientation, attention, memory screen", "hint": "Exclude organic mimic", "pts": 0, "kind": "low", "result": "Oriented, attention intact when engaged, subjective forgetfulness only.", "why": "Reassuring but low yield here; depressive pseudodementia is a later-life trap, not this picture."}, {"id": "e6", "title": "Insight: does he think he is ill?", "hint": "His model of the problem", "pts": 0, "kind": "low", "result": "Partial: 'Maybe I'm depressed. Or just weak.' Stigma prominent.", "why": "Relevant for engagement, but does not change tonight's safety decision."}, {"id": "e7", "title": "Physical exam hunting for a somatic cause of weight loss", "hint": "Cancer? Thyroid?", "pts": 0, "kind": "wrong", "result": "No lymphadenopathy, thyroid normal, abdomen soft. He fixates: 'So it is my body then?'", "why": "Basic exam is fine, but chasing somatic causes first reinforces avoidance and delays risk management."}, {"id": "e8", "title": "Ask him to rate mood 0-10 and move on", "hint": "Quantify quickly", "pts": 0, "kind": "wrong", "result": "'Seven out of ten, fine.' Number recorded, nothing learned.", "why": "A single score without enquiry is false reassurance in a minimising patient."}], "no": "Stage 2 of 6"}, {"title": "Stage 3 — Investigations", "sub": "Pick what changes management today.", "diff": "Hard", "pick": 4, "pickLabel": "Pick 4 investigations", "options": [{"id": "i1", "title": "Collateral from wife (with his knowledge) + GP records", "hint": "Second pair of eyes", "pts": 5, "kind": "clue", "result": "Wife: he has given away prized tools, withdrawn, drinking more, said kids 'deserve a better dad'. Records confirm episode at 26.", "why": "Giving away possessions + withdrawal + burden statements corroborate risk he minimises."}, {"id": "i2", "title": "Validated scale as adjunct (e.g. PHQ-9) + risk formulation", "hint": "Score supports, never replaces", "pts": 5, "kind": "clue", "result": "PHQ-9 in severe range, including the self-harm item endorsed 'more than half the days'. You document a formulation, not just a score.", "why": "Scales aid severity tracking; risk is a formulation (intent, ambivalence, drivers, protectives), not a number."}, {"id": "i3", "title": "Bloods: FBC, U&E, TFTs, B12/folate, glucose", "hint": "Organic screen, proportionate", "pts": 5, "kind": "clue", "result": "All essentially normal; TFTs normal. No organic mimic found.", "why": "Excludes hypothyroidism/anaemia mimics without delaying psychiatric care."}, {"id": "i4", "title": "Substance/alcohol assessment + brief intervention plan", "hint": "Driver of risk", "pts": 5, "kind": "clue", "result": "AUDIT-C high; drinking nightly, morning shakes denied, no dependence signs. Agrees alcohol worsens 03:00 waking.", "why": "Alcohol is both symptom and accelerant; plan must address it."}, {"id": "i5", "title": "CT/MRI head", "hint": "Weight loss + low mood", "pts": 0, "kind": "wrong", "result": "Not indicated: no focal neurology, no headache, normal cognition.", "why": "Imaging without red flags delays the urgent task — safety."}, {"id": "i6", "title": "ECG + full cardiac work-up before any referral", "hint": "Be thorough", "pts": 0, "kind": "low", "result": "Normal pulse/BP, no cardiac symptoms, no medicine started yet.", "why": "ECG matters before certain medicines, not as a gate to urgent assessment."}, {"id": "i7", "title": "Genetic testing for depression", "hint": "Family history", "pts": 0, "kind": "wrong", "result": "No such clinical test guides his care.", "why": "Distractor; family history is taken, not sequenced."}, {"id": "i8", "title": "Wait for bloods before deciding on referral", "hint": "Results first", "pts": 0, "kind": "wrong", "result": "Bloods return tomorrow; he would leave tonight unassessed.", "why": "Safety decisions are clinical and immediate; investigations run in parallel."}], "no": "Stage 3 of 6"}], "rank": [{"id": "r1", "label": "Major depressive episode, severe, with suicidal ideation", "correctPos": 1, "pts": 5, "why": "Six-week syndrome, biological features, functional collapse, active ideation with ambivalence."}, {"id": "r2", "label": "Adjustment disorder / normal grief reaction", "correctPos": 4, "pts": 2, "why": "Stressors are real, but severity, duration, biological features and ideation exceed adjustment."}, {"id": "r3", "label": "Bipolar depression (undiagnosed bipolar disorder)", "correctPos": 3, "pts": 3, "why": "Must ask about past highs before antidepressants; no mania history found so far."}, {"id": "r4", "label": "Hypothyroidism / organic mimic", "correctPos": 5, "pts": 1, "why": "Worth excluding with TFTs; picture is primarily psychiatric."}, {"id": "r5", "label": "Alcohol dependence as the sole diagnosis", "correctPos": 2, "pts": 4, "why": "Alcohol is a major driver/comorbidity, but mood syndrome precedes and exceeds drinking."}, {"id": "r6", "label": "Personality disorder / 'attention-seeking'", "correctPos": 6, "pts": 1, "why": "Dismissive label; no longitudinal pattern, and it dangerously minimises risk."}], "diagnosis": {"title": "Diagnosis", "sub": "What best explains the whole picture?", "diff": "Hard", "options": [{"id": "d1", "title": "Normal stress reaction — reassure and review in a month", "hint": "He says he is fine", "pts": 0, "kind": "wrong", "result": "Wrong.", "why": "Minimisation plus objective syndrome and ideation make reassurance unsafe."}, {"id": "d2", "title": "Severe depressive episode with suicidal ideation, alcohol misuse comorbidity", "hint": "Syndrome + risk", "pts": 10, "kind": "clue", "result": "Correct.", "why": "Duration, core + biological symptoms, functional impairment, guilt/hopelessness and ideation with ambivalence."}, {"id": "d3", "title": "Generalised anxiety disorder", "hint": "Worried, sleepless, tense", "pts": 0, "kind": "wrong", "result": "Wrong.", "why": "Anxiety coexists, but anhedonia, weight loss, guilt and ideation define depression."}, {"id": "d4", "title": "Early dementia / pseudodementia", "hint": "Poor concentration at 34", "pts": 0, "kind": "wrong", "result": "Wrong.", "why": "Age, intact attention and mood syndrome point away."}, {"id": "d5", "title": "Schizophrenia, negative symptoms", "hint": "Withdrawn, flat, unkempt", "pts": 0, "kind": "wrong", "result": "Wrong.", "why": "No psychosis/formal thought disorder; withdrawal follows mood syndrome."}, {"id": "d6", "title": "Hypothyroidism alone", "hint": "Tired, weight change, slow", "pts": 0, "kind": "wrong", "result": "Wrong.", "why": "Weight loss (not gain), normal TFTs, and ideation unexplained."}]}, "precipitant": {"title": "Precipitant", "sub": "What precipitated this episode?", "diff": "Hard", "options": [{"id": "p1", "title": "Weak character / laziness", "hint": "His own stigma", "pts": 0, "kind": "wrong", "result": "Wrong.", "why": "Stigma is a barrier to care, not an aetiology."}, {"id": "p2", "title": "Job/income loss + marital separation + insomnia + escalating alcohol, on vulnerability from a prior episode", "hint": "Biopsychosocial stack", "pts": 6, "kind": "clue", "result": "Correct.", "why": "Loss events, sleep deprivation and alcohol on a vulnerable background — formulation, not single cause."}, {"id": "p3", "title": "His wife booking the appointment", "hint": "She worries too much", "pts": 0, "kind": "wrong", "result": "Wrong.", "why": "She detected risk he was hiding."}, {"id": "p4", "title": "Back pain alone", "hint": "Somatic focus", "pts": 0, "kind": "low", "result": "Wrong.", "why": "Pain contributes to low mood but does not explain the syndrome."}, {"id": "p5", "title": "Stopping football", "hint": "Loss of hobby", "pts": 0, "kind": "low", "result": "Wrong.", "why": "Consequence of anhedonia as much as cause."}, {"id": "p6", "title": "A chemical imbalance proven by blood test", "hint": "Simple biology", "pts": 0, "kind": "wrong", "result": "Wrong.", "why": "No blood test diagnoses depression; formulation is biopsychosocial."}]}, "firstMove": {"title": "First move", "sub": "He stands to leave: 'Thanks, I'll be alright.' First move?", "diff": "Hard", "options": [{"id": "f1", "title": "Let him go with a leaflet and routine follow-up", "hint": "Respect autonomy, he seems calm", "pts": 0, "kind": "wrong", "result": "Dangerous.", "why": "Calm presentation after disclosure can precede harm; risk formulation demands same-day action."}, {"id": "f2", "title": "Keep him with staff, explain confidentiality limits, urgent same-day psychiatric/crisis assessment, collateral, collaborative safety plan, address alcohol/sleep, do not leave him alone while arranging", "hint": "Safety now", "pts": 12, "kind": "clue", "result": "Correct.", "why": "Immediate safety, urgent specialist assessment and a co-produced safety plan (warning signs, coping, contacts, means-safety discussed generically with services) — no doses, no promises you cannot keep."}, {"id": "f3", "title": "Start an antidepressant and send him home, review in 6 weeks", "hint": "Treat the depression", "pts": 0, "kind": "wrong", "result": "Wrong as sole move.", "why": "Medicine may be part of care (specialist-guided, no dose here) but alone, with this risk and alcohol use, it is not a safety plan."}, {"id": "f4", "title": "Promise secrecy and book counselling next month", "hint": "Trust + therapy", "pts": 0, "kind": "wrong", "result": "Dangerous.", "why": "Secrecy promise prevents protective action; timescale ignores tonight's risk."}, {"id": "f5", "title": "Call his wife to collect him and take responsibility", "hint": "Family will watch him", "pts": 0, "kind": "wrong", "result": "Wrong.", "why": "Family support helps but cannot substitute for urgent assessment; burdening her alone is unsafe."}, {"id": "f6", "title": "Section/detain immediately without assessment or explanation", "hint": "Risk = detention", "pts": 0, "kind": "low", "result": "Wrong as reflex.", "why": "Legal detention is a last resort after assessment if he refuses and risk is imminent; least-restrictive, explained steps come first."}]}, "verdictDx": "Severe depressive episode with suicidal ideation — minimised presentation", "verdictSummary": "The smile and 'I'm fine' concealed a six-week depressive syndrome with biological features, functional collapse, escalating alcohol use and ambivalent suicidal ideation, corroborated by collateral. Direct enquiry, MSE observation and collateral — not scores alone — revealed risk. Same-day urgent assessment and a collaborative safety plan come before routine treatment pathways.", "numbers": [["Duration of syndrome", "<span class=\"chip\">DSM-5-TR</span> ≥2 weeks, most days", "6 weeks"], ["PHQ-9 (adjunct only)", "<span class=\"chip\">PHQ-9</span> ≥20 = severe range", "Severe range; self-harm item endorsed"], ["Sleep", "<span class=\"chip\">Biological</span> Early waking classic", "2–3 h, awake 03:00 ruminating"], ["Weight", "<span class=\"chip\">Biological</span> Appetite/weight change", "−6 kg in 6 weeks"]], "traps": ["Believing 'I'm fine' and colluding with somatic talk while risk goes unasked.", "Promising absolute confidentiality, then having to break it to keep him safe.", "Using a mood score/PHQ-9 as a risk verdict instead of a formulation.", "Prescribing and sending home, or delegating safety to family, without urgent assessment/safety plan."], "clues": [{"id": "clue1", "text": "Booked by wife, glancing at door", "pts": 2}, {"id": "clue2", "text": "Giving away prized tools 'as a joke'", "pts": 2}, {"id": "clue3", "text": "2–3 hours sleep, head racing at night", "pts": 2}, {"id": "clue4", "text": "Weight loss, unkempt, slowed", "pts": 2}, {"id": "clue5", "text": "'They'd be better off without me'", "pts": 2}]};
+var STAGES=CASE.stages;
+var RANK_ITEMS=CASE.rank;
+var DIAGNOSIS=CASE.diagnosis;
+var PRECIPITANT=CASE.precipitant;
+var FIRST_MOVE=CASE.firstMove;
+var state;
+function mulberry32(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function shuffled(arr){
+  var out = arr.slice(), rng = state.rng;
+  for (var i = out.length - 1; i > 0; i--){ var j = Math.floor(rng() * (i + 1)); var tmp = out[i]; out[i] = out[j]; out[j] = tmp; }
+  return out;
+}
+function resetState(){
+  var seed = (Date.now() ^ Math.floor(Math.random() * 0xFFFFFFFF)) >>> 0;
+  state = { stage:0, score:0, clues:0, review:[], selected:{}, revealed:false,
+            rankOrder:[], dxPick:null, precipPick:null, movePick:null, phase:"intro",
+            seed:seed, rng:mulberry32(seed) };
+}
+resetState();
+
+var app = document.getElementById("app");
+function esc(s){ return s; }
+function updateHUD(){
+  document.getElementById("hud-clues").textContent = Math.min(10, state.clues) + " / 10";
+  document.getElementById("hud-score").textContent = state.score + " / 100";
+  var bars = document.getElementById("hud-progress").children;
+  var labels = ["The case file is open — diagnosis unknown.",
+    "Stage 1 of 6 · History", "Stage 2 of 6 · Examination", "Stage 3 of 6 · Investigations",
+    "Stage 4 of 6 · Rank the differential", "Stage 5 of 6 · Commit to a diagnosis",
+    "Stage 6 of 6 · The first move", "Verdict"];
+  var cur = state.phase === "intro" ? 0 : state.phase === "verdict" ? 7 : state.stage + 1;
+  for (var i = 0; i < 6; i++){
+    bars[i].className = i < cur - 1 || state.phase === "verdict" ? "done" : (i === cur - 1 ? "now" : "");
+  }
+  document.getElementById("hud-stage").textContent = labels[cur];
+}
+function scrollTop(){ window.scrollTo({top:0, behavior:"smooth"}); }
+function focusHead(){
+  var h = app.querySelector("[data-focus]");
+  if (h){ h.setAttribute("tabindex","-1"); h.focus({preventScroll:true}); }
+}
+function ptsBadge(pts, max){
+  var cls = pts === max ? "good" : (pts > 0 ? "mid" : "zero");
+  return '<span class="pts ' + cls + '">+' + pts + (max ? " / " + max : "") + ' pts</span>';
+}
+function kindTag(kind){
+  if (kind === "clue") return '<span class="clue-badge">★ Clue found</span>';
+  if (kind === "correct") return '<span class="clue-badge" style="color:var(--teal)">✓ Correct</span>';
+  if (kind === "useful") return '<span class="clue-badge" style="color:var(--blue)">Useful, not decisive</span>';
+  if (kind === "danger") return '<span class="clue-badge" style="color:var(--rose)">Dangerous</span>';
+  if (kind === "wrong") return '<span class="clue-badge" style="color:var(--rose)">Wrong</span>';
+  return '<span class="clue-badge" style="color:var(--amber)">Low yield</span>';
+}
+
+/* ---------------- intro ---------------- */
 function renderIntro(){
- document.getElementById('app').innerHTML=
- '<header class="hero"><div class="crumb"><span>MedVerse</span><span class="dot"></span><span>'+DATA.subject+'</span><span class="dot"></span><span class="here">'+DATA.mode+' — '+DATA.title+'</span></div>'+
- '<h1>'+DATA.h1+'</h1><p class="lede">'+DATA.lede+'</p>'+DATA.trace+DATA.legend+'</header>'+
- (DATA.patient?'<div class="patient"><div class="avatar" aria-hidden="true">'+DATA.patient.avatar+'</div><div class="bubble"><span class="who">'+DATA.patient.who+'</span><span dir="rtl" lang="ar">«'+DATA.patient.ar+'»</span><br>'+DATA.patient.en+'</div></div>':'')+
- '<section class="card case-card"><span class="tag rose">'+DATA.caseTag+'</span><p class="present">'+chipify(DATA.caseText)+'</p></section>'+
- '<section class="card"><span class="tag teal">How this works</span>'+DATA.how+'</section>'+
- '<div class="btn-row"><button class="btn" id="start" type="button">'+DATA.startLabel+'</button><span class="pick-count">Options shuffle every playthrough — tricky options sound thorough.</span></div>';
- document.getElementById('start').onclick=function(){state.stage=0;renderStage()};
- hud();
+  state.phase = "intro"; updateHUD();
+  app.innerHTML =
+  '<header class="hero">' +
+    '<nav class="crumb"><span>MedVerse</span><span class="dot"></span><span>Clinical Mystery</span><span class="dot"></span><span class="here">'+CASE.subject+' · '+CASE.title+'</span></nav>' +
+    '<h1 data-focus>'+CASE.caseTitle+'</h1>' +
+    '<p class="lede">One patient, one unknown diagnosis, six stages. You choose what to ask, what to examine and what to order — with limited moves, exactly like a real shift. Every choice is scored, and your reasoning is reviewed at the end.</p>' +
+    '<svg class="trace" viewBox="0 0 1000 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0,32 L60,32 Q90,2 120,32 Q150,62 180,32 L240,32 Q270,2 300,32 Q330,62 360,32 L420,32 Q450,2 480,32 Q510,62 540,32 L600,32 Q630,2 660,32 Q690,62 720,32 L780,32 Q810,2 840,32 Q870,62 900,32 L1000,32"/></svg>' +
+    '<div class="legend"><span><b>Every number carries its source:</b></span>' +
+    '<span><span class="chip malzama">Malzama</span> from our Malzama, built from the handout</span>' +
+    '<span><span class="chip standard">Standard external</span> a standard value from an external reference</span></div>' +
+  '</header>' +
+  '<article class="card case-card"><span class="tag rose">'+CASE.setting+' · diagnosis unknown</span><p class="present">'+CASE.presentation+'</p><div class="vitals-strip">'+CASE.vitals.map(function(v){return '<span>'+v+'</span>'}).join('')+'</div></article>' +
+  '<article class="card how"><h3>How the mystery runs</h3><ol>' +
+    '<li><b>History</b> — ask 4 of 8 questions.</li>' +
+    '<li><b>Examination</b> — perform 3 of 8 examinations.</li>' +
+    '<li><b>Investigations</b> — order 4 of 8 tests and read the results.</li>' +
+    '<li><b>Differential</b> — rank six diagnoses, most to least likely.</li>' +
+    '<li><b>Commit</b> — name the diagnosis and its precipitant.</li>' +
+    '<li><b>First move</b> — choose what you do before anything else.</li>' +
+  '</ol><p style="margin-top:10px">Ten clues are hidden in the first three stages — and some tricky options sound right while answering the wrong question. Options shuffle every playthrough. Score is out of 100, and difficulty rises as the case narrows. Wasted moves and dangerous moves cost you — the verdict explains every point.</p></article>' +
+  '<div class="btn-row"><button class="btn" id="start-btn" type="button">Open the case →</button></div>';
+  document.getElementById("start-btn").addEventListener("click", function(){
+    state.stage = 0; state.phase = "stage"; renderPickStage();
+  });
+  focusHead();
 }
-function renderStage(){
- var st=DATA.stages[state.stage];state.selected={};state.revealed=false;
- var html='<div class="stage-head"><span class="no">'+st.no+'</span><h2>'+st.title+'</h2><p class="stage-sub">'+chipify(st.sub)+'</p><p class="diff">'+st.diff+'</p></div>';
- if(st.bubble)html+='<div class="patient'+(st.bubble.examiner?' examiner':'')+'"><div class="avatar" aria-hidden="true">'+st.bubble.avatar+'</div><div class="bubble"><span class="who">'+st.bubble.who+'</span>'+(st.bubble.ar?'<span dir="rtl" lang="ar">«'+st.bubble.ar+'»</span><br>':'')+st.bubble.en+'</div></div>';
- html+='<div class="grid two">';
- shuffled(st.options).forEach(function(o){
-   var hint=o.ar?'<span class="ar-q" dir="rtl" lang="ar">«'+o.ar+'»</span><span class="en-q">Examiner (English): '+o.hint+'</span>':'<span class="opt-hint">'+o.hint+'</span>';
-   html+='<button class="opt" type="button" data-id="'+o.id+'" aria-pressed="false"><span class="box" aria-hidden="true"></span><span style="flex:1;min-width:0"><span class="opt-title">'+o.title+'</span>'+hint+'<span class="slot"></span></span></button>';
- });
- html+='</div><div class="btn-row"><button class="btn" id="submit" type="button" disabled>Lock in my '+st.pick+' choices</button><span class="pick-count" id="pick-count">Pick '+st.pick+' of '+st.options.length+'</span></div><div id="after"></div>';
- document.getElementById('app').innerHTML=html;hud();window.scrollTo({top:0,behavior:'smooth'});
- document.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){
-   if(state.revealed)return;var id=b.getAttribute('data-id');
-   if(state.selected[id]){delete state.selected[id];b.setAttribute('aria-pressed','false');b.querySelector('.box').textContent='';}
-   else{if(Object.keys(state.selected).length>=st.pick)return;state.selected[id]=true;b.setAttribute('aria-pressed','true');b.querySelector('.box').textContent='✓';}
-   var n=Object.keys(state.selected).length;
-   document.getElementById('submit').disabled=n!==st.pick;
-   document.getElementById('pick-count').textContent=n+' / '+st.pick+' picked';
- }});
- document.getElementById('submit').onclick=function(){reveal(st)};
+
+/* ---------------- stages 1–3: pick N of 6 ---------------- */
+function renderPickStage(){
+  var st = STAGES[state.stage];
+  state.selected = {}; state.revealed = false; state.phase = "stage"; updateHUD();
+  var html = '<div class="stage-head"><span class="no">' + st.no + '</span>' +
+    '<h2 data-focus>' + st.title + '</h2><p class="stage-sub">' + st.sub + '</p>' +
+    '<p class="diff">' + st.diff + '</p></div><div class="grid two" id="opts">';
+  shuffled(st.options).forEach(function(o){
+    html += '<button class="opt" type="button" data-id="' + o.id + '" aria-pressed="false">' +
+      '<span class="box" aria-hidden="true"></span><span><span class="opt-title">' + o.title + '</span>' +
+      '<span class="opt-hint">' + o.hint + '</span><span class="slot"></span></span></button>';
+  });
+  html += '</div><div id="after"></div>' +
+    '<div class="btn-row"><button class="btn" id="reveal-btn" type="button" disabled>Reveal results</button>' +
+    '<span class="pick-count" id="pick-count">Choose ' + st.pick + ' ' + st.pickLabel + ' — 0 selected</span></div>';
+  app.innerHTML = html; scrollTop(); focusHead();
+
+  var btns = app.querySelectorAll(".opt");
+  btns.forEach(function(b){
+    b.addEventListener("click", function(){
+      if (state.revealed) return;
+      var id = b.getAttribute("data-id");
+      if (state.selected[id]){ delete state.selected[id]; b.setAttribute("aria-pressed","false"); b.querySelector(".box").textContent = ""; }
+      else {
+        if (Object.keys(state.selected).length >= st.pick) return;
+        state.selected[id] = true; b.setAttribute("aria-pressed","true"); b.querySelector(".box").textContent = "✓";
+      }
+      var n = Object.keys(state.selected).length;
+      document.getElementById("pick-count").textContent =
+        n === st.pick ? st.pick + " selected — ready to reveal." :
+        "Choose " + st.pick + " " + st.pickLabel + " — " + n + " selected";
+      document.getElementById("reveal-btn").disabled = n !== st.pick;
+    });
+  });
+  document.getElementById("reveal-btn").addEventListener("click", function(){ revealPickStage(st); });
 }
-function reveal(st){
- state.revealed=true;var gained=0;
- document.querySelectorAll('.opt').forEach(function(b){
-   var o=st.options.filter(function(x){return x.id===b.getAttribute('data-id')})[0];
-   var picked=!!state.selected[o.id];b.disabled=true;
-   b.classList.add('revealed-'+o.kind);
-   if(picked)gained+=o.pts;
-   var cls=o.pts>=7?'good':o.pts>0?'mid':o.pts<0?'neg':'zero';
-   b.querySelector('.slot').innerHTML='<span class="result">'+chipify(o.result)+'<br>'+chipify(o.why)+'</span><span class="pts '+cls+'">'+(picked?(o.pts>0?'+':'')+o.pts+' pts':'not picked · worth '+o.pts)+'</span>';
- });
- state.score+=gained;
- var last=state.stage===DATA.stages.length-1;
- document.getElementById('after').innerHTML='<div class="stage-score">This stage: <b>'+(gained>0?'+':'')+gained+' pts</b> · Running total <b>'+state.score+' / '+maxScore()+'</b></div>'+
- '<div class="btn-row"><button class="btn" id="next" type="button">'+(last?'See the verdict':'Next stage')+'</button></div>';
- document.getElementById('submit').disabled=true;hud();
- document.getElementById('next').onclick=function(){state.stage++;if(state.stage>=DATA.stages.length)renderVerdict();else renderStage()};
- document.getElementById('after').scrollIntoView({behavior:'smooth',block:'nearest'});
+
+function revealPickStage(st){
+  state.revealed = true;
+  var gained = 0, maxStage = 0, missed = [];
+  st.options.forEach(function(o){ if (o.kind === "clue" || o.kind === "useful") maxStage += 0; });
+  maxStage = state.stage === 2 ? 20 : 18;
+  st.options.forEach(function(o){
+    var b = app.querySelector('.opt[data-id="' + o.id + '"]');
+    b.disabled = true;
+    if (state.selected[o.id]){
+      gained += o.pts;
+      if (o.kind === "clue" && state.stage <= 2) state.clues = Math.min(10, state.clues + 1);
+      b.classList.add("revealed-" + (o.kind === "clue" ? "clue" : o.kind === "useful" ? "useful" : o.kind === "wrong" ? "wrong" : "low"));
+      b.querySelector(".slot").innerHTML =
+        '<span class="result">' + o.result + '<br>' + o.why + '</span>' +
+        '<span class="verdict-line">' + kindTag(o.kind) + ptsBadge(o.pts) + '</span>';
+      state.review.push({ where: st.no.split("·")[0].trim() + " — " + st.title.split("—")[0].trim(),
+        what: o.title, why: o.why.replace(/<[^>]+>/g,""), pts: o.pts, kind: o.kind });
+    } else if (o.kind === "clue"){
+      missed.push(o);
+      state.review.push({ where: st.no.split("·")[0].trim() + " — not chosen",
+        what: "Missed clue: " + o.title, why: o.why.replace(/<[^>]+>/g,""), pts: 0, kind: "missed" });
+    }
+  });
+  state.score += gained; updateHUD();
+  var after = '<div class="stage-score"><span>Stage score <b>+' + gained + ' / ' + maxStage + '</b></span>' +
+    '<span>Clues so far <b>' + Math.min(10, state.clues) + ' / 10</b></span><span>Total <b>' + state.score + ' / 100</b></span></div>';
+  if (missed.length){
+    after += '<article class="card missed"><span class="tag amber">Clue' + (missed.length > 1 ? "s" : "") + ' left behind</span>' +
+      '<p>You did not choose:</p><ul>' +
+      missed.map(function(o){ return '<li><b>' + o.title + '</b> — ' + o.result.replace(/<[^>]+>/g,"") + '</li>'; }).join("") +
+      '</ul><p style="margin-top:8px">The case moves on without ' + (missed.length > 1 ? "them" : "it") + ', as real cases do.</p></article>';
+  }
+  document.getElementById("after").innerHTML = after;
+  var row = app.querySelector(".btn-row");
+  row.innerHTML = '<button class="btn" id="next-btn" type="button">' +
+    (state.stage < 2 ? "Continue →" : "Rank the differential →") + '</button>';
+  document.getElementById("next-btn").addEventListener("click", function(){
+    state.stage += 1;
+    if (state.stage <= 2) renderPickStage(); else renderRank();
+  });
+  document.getElementById("next-btn").focus();
 }
+
+/* ---------------- stage 4: ranking ---------------- */
+function renderRank(){
+  state.phase = "stage"; state.rankOrder = []; updateHUD();
+  var html = '<div class="stage-head"><span class="no">Stage 4 of 6</span>' +
+    '<h2 data-focus>Rank the differential</h2>' +
+    '<p class="stage-sub">Tap the six diagnoses in order, most likely first. Tap a ranked diagnosis again to remove it, or reset and start over. Points are awarded for each diagnosis placed in its exact position.</p>' +
+    '<p class="diff">Difficulty: harder — several of these are partly true, and only one explains everything.</p></div>' +
+    '<div class="rank-list" id="rank-slots" aria-label="Your ranking"></div>' +
+    '<div class="grid two" id="rank-opts">';
+  shuffled(RANK_ITEMS).forEach(function(it){
+    html += '<button class="opt" type="button" data-id="' + it.id + '" aria-pressed="false">' +
+      '<span class="box" aria-hidden="true"></span><span><span class="opt-title">' + it.label + '</span><span class="slot"></span></span></button>';
+  });
+  html += '</div><div id="after"></div>' +
+    '<div class="btn-row"><button class="btn" id="rank-submit" type="button" disabled>Lock in ranking</button>' +
+    '<button class="btn ghost" id="rank-reset" type="button">Reset order</button>' +
+    '<span class="pick-count" id="rank-count">Tap diagnoses in order — 0 of 6 ranked</span></div>';
+  app.innerHTML = html; scrollTop(); focusHead();
+
+  function drawSlots(){
+    var slots = document.getElementById("rank-slots"), s = "";
+    for (var i = 0; i < RANK_ITEMS.length; i++){
+      var it = RANK_ITEMS.filter(function(x){ return x.id === state.rankOrder[i]; })[0];
+      s += '<div class="rank-slot' + (it ? " filled" : "") + '"><span class="rn">' + (i + 1) + '</span>' +
+        (it ? it.label : '<span>Tap a diagnosis below…</span>') + '</div>';
+    }
+    slots.innerHTML = s;
+    app.querySelectorAll("#rank-opts .opt").forEach(function(b){
+      var idx = state.rankOrder.indexOf(b.getAttribute("data-id"));
+      b.setAttribute("aria-pressed", idx >= 0 ? "true" : "false");
+      b.querySelector(".box").textContent = idx >= 0 ? String(idx + 1) : "";
+    });
+    document.getElementById("rank-count").textContent =
+      state.rankOrder.length === RANK_ITEMS.length ? "All six ranked — ready to lock in." :
+      "Tap diagnoses in order — " + state.rankOrder.length + " of 6 ranked";
+    document.getElementById("rank-submit").disabled = state.rankOrder.length !== RANK_ITEMS.length;
+  }
+  app.querySelectorAll("#rank-opts .opt").forEach(function(b){
+    b.addEventListener("click", function(){
+      var id = b.getAttribute("data-id"), idx = state.rankOrder.indexOf(id);
+      if (idx >= 0) state.rankOrder.splice(idx, 1);
+      else if (state.rankOrder.length < RANK_ITEMS.length) state.rankOrder.push(id);
+      drawSlots();
+    });
+  });
+  document.getElementById("rank-reset").addEventListener("click", function(){ state.rankOrder = []; drawSlots(); });
+  document.getElementById("rank-submit").addEventListener("click", revealRank);
+  drawSlots();
+}
+
+function revealRank(){
+  var gained = 0;
+  RANK_ITEMS.forEach(function(it){
+    var pos = state.rankOrder.indexOf(it.id) + 1;
+    var pts = pos === it.correctPos ? it.pts : 0;
+    gained += pts;
+    var b = app.querySelector('#rank-opts .opt[data-id="' + it.id + '"]');
+    b.disabled = true;
+    b.classList.add(pts > 0 ? "revealed-clue" : "revealed-low");
+    b.querySelector(".slot").innerHTML =
+      '<span class="result">You ranked it <b>#' + pos + '</b>; it belongs at <b>#' + it.correctPos + '</b>. ' + it.why + '</span>' +
+      '<span class="verdict-line">' + (pts > 0 ? '<span class="clue-badge">✓ Correct position</span>' : '<span class="clue-badge" style="color:var(--amber)">Wrong position</span>') + ptsBadge(pts, it.pts) + '</span>';
+    state.review.push({ where:"Stage 4 — Differential", what: it.label + " ranked #" + pos + " (belongs #" + it.correctPos + ")",
+      why: it.why, pts: pts, kind: pts > 0 ? "clue" : "low" });
+  });
+  state.score += gained; updateHUD();
+  document.getElementById("after").innerHTML =
+    '<div class="stage-score"><span>Stage score <b>+' + gained + ' / 16</b></span>' +
+    '<span>Correct order: <b>'+RANK_ITEMS.slice().sort(function(a,b){return a.correctPos-b.correctPos}).map(function(x){return x.label}).join(' → ')+'</b></span>' +
+    '<span>Total <b>' + state.score + ' / 100</b></span></div>';
+  var row = app.querySelector(".btn-row");
+  row.innerHTML = '<button class="btn" id="next-btn" type="button">Commit to a diagnosis →</button>';
+  document.getElementById("next-btn").addEventListener("click", function(){ state.stage = 4; renderCommit(); });
+  document.getElementById("next-btn").focus();
+}
+
+/* ---------------- stages 5–6: single choice blocks ---------------- */
+function choiceBlock(block, groupId){
+  var html = '<div class="stage-head"><h2' + (groupId === "dx" ? " data-focus" : "") + '>' + block.title + '</h2>' +
+    '<p class="stage-sub">' + block.sub + '</p>' +
+    (block.diff ? '<p class="diff">' + block.diff + '</p>' : '') + '</div>' +
+    '<div class="grid two" id="' + groupId + '-opts">';
+  shuffled(block.options).forEach(function(o){
+    html += '<button class="opt" type="button" data-group="' + groupId + '" data-id="' + o.id + '" aria-pressed="false">' +
+      '<span class="box" aria-hidden="true"></span><span><span class="opt-title">' + o.title + '</span><span class="slot"></span></span></button>';
+  });
+  return html + '</div>';
+}
+function wireChoice(groupId, onPick){
+  app.querySelectorAll('[data-group="' + groupId + '"]').forEach(function(b){
+    b.addEventListener("click", function(){
+      app.querySelectorAll('[data-group="' + groupId + '"]').forEach(function(x){
+        x.setAttribute("aria-pressed","false"); x.querySelector(".box").textContent = "";
+      });
+      b.setAttribute("aria-pressed","true"); b.querySelector(".box").textContent = "✓";
+      onPick(b.getAttribute("data-id"));
+    });
+  });
+}
+function revealChoice(block, groupId, pickedId, where){
+  var gained = 0;
+  block.options.forEach(function(o){
+    var b = app.querySelector('[data-group="' + groupId + '"][data-id="' + o.id + '"]');
+    b.disabled = true;
+    if (o.id === pickedId){
+      gained = o.pts;
+      b.classList.add((o.kind === "clue" || o.kind === "correct") ? "revealed-clue" : "revealed-wrong");
+      b.querySelector(".slot").innerHTML = '<span class="result">' + o.why + '</span>' +
+        '<span class="verdict-line">' + kindTag(o.kind) + ptsBadge(o.pts) + '</span>';
+      state.review.push({ where: where, what: o.title, why: o.why.replace(/<[^>]+>/g,""), pts: o.pts, kind: o.kind });
+    } else if (o.kind === "clue" || o.kind === "correct"){
+      b.classList.add("revealed-useful");
+      b.querySelector(".slot").innerHTML = '<span class="result"><b>This was the answer.</b> ' + o.why + '</span>';
+    }
+  });
+  return gained;
+}
+
+function renderCommit(){
+  state.phase = "stage"; state.dxPick = null; state.precipPick = null; updateHUD();
+  app.innerHTML = '<div class="stage-head"><span class="no">Stage 5 of 6</span></div>' +
+    choiceBlock(DIAGNOSIS, "dx") + choiceBlock(PRECIPITANT, "precip") +
+    '<div id="after"></div>' +
+    '<div class="btn-row"><button class="btn" id="commit-btn" type="button" disabled>Commit</button>' +
+    '<span class="pick-count" id="commit-count">Choose a diagnosis and a precipitant.</span></div>';
+  scrollTop(); focusHead();
+  function check(){
+    var ready = state.dxPick && state.precipPick;
+    document.getElementById("commit-btn").disabled = !ready;
+    document.getElementById("commit-count").textContent = ready ? "Ready to commit — no changing after this." :
+      (!state.dxPick && !state.precipPick) ? "Choose a diagnosis and a precipitant." :
+      !state.dxPick ? "Now choose the diagnosis." : "Now choose the precipitant.";
+  }
+  wireChoice("dx", function(id){ state.dxPick = id; check(); });
+  wireChoice("precip", function(id){ state.precipPick = id; check(); });
+  document.getElementById("commit-btn").addEventListener("click", function(){
+    var gained = revealChoice(DIAGNOSIS, "dx", state.dxPick, "Stage 5 — Diagnosis") +
+                 revealChoice(PRECIPITANT, "precip", state.precipPick, "Stage 5 — Precipitant");
+    state.score += gained; updateHUD();
+    document.getElementById("after").innerHTML =
+      '<div class="stage-score"><span>Stage score <b>+' + gained + ' / 16</b></span><span>Total <b>' + state.score + ' / 100</b></span></div>';
+    var row = app.querySelector(".btn-row");
+    row.innerHTML = '<button class="btn" id="next-btn" type="button">The first move →</button>';
+    document.getElementById("next-btn").addEventListener("click", function(){ state.stage = 5; renderFirstMove(); });
+    document.getElementById("next-btn").focus();
+  });
+}
+
+function renderFirstMove(){
+  state.phase = "stage"; state.movePick = null; updateHUD();
+  app.innerHTML = '<div class="stage-head"><span class="no">Stage 6 of 6</span></div>' +
+    choiceBlock(FIRST_MOVE, "move") +
+    '<div id="after"></div>' +
+    '<div class="btn-row"><button class="btn" id="move-btn" type="button" disabled>Do it</button>' +
+    '<span class="pick-count" id="move-count">Choose your first move.</span></div>';
+  scrollTop();
+  var h = app.querySelector("h2"); h.setAttribute("tabindex","-1"); h.focus({preventScroll:true});
+  wireChoice("move", function(id){
+    state.movePick = id;
+    document.getElementById("move-btn").disabled = false;
+    document.getElementById("move-count").textContent = "Ready — the patient is waiting.";
+  });
+  document.getElementById("move-btn").addEventListener("click", function(){
+    var gained = revealChoice(FIRST_MOVE, "move", state.movePick, "Stage 6 — First move");
+    state.score += gained; updateHUD();
+    document.getElementById("after").innerHTML =
+      '<div class="stage-score"><span>Stage score <b>+' + gained + ' / 12</b></span><span>Total <b>' + state.score + ' / 100</b></span></div>';
+    var row = app.querySelector(".btn-row");
+    row.innerHTML = '<button class="btn" id="next-btn" type="button">See the verdict →</button>';
+    document.getElementById("next-btn").addEventListener("click", renderVerdict);
+    document.getElementById("next-btn").focus();
+  });
+}
+
+/* ---------------- verdict ---------------- */
 function renderVerdict(){
- var m=maxScore(),pct=Math.round(100*state.score/m);
- var grade=pct>=85?'Consultant-level reasoning.':pct>=65?'Strong — the traps nearly had you.':pct>=45?'Getting there — review the traps below.':'The tricky options won this round — replay and hunt them.';
- var html='<section class="card score-hero"><div class="score-big">'+state.score+'<small> / '+m+'</small></div><p class="dx">'+grade+'</p><p class="dx">'+chipify(DATA.verdictDx)+'</p><p style="color:var(--muted)">'+chipify(DATA.verdictText)+'</p></section>';
- html+='<section class="card"><span class="tag rose">The traps that catch people</span>';
- DATA.traps.forEach(function(t){html+='<div class="trap"><span class="mark" aria-hidden="true">!</span><span>'+chipify(t)+'</span></div>'});
- html+='</section><section class="card"><span class="tag teal">Take-home</span>'+DATA.takeHome+'</section>';
- html+='<div class="btn-row"><button class="btn" id="replay" type="button">Play again — options reshuffle</button><a class="btn ghost" href="index.html" style="text-decoration:none">MedVerse home</a></div>';
- document.getElementById('app').innerHTML=html;hud();window.scrollTo({top:0,behavior:'smooth'});
- document.getElementById('replay').onclick=function(){state={stage:-1,score:0,selected:{},revealed:false};renderIntro()};
+  state.phase = "verdict"; updateHUD();
+  try{
+    var key = "medverse:mystery:"+CASE.slug;
+    var prev = JSON.parse(localStorage.getItem(key) || "{}");
+    localStorage.setItem(key, JSON.stringify({
+      bestScore: Math.max(prev.bestScore || 0, state.score),
+      bestClues: Math.max(prev.bestClues || 0, Math.min(10, state.clues)),
+      lastScore: state.score, lastClues: Math.min(10, state.clues),
+      plays: (prev.plays || 0) + 1, completedAt: new Date().toISOString()
+    }));
+  }catch(e){}
+  var s = state.score;
+  var grade = s >= 85 ? "Consultant-level reasoning" :
+              s >= 70 ? "Strong — the case was yours to lose" :
+              s >= 50 ? "Getting there — the clues were closer than they looked" :
+                        "Rebuild the approach — replay and spend moves on mechanism, not detours";
+  var reviewHtml = state.review.map(function(r){
+    var cls = r.pts > 0 ? (r.kind === "useful" ? "mid" : "good") : "zero";
+    return '<div class="review-item"><div class="body"><div class="where">' + r.where + '</div>' +
+      '<div class="what">' + r.what + '</div><div class="why">' + r.why + '</div></div>' +
+      '<span class="pts ' + cls + '">+' + r.pts + ' pts</span></div>';
+  }).join("");
+
+  app.innerHTML =
+  '<article class="card score-hero"><span class="tag teal">Verdict</span>' +
+    '<div class="score-big" data-focus>' + s + '<small> / 100</small></div>' +
+    '<div class="grade">' + grade + '</div>' +
+    '<p style="color:var(--muted);margin-top:6px">Clues found: <b style="color:var(--ink)">' + Math.min(10, state.clues) + ' / 10</b></p>' +
+    '<p class="dx">'+CASE.verdictDx+'</p>' +
+    '<p style="color:var(--muted);max-width:40rem;margin:10px auto 0">'+CASE.verdictSummary+'</p>' +
+  '</article>' +
+
+  '<h2 class="section-title">The numbers that made the diagnosis</h2>' +
+  '<div class="card table-card"><table><caption>Key findings against this patient — every threshold with its source</caption><thead><tr><th>Measure</th><th>Reference / threshold</th><th>This patient</th></tr></thead><tbody>'+CASE.numbers.map(function(r){return '<tr><th>'+r[0]+'</th><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'}).join('')+'</tbody></table></div>' +
+
+  '<h2 class="section-title">Traps this case was built on</h2><div class="grid two">'+CASE.traps.map(function(t){return '<article class="card trap"><span class="mark">!</span><p>'+t+'</p></article>'}).join('')+'</div>' +
+
+  '<h2 class="section-title">Reasoning review — every choice, every point</h2>' +
+  '<article class="card"><div class="review">' + reviewHtml + '</div></article>' +
+
+  '<div class="btn-row"><button class="btn" id="again-btn" type="button">Play again</button>' +
+  '<span class="pick-count">Same patient, sharper moves — options reshuffle every playthrough. Can you find all 10 clues?</span></div>';
+  scrollTop(); focusHead();
+  document.getElementById("again-btn").addEventListener("click", function(){
+    resetState(); renderIntro(); scrollTop();
+  });
 }
+
 renderIntro();
-</script></body></html>
+</script>
+</body>
+</html>

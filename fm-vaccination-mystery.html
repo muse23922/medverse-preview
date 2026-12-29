@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="dark"/>
 <link rel="icon" href="data:,"/>
-<title>MedVerse Clinical Mystery — Family Medicine: Vaccination in Primary Health Care</title>
+<title>MedVerse Clinical Mystery — Family Medicine: Vaccination</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -196,129 +196,426 @@
     html{scroll-behavior:auto}
     .trace path{animation:none; stroke-dashoffset:0}
   }
-
-  @media (max-width:560px){
-    table{font-size:.86rem; table-layout:fixed}
-    th,td{padding:10px 8px; overflow-wrap:break-word}
-    caption{padding:12px 12px 4px}
-    td .val{white-space:normal}
-    td .chip{margin-inline-start:0}
-  }
-
-  .crosslinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-  .crosslinks a{color:var(--teal);font-weight:700;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:var(--panel)}
-  .crosslinks a:hover{border-color:var(--teal)}
-  audio{width:100%;max-width:560px}
-</style>
+*{overflow-wrap:anywhere}table{table-layout:fixed;width:100%}</style>
 </head>
 <body>
-
 <div class="wrap">
   <div class="hud" role="region" aria-label="Game progress">
     <div class="hud-row">
-      <span class="brand"><b>MedVerse</b><span class="brand-long"> · Clinical Mystery · Family Medicine</span><span class="brand-short"> · Mystery</span></span>
+      <span class="brand"><b>MedVerse</b><span class="brand-long"> · Clinical Mystery · Vaccination</span><span class="brand-short"> · Mystery</span></span>
       <span class="hud-stats">
-        <span class="stat"><span class="dot"></span>Questions <b id="hud-clues">0 / 10</b></span>
+        <span class="stat"><span class="dot"></span>Clues <b id="hud-clues">0 / 10</b></span>
         <span class="stat score"><span class="dot"></span>Score <b id="hud-score">0 / 100</b></span>
       </span>
     </div>
-    <div class="progress" id="hud-progress" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-    <div class="hud-stage" id="hud-stage"></div>
+    <div class="progress" id="hud-progress" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="hud-stage" id="hud-stage">The case file is open — diagnosis unknown.</div>
   </div>
+
   <main id="app"></main>
+
   <footer>
-    <p><b>MedVerse · Clinical Mystery — Vaccination in Primary Health Care.</b> A fictional case, built for education only; real decisions follow the patient&rsquo;s case and current guidelines.</p>
-    <p>Sources: <span class="chip malzama">Malzama</span> Family Medicine course handout — <i>Vaccination program in primary health care</i>, including the Egypt schedule table (handouts-old archive). Every age and number below is from that handout; the child&rsquo;s own details are part of the fictional case.</p>
+    <p><a href="index.html" style="color:var(--teal);font-weight:700">← MedVerse home</a></p>
+    <p>MedVerse · Clinical Mystery — Family Medicine, Vaccination. A fictional patient, built for education only; real treatment decisions follow the patient's case and current guidelines.</p>
+    <p>Every medical number is labelled with its source: <span class="chip malzama">Malzama</span> from our Malzama, built from the handout, or <span class="chip standard">Standard external</span> a standard value from an external reference. The patient's own readings are part of the fictional case.</p>
   </footer>
 </div>
+
 <script>
 "use strict";
-var MAL='<span class="chip malzama">Malzama</span>', STD='<span class="chip standard">Standard external</span>';
-var DATA={"subject": "Family Medicine", "title": "Vaccination in Primary Health Care", "caseTitle": "The Missed Doses and the Myths", "lede": "A lapsed schedule, a mild cold, an egg allergy and a frightened mother: vaccination rules exist precisely for these moments. Ten tricky questions on what stops a vaccine — and what never should.", "caseText": "A mother brings her infant late for vaccination. Doses were missed, the baby has a mild cold, a cousin &lsquo;reacted to an egg&rsquo;, and she has heard the series must start again from zero. She also wants to know what Egypt&rsquo;s program actually gives, and when.", "vitals": ["Fictional case", "Infant, lapsed schedule", "Mild cold today", "Mother anxious about myths"], "legend": "<div class=\"legend\" aria-label=\"Source legend\"><span><b>Sources:</b> every medical claim is labelled.</span><span><span class=\"chip malzama\">Malzama</span> from the course material</span><span><span class=\"chip standard\">Standard external</span> standard knowledge beyond it</span></div>", "cross": "<nav class=\"crosslinks\" aria-label=\"Other modes for this topic\"><a href=\"fm-vaccination-osce.html\">AI OSCE — Vaccination</a><a href=\"fm-vaccination-explain.html\">Explain the Impossible — Vaccination</a><a href=\"index.html\">MedVerse home</a></nav>", "verdict": "A lapse does not restart the series, mild illness is not a contraindication, and <span>documented doses count</span> — vaccinate, do not postpone by myth.", "traps": ["<b>Lapse ≠ restart:</b> a lapse in schedule does not require reinstitution of the entire series.", "<b>Myths that delay:</b> mild illness, prematurity, antibiotics, breastfeeding and egg allergy (for MMR) are not true contraindications in the handout table.", "<b>Live vaccines need immune status:</b> pregnancy and immunodeficiency stop MMR/BCG/OPV-type vaccines; inactivated and toxoid vaccines are a different story."], "questions": [{"q": "Doses were missed for months. Correct rule?", "sub": "", "options": ["Restart the entire series from zero", "A lapse in schedule does not require reinstitution of the entire series — continue where left off", "Double the next dose to catch up", "Abandon vaccination; it is too late"], "correct": 1, "why": "Handout vaccine rules: most vaccines can be given simultaneously, manufacturers are generally interchangeable, and a lapse does not require restarting the series.", "chip": "mal"}, {"q": "Baby has a mild cold, no severe illness. Vaccinate today?", "sub": "", "options": ["Postpone until completely well for a month", "Mild acute illness with or without fever is not a true contraindication — vaccinate", "Give half dose because of the cold", "Vaccinate only if antibiotics are started"], "correct": 1, "why": "The contraindications table lists mild acute illness, current antimicrobial therapy, convalescence, prematurity and recent exposure as not true contraindications. Moderate/severe illness is a precaution.", "chip": "mal"}, {"q": "Unknown or uncertain immunisation status, no formal record. Rule?", "sub": "", "options": ["Assume fully vaccinated", "Consider the child disease-susceptible and initiate appropriate immunisations without delay; only documented doses on a formal record count", "Wait a year and review", "Give one dose of everything at half strength"], "correct": 1, "why": "When in doubt, consider susceptible and start without delay. To be counted, vaccines must be documented on a formal immunisation record.", "chip": "mal"}, {"q": "Premature, low-birth-weight baby: dose adjustment?", "sub": "", "options": ["Half dose until term weight", "Dose should not be reduced or divided for premature or low-birth-weight babies", "Delay all vaccines by the weeks of prematurity", "Give only oral vaccines"], "correct": 1, "why": "Explicit handout rule: dose should not be reduced or divided for babies born prematurely or at low birth weight.", "chip": "mal"}, {"q": "Which is a live attenuated vaccine set?", "sub": "", "options": ["BCG, oral polio (Sabin), measles, mumps and rubella", "Diphtheria and tetanus toxoids", "Hepatitis B recombinant vaccine", "Inactivated polio (Salk) and pertussis"], "correct": 0, "why": "Live attenuated: BCG, Sabin OPV, MMR. Toxoids are modified toxins (diphtheria, tetanus); hepatitis B is DNA recombinant; Salk IPV is killed.", "chip": "mal"}, {"q": "Egypt program: at birth / first 24 hours, the baby receives:", "sub": "", "options": ["MMR and pentavalent vaccine", "Hepatitis B within the first 24 hours, oral polio zero dose, and BCG", "Only BCG, nothing else until 2 months", "Rotavirus and pneumococcal vaccine"], "correct": 1, "why": "Egypt schedule table: hepatitis B in the first 24 hours (IM), oral polio zero dose and BCG at birth (intradermal).", "chip": "mal"}, {"q": "Egypt program at 2, 4 and 6 months includes:", "sub": "", "options": ["MMR at each visit", "Oral polio, pentavalent vaccine (DPT–hepatitis B–Hib) and Salk polio (IPV) at each of 2, 4 and 6 months", "Only oral polio", "BCG repeated at each visit"], "correct": 1, "why": "The table gives OPV + pentavalent + IPV at 2, 4 and 6 months; OPV again at 9 and 12 months with MMR at 12 months, and booster OPV/MMR/DPT at 18 months.", "chip": "mal"}, {"q": "MMR and egg allergy / pregnancy / immunodeficiency — which statement matches the handout table?", "sub": "", "options": ["Egg allergy is a true contraindication to MMR", "Pregnancy and immunodeficiency are true contraindications to MMR; egg allergy is listed as not a true contraindication", "MMR is safe in pregnancy because it is inactivated", "HIV infection always prohibits MMR regardless of immune status"], "correct": 1, "why": "MMR true contraindications: anaphylaxis to previous dose/neomycin, pregnancy, immunodeficiency. Egg allergy, TB, antibiotics and HIV infection appear in the not-true column, with live-vaccine use in HIV governed by CD4% and health status.", "chip": "mal"}, {"q": "Newborn of an HBsAg-positive mother. Correct action?", "sub": "", "options": ["Vaccine only, at 2 months", "Hepatitis B vaccine plus hepatitis B immunoglobulin immediately after birth, at two different sites, within 12 hours", "Immunoglobulin only, no vaccine", "Delay until maternal antibodies disappear"], "correct": 1, "why": "Vaccine plus HBIG at two sites within 12 hours of birth; subsequent doses complete the series in the first months.", "chip": "mal"}, {"q": "After BCG, a small red papule at 2–3 weeks ulcerates and heals leaving a scar. Mother is worried. Response?", "sub": "", "options": ["This is disseminated TB — emergency", "This is the normal reaction — reassure her; no dressing needed, and no reaction at all would prompt review/repeat pathway", "Apply topical antibiotics and cover tightly", "Repeat BCG immediately"], "correct": 1, "why": "The handout reaction table: papule at 2–3 weeks, ulceration over another three weeks, healing with a permanent scar is normal. Rapid reaction within days suggests previous disease/immunisation and needs referral.", "chip": "mal"}]};
+var STD='<span class="chip standard">Standard external</span>';
+var MAL='<span class="chip malzama">Malzama</span>';
+var CASE={"slug": "fm-vaccination", "subject": "Family Medicine", "title": "Vaccination", "caseTitle": "The 15-month-old who 'missed' his MMR", "setting": "Family medicine / well-child clinic — mother brings the card, folded and apologetic", "presentation": "A healthy <b>15-month-old boy</b> attends with a mild runny nose. His card shows infant vaccines given, but the <b>12-month MMR was missed</b>. Mother says he had <b>fever for a day after a previous vaccine</b>, a neighbour warned her MMR 'causes autism' and 'too many vaccines overload a baby', and he once got hives after scrambled egg. She asks to 'wait until he is stronger and give them one by one over a year'.", "vitals": ["Temp 37.2 °C", "HR 118/min", "RR 28/min", "SpO₂ 99% air", "Weight tracking own centile"], "stages": [{"title": "Stage 1 · History", "sub": "Ask what decides vaccinate-today vs delay", "diff": "Hard", "pick": 4, "pickLabel": "Pick 4 questions", "options": [{"id": "s1a", "title": "Check the card: exactly which vaccines/doses given, any documented severe reaction?", "hint": "Card first", "pts": 5, "kind": "clue", "result": "Infant series documented; MMR missed at 12 months; previous fever settled in a day, no anaphylaxis, no hospital visit.", "why": "The card, not memory, defines catch-up need; prior brief fever is an expected reaction, not a contraindication."}, {"id": "s1b", "title": "What worries you most, and what have you heard about MMR?", "hint": "Hesitancy elicitation", "pts": 5, "kind": "clue", "result": "Fear of autism and 'overload'; trusts neighbour's story; wants to protect him, not neglect him.", "why": "Eliciting the specific fear allows respectful correction; lecturing without listening entrenches hesitancy."}, {"id": "s1c", "title": "Egg reaction: timing, breathing difficulty, treatment, tolerance of baked egg?", "hint": "Allergy screen", "pts": 5, "kind": "clue", "result": "Hives once after scrambled egg, no wheeze/swelling/collapse, tolerates baked egg in cake.", "why": "Egg allergy is not a contraindication to MMR; history also lacks anaphylaxis features. Observe after vaccination as routine."}, {"id": "s1d", "title": "Current illness: fever, breathing difficulty, dehydration, lethargy — or mild cold only?", "hint": "Deferral screen", "pts": 3, "kind": "useful", "result": "Runny nose, afebrile, playing, eating/drinking normally.", "why": "Useful: mild illness without significant fever/systemic upset is not a reason to defer and miss another opportunity."}, {"id": "s1e", "title": "Immune suppression, chemotherapy, high-dose steroids, known immunodeficiency?", "hint": "Live-vaccine safety", "pts": 0, "kind": "wrong", "result": "None; healthy child, no such medicines.", "why": "Important for live vaccines in principle, but a negative here does not by itself settle today's MMR decision — card/fear/egg/illness do. (Still check before giving.)"}, {"id": "s1f", "title": "Exact brand of egg and farm it came from?", "hint": "Detail trap", "pts": 0, "kind": "wrong", "result": "Mother does not know.", "why": "Irrelevant to MMR safety."}, {"id": "s1g", "title": "Did you breastfeed for exactly how many months to the day?", "hint": "Low yield", "pts": 0, "kind": "wrong", "result": "Breastfed into second year with family foods.", "why": "Good nutrition history generally, but does not decide MMR today."}, {"id": "s1h", "title": "Which neighbour said it — name and address to report her?", "hint": "Blame trap", "pts": 0, "kind": "wrong", "result": "Mother becomes defensive.", "why": "Trap: policing the neighbour destroys trust; address the claim, not the person."}], "no": "Stage 1 of 6"}, {"title": "Stage 2 · Examination", "sub": "Examine for a real reason to defer", "diff": "Hard", "pick": 3, "pickLabel": "Pick 3 examinations", "options": [{"id": "s2a", "title": "General: alertness, hydration, work of breathing, perfusion", "hint": "Sick vs well", "pts": 6, "kind": "clue", "result": "Alert, playful, hydrated, no respiratory distress.", "why": "A well child with mild coryza can be vaccinated; moderate/severe acute illness would be the deferral reason."}, {"id": "s2b", "title": "Temperature and focused ENT/chest exam", "hint": "Illness severity", "pts": 6, "kind": "clue", "result": "Afebrile, clear chest, mild nasal discharge only.", "why": "Confirms mild upper-respiratory symptoms, not pneumonia or systemic infection."}, {"id": "s2c", "title": "Growth/development and injection-site / skin check", "hint": "Well-child context", "pts": 6, "kind": "clue", "result": "Growing along centile, development appropriate, skin clear at site.", "why": "Comprehensive well-child care and a safe site; no eczema/infection barring vaccination."}, {"id": "s2d", "title": "Full allergy skin-prick testing before MMR for egg hives", "hint": "Over-test trap", "pts": 0, "kind": "wrong", "result": "Not required before MMR for egg allergy.", "why": "Trap: delaying for allergy testing leaves him unprotected; MMR can be given with routine observation."}, {"id": "s2e", "title": "Chest X-ray for runny nose", "hint": "Imaging trap", "pts": 0, "kind": "wrong", "result": "Chest clear, afebrile, playful.", "why": "No indication; radiation/delay without benefit."}, {"id": "s2f", "title": "Blood count / immunoglobulins before routine MMR in a healthy child", "hint": "Lab trap", "pts": 2, "kind": "useful", "result": "No recurrent severe infections to suggest immunodeficiency.", "why": "Useful only if history suggested immune defect; routine labs are not a gate to MMR."}, {"id": "s2g", "title": "Developmental autism screening to 'prove MMR is safe today'", "hint": "Wrong test", "pts": 0, "kind": "wrong", "result": "Development appropriate for age.", "why": "Developmental surveillance is good care, but it does not prove/disprove vaccine claims and must not delay protection."}, {"id": "s2h", "title": "Ear wax removal as priority over vaccination", "hint": "Distraction", "pts": 0, "kind": "wrong", "result": "Mild wax, hearing responses normal.", "why": "Does not decide immunisation today."}], "no": "Stage 2 of 6"}, {"title": "Stage 3 · Records / plan checks", "sub": "Use the system so he does not miss again", "diff": "Hard", "pick": 4, "pickLabel": "Pick 4 actions", "options": [{"id": "s3a", "title": "Verify catch-up need against national schedule/card and document missed MMR", "hint": "Schedule check", "pts": 5, "kind": "clue", "result": "MMR due since 12 months, now 15 months — catch up, do not restart any series.", "why": "Missed doses are caught up; intervals are not restarted from zero because a visit was missed."}, {"id": "s3b", "title": "Check contraindication list specifically: prior anaphylaxis to vaccine/component, severe immunodeficiency", "hint": "True contraindications", "pts": 5, "kind": "clue", "result": "Neither present; egg hives and mild cold are not contraindications.", "why": "Separates true contraindications from myths/false contraindications that cause missed opportunities."}, {"id": "s3c", "title": "Plan observation after vaccination and fever/rash advice + when to return", "hint": "Safety-net", "pts": 5, "kind": "clue", "result": "Observe in clinic per protocol; advise possible fever/rash days later, fluids, return if concerning symptoms.", "why": "Prepared parents cope with expected reactions and do not lose trust if fever occurs."}, {"id": "s3d", "title": "Book recall/reminder and document discussion, consent and batch/site", "hint": "Continuity system", "pts": 5, "kind": "clue", "result": "Next due date booked, reminder agreed, card updated.", "why": "Recall systems and documentation are how family medicine prevents the next missed dose."}, {"id": "s3e", "title": "Antibody titre first to see if he 'really needs' MMR", "hint": "Titre trap", "pts": 0, "kind": "wrong", "result": "No documented MMR dose.", "why": "Trap: no dose = vaccinate per schedule; titres delay and do not replace catch-up here."}, {"id": "s3f", "title": "Split MMR into separate measles, mumps, rubella over a year", "hint": "Spacing trap", "pts": 0, "kind": "wrong", "result": "Separate components are not the programme approach and prolong susceptibility.", "why": "Trap: spacing out 'to reduce overload' leaves windows for measles and more visits to miss."}, {"id": "s3g", "title": "Prophylactic antipyretic before vaccine to prevent all fever", "hint": "Pre-med trap", "pts": 0, "kind": "wrong", "result": "Not routinely recommended before vaccination.", "why": "Treat fever if it occurs per advice; routine pre-medication is not the plan and can mask assessment."}, {"id": "s3h", "title": "Wait for a completely symptom-free month with no runny nose", "hint": "Perfection trap", "pts": 0, "kind": "wrong", "result": "Toddlers have frequent mild colds.", "why": "Trap: waiting for perfection is how catch-up never happens and measles risk persists."}], "no": "Stage 3 of 6"}], "rank": [{"id": "r1", "label": "Under-immunised due vaccine hesitancy + missed opportunity; no true contraindication today", "correctPos": 1, "pts": 6, "why": "Missed 12-month MMR, fear after prior fever/misinformation, mild cold and egg hives are false contraindications."}, {"id": "r2", "label": "Egg allergy barring MMR", "correctPos": 2, "pts": 4, "why": "Hives history raises it, but egg allergy does not contraindicate MMR and no anaphylaxis occurred."}, {"id": "r3", "label": "Acute illness requiring deferral", "correctPos": 3, "pts": 2, "why": "Runny nose only, afebrile, playful, chest clear — mild illness, not moderate/severe."}, {"id": "r4", "label": "Prior vaccine reaction as contraindication", "correctPos": 4, "pts": 2, "why": "One day of fever is expected reactogenicity, not anaphylaxis/encephalopathy."}, {"id": "r5", "label": "Immunodeficiency barring live vaccine", "correctPos": 5, "pts": 1, "why": "Healthy, growing, no severe/recurrent infections or immunosuppressants."}, {"id": "r6", "label": "Already immune without vaccination", "correctPos": 6, "pts": 1, "why": "No documented MMR dose or disease; assumption leaves him susceptible."}], "diagnosis": {"title": "Diagnosis / formulation", "sub": "What is the problem to solve today?", "diff": "Hard", "options": [{"id": "d1", "title": "Egg allergy — MMR contraindicated", "pts": 0, "kind": "wrong", "why": "Egg allergy is not a contraindication to MMR."}, {"id": "d2", "title": "Under-immunised toddler from hesitancy and a missed opportunity, with false contraindications (mild cold, egg hives, prior brief fever)", "pts": 10, "kind": "clue", "why": "Names the real barriers and clears the path to catch-up today with counselling."}, {"id": "d3", "title": "Acute severe infection — defer all vaccines for months", "pts": 0, "kind": "wrong", "why": "Afebrile, playful, clear chest; mild coryza only."}, {"id": "d4", "title": "Vaccine overload syndrome", "pts": 0, "kind": "wrong", "why": "Not a recognised diagnosis; immune system meets far more antigens daily in normal life."}, {"id": "d5", "title": "Autism risk from MMR requiring avoidance", "pts": 0, "kind": "wrong", "why": "Large studies show no causal link between MMR and autism; measles itself carries serious risks."}, {"id": "d6", "title": "Failure to thrive causing vaccine delay", "pts": 0, "kind": "wrong", "why": "Growing along centile, development appropriate."}]}, "precipitant": {"title": "Precipitant", "sub": "Why was MMR missed?", "diff": "Hard", "options": [{"id": "p1", "title": "Brief fever after previous vaccine + misinformation and fear, with no recall/counselling that resolved it", "pts": 6, "kind": "clue", "why": "An expected reaction became a frightening story; hesitancy plus a missed opportunity did the rest."}, {"id": "p2", "title": "True anaphylaxis to a vaccine component", "pts": 0, "kind": "wrong", "why": "No anaphylaxis documented."}, {"id": "p3", "title": "Egg allergy officially barring vaccination", "pts": 0, "kind": "wrong", "why": "False contraindication for MMR."}, {"id": "p4", "title": "Child too old now — catch-up impossible", "pts": 0, "kind": "wrong", "why": "15 months is not too old; catch up per schedule."}, {"id": "p5", "title": "Mother does not care about her child", "pts": 0, "kind": "wrong", "why": "She is trying to protect him; blame destroys the trust needed to vaccinate."}, {"id": "p6", "title": "Mild runny nose permanently barring vaccines", "pts": 0, "kind": "wrong", "why": "Mild illness is not a contraindication."}]}, "firstMove": {"title": "First move", "sub": "Best action in this visit?", "diff": "Hard", "options": [{"id": "f1", "title": "Respectfully elicit fears, correct MMR/autism and overload myths, explain egg/mild-cold are not contraindications, obtain consent and give catch-up MMR today with observation, card update and recall", "pts": 12, "kind": "clue", "why": "Motivational, non-judgemental counselling plus same-visit catch-up prevents another missed opportunity."}, {"id": "f2", "title": "Agree to delay a year and split vaccines one by one", "pts": 0, "kind": "wrong", "why": "Prolongs measles susceptibility and multiplies missed-visit chances."}, {"id": "f3", "title": "Restart the whole infant series from zero", "pts": 0, "kind": "wrong", "why": "Missed doses are caught up, not restarted."}, {"id": "f4", "title": "Order allergy testing and antibody titres, review in 6 months", "pts": 0, "kind": "wrong", "why": "Unnecessary delay; neither is required before MMR here."}, {"id": "f5", "title": "Vaccinate without discussion because 'doctor knows best'", "pts": 0, "kind": "wrong", "why": "Consent and trust matter; coercion fuels hesitancy for the next dose/sibling."}, {"id": "f6", "title": "Tell her neighbour is ignorant and mother is neglectful", "pts": 0, "kind": "wrong", "why": "Shame closes ears; address claims with empathy and evidence."}]}, "verdictDx": "Under-immunised 15-month-old: hesitancy + missed MMR, no true contraindication", "verdictSummary": "Prior brief fever and autism/overload misinformation, not egg hives or a mild cold, caused the missed 12-month MMR. Egg allergy and mild illness are false contraindications; brief post-vaccine fever is expected reactogenicity. The family-medicine move is empathic elicitation, clear correction, consent, same-visit catch-up (never restart, never split over a year), observation, fever advice, card documentation and recall.", "numbers": [["MMR timing", "<span class='chip'>Standard</span> first MMR due at 12 months in the programme used here; catch up if missed", "Due at 12 mo, now 15 mo, no dose"], ["Mild illness", "<span class='chip'>Standard</span> mild illness/afebrile coryza is not a contraindication", "Temp 37.2 °C, playful, chest clear"], ["Egg allergy", "<span class='chip'>Standard</span> egg allergy is not a contraindication to MMR", "Hives once, no anaphylaxis"], ["Prior reaction", "<span class='chip'>Malzama</span> brief fever = expected reaction, not anaphylaxis", "Fever 1 day, settled"]], "traps": ["Egg allergy does not contraindicate MMR.", "Mild cold/afebrile coryza: vaccinate — do not create a missed opportunity.", "Catch up missed doses; do not restart the series or split MMR over a year.", "Shaming a hesitant parent loses the child; elicit, correct, consent, vaccinate today."]};
+var STAGES=CASE.stages;
+var RANK_ITEMS=CASE.rank;
+var DIAGNOSIS=CASE.diagnosis;
+var PRECIPITANT=CASE.precipitant;
+var FIRST_MOVE=CASE.firstMove;
 var state;
-function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-function shuffled(arr){var o=arr.slice();for(var i=o.length-1;i>0;i--){var j=Math.floor(state.rng()*(i+1));var x=o[i];o[i]=o[j];o[j]=x}return o}
-function reset(){var seed=(Date.now()^Math.floor(Math.random()*0xFFFFFFFF))>>>0;
- state={i:0,score:0,phase:"intro",sel:null,review:[],rng:mulberry32(seed),order:[]};
- state.order=DATA.questions.map(function(q){return shuffled(q.options.map(function(_,k){return k}))});}
-var app=document.getElementById("app");
-function hud(){document.getElementById("hud-score").textContent=state.score+" / 100";
- document.getElementById("hud-clues").textContent=(state.phase==="verdict"?DATA.questions.length:state.i)+" / "+DATA.questions.length;
- var bars=document.getElementById("hud-progress").children;
- for(var k=0;k<bars.length;k++)bars[k].className=(state.phase==="verdict"||k<state.i)?"done":(k===state.i&&state.phase!=="intro"?"now":"");
- document.getElementById("hud-stage").textContent=state.phase==="intro"?"Read the case, then commit — options shuffle every run.":
-  state.phase==="verdict"?"Verdict — every choice reviewed.":"Question "+(state.i+1)+" of "+DATA.questions.length+" · tricky on purpose";}
-function focusHead(){var h=app.querySelector("[data-focus]");if(h){h.setAttribute("tabindex","-1");h.focus({preventScroll:true})}}
-function goTop(){window.scrollTo({top:0,behavior:"smooth"});focusHead()}
-function grade(s){return s>=90?"Examiner-proof":s>=75?"Strong — traps mostly dodged":s>=60?"Passing, but the traps bit":"The traps won this round — review and rerun"}
-function render(){
- hud();
- if(state.phase==="intro"){
-  app.innerHTML='<header class="hero"><div class="crumb"><span>MedVerse</span><span class="dot"></span><span>'+DATA.subject+'</span><span class="dot"></span><span class="here">Clinical Mystery — '+DATA.title+'</span></div>'
-  +'<h1 data-focus>'+DATA.caseTitle+'</h1><p class="lede">'+DATA.lede+'</p>'
-  +'<svg class="trace" viewBox="0 0 900 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 H180 L205 14 L232 52 L258 34 H470 L495 10 L525 56 L550 34 H900"/></svg>'
-  +DATA.legend
-  +'<div class="card case-card"><span class="tag rose">The case</span><p class="present">'+DATA.caseText+'</p><div class="vitals-strip">'
-  +DATA.vitals.map(function(v){return '<span>'+v+'</span>'}).join("")+'</div></div>'
-  +'<div class="card how"><span class="tag teal">How the mystery runs</span><ol>'
-  +'<li><b>10 tricky questions</b>, 10 points each — distractors are real exam traps, not filler.</li>'
-  +'<li><b>Options shuffle</b> on every run and every restart, so letters never memorise the answer.</li>'
-  +'<li><b>Commit, then learn</b> — each reveal explains why the trap was tempting.</li></ol>'
-  +'<div class="btn-row"><button class="btn" id="start-btn" type="button">Start the mystery</button></div></div>'+DATA.cross+'</header>';
-  document.getElementById("start-btn").addEventListener("click",function(){state.phase="q";render();goTop()});
-  return;
- }
- if(state.phase==="verdict"){
-  var rows=state.review.map(function(r,k){
-   return '<div class="review-item"><div class="body"><div class="where">Question '+(k+1)+'</div><div class="what">'+r.q+'</div>'
-   +'<div class="why">You chose: <b>'+r.picked+'</b>'+(r.ok?"":' · Correct: <b>'+r.correct+'</b>')+'<br>'+r.why+(r.chip==="mal"?MAL:STD)+'</div></div>'
-   +'<span class="pts '+(r.ok?"good":"zero")+'">'+(r.ok?"+10":"0")+' pts</span></div>'}).join("");
-  app.innerHTML='<div class="card score-hero"><div class="score-big" data-focus>'+state.score+'<small> / 100</small></div>'
-  +'<div class="grade">'+grade(state.score)+'</div><p class="dx">'+DATA.verdict+'</p>'
-  +'<div class="btn-row" style="justify-content:center"><button class="btn" id="again-btn" type="button">Rerun — options reshuffle</button></div></div>'
-  +'<h2 class="section-title">Traps this case was built on</h2><div class="grid">'
-  +DATA.traps.map(function(t){return '<div class="card"><div class="trap"><span class="mark">!</span><p>'+t+'</p></div></div>'}).join("")+'</div>'
-  +'<h2 class="section-title">Reasoning review — every choice, every point</h2><div class="card review">'+rows+'</div>'+DATA.cross;
-  document.getElementById("again-btn").addEventListener("click",function(){reset();state.phase="q";render();goTop()});
-  return;
- }
- var q=DATA.questions[state.i], ord=state.order[state.i];
- var letters=["A","B","C","D","E"];
- app.innerHTML='<div class="stage-head"><span class="no">Question '+(state.i+1)+' of '+DATA.questions.length+'</span>'
-  +'<h2 data-focus>'+q.q+'</h2><p class="stage-sub">'+(q.sub||"One best answer. The wrong options are wrong for a reason worth knowing.")+'</p>'
-  +'<span class="diff">Tricky — read every option before committing.</span></div>'
-  +'<div class="grid" id="opts" role="group" aria-label="Answer options">'
-  +ord.map(function(oi,pos){return '<button class="opt" type="button" data-oi="'+oi+'" aria-pressed="false"><span class="box">'+letters[pos]+'</span><span><span class="opt-title">'+q.options[oi]+'</span><span class="result" hidden></span></span></button>'}).join("")
-  +'</div><div class="btn-row"><button class="btn" id="commit-btn" type="button" disabled>Commit answer</button>'
-  +'<span class="pick-count" id="pick-count">Pick one option</span></div>'
-  +'<div id="after"></div>';
- var btns=app.querySelectorAll("#opts .opt");
- btns.forEach(function(b){b.addEventListener("click",function(){
-   state.sel=parseInt(b.getAttribute("data-oi"),10);
-   btns.forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
-   document.getElementById("commit-btn").disabled=false;
-   document.getElementById("pick-count").textContent="Committed answers cannot be changed";
- })});
- document.getElementById("commit-btn").addEventListener("click",function(){
-   var ok=state.sel===q.correct; if(ok)state.score+=10;
-   state.review.push({q:q.q,picked:q.options[state.sel],correct:q.options[q.correct],ok:ok,why:q.why,chip:q.chip});
-   btns.forEach(function(b){b.disabled=true;var oi=parseInt(b.getAttribute("data-oi"),10);
-     if(oi===q.correct)b.classList.add("revealed-clue");
-     if(oi===state.sel&&!ok)b.classList.add("revealed-wrong");
-     if(oi===q.correct||oi===state.sel){var r=b.querySelector(".result");r.hidden=false;
-       r.innerHTML=(oi===q.correct?"<b>Correct.</b> ":"<b>Your pick — the trap.</b> ")+(oi===q.correct?q.why:"")+(oi===q.correct?(q.chip==="mal"?MAL:STD):"");}
-   });
-   this.disabled=true; document.getElementById("pick-count").textContent=ok?"+10 pts":"0 pts — see the correct option";
-   hud();
-   var last=state.i===DATA.questions.length-1;
-   document.getElementById("after").innerHTML='<div class="stage-score"><span>Score so far <b>'+state.score+' / 100</b></span>'
-    +'<button class="btn" id="next-btn" type="button" style="margin-inline-start:auto">'+(last?"See the verdict":"Next question")+'</button></div>';
-   document.getElementById("next-btn").addEventListener("click",function(){
-     if(last){state.phase="verdict"}else{state.i++;state.sel=null} render();goTop()});
-   document.getElementById("next-btn").focus();
- });
+function mulberry32(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function shuffled(arr){
+  var out = arr.slice(), rng = state.rng;
+  for (var i = out.length - 1; i > 0; i--){ var j = Math.floor(rng() * (i + 1)); var tmp = out[i]; out[i] = out[j]; out[j] = tmp; }
+  return out;
 }
-reset();render();
+function resetState(){
+  var seed = (Date.now() ^ Math.floor(Math.random() * 0xFFFFFFFF)) >>> 0;
+  state = { stage:0, score:0, clues:0, review:[], selected:{}, revealed:false,
+            rankOrder:[], dxPick:null, precipPick:null, movePick:null, phase:"intro",
+            seed:seed, rng:mulberry32(seed) };
+}
+resetState();
+
+var app = document.getElementById("app");
+function esc(s){ return s; }
+function updateHUD(){
+  document.getElementById("hud-clues").textContent = Math.min(10, state.clues) + " / 10";
+  document.getElementById("hud-score").textContent = state.score + " / 100";
+  var bars = document.getElementById("hud-progress").children;
+  var labels = ["The case file is open — diagnosis unknown.",
+    "Stage 1 of 6 · History", "Stage 2 of 6 · Examination", "Stage 3 of 6 · Investigations",
+    "Stage 4 of 6 · Rank the differential", "Stage 5 of 6 · Commit to a diagnosis",
+    "Stage 6 of 6 · The first move", "Verdict"];
+  var cur = state.phase === "intro" ? 0 : state.phase === "verdict" ? 7 : state.stage + 1;
+  for (var i = 0; i < 6; i++){
+    bars[i].className = i < cur - 1 || state.phase === "verdict" ? "done" : (i === cur - 1 ? "now" : "");
+  }
+  document.getElementById("hud-stage").textContent = labels[cur];
+}
+function scrollTop(){ window.scrollTo({top:0, behavior:"smooth"}); }
+function focusHead(){
+  var h = app.querySelector("[data-focus]");
+  if (h){ h.setAttribute("tabindex","-1"); h.focus({preventScroll:true}); }
+}
+function ptsBadge(pts, max){
+  var cls = pts === max ? "good" : (pts > 0 ? "mid" : "zero");
+  return '<span class="pts ' + cls + '">+' + pts + (max ? " / " + max : "") + ' pts</span>';
+}
+function kindTag(kind){
+  if (kind === "clue") return '<span class="clue-badge">★ Clue found</span>';
+  if (kind === "correct") return '<span class="clue-badge" style="color:var(--teal)">✓ Correct</span>';
+  if (kind === "useful") return '<span class="clue-badge" style="color:var(--blue)">Useful, not decisive</span>';
+  if (kind === "danger") return '<span class="clue-badge" style="color:var(--rose)">Dangerous</span>';
+  if (kind === "wrong") return '<span class="clue-badge" style="color:var(--rose)">Wrong</span>';
+  return '<span class="clue-badge" style="color:var(--amber)">Low yield</span>';
+}
+
+/* ---------------- intro ---------------- */
+function renderIntro(){
+  state.phase = "intro"; updateHUD();
+  app.innerHTML =
+  '<header class="hero">' +
+    '<nav class="crumb"><span>MedVerse</span><span class="dot"></span><span>Clinical Mystery</span><span class="dot"></span><span class="here">'+CASE.subject+' · '+CASE.title+'</span></nav>' +
+    '<h1 data-focus>'+CASE.caseTitle+'</h1>' +
+    '<p class="lede">One patient, one unknown diagnosis, six stages. You choose what to ask, what to examine and what to order — with limited moves, exactly like a real shift. Every choice is scored, and your reasoning is reviewed at the end.</p>' +
+    '<svg class="trace" viewBox="0 0 1000 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0,32 L60,32 Q90,2 120,32 Q150,62 180,32 L240,32 Q270,2 300,32 Q330,62 360,32 L420,32 Q450,2 480,32 Q510,62 540,32 L600,32 Q630,2 660,32 Q690,62 720,32 L780,32 Q810,2 840,32 Q870,62 900,32 L1000,32"/></svg>' +
+    '<div class="legend"><span><b>Every number carries its source:</b></span>' +
+    '<span><span class="chip malzama">Malzama</span> from our Malzama, built from the handout</span>' +
+    '<span><span class="chip standard">Standard external</span> a standard value from an external reference</span></div>' +
+  '</header>' +
+  '<article class="card case-card"><span class="tag rose">'+CASE.setting+' · diagnosis unknown</span><p class="present">'+CASE.presentation+'</p><div class="vitals-strip">'+CASE.vitals.map(function(v){return '<span>'+v+'</span>'}).join('')+'</div></article>' +
+  '<article class="card how"><h3>How the mystery runs</h3><ol>' +
+    '<li><b>History</b> — ask 4 of 8 questions.</li>' +
+    '<li><b>Examination</b> — perform 3 of 8 examinations.</li>' +
+    '<li><b>Investigations</b> — order 4 of 8 tests and read the results.</li>' +
+    '<li><b>Differential</b> — rank six diagnoses, most to least likely.</li>' +
+    '<li><b>Commit</b> — name the diagnosis and its precipitant.</li>' +
+    '<li><b>First move</b> — choose what you do before anything else.</li>' +
+  '</ol><p style="margin-top:10px">Ten clues are hidden in the first three stages — and some tricky options sound right while answering the wrong question. Options shuffle every playthrough. Score is out of 100, and difficulty rises as the case narrows. Wasted moves and dangerous moves cost you — the verdict explains every point.</p></article>' +
+  '<div class="btn-row"><button class="btn" id="start-btn" type="button">Open the case →</button></div>';
+  document.getElementById("start-btn").addEventListener("click", function(){
+    state.stage = 0; state.phase = "stage"; renderPickStage();
+  });
+  focusHead();
+}
+
+/* ---------------- stages 1–3: pick N of 6 ---------------- */
+function renderPickStage(){
+  var st = STAGES[state.stage];
+  state.selected = {}; state.revealed = false; state.phase = "stage"; updateHUD();
+  var html = '<div class="stage-head"><span class="no">' + st.no + '</span>' +
+    '<h2 data-focus>' + st.title + '</h2><p class="stage-sub">' + st.sub + '</p>' +
+    '<p class="diff">' + st.diff + '</p></div><div class="grid two" id="opts">';
+  shuffled(st.options).forEach(function(o){
+    html += '<button class="opt" type="button" data-id="' + o.id + '" aria-pressed="false">' +
+      '<span class="box" aria-hidden="true"></span><span><span class="opt-title">' + o.title + '</span>' +
+      '<span class="opt-hint">' + o.hint + '</span><span class="slot"></span></span></button>';
+  });
+  html += '</div><div id="after"></div>' +
+    '<div class="btn-row"><button class="btn" id="reveal-btn" type="button" disabled>Reveal results</button>' +
+    '<span class="pick-count" id="pick-count">Choose ' + st.pick + ' ' + st.pickLabel + ' — 0 selected</span></div>';
+  app.innerHTML = html; scrollTop(); focusHead();
+
+  var btns = app.querySelectorAll(".opt");
+  btns.forEach(function(b){
+    b.addEventListener("click", function(){
+      if (state.revealed) return;
+      var id = b.getAttribute("data-id");
+      if (state.selected[id]){ delete state.selected[id]; b.setAttribute("aria-pressed","false"); b.querySelector(".box").textContent = ""; }
+      else {
+        if (Object.keys(state.selected).length >= st.pick) return;
+        state.selected[id] = true; b.setAttribute("aria-pressed","true"); b.querySelector(".box").textContent = "✓";
+      }
+      var n = Object.keys(state.selected).length;
+      document.getElementById("pick-count").textContent =
+        n === st.pick ? st.pick + " selected — ready to reveal." :
+        "Choose " + st.pick + " " + st.pickLabel + " — " + n + " selected";
+      document.getElementById("reveal-btn").disabled = n !== st.pick;
+    });
+  });
+  document.getElementById("reveal-btn").addEventListener("click", function(){ revealPickStage(st); });
+}
+
+function revealPickStage(st){
+  state.revealed = true;
+  var gained = 0, maxStage = 0, missed = [];
+  st.options.forEach(function(o){ if (o.kind === "clue" || o.kind === "useful") maxStage += 0; });
+  maxStage = state.stage === 2 ? 20 : 18;
+  st.options.forEach(function(o){
+    var b = app.querySelector('.opt[data-id="' + o.id + '"]');
+    b.disabled = true;
+    if (state.selected[o.id]){
+      gained += o.pts;
+      if (o.kind === "clue" && state.stage <= 2) state.clues = Math.min(10, state.clues + 1);
+      b.classList.add("revealed-" + (o.kind === "clue" ? "clue" : o.kind === "useful" ? "useful" : o.kind === "wrong" ? "wrong" : "low"));
+      b.querySelector(".slot").innerHTML =
+        '<span class="result">' + o.result + '<br>' + o.why + '</span>' +
+        '<span class="verdict-line">' + kindTag(o.kind) + ptsBadge(o.pts) + '</span>';
+      state.review.push({ where: st.no.split("·")[0].trim() + " — " + st.title.split("—")[0].trim(),
+        what: o.title, why: o.why.replace(/<[^>]+>/g,""), pts: o.pts, kind: o.kind });
+    } else if (o.kind === "clue"){
+      missed.push(o);
+      state.review.push({ where: st.no.split("·")[0].trim() + " — not chosen",
+        what: "Missed clue: " + o.title, why: o.why.replace(/<[^>]+>/g,""), pts: 0, kind: "missed" });
+    }
+  });
+  state.score += gained; updateHUD();
+  var after = '<div class="stage-score"><span>Stage score <b>+' + gained + ' / ' + maxStage + '</b></span>' +
+    '<span>Clues so far <b>' + Math.min(10, state.clues) + ' / 10</b></span><span>Total <b>' + state.score + ' / 100</b></span></div>';
+  if (missed.length){
+    after += '<article class="card missed"><span class="tag amber">Clue' + (missed.length > 1 ? "s" : "") + ' left behind</span>' +
+      '<p>You did not choose:</p><ul>' +
+      missed.map(function(o){ return '<li><b>' + o.title + '</b> — ' + o.result.replace(/<[^>]+>/g,"") + '</li>'; }).join("") +
+      '</ul><p style="margin-top:8px">The case moves on without ' + (missed.length > 1 ? "them" : "it") + ', as real cases do.</p></article>';
+  }
+  document.getElementById("after").innerHTML = after;
+  var row = app.querySelector(".btn-row");
+  row.innerHTML = '<button class="btn" id="next-btn" type="button">' +
+    (state.stage < 2 ? "Continue →" : "Rank the differential →") + '</button>';
+  document.getElementById("next-btn").addEventListener("click", function(){
+    state.stage += 1;
+    if (state.stage <= 2) renderPickStage(); else renderRank();
+  });
+  document.getElementById("next-btn").focus();
+}
+
+/* ---------------- stage 4: ranking ---------------- */
+function renderRank(){
+  state.phase = "stage"; state.rankOrder = []; updateHUD();
+  var html = '<div class="stage-head"><span class="no">Stage 4 of 6</span>' +
+    '<h2 data-focus>Rank the differential</h2>' +
+    '<p class="stage-sub">Tap the six diagnoses in order, most likely first. Tap a ranked diagnosis again to remove it, or reset and start over. Points are awarded for each diagnosis placed in its exact position.</p>' +
+    '<p class="diff">Difficulty: harder — several of these are partly true, and only one explains everything.</p></div>' +
+    '<div class="rank-list" id="rank-slots" aria-label="Your ranking"></div>' +
+    '<div class="grid two" id="rank-opts">';
+  shuffled(RANK_ITEMS).forEach(function(it){
+    html += '<button class="opt" type="button" data-id="' + it.id + '" aria-pressed="false">' +
+      '<span class="box" aria-hidden="true"></span><span><span class="opt-title">' + it.label + '</span><span class="slot"></span></span></button>';
+  });
+  html += '</div><div id="after"></div>' +
+    '<div class="btn-row"><button class="btn" id="rank-submit" type="button" disabled>Lock in ranking</button>' +
+    '<button class="btn ghost" id="rank-reset" type="button">Reset order</button>' +
+    '<span class="pick-count" id="rank-count">Tap diagnoses in order — 0 of 6 ranked</span></div>';
+  app.innerHTML = html; scrollTop(); focusHead();
+
+  function drawSlots(){
+    var slots = document.getElementById("rank-slots"), s = "";
+    for (var i = 0; i < RANK_ITEMS.length; i++){
+      var it = RANK_ITEMS.filter(function(x){ return x.id === state.rankOrder[i]; })[0];
+      s += '<div class="rank-slot' + (it ? " filled" : "") + '"><span class="rn">' + (i + 1) + '</span>' +
+        (it ? it.label : '<span>Tap a diagnosis below…</span>') + '</div>';
+    }
+    slots.innerHTML = s;
+    app.querySelectorAll("#rank-opts .opt").forEach(function(b){
+      var idx = state.rankOrder.indexOf(b.getAttribute("data-id"));
+      b.setAttribute("aria-pressed", idx >= 0 ? "true" : "false");
+      b.querySelector(".box").textContent = idx >= 0 ? String(idx + 1) : "";
+    });
+    document.getElementById("rank-count").textContent =
+      state.rankOrder.length === RANK_ITEMS.length ? "All six ranked — ready to lock in." :
+      "Tap diagnoses in order — " + state.rankOrder.length + " of 6 ranked";
+    document.getElementById("rank-submit").disabled = state.rankOrder.length !== RANK_ITEMS.length;
+  }
+  app.querySelectorAll("#rank-opts .opt").forEach(function(b){
+    b.addEventListener("click", function(){
+      var id = b.getAttribute("data-id"), idx = state.rankOrder.indexOf(id);
+      if (idx >= 0) state.rankOrder.splice(idx, 1);
+      else if (state.rankOrder.length < RANK_ITEMS.length) state.rankOrder.push(id);
+      drawSlots();
+    });
+  });
+  document.getElementById("rank-reset").addEventListener("click", function(){ state.rankOrder = []; drawSlots(); });
+  document.getElementById("rank-submit").addEventListener("click", revealRank);
+  drawSlots();
+}
+
+function revealRank(){
+  var gained = 0;
+  RANK_ITEMS.forEach(function(it){
+    var pos = state.rankOrder.indexOf(it.id) + 1;
+    var pts = pos === it.correctPos ? it.pts : 0;
+    gained += pts;
+    var b = app.querySelector('#rank-opts .opt[data-id="' + it.id + '"]');
+    b.disabled = true;
+    b.classList.add(pts > 0 ? "revealed-clue" : "revealed-low");
+    b.querySelector(".slot").innerHTML =
+      '<span class="result">You ranked it <b>#' + pos + '</b>; it belongs at <b>#' + it.correctPos + '</b>. ' + it.why + '</span>' +
+      '<span class="verdict-line">' + (pts > 0 ? '<span class="clue-badge">✓ Correct position</span>' : '<span class="clue-badge" style="color:var(--amber)">Wrong position</span>') + ptsBadge(pts, it.pts) + '</span>';
+    state.review.push({ where:"Stage 4 — Differential", what: it.label + " ranked #" + pos + " (belongs #" + it.correctPos + ")",
+      why: it.why, pts: pts, kind: pts > 0 ? "clue" : "low" });
+  });
+  state.score += gained; updateHUD();
+  document.getElementById("after").innerHTML =
+    '<div class="stage-score"><span>Stage score <b>+' + gained + ' / 16</b></span>' +
+    '<span>Correct order: <b>'+RANK_ITEMS.slice().sort(function(a,b){return a.correctPos-b.correctPos}).map(function(x){return x.label}).join(' → ')+'</b></span>' +
+    '<span>Total <b>' + state.score + ' / 100</b></span></div>';
+  var row = app.querySelector(".btn-row");
+  row.innerHTML = '<button class="btn" id="next-btn" type="button">Commit to a diagnosis →</button>';
+  document.getElementById("next-btn").addEventListener("click", function(){ state.stage = 4; renderCommit(); });
+  document.getElementById("next-btn").focus();
+}
+
+/* ---------------- stages 5–6: single choice blocks ---------------- */
+function choiceBlock(block, groupId){
+  var html = '<div class="stage-head"><h2' + (groupId === "dx" ? " data-focus" : "") + '>' + block.title + '</h2>' +
+    '<p class="stage-sub">' + block.sub + '</p>' +
+    (block.diff ? '<p class="diff">' + block.diff + '</p>' : '') + '</div>' +
+    '<div class="grid two" id="' + groupId + '-opts">';
+  shuffled(block.options).forEach(function(o){
+    html += '<button class="opt" type="button" data-group="' + groupId + '" data-id="' + o.id + '" aria-pressed="false">' +
+      '<span class="box" aria-hidden="true"></span><span><span class="opt-title">' + o.title + '</span><span class="slot"></span></span></button>';
+  });
+  return html + '</div>';
+}
+function wireChoice(groupId, onPick){
+  app.querySelectorAll('[data-group="' + groupId + '"]').forEach(function(b){
+    b.addEventListener("click", function(){
+      app.querySelectorAll('[data-group="' + groupId + '"]').forEach(function(x){
+        x.setAttribute("aria-pressed","false"); x.querySelector(".box").textContent = "";
+      });
+      b.setAttribute("aria-pressed","true"); b.querySelector(".box").textContent = "✓";
+      onPick(b.getAttribute("data-id"));
+    });
+  });
+}
+function revealChoice(block, groupId, pickedId, where){
+  var gained = 0;
+  block.options.forEach(function(o){
+    var b = app.querySelector('[data-group="' + groupId + '"][data-id="' + o.id + '"]');
+    b.disabled = true;
+    if (o.id === pickedId){
+      gained = o.pts;
+      b.classList.add((o.kind === "clue" || o.kind === "correct") ? "revealed-clue" : "revealed-wrong");
+      b.querySelector(".slot").innerHTML = '<span class="result">' + o.why + '</span>' +
+        '<span class="verdict-line">' + kindTag(o.kind) + ptsBadge(o.pts) + '</span>';
+      state.review.push({ where: where, what: o.title, why: o.why.replace(/<[^>]+>/g,""), pts: o.pts, kind: o.kind });
+    } else if (o.kind === "clue" || o.kind === "correct"){
+      b.classList.add("revealed-useful");
+      b.querySelector(".slot").innerHTML = '<span class="result"><b>This was the answer.</b> ' + o.why + '</span>';
+    }
+  });
+  return gained;
+}
+
+function renderCommit(){
+  state.phase = "stage"; state.dxPick = null; state.precipPick = null; updateHUD();
+  app.innerHTML = '<div class="stage-head"><span class="no">Stage 5 of 6</span></div>' +
+    choiceBlock(DIAGNOSIS, "dx") + choiceBlock(PRECIPITANT, "precip") +
+    '<div id="after"></div>' +
+    '<div class="btn-row"><button class="btn" id="commit-btn" type="button" disabled>Commit</button>' +
+    '<span class="pick-count" id="commit-count">Choose a diagnosis and a precipitant.</span></div>';
+  scrollTop(); focusHead();
+  function check(){
+    var ready = state.dxPick && state.precipPick;
+    document.getElementById("commit-btn").disabled = !ready;
+    document.getElementById("commit-count").textContent = ready ? "Ready to commit — no changing after this." :
+      (!state.dxPick && !state.precipPick) ? "Choose a diagnosis and a precipitant." :
+      !state.dxPick ? "Now choose the diagnosis." : "Now choose the precipitant.";
+  }
+  wireChoice("dx", function(id){ state.dxPick = id; check(); });
+  wireChoice("precip", function(id){ state.precipPick = id; check(); });
+  document.getElementById("commit-btn").addEventListener("click", function(){
+    var gained = revealChoice(DIAGNOSIS, "dx", state.dxPick, "Stage 5 — Diagnosis") +
+                 revealChoice(PRECIPITANT, "precip", state.precipPick, "Stage 5 — Precipitant");
+    state.score += gained; updateHUD();
+    document.getElementById("after").innerHTML =
+      '<div class="stage-score"><span>Stage score <b>+' + gained + ' / 16</b></span><span>Total <b>' + state.score + ' / 100</b></span></div>';
+    var row = app.querySelector(".btn-row");
+    row.innerHTML = '<button class="btn" id="next-btn" type="button">The first move →</button>';
+    document.getElementById("next-btn").addEventListener("click", function(){ state.stage = 5; renderFirstMove(); });
+    document.getElementById("next-btn").focus();
+  });
+}
+
+function renderFirstMove(){
+  state.phase = "stage"; state.movePick = null; updateHUD();
+  app.innerHTML = '<div class="stage-head"><span class="no">Stage 6 of 6</span></div>' +
+    choiceBlock(FIRST_MOVE, "move") +
+    '<div id="after"></div>' +
+    '<div class="btn-row"><button class="btn" id="move-btn" type="button" disabled>Do it</button>' +
+    '<span class="pick-count" id="move-count">Choose your first move.</span></div>';
+  scrollTop();
+  var h = app.querySelector("h2"); h.setAttribute("tabindex","-1"); h.focus({preventScroll:true});
+  wireChoice("move", function(id){
+    state.movePick = id;
+    document.getElementById("move-btn").disabled = false;
+    document.getElementById("move-count").textContent = "Ready — the patient is waiting.";
+  });
+  document.getElementById("move-btn").addEventListener("click", function(){
+    var gained = revealChoice(FIRST_MOVE, "move", state.movePick, "Stage 6 — First move");
+    state.score += gained; updateHUD();
+    document.getElementById("after").innerHTML =
+      '<div class="stage-score"><span>Stage score <b>+' + gained + ' / 12</b></span><span>Total <b>' + state.score + ' / 100</b></span></div>';
+    var row = app.querySelector(".btn-row");
+    row.innerHTML = '<button class="btn" id="next-btn" type="button">See the verdict →</button>';
+    document.getElementById("next-btn").addEventListener("click", renderVerdict);
+    document.getElementById("next-btn").focus();
+  });
+}
+
+/* ---------------- verdict ---------------- */
+function renderVerdict(){
+  state.phase = "verdict"; updateHUD();
+  try{
+    var key = "medverse:mystery:"+CASE.slug;
+    var prev = JSON.parse(localStorage.getItem(key) || "{}");
+    localStorage.setItem(key, JSON.stringify({
+      bestScore: Math.max(prev.bestScore || 0, state.score),
+      bestClues: Math.max(prev.bestClues || 0, Math.min(10, state.clues)),
+      lastScore: state.score, lastClues: Math.min(10, state.clues),
+      plays: (prev.plays || 0) + 1, completedAt: new Date().toISOString()
+    }));
+  }catch(e){}
+  var s = state.score;
+  var grade = s >= 85 ? "Consultant-level reasoning" :
+              s >= 70 ? "Strong — the case was yours to lose" :
+              s >= 50 ? "Getting there — the clues were closer than they looked" :
+                        "Rebuild the approach — replay and spend moves on mechanism, not detours";
+  var reviewHtml = state.review.map(function(r){
+    var cls = r.pts > 0 ? (r.kind === "useful" ? "mid" : "good") : "zero";
+    return '<div class="review-item"><div class="body"><div class="where">' + r.where + '</div>' +
+      '<div class="what">' + r.what + '</div><div class="why">' + r.why + '</div></div>' +
+      '<span class="pts ' + cls + '">+' + r.pts + ' pts</span></div>';
+  }).join("");
+
+  app.innerHTML =
+  '<article class="card score-hero"><span class="tag teal">Verdict</span>' +
+    '<div class="score-big" data-focus>' + s + '<small> / 100</small></div>' +
+    '<div class="grade">' + grade + '</div>' +
+    '<p style="color:var(--muted);margin-top:6px">Clues found: <b style="color:var(--ink)">' + Math.min(10, state.clues) + ' / 10</b></p>' +
+    '<p class="dx">'+CASE.verdictDx+'</p>' +
+    '<p style="color:var(--muted);max-width:40rem;margin:10px auto 0">'+CASE.verdictSummary+'</p>' +
+  '</article>' +
+
+  '<h2 class="section-title">The numbers that made the diagnosis</h2>' +
+  '<div class="card table-card"><table><caption>Key findings against this patient — every threshold with its source</caption><thead><tr><th>Measure</th><th>Reference / threshold</th><th>This patient</th></tr></thead><tbody>'+CASE.numbers.map(function(r){return '<tr><th>'+r[0]+'</th><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'}).join('')+'</tbody></table></div>' +
+
+  '<h2 class="section-title">Traps this case was built on</h2><div class="grid two">'+CASE.traps.map(function(t){return '<article class="card trap"><span class="mark">!</span><p>'+t+'</p></article>'}).join('')+'</div>' +
+
+  '<h2 class="section-title">Reasoning review — every choice, every point</h2>' +
+  '<article class="card"><div class="review">' + reviewHtml + '</div></article>' +
+
+  '<div class="btn-row"><button class="btn" id="again-btn" type="button">Play again</button>' +
+  '<span class="pick-count">Same patient, sharper moves — options reshuffle every playthrough. Can you find all 10 clues?</span></div>';
+  scrollTop(); focusHead();
+  document.getElementById("again-btn").addEventListener("click", function(){
+    resetState(); renderIntro(); scrollTop();
+  });
+}
+
+renderIntro();
 </script>
 </body>
 </html>

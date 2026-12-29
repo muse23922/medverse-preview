@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="dark"/>
 <link rel="icon" href="data:,"/>
-<title>MedVerse Clinical Mystery — Family Medicine: Principles &amp; Concepts in Family Medicine</title>
+<title>MedVerse Clinical Mystery — Family Medicine: Principles of Family Medicine</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -196,129 +196,426 @@
     html{scroll-behavior:auto}
     .trace path{animation:none; stroke-dashoffset:0}
   }
-
-  @media (max-width:560px){
-    table{font-size:.86rem; table-layout:fixed}
-    th,td{padding:10px 8px; overflow-wrap:break-word}
-    caption{padding:12px 12px 4px}
-    td .val{white-space:normal}
-    td .chip{margin-inline-start:0}
-  }
-
-  .crosslinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-  .crosslinks a{color:var(--teal);font-weight:700;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:var(--panel)}
-  .crosslinks a:hover{border-color:var(--teal)}
-  audio{width:100%;max-width:560px}
-</style>
+*{overflow-wrap:anywhere}table{table-layout:fixed;width:100%}</style>
 </head>
 <body>
-
 <div class="wrap">
   <div class="hud" role="region" aria-label="Game progress">
     <div class="hud-row">
-      <span class="brand"><b>MedVerse</b><span class="brand-long"> · Clinical Mystery · Family Medicine</span><span class="brand-short"> · Mystery</span></span>
+      <span class="brand"><b>MedVerse</b><span class="brand-long"> · Clinical Mystery · Principles of Family Medicine</span><span class="brand-short"> · Mystery</span></span>
       <span class="hud-stats">
-        <span class="stat"><span class="dot"></span>Questions <b id="hud-clues">0 / 10</b></span>
+        <span class="stat"><span class="dot"></span>Clues <b id="hud-clues">0 / 10</b></span>
         <span class="stat score"><span class="dot"></span>Score <b id="hud-score">0 / 100</b></span>
       </span>
     </div>
-    <div class="progress" id="hud-progress" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-    <div class="hud-stage" id="hud-stage"></div>
+    <div class="progress" id="hud-progress" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="hud-stage" id="hud-stage">The case file is open — diagnosis unknown.</div>
   </div>
+
   <main id="app"></main>
+
   <footer>
-    <p><b>MedVerse · Clinical Mystery — Principles &amp; Concepts in Family Medicine.</b> A fictional case, built for education only; real decisions follow the patient&rsquo;s case and current guidelines.</p>
-    <p>Sources: <span class="chip malzama">Malzama</span> Family Medicine course handout — <i>Principles and concepts in family medicine</i> (handouts-old archive). The patient&rsquo;s own details are part of the fictional case.</p>
+    <p><a href="index.html" style="color:var(--teal);font-weight:700">← MedVerse home</a></p>
+    <p>MedVerse · Clinical Mystery — Family Medicine, Principles of Family Medicine. A fictional patient, built for education only; real treatment decisions follow the patient's case and current guidelines.</p>
+    <p>Every medical number is labelled with its source: <span class="chip malzama">Malzama</span> from our Malzama, built from the handout, or <span class="chip standard">Standard external</span> a standard value from an external reference. The patient's own readings are part of the fictional case.</p>
   </footer>
 </div>
+
 <script>
 "use strict";
-var MAL='<span class="chip malzama">Malzama</span>', STD='<span class="chip standard">Standard external</span>';
-var DATA={"subject": "Family Medicine", "title": "Principles & Concepts in Family Medicine", "caseTitle": "The Undifferentiated Patient and the Doctor Who Knows Him", "lede": "Family medicine is not &lsquo;general&rsquo; because it is vague — it is first-contact, continuous, comprehensive and coordinative care of undifferentiated problems. Ten tricky questions on what that actually means in the room.", "caseText": "A man you have known for years — his diabetes, his smoking, his mother&rsquo;s illness, his shift work — arrives angry after a long wait, with vague tiredness, knee pain and a request to &lsquo;just refer me to everyone&rsquo;. The specialist would see one organ. You see the whole story, early and undifferentiated.", "vitals": ["Fictional patient", "Known to you for years", "Angry, waited long", "Vague tiredness + knee pain + smoking"], "legend": "<div class=\"legend\" aria-label=\"Source legend\"><span><b>Sources:</b> every medical claim is labelled.</span><span><span class=\"chip malzama\">Malzama</span> from the course material</span><span><span class=\"chip standard\">Standard external</span> standard knowledge beyond it</span></div>", "cross": "<nav class=\"crosslinks\" aria-label=\"Other modes for this topic\"><a href=\"fm-principles-osce.html\">AI OSCE — FM Principles</a><a href=\"fm-principles-explain.html\">Explain the Impossible — FM Principles</a><a href=\"index.html\">MedVerse home</a></nav>", "verdict": "Family medicine is <span>first contact, continuity, comprehensiveness and coordination</span> — for undifferentiated problems, in the context of a life.", "traps": ["<b>Undifferentiated is the specialty:</b> vague symptoms with minimal signs, seen early, demand outstanding diagnostic skill — not referral of everything.", "<b>Continuity is treatment:</b> knowing the patient over time, in sickness and health, prevents complications and hospitalisation.", "<b>Advise is not the 5 A&rsquo;s:</b> ask, advise, assess, assist, arrange — skipping assess/arrange is lecturing, not counselling."], "questions": [{"q": "Family medicine is best defined as:", "sub": "", "options": ["Care of minor illness only, referring everything else", "Continuing and comprehensive health care for the individual and the family, across all ages, both genders, each organ system and every disease entity", "Hospital care delivered in a clinic building", "Preventive care only, without treating illness"], "correct": 1, "why": "The handout definition: continuing, comprehensive care for individual and family, encompassing all ages, both genders, each organ system and every disease entity.", "chip": "mal"}, {"q": "Which set lists functions of primary care?", "sub": "", "options": ["First contact, continuity, comprehensiveness, coordination, continuing responsibility, highly personalised care", "Triage, referral, discharge, billing", "Screening only, vaccination only, records only", "Emergency care, surgery, intensive care"], "correct": 0, "why": "Primary care functions: first-contact entry point, continuity in sickness and health, comprehensive care, coordinative function, continuing responsibility for follow-up and community health, and highly personalised care.", "chip": "mal"}, {"q": "The &lsquo;undifferentiated patient&rsquo; means:", "sub": "", "options": ["A patient without a diagnosis code yet, so not your problem", "A person with an undiagnosed sign, symptom or health concern, seen early when symptoms are vague and signs minimal or absent", "A patient who cannot describe symptoms in medical terms", "A patient shared between several specialists"], "correct": 1, "why": "Primary care is comprehensive first-contact and continuing care for ill persons or those with an undiagnosed sign, symptom or concern — not limited by problem origin, organ system or gender. Early, vague presentations are its unique diagnostic challenge.", "chip": "mal"}, {"q": "Continuing responsibility means the family physician&rsquo;s commitment:", "sub": "", "options": ["Ends when the acute illness ends", "Does not cease at the end of illness, but continues regardless of health state — a longitudinal relationship of trust and loyalty", "Applies only to chronic disease registers", "Is transferred entirely to any specialist consulted"], "correct": 1, "why": "Continuity improves quality especially in chronic conditions; families with continuing comprehensive care have fewer hospitalisations, operations and illness visits because problems are seen earlier.", "chip": "mal"}, {"q": "Comprehensive care requires awareness of:", "sub": "", "options": ["Only the presenting organ system", "Religious beliefs, social, economic and cultural problems, personal expectations and heredity — spiritual, intellectual, emotional, social and economic factors", "Only laboratory values", "Only the family&rsquo;s income"], "correct": 1, "why": "Comprehensive care considers all factors that may aid or hinder recovery, not just biology.", "chip": "mal"}, {"q": "The family physician as coordinator means:", "sub": "", "options": ["Booking appointments for specialists", "Integrating health services, facilitating access to the whole system and interpreting its activities to the patient", "Refusing all referrals to keep costs down", "Replacing specialists in every field"], "correct": 1, "why": "As medicine specialises, the family physician integrates services and interprets the system to the patient.", "chip": "mal"}, {"q": "An anxious patient is best handled by:", "sub": "", "options": ["Telling them there is nothing to worry about and moving on", "Encouraging them to talk about feelings, asking what causes the anxiety, offering reasonable reassurance and validating the response", "Ordering every test they request immediately", "Avoiding eye contact to reduce pressure"], "correct": 1, "why": "Handout approach: encourage talking about feelings, ask about causes, reasonable reassurance, validation — &lsquo;any patient in your situation might react in this way&rsquo;.", "chip": "mal"}, {"q": "An angry patient who waited a long time. Best first move?", "sub": "", "options": ["Match their tone so they respect you", "Stay calm, let them express feelings, inquire about the reason, validate and apologise for the wait", "Send them to the end of the queue", "Refuse to see them until they apologise"], "correct": 1, "why": "Stay calm, do not be frightened, let feelings be expressed, find the reason and address it reasonably — including validating anger about waiting.", "chip": "mal"}, {"q": "The 5 A&rsquo;s of counselling, in order, are:", "sub": "", "options": ["Advise, argue, assess, assist, arrange", "Ask, advise, assess, assist, arrange", "Ask, arrange, advise, assist, assess", "Assess, ask, advise, arrange, assist"], "correct": 1, "why": "Ask about the behaviour, advise change, assess willingness (importance and self-efficacy), assist with a plan, arrange follow-up.", "chip": "mal"}, {"q": "In smoking counselling, &lsquo;assess&rsquo; specifically asks about:", "sub": "", "options": ["Pack-years only", "Importance — &lsquo;would you like to be a non-tobacco user?&rsquo; — and self-efficacy — &lsquo;do you think you can quit successfully?&rsquo;", "Whether the patient can afford medication", "Family history of lung cancer only"], "correct": 1, "why": "Assess willingness through importance and self-efficacy before assisting with a quit plan and arranging follow-up. &lsquo;I recommend&rsquo; statements work better than &lsquo;you should&rsquo;.", "chip": "mal"}]};
+var STD='<span class="chip standard">Standard external</span>';
+var MAL='<span class="chip malzama">Malzama</span>';
+var CASE={"slug": "fm-principles", "subject": "Family Medicine", "title": "Principles of Family Medicine", "caseTitle": "The man with five doctors and no doctor", "setting": "Family medicine clinic — third visit this month, a bag of prescriptions from different clinics", "presentation": "A 62-year-old man with <b>type 2 diabetes and hypertension</b> attends again: BP and glucose 'never controlled' despite prescriptions from cardiology, internal medicine and a private clinic. He takes tablets 'when I remember and when I can afford them', smokes, sleeps poorly since his wife's illness, and says: <b>'Every doctor changes one drug and tells me to come back to him.'</b> No chest pain, no focal neurology. His daughter asks why more drugs are not working.", "vitals": ["BP 158/94 mmHg", "HR 84/min", "BMI 31 kg/m²", "Temp 36.8 °C", "SpO₂ 98% air"], "stages": [{"title": "Stage 1 · History", "sub": "Ask what a disease-only history would miss", "diff": "Hard", "pick": 4, "pickLabel": "Pick 4 questions", "options": [{"id": "s1a", "title": "Show me every tablet you actually take, when, and what stops you taking them", "hint": "Adherence / reconciliation", "pts": 5, "kind": "clue", "result": "Three overlapping antihypertensives from different clinics, one stopped for cost, doses doubled on 'bad days', NSAID for knee pain most days.", "why": "Medication chaos, cost-related non-adherence and NSAID use explain 'resistance' better than a rare secondary cause."}, {"id": "s1b", "title": "What matters most to you, and what is hardest at home right now?", "hint": "Agenda / context", "pts": 5, "kind": "clue", "result": "Wife ill, he is carer, poor sleep, low mood, money tight; fear is 'ending up on dialysis like my brother'.", "why": "Patient-centred agenda and family/social context are core family-medicine data, not small talk."}, {"id": "s1c", "title": "Mood, sleep, interest, appetite over recent months?", "hint": "Depression screen", "pts": 5, "kind": "clue", "result": "Low mood, anhedonia, early waking, poor concentration; no suicidal intent stated.", "why": "Depression undermines self-care/adherence and is part of comprehensive care — missing it keeps prescribing failing."}, {"id": "s1d", "title": "Exact brand of salt and litres of tea per day, to the gram/ml?", "hint": "Detail trap", "pts": 0, "kind": "wrong", "result": "High-salt diet and sweet tea, quantities vague.", "why": "Diet pattern matters; gram-level interrogation wastes trust and a pick."}, {"id": "s1e", "title": "Snoring/apnoea, thyroid symptoms, spells of palpitations/sweating, muscle weakness?", "hint": "Secondary HTN screen", "pts": 3, "kind": "useful", "result": "Loud snoring, no spells or weakness.", "why": "Useful: sleep apnoea may contribute, but it does not replace adherence/context assessment."}, {"id": "s1f", "title": "Which specialist do you trust most? Pick one and ignore the rest", "hint": "Fragmentation trap", "pts": 0, "kind": "wrong", "result": "He looks confused; each gave different advice.", "why": "Trap: forcing a loyalty choice fragments care further; the family doctor coordinates, with consent."}, {"id": "s1g", "title": "Childhood illnesses list in full", "hint": "Low yield", "pts": 0, "kind": "wrong", "result": "Measles as child, appendicectomy at 20.", "why": "Does not explain current uncontrolled multimorbidity."}, {"id": "s1h", "title": "How many steps exactly yesterday?", "hint": "Gadget trap", "pts": 0, "kind": "wrong", "result": "No pedometer; walks little due knee pain and caring duties.", "why": "Activity barriers matter; an exact step count he cannot give does not."}], "no": "Stage 1 of 6"}, {"title": "Stage 2 · Examination", "sub": "Examine the person and the risk, not one number", "diff": "Hard", "pick": 3, "pickLabel": "Pick 3 examinations", "options": [{"id": "s2a", "title": "Repeat BP correctly (seated, rested, right cuff) + postural symptoms", "hint": "Measurement quality", "pts": 6, "kind": "clue", "result": "Repeat 152/92, no postural drop; home readings when taken are lower but still high.", "why": "Confirms true elevation and excludes pure white-coat/measurement error before labelling resistant hypertension."}, {"id": "s2b", "title": "Cardiometabolic exam: waist, feet/pulses/sensation, urine dip, smoking signs", "hint": "Comprehensive risk", "pts": 6, "kind": "clue", "result": "Central obesity, reduced foot sensation, weak pedal pulses, proteinuria on dip.", "why": "Comprehensive care looks for target-organ and foot risk in diabetes/HTN, not BP alone."}, {"id": "s2c", "title": "Fundoscopy, thyroid, renal bruits, Cushingoid features", "hint": "Secondary screen", "pts": 6, "kind": "clue", "result": "No renal bruit, no Cushingoid features, thyroid normal; fundoscopy no acute change.", "why": "A focused secondary-hypertension screen is negative, pushing adherence/context/NSAID back to the top."}, {"id": "s2d", "title": "Full neurological exam for a stroke he does not report", "hint": "Over-exam trap", "pts": 0, "kind": "wrong", "result": "No focal signs.", "why": "No focal symptoms — a ritual full neuro exam does not explain control failure."}, {"id": "s2e", "title": "Knee exam (pain, function, analgesic need)", "hint": "Function / NSAID driver", "pts": 2, "kind": "useful", "result": "Knee osteoarthritis, pain limits walking; hence daily NSAID.", "why": "Useful: treating pain/function safely may remove an NSAID driver of BP/renal risk."}, {"id": "s2f", "title": "Ear wax and visual acuity screening today as priority", "hint": "Prevention timing", "pts": 0, "kind": "wrong", "result": "Mild wax, glasses old.", "why": "Prevention matters in family medicine, but not before the presenting multimorbidity crisis."}, {"id": "s2g", "title": "Prostate exam because of age alone, without urinary symptoms/consent discussion", "hint": "Screening trap", "pts": 0, "kind": "wrong", "result": "No urinary symptoms; not discussed.", "why": "Opportunistic screening needs consent/evidence discussion, not a reflex exam."}, {"id": "s2h", "title": "BMI alone and discharge with diet sheet", "hint": "Reduction trap", "pts": 0, "kind": "wrong", "result": "BMI 31 recorded.", "why": "A number plus leaflet ignores adherence, mood, cost, pain and fragmentation — why previous advice failed."}], "no": "Stage 2 of 6"}, {"title": "Stage 3 · Investigations / records", "sub": "Test and reconcile before adding a sixth drug", "diff": "Hard", "pick": 4, "pickLabel": "Pick 4 actions", "options": [{"id": "s3a", "title": "Medication reconciliation with all prescriptions/bag + pharmacy/clinic records (with consent)", "hint": "Continuity tool", "pts": 5, "kind": "clue", "result": "Duplicate therapy, one unaffordable drug, NSAID interaction, no single shared list.", "why": "A single reconciled list is the family-medicine intervention that stops duplication and interaction."}, {"id": "s3b", "title": "HbA1c, creatinine/eGFR, electrolytes, urine albumin-creatinine, lipids", "hint": "Target-organ / safety", "pts": 5, "kind": "clue", "result": "HbA1c above target, eGFR reduced, albuminuria present, potassium normal.", "why": "Stages risk and drug safety in diabetes/HTN with kidney involvement; guides coordinated follow-up."}, {"id": "s3c", "title": "Home BP diary (correct technique) over the next week", "hint": "Out-of-office BP", "pts": 5, "kind": "clue", "result": "Home average still above target, lower than clinic.", "why": "Separates white-coat effect from sustained hypertension without immediately labelling resistance."}, {"id": "s3d", "title": "Plasma metanephrines, aldosterone-renin, cortisol for everyone first", "hint": "Rare-cause trap", "pts": 0, "kind": "wrong", "result": "No spells, weakness or Cushingoid features to justify first-line.", "why": "Trap: rare secondary workup before adherence, NSAID, measurement and context wastes resources and delays care."}, {"id": "s3e", "title": "Depression severity + safety assessment and social support mapping", "hint": "Biopsychosocial", "pts": 5, "kind": "clue", "result": "Moderate depressive symptoms, carer strain, daughter supportive, no suicidal plan.", "why": "Quantifies a driver of non-adherence and identifies family/community resources — comprehensive, coordinated care."}, {"id": "s3f", "title": "CT abdomen to 'find the cause' today", "hint": "Imaging trap", "pts": 0, "kind": "wrong", "result": "No red-flag abdominal features.", "why": "Imaging does not fix fragmentation, cost or adherence."}, {"id": "s3g", "title": "Genetic panel for hypertension/diabetes", "hint": "Genetics trap", "pts": 0, "kind": "wrong", "result": "Family history present but no syndromic features.", "why": "Does not change first management of multimorbidity in primary care."}, {"id": "s3h", "title": "Repeat ECG daily until BP controlled", "hint": "Monitoring trap", "pts": 0, "kind": "wrong", "result": "Baseline ECG already available, no chest pain.", "why": "Serial ECGs do not treat adherence, mood or duplication."}], "no": "Stage 3 of 6"}], "rank": [{"id": "r1", "label": "Uncontrolled multimorbidity from fragmented care + adherence barriers (cost, duplication, NSAID, depression/carer strain)", "correctPos": 1, "pts": 6, "why": "Bag of conflicting prescriptions, cost-related stopping, NSAID, low mood, no single coordinator."}, {"id": "r2", "label": "True resistant hypertension", "correctPos": 2, "pts": 4, "why": "BP remains high, but adherence/measurement/NSAID must be fixed before this label is earned."}, {"id": "r3", "label": "White-coat effect / measurement error", "correctPos": 3, "pts": 2, "why": "Home readings lower, but still above target — contributor, not whole story."}, {"id": "r4", "label": "Sleep apnoea contributing to HTN", "correctPos": 4, "pts": 2, "why": "Loud snoring and obesity fit; assess, but secondary to reconciliation/context."}, {"id": "r5", "label": "Primary aldosteronism / other secondary HTN", "correctPos": 5, "pts": 1, "why": "No weakness/spells/bruit/Cushingoid features; not first explanation."}, {"id": "r6", "label": "Phaeochromocytoma", "correctPos": 6, "pts": 1, "why": "No paroxysmal palpitations, sweating or headache spells — least supported."}], "diagnosis": {"title": "Diagnosis", "sub": "Best formulation of this encounter?", "diff": "Hard", "options": [{"id": "d1", "title": "Resistant hypertension needing a fourth/fifth drug today", "pts": 0, "kind": "wrong", "why": "Resistance cannot be diagnosed while adherence, duplication, NSAID and measurement are unaddressed."}, {"id": "d2", "title": "Uncontrolled diabetes/hypertension driven by fragmented, disease-centred care with adherence, mood, cost and family-context barriers", "pts": 10, "kind": "clue", "why": "This biopsychosocial formulation explains why more prescriptions from more clinics kept failing."}, {"id": "d3", "title": "Phaeochromocytoma", "pts": 0, "kind": "wrong", "why": "No spells of palpitations/sweating/headache."}, {"id": "d4", "title": "Pure white-coat hypertension — no treatment needed", "pts": 0, "kind": "wrong", "why": "Home average still above target with albuminuria/reduced eGFR."}, {"id": "d5", "title": "Non-compliant patient — lecture and discharge", "pts": 0, "kind": "wrong", "why": "Blaming language misses cost, depression, carer strain and system fragmentation; it destroys continuity."}, {"id": "d6", "title": "Hypothyroidism as sole cause", "pts": 0, "kind": "wrong", "why": "No supporting features and does not explain medication chaos or context."}]}, "precipitant": {"title": "Key precipitant", "sub": "What precipitated loss of control?", "diff": "Hard", "options": [{"id": "p1", "title": "A rare adrenal tumour", "pts": 0, "kind": "wrong", "why": "No clinical features; rare-cause thinking before basic reconciliation."}, {"id": "p2", "title": "Loss of continuity: multiple prescribers, duplicate/unaffordable therapy, NSAID use, depression and carer strain", "pts": 6, "kind": "clue", "why": "Each fragment changed one drug; nobody owned the whole list, the person or the follow-up."}, {"id": "p3", "title": "Eating salt once at a wedding", "pts": 0, "kind": "wrong", "why": "A single meal does not explain months of uncontrolled multimorbidity."}, {"id": "p4", "title": "Stopping folic acid", "pts": 0, "kind": "wrong", "why": "Irrelevant to this presentation."}, {"id": "p5", "title": "A viral infection last month", "pts": 0, "kind": "wrong", "why": "No temporal link to chronic control failure."}, {"id": "p6", "title": "Genetic destiny — nothing can change", "pts": 0, "kind": "wrong", "why": "Fatalism ignores modifiable adherence, pain, mood and coordination factors."}]}, "firstMove": {"title": "First move", "sub": "Family-medicine first move now?", "diff": "Hard", "options": [{"id": "f1", "title": "Add another antihypertensive and refer to a sixth specialist", "pts": 0, "kind": "wrong", "why": "More fragmentation and polypharmacy without reconciliation — the pattern that failed."}, {"id": "f2", "title": "Establish continuity: agree agenda, reconcile one affordable medication list, address NSAID/pain, mood and carer support, coordinate with other clinics (consent), set shared targets and close follow-up with the same doctor", "pts": 12, "kind": "clue", "why": "Continuity, comprehensiveness, coordination and patient-centred care in one plan — then titrate drugs on a truthful list with home BP/HbA1c/kidney monitoring."}, {"id": "f3", "title": "Order full secondary-hypertension panel before talking about tablets", "pts": 0, "kind": "wrong", "why": "Rare causes are not first while duplication/cost/NSAID/depression are active."}, {"id": "f4", "title": "Tell him to stop all tablets for a month to 'reset'", "pts": 0, "kind": "wrong", "why": "Dangerous in diabetes/HTN with kidney involvement."}, {"id": "f5", "title": "Give a diet leaflet and review in a year", "pts": 0, "kind": "wrong", "why": "No continuity, no reconciliation, no safety-net — abandonment, not family medicine."}, {"id": "f6", "title": "Refer only to psychiatry and close the medical problem", "pts": 0, "kind": "wrong", "why": "Mood matters, but splitting mind/body repeats fragmentation; coordinate, do not dump."}]}, "verdictDx": "Uncontrolled multimorbidity from fragmented care and biopsychosocial adherence barriers — not yet resistant hypertension", "verdictSummary": "Five prescribers, duplicate and unaffordable therapy, daily NSAID, depression, carer strain and no shared list explain failure better than a rare adrenal cause. Family medicine's tools are continuity (same doctor over time), comprehensiveness (diabetes, BP, kidney, feet, mood, pain, family), coordination (one reconciled list, shared targets) and patient-centred agenda-setting. Fix measurement, adherence and context first, monitor home BP/HbA1c/kidney markers, then titrate.", "numbers": [["Clinic BP", "<span class='chip'>Standard</span> hypertension threshold ≥140/90 mmHg (confirm out-of-office)", "158/94, repeat 152/92; home still high"], ["Kidney involvement", "<span class='chip'>Standard</span> albuminuria + reduced eGFR = target-organ risk in DM/HTN", "Albuminuria present, eGFR reduced"], ["Medication list", "<span class='chip'>Malzama</span> continuity/coordination: one reconciled list", "3 clinics, duplicate therapy, NSAID daily"], ["Mood", "<span class='chip'>Malzama</span> biopsychosocial assessment in comprehensive care", "Moderate depressive symptoms, carer strain"]], "traps": ["Do not label resistant hypertension before adherence, NSAID, duplication and measurement are checked.", "'Non-compliant' is a blame label — ask about cost, mood, pain and understanding.", "More referrals without coordination is fragmentation, not comprehensive care.", "A diet leaflet is not a care plan."]};
+var STAGES=CASE.stages;
+var RANK_ITEMS=CASE.rank;
+var DIAGNOSIS=CASE.diagnosis;
+var PRECIPITANT=CASE.precipitant;
+var FIRST_MOVE=CASE.firstMove;
 var state;
-function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-function shuffled(arr){var o=arr.slice();for(var i=o.length-1;i>0;i--){var j=Math.floor(state.rng()*(i+1));var x=o[i];o[i]=o[j];o[j]=x}return o}
-function reset(){var seed=(Date.now()^Math.floor(Math.random()*0xFFFFFFFF))>>>0;
- state={i:0,score:0,phase:"intro",sel:null,review:[],rng:mulberry32(seed),order:[]};
- state.order=DATA.questions.map(function(q){return shuffled(q.options.map(function(_,k){return k}))});}
-var app=document.getElementById("app");
-function hud(){document.getElementById("hud-score").textContent=state.score+" / 100";
- document.getElementById("hud-clues").textContent=(state.phase==="verdict"?DATA.questions.length:state.i)+" / "+DATA.questions.length;
- var bars=document.getElementById("hud-progress").children;
- for(var k=0;k<bars.length;k++)bars[k].className=(state.phase==="verdict"||k<state.i)?"done":(k===state.i&&state.phase!=="intro"?"now":"");
- document.getElementById("hud-stage").textContent=state.phase==="intro"?"Read the case, then commit — options shuffle every run.":
-  state.phase==="verdict"?"Verdict — every choice reviewed.":"Question "+(state.i+1)+" of "+DATA.questions.length+" · tricky on purpose";}
-function focusHead(){var h=app.querySelector("[data-focus]");if(h){h.setAttribute("tabindex","-1");h.focus({preventScroll:true})}}
-function goTop(){window.scrollTo({top:0,behavior:"smooth"});focusHead()}
-function grade(s){return s>=90?"Examiner-proof":s>=75?"Strong — traps mostly dodged":s>=60?"Passing, but the traps bit":"The traps won this round — review and rerun"}
-function render(){
- hud();
- if(state.phase==="intro"){
-  app.innerHTML='<header class="hero"><div class="crumb"><span>MedVerse</span><span class="dot"></span><span>'+DATA.subject+'</span><span class="dot"></span><span class="here">Clinical Mystery — '+DATA.title+'</span></div>'
-  +'<h1 data-focus>'+DATA.caseTitle+'</h1><p class="lede">'+DATA.lede+'</p>'
-  +'<svg class="trace" viewBox="0 0 900 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 H180 L205 14 L232 52 L258 34 H470 L495 10 L525 56 L550 34 H900"/></svg>'
-  +DATA.legend
-  +'<div class="card case-card"><span class="tag rose">The case</span><p class="present">'+DATA.caseText+'</p><div class="vitals-strip">'
-  +DATA.vitals.map(function(v){return '<span>'+v+'</span>'}).join("")+'</div></div>'
-  +'<div class="card how"><span class="tag teal">How the mystery runs</span><ol>'
-  +'<li><b>10 tricky questions</b>, 10 points each — distractors are real exam traps, not filler.</li>'
-  +'<li><b>Options shuffle</b> on every run and every restart, so letters never memorise the answer.</li>'
-  +'<li><b>Commit, then learn</b> — each reveal explains why the trap was tempting.</li></ol>'
-  +'<div class="btn-row"><button class="btn" id="start-btn" type="button">Start the mystery</button></div></div>'+DATA.cross+'</header>';
-  document.getElementById("start-btn").addEventListener("click",function(){state.phase="q";render();goTop()});
-  return;
- }
- if(state.phase==="verdict"){
-  var rows=state.review.map(function(r,k){
-   return '<div class="review-item"><div class="body"><div class="where">Question '+(k+1)+'</div><div class="what">'+r.q+'</div>'
-   +'<div class="why">You chose: <b>'+r.picked+'</b>'+(r.ok?"":' · Correct: <b>'+r.correct+'</b>')+'<br>'+r.why+(r.chip==="mal"?MAL:STD)+'</div></div>'
-   +'<span class="pts '+(r.ok?"good":"zero")+'">'+(r.ok?"+10":"0")+' pts</span></div>'}).join("");
-  app.innerHTML='<div class="card score-hero"><div class="score-big" data-focus>'+state.score+'<small> / 100</small></div>'
-  +'<div class="grade">'+grade(state.score)+'</div><p class="dx">'+DATA.verdict+'</p>'
-  +'<div class="btn-row" style="justify-content:center"><button class="btn" id="again-btn" type="button">Rerun — options reshuffle</button></div></div>'
-  +'<h2 class="section-title">Traps this case was built on</h2><div class="grid">'
-  +DATA.traps.map(function(t){return '<div class="card"><div class="trap"><span class="mark">!</span><p>'+t+'</p></div></div>'}).join("")+'</div>'
-  +'<h2 class="section-title">Reasoning review — every choice, every point</h2><div class="card review">'+rows+'</div>'+DATA.cross;
-  document.getElementById("again-btn").addEventListener("click",function(){reset();state.phase="q";render();goTop()});
-  return;
- }
- var q=DATA.questions[state.i], ord=state.order[state.i];
- var letters=["A","B","C","D","E"];
- app.innerHTML='<div class="stage-head"><span class="no">Question '+(state.i+1)+' of '+DATA.questions.length+'</span>'
-  +'<h2 data-focus>'+q.q+'</h2><p class="stage-sub">'+(q.sub||"One best answer. The wrong options are wrong for a reason worth knowing.")+'</p>'
-  +'<span class="diff">Tricky — read every option before committing.</span></div>'
-  +'<div class="grid" id="opts" role="group" aria-label="Answer options">'
-  +ord.map(function(oi,pos){return '<button class="opt" type="button" data-oi="'+oi+'" aria-pressed="false"><span class="box">'+letters[pos]+'</span><span><span class="opt-title">'+q.options[oi]+'</span><span class="result" hidden></span></span></button>'}).join("")
-  +'</div><div class="btn-row"><button class="btn" id="commit-btn" type="button" disabled>Commit answer</button>'
-  +'<span class="pick-count" id="pick-count">Pick one option</span></div>'
-  +'<div id="after"></div>';
- var btns=app.querySelectorAll("#opts .opt");
- btns.forEach(function(b){b.addEventListener("click",function(){
-   state.sel=parseInt(b.getAttribute("data-oi"),10);
-   btns.forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
-   document.getElementById("commit-btn").disabled=false;
-   document.getElementById("pick-count").textContent="Committed answers cannot be changed";
- })});
- document.getElementById("commit-btn").addEventListener("click",function(){
-   var ok=state.sel===q.correct; if(ok)state.score+=10;
-   state.review.push({q:q.q,picked:q.options[state.sel],correct:q.options[q.correct],ok:ok,why:q.why,chip:q.chip});
-   btns.forEach(function(b){b.disabled=true;var oi=parseInt(b.getAttribute("data-oi"),10);
-     if(oi===q.correct)b.classList.add("revealed-clue");
-     if(oi===state.sel&&!ok)b.classList.add("revealed-wrong");
-     if(oi===q.correct||oi===state.sel){var r=b.querySelector(".result");r.hidden=false;
-       r.innerHTML=(oi===q.correct?"<b>Correct.</b> ":"<b>Your pick — the trap.</b> ")+(oi===q.correct?q.why:"")+(oi===q.correct?(q.chip==="mal"?MAL:STD):"");}
-   });
-   this.disabled=true; document.getElementById("pick-count").textContent=ok?"+10 pts":"0 pts — see the correct option";
-   hud();
-   var last=state.i===DATA.questions.length-1;
-   document.getElementById("after").innerHTML='<div class="stage-score"><span>Score so far <b>'+state.score+' / 100</b></span>'
-    +'<button class="btn" id="next-btn" type="button" style="margin-inline-start:auto">'+(last?"See the verdict":"Next question")+'</button></div>';
-   document.getElementById("next-btn").addEventListener("click",function(){
-     if(last){state.phase="verdict"}else{state.i++;state.sel=null} render();goTop()});
-   document.getElementById("next-btn").focus();
- });
+function mulberry32(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function shuffled(arr){
+  var out = arr.slice(), rng = state.rng;
+  for (var i = out.length - 1; i > 0; i--){ var j = Math.floor(rng() * (i + 1)); var tmp = out[i]; out[i] = out[j]; out[j] = tmp; }
+  return out;
 }
-reset();render();
+function resetState(){
+  var seed = (Date.now() ^ Math.floor(Math.random() * 0xFFFFFFFF)) >>> 0;
+  state = { stage:0, score:0, clues:0, review:[], selected:{}, revealed:false,
+            rankOrder:[], dxPick:null, precipPick:null, movePick:null, phase:"intro",
+            seed:seed, rng:mulberry32(seed) };
+}
+resetState();
+
+var app = document.getElementById("app");
+function esc(s){ return s; }
+function updateHUD(){
+  document.getElementById("hud-clues").textContent = Math.min(10, state.clues) + " / 10";
+  document.getElementById("hud-score").textContent = state.score + " / 100";
+  var bars = document.getElementById("hud-progress").children;
+  var labels = ["The case file is open — diagnosis unknown.",
+    "Stage 1 of 6 · History", "Stage 2 of 6 · Examination", "Stage 3 of 6 · Investigations",
+    "Stage 4 of 6 · Rank the differential", "Stage 5 of 6 · Commit to a diagnosis",
+    "Stage 6 of 6 · The first move", "Verdict"];
+  var cur = state.phase === "intro" ? 0 : state.phase === "verdict" ? 7 : state.stage + 1;
+  for (var i = 0; i < 6; i++){
+    bars[i].className = i < cur - 1 || state.phase === "verdict" ? "done" : (i === cur - 1 ? "now" : "");
+  }
+  document.getElementById("hud-stage").textContent = labels[cur];
+}
+function scrollTop(){ window.scrollTo({top:0, behavior:"smooth"}); }
+function focusHead(){
+  var h = app.querySelector("[data-focus]");
+  if (h){ h.setAttribute("tabindex","-1"); h.focus({preventScroll:true}); }
+}
+function ptsBadge(pts, max){
+  var cls = pts === max ? "good" : (pts > 0 ? "mid" : "zero");
+  return '<span class="pts ' + cls + '">+' + pts + (max ? " / " + max : "") + ' pts</span>';
+}
+function kindTag(kind){
+  if (kind === "clue") return '<span class="clue-badge">★ Clue found</span>';
+  if (kind === "correct") return '<span class="clue-badge" style="color:var(--teal)">✓ Correct</span>';
+  if (kind === "useful") return '<span class="clue-badge" style="color:var(--blue)">Useful, not decisive</span>';
+  if (kind === "danger") return '<span class="clue-badge" style="color:var(--rose)">Dangerous</span>';
+  if (kind === "wrong") return '<span class="clue-badge" style="color:var(--rose)">Wrong</span>';
+  return '<span class="clue-badge" style="color:var(--amber)">Low yield</span>';
+}
+
+/* ---------------- intro ---------------- */
+function renderIntro(){
+  state.phase = "intro"; updateHUD();
+  app.innerHTML =
+  '<header class="hero">' +
+    '<nav class="crumb"><span>MedVerse</span><span class="dot"></span><span>Clinical Mystery</span><span class="dot"></span><span class="here">'+CASE.subject+' · '+CASE.title+'</span></nav>' +
+    '<h1 data-focus>'+CASE.caseTitle+'</h1>' +
+    '<p class="lede">One patient, one unknown diagnosis, six stages. You choose what to ask, what to examine and what to order — with limited moves, exactly like a real shift. Every choice is scored, and your reasoning is reviewed at the end.</p>' +
+    '<svg class="trace" viewBox="0 0 1000 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0,32 L60,32 Q90,2 120,32 Q150,62 180,32 L240,32 Q270,2 300,32 Q330,62 360,32 L420,32 Q450,2 480,32 Q510,62 540,32 L600,32 Q630,2 660,32 Q690,62 720,32 L780,32 Q810,2 840,32 Q870,62 900,32 L1000,32"/></svg>' +
+    '<div class="legend"><span><b>Every number carries its source:</b></span>' +
+    '<span><span class="chip malzama">Malzama</span> from our Malzama, built from the handout</span>' +
+    '<span><span class="chip standard">Standard external</span> a standard value from an external reference</span></div>' +
+  '</header>' +
+  '<article class="card case-card"><span class="tag rose">'+CASE.setting+' · diagnosis unknown</span><p class="present">'+CASE.presentation+'</p><div class="vitals-strip">'+CASE.vitals.map(function(v){return '<span>'+v+'</span>'}).join('')+'</div></article>' +
+  '<article class="card how"><h3>How the mystery runs</h3><ol>' +
+    '<li><b>History</b> — ask 4 of 8 questions.</li>' +
+    '<li><b>Examination</b> — perform 3 of 8 examinations.</li>' +
+    '<li><b>Investigations</b> — order 4 of 8 tests and read the results.</li>' +
+    '<li><b>Differential</b> — rank six diagnoses, most to least likely.</li>' +
+    '<li><b>Commit</b> — name the diagnosis and its precipitant.</li>' +
+    '<li><b>First move</b> — choose what you do before anything else.</li>' +
+  '</ol><p style="margin-top:10px">Ten clues are hidden in the first three stages — and some tricky options sound right while answering the wrong question. Options shuffle every playthrough. Score is out of 100, and difficulty rises as the case narrows. Wasted moves and dangerous moves cost you — the verdict explains every point.</p></article>' +
+  '<div class="btn-row"><button class="btn" id="start-btn" type="button">Open the case →</button></div>';
+  document.getElementById("start-btn").addEventListener("click", function(){
+    state.stage = 0; state.phase = "stage"; renderPickStage();
+  });
+  focusHead();
+}
+
+/* ---------------- stages 1–3: pick N of 6 ---------------- */
+function renderPickStage(){
+  var st = STAGES[state.stage];
+  state.selected = {}; state.revealed = false; state.phase = "stage"; updateHUD();
+  var html = '<div class="stage-head"><span class="no">' + st.no + '</span>' +
+    '<h2 data-focus>' + st.title + '</h2><p class="stage-sub">' + st.sub + '</p>' +
+    '<p class="diff">' + st.diff + '</p></div><div class="grid two" id="opts">';
+  shuffled(st.options).forEach(function(o){
+    html += '<button class="opt" type="button" data-id="' + o.id + '" aria-pressed="false">' +
+      '<span class="box" aria-hidden="true"></span><span><span class="opt-title">' + o.title + '</span>' +
+      '<span class="opt-hint">' + o.hint + '</span><span class="slot"></span></span></button>';
+  });
+  html += '</div><div id="after"></div>' +
+    '<div class="btn-row"><button class="btn" id="reveal-btn" type="button" disabled>Reveal results</button>' +
+    '<span class="pick-count" id="pick-count">Choose ' + st.pick + ' ' + st.pickLabel + ' — 0 selected</span></div>';
+  app.innerHTML = html; scrollTop(); focusHead();
+
+  var btns = app.querySelectorAll(".opt");
+  btns.forEach(function(b){
+    b.addEventListener("click", function(){
+      if (state.revealed) return;
+      var id = b.getAttribute("data-id");
+      if (state.selected[id]){ delete state.selected[id]; b.setAttribute("aria-pressed","false"); b.querySelector(".box").textContent = ""; }
+      else {
+        if (Object.keys(state.selected).length >= st.pick) return;
+        state.selected[id] = true; b.setAttribute("aria-pressed","true"); b.querySelector(".box").textContent = "✓";
+      }
+      var n = Object.keys(state.selected).length;
+      document.getElementById("pick-count").textContent =
+        n === st.pick ? st.pick + " selected — ready to reveal." :
+        "Choose " + st.pick + " " + st.pickLabel + " — " + n + " selected";
+      document.getElementById("reveal-btn").disabled = n !== st.pick;
+    });
+  });
+  document.getElementById("reveal-btn").addEventListener("click", function(){ revealPickStage(st); });
+}
+
+function revealPickStage(st){
+  state.revealed = true;
+  var gained = 0, maxStage = 0, missed = [];
+  st.options.forEach(function(o){ if (o.kind === "clue" || o.kind === "useful") maxStage += 0; });
+  maxStage = state.stage === 2 ? 20 : 18;
+  st.options.forEach(function(o){
+    var b = app.querySelector('.opt[data-id="' + o.id + '"]');
+    b.disabled = true;
+    if (state.selected[o.id]){
+      gained += o.pts;
+      if (o.kind === "clue" && state.stage <= 2) state.clues = Math.min(10, state.clues + 1);
+      b.classList.add("revealed-" + (o.kind === "clue" ? "clue" : o.kind === "useful" ? "useful" : o.kind === "wrong" ? "wrong" : "low"));
+      b.querySelector(".slot").innerHTML =
+        '<span class="result">' + o.result + '<br>' + o.why + '</span>' +
+        '<span class="verdict-line">' + kindTag(o.kind) + ptsBadge(o.pts) + '</span>';
+      state.review.push({ where: st.no.split("·")[0].trim() + " — " + st.title.split("—")[0].trim(),
+        what: o.title, why: o.why.replace(/<[^>]+>/g,""), pts: o.pts, kind: o.kind });
+    } else if (o.kind === "clue"){
+      missed.push(o);
+      state.review.push({ where: st.no.split("·")[0].trim() + " — not chosen",
+        what: "Missed clue: " + o.title, why: o.why.replace(/<[^>]+>/g,""), pts: 0, kind: "missed" });
+    }
+  });
+  state.score += gained; updateHUD();
+  var after = '<div class="stage-score"><span>Stage score <b>+' + gained + ' / ' + maxStage + '</b></span>' +
+    '<span>Clues so far <b>' + Math.min(10, state.clues) + ' / 10</b></span><span>Total <b>' + state.score + ' / 100</b></span></div>';
+  if (missed.length){
+    after += '<article class="card missed"><span class="tag amber">Clue' + (missed.length > 1 ? "s" : "") + ' left behind</span>' +
+      '<p>You did not choose:</p><ul>' +
+      missed.map(function(o){ return '<li><b>' + o.title + '</b> — ' + o.result.replace(/<[^>]+>/g,"") + '</li>'; }).join("") +
+      '</ul><p style="margin-top:8px">The case moves on without ' + (missed.length > 1 ? "them" : "it") + ', as real cases do.</p></article>';
+  }
+  document.getElementById("after").innerHTML = after;
+  var row = app.querySelector(".btn-row");
+  row.innerHTML = '<button class="btn" id="next-btn" type="button">' +
+    (state.stage < 2 ? "Continue →" : "Rank the differential →") + '</button>';
+  document.getElementById("next-btn").addEventListener("click", function(){
+    state.stage += 1;
+    if (state.stage <= 2) renderPickStage(); else renderRank();
+  });
+  document.getElementById("next-btn").focus();
+}
+
+/* ---------------- stage 4: ranking ---------------- */
+function renderRank(){
+  state.phase = "stage"; state.rankOrder = []; updateHUD();
+  var html = '<div class="stage-head"><span class="no">Stage 4 of 6</span>' +
+    '<h2 data-focus>Rank the differential</h2>' +
+    '<p class="stage-sub">Tap the six diagnoses in order, most likely first. Tap a ranked diagnosis again to remove it, or reset and start over. Points are awarded for each diagnosis placed in its exact position.</p>' +
+    '<p class="diff">Difficulty: harder — several of these are partly true, and only one explains everything.</p></div>' +
+    '<div class="rank-list" id="rank-slots" aria-label="Your ranking"></div>' +
+    '<div class="grid two" id="rank-opts">';
+  shuffled(RANK_ITEMS).forEach(function(it){
+    html += '<button class="opt" type="button" data-id="' + it.id + '" aria-pressed="false">' +
+      '<span class="box" aria-hidden="true"></span><span><span class="opt-title">' + it.label + '</span><span class="slot"></span></span></button>';
+  });
+  html += '</div><div id="after"></div>' +
+    '<div class="btn-row"><button class="btn" id="rank-submit" type="button" disabled>Lock in ranking</button>' +
+    '<button class="btn ghost" id="rank-reset" type="button">Reset order</button>' +
+    '<span class="pick-count" id="rank-count">Tap diagnoses in order — 0 of 6 ranked</span></div>';
+  app.innerHTML = html; scrollTop(); focusHead();
+
+  function drawSlots(){
+    var slots = document.getElementById("rank-slots"), s = "";
+    for (var i = 0; i < RANK_ITEMS.length; i++){
+      var it = RANK_ITEMS.filter(function(x){ return x.id === state.rankOrder[i]; })[0];
+      s += '<div class="rank-slot' + (it ? " filled" : "") + '"><span class="rn">' + (i + 1) + '</span>' +
+        (it ? it.label : '<span>Tap a diagnosis below…</span>') + '</div>';
+    }
+    slots.innerHTML = s;
+    app.querySelectorAll("#rank-opts .opt").forEach(function(b){
+      var idx = state.rankOrder.indexOf(b.getAttribute("data-id"));
+      b.setAttribute("aria-pressed", idx >= 0 ? "true" : "false");
+      b.querySelector(".box").textContent = idx >= 0 ? String(idx + 1) : "";
+    });
+    document.getElementById("rank-count").textContent =
+      state.rankOrder.length === RANK_ITEMS.length ? "All six ranked — ready to lock in." :
+      "Tap diagnoses in order — " + state.rankOrder.length + " of 6 ranked";
+    document.getElementById("rank-submit").disabled = state.rankOrder.length !== RANK_ITEMS.length;
+  }
+  app.querySelectorAll("#rank-opts .opt").forEach(function(b){
+    b.addEventListener("click", function(){
+      var id = b.getAttribute("data-id"), idx = state.rankOrder.indexOf(id);
+      if (idx >= 0) state.rankOrder.splice(idx, 1);
+      else if (state.rankOrder.length < RANK_ITEMS.length) state.rankOrder.push(id);
+      drawSlots();
+    });
+  });
+  document.getElementById("rank-reset").addEventListener("click", function(){ state.rankOrder = []; drawSlots(); });
+  document.getElementById("rank-submit").addEventListener("click", revealRank);
+  drawSlots();
+}
+
+function revealRank(){
+  var gained = 0;
+  RANK_ITEMS.forEach(function(it){
+    var pos = state.rankOrder.indexOf(it.id) + 1;
+    var pts = pos === it.correctPos ? it.pts : 0;
+    gained += pts;
+    var b = app.querySelector('#rank-opts .opt[data-id="' + it.id + '"]');
+    b.disabled = true;
+    b.classList.add(pts > 0 ? "revealed-clue" : "revealed-low");
+    b.querySelector(".slot").innerHTML =
+      '<span class="result">You ranked it <b>#' + pos + '</b>; it belongs at <b>#' + it.correctPos + '</b>. ' + it.why + '</span>' +
+      '<span class="verdict-line">' + (pts > 0 ? '<span class="clue-badge">✓ Correct position</span>' : '<span class="clue-badge" style="color:var(--amber)">Wrong position</span>') + ptsBadge(pts, it.pts) + '</span>';
+    state.review.push({ where:"Stage 4 — Differential", what: it.label + " ranked #" + pos + " (belongs #" + it.correctPos + ")",
+      why: it.why, pts: pts, kind: pts > 0 ? "clue" : "low" });
+  });
+  state.score += gained; updateHUD();
+  document.getElementById("after").innerHTML =
+    '<div class="stage-score"><span>Stage score <b>+' + gained + ' / 16</b></span>' +
+    '<span>Correct order: <b>'+RANK_ITEMS.slice().sort(function(a,b){return a.correctPos-b.correctPos}).map(function(x){return x.label}).join(' → ')+'</b></span>' +
+    '<span>Total <b>' + state.score + ' / 100</b></span></div>';
+  var row = app.querySelector(".btn-row");
+  row.innerHTML = '<button class="btn" id="next-btn" type="button">Commit to a diagnosis →</button>';
+  document.getElementById("next-btn").addEventListener("click", function(){ state.stage = 4; renderCommit(); });
+  document.getElementById("next-btn").focus();
+}
+
+/* ---------------- stages 5–6: single choice blocks ---------------- */
+function choiceBlock(block, groupId){
+  var html = '<div class="stage-head"><h2' + (groupId === "dx" ? " data-focus" : "") + '>' + block.title + '</h2>' +
+    '<p class="stage-sub">' + block.sub + '</p>' +
+    (block.diff ? '<p class="diff">' + block.diff + '</p>' : '') + '</div>' +
+    '<div class="grid two" id="' + groupId + '-opts">';
+  shuffled(block.options).forEach(function(o){
+    html += '<button class="opt" type="button" data-group="' + groupId + '" data-id="' + o.id + '" aria-pressed="false">' +
+      '<span class="box" aria-hidden="true"></span><span><span class="opt-title">' + o.title + '</span><span class="slot"></span></span></button>';
+  });
+  return html + '</div>';
+}
+function wireChoice(groupId, onPick){
+  app.querySelectorAll('[data-group="' + groupId + '"]').forEach(function(b){
+    b.addEventListener("click", function(){
+      app.querySelectorAll('[data-group="' + groupId + '"]').forEach(function(x){
+        x.setAttribute("aria-pressed","false"); x.querySelector(".box").textContent = "";
+      });
+      b.setAttribute("aria-pressed","true"); b.querySelector(".box").textContent = "✓";
+      onPick(b.getAttribute("data-id"));
+    });
+  });
+}
+function revealChoice(block, groupId, pickedId, where){
+  var gained = 0;
+  block.options.forEach(function(o){
+    var b = app.querySelector('[data-group="' + groupId + '"][data-id="' + o.id + '"]');
+    b.disabled = true;
+    if (o.id === pickedId){
+      gained = o.pts;
+      b.classList.add((o.kind === "clue" || o.kind === "correct") ? "revealed-clue" : "revealed-wrong");
+      b.querySelector(".slot").innerHTML = '<span class="result">' + o.why + '</span>' +
+        '<span class="verdict-line">' + kindTag(o.kind) + ptsBadge(o.pts) + '</span>';
+      state.review.push({ where: where, what: o.title, why: o.why.replace(/<[^>]+>/g,""), pts: o.pts, kind: o.kind });
+    } else if (o.kind === "clue" || o.kind === "correct"){
+      b.classList.add("revealed-useful");
+      b.querySelector(".slot").innerHTML = '<span class="result"><b>This was the answer.</b> ' + o.why + '</span>';
+    }
+  });
+  return gained;
+}
+
+function renderCommit(){
+  state.phase = "stage"; state.dxPick = null; state.precipPick = null; updateHUD();
+  app.innerHTML = '<div class="stage-head"><span class="no">Stage 5 of 6</span></div>' +
+    choiceBlock(DIAGNOSIS, "dx") + choiceBlock(PRECIPITANT, "precip") +
+    '<div id="after"></div>' +
+    '<div class="btn-row"><button class="btn" id="commit-btn" type="button" disabled>Commit</button>' +
+    '<span class="pick-count" id="commit-count">Choose a diagnosis and a precipitant.</span></div>';
+  scrollTop(); focusHead();
+  function check(){
+    var ready = state.dxPick && state.precipPick;
+    document.getElementById("commit-btn").disabled = !ready;
+    document.getElementById("commit-count").textContent = ready ? "Ready to commit — no changing after this." :
+      (!state.dxPick && !state.precipPick) ? "Choose a diagnosis and a precipitant." :
+      !state.dxPick ? "Now choose the diagnosis." : "Now choose the precipitant.";
+  }
+  wireChoice("dx", function(id){ state.dxPick = id; check(); });
+  wireChoice("precip", function(id){ state.precipPick = id; check(); });
+  document.getElementById("commit-btn").addEventListener("click", function(){
+    var gained = revealChoice(DIAGNOSIS, "dx", state.dxPick, "Stage 5 — Diagnosis") +
+                 revealChoice(PRECIPITANT, "precip", state.precipPick, "Stage 5 — Precipitant");
+    state.score += gained; updateHUD();
+    document.getElementById("after").innerHTML =
+      '<div class="stage-score"><span>Stage score <b>+' + gained + ' / 16</b></span><span>Total <b>' + state.score + ' / 100</b></span></div>';
+    var row = app.querySelector(".btn-row");
+    row.innerHTML = '<button class="btn" id="next-btn" type="button">The first move →</button>';
+    document.getElementById("next-btn").addEventListener("click", function(){ state.stage = 5; renderFirstMove(); });
+    document.getElementById("next-btn").focus();
+  });
+}
+
+function renderFirstMove(){
+  state.phase = "stage"; state.movePick = null; updateHUD();
+  app.innerHTML = '<div class="stage-head"><span class="no">Stage 6 of 6</span></div>' +
+    choiceBlock(FIRST_MOVE, "move") +
+    '<div id="after"></div>' +
+    '<div class="btn-row"><button class="btn" id="move-btn" type="button" disabled>Do it</button>' +
+    '<span class="pick-count" id="move-count">Choose your first move.</span></div>';
+  scrollTop();
+  var h = app.querySelector("h2"); h.setAttribute("tabindex","-1"); h.focus({preventScroll:true});
+  wireChoice("move", function(id){
+    state.movePick = id;
+    document.getElementById("move-btn").disabled = false;
+    document.getElementById("move-count").textContent = "Ready — the patient is waiting.";
+  });
+  document.getElementById("move-btn").addEventListener("click", function(){
+    var gained = revealChoice(FIRST_MOVE, "move", state.movePick, "Stage 6 — First move");
+    state.score += gained; updateHUD();
+    document.getElementById("after").innerHTML =
+      '<div class="stage-score"><span>Stage score <b>+' + gained + ' / 12</b></span><span>Total <b>' + state.score + ' / 100</b></span></div>';
+    var row = app.querySelector(".btn-row");
+    row.innerHTML = '<button class="btn" id="next-btn" type="button">See the verdict →</button>';
+    document.getElementById("next-btn").addEventListener("click", renderVerdict);
+    document.getElementById("next-btn").focus();
+  });
+}
+
+/* ---------------- verdict ---------------- */
+function renderVerdict(){
+  state.phase = "verdict"; updateHUD();
+  try{
+    var key = "medverse:mystery:"+CASE.slug;
+    var prev = JSON.parse(localStorage.getItem(key) || "{}");
+    localStorage.setItem(key, JSON.stringify({
+      bestScore: Math.max(prev.bestScore || 0, state.score),
+      bestClues: Math.max(prev.bestClues || 0, Math.min(10, state.clues)),
+      lastScore: state.score, lastClues: Math.min(10, state.clues),
+      plays: (prev.plays || 0) + 1, completedAt: new Date().toISOString()
+    }));
+  }catch(e){}
+  var s = state.score;
+  var grade = s >= 85 ? "Consultant-level reasoning" :
+              s >= 70 ? "Strong — the case was yours to lose" :
+              s >= 50 ? "Getting there — the clues were closer than they looked" :
+                        "Rebuild the approach — replay and spend moves on mechanism, not detours";
+  var reviewHtml = state.review.map(function(r){
+    var cls = r.pts > 0 ? (r.kind === "useful" ? "mid" : "good") : "zero";
+    return '<div class="review-item"><div class="body"><div class="where">' + r.where + '</div>' +
+      '<div class="what">' + r.what + '</div><div class="why">' + r.why + '</div></div>' +
+      '<span class="pts ' + cls + '">+' + r.pts + ' pts</span></div>';
+  }).join("");
+
+  app.innerHTML =
+  '<article class="card score-hero"><span class="tag teal">Verdict</span>' +
+    '<div class="score-big" data-focus>' + s + '<small> / 100</small></div>' +
+    '<div class="grade">' + grade + '</div>' +
+    '<p style="color:var(--muted);margin-top:6px">Clues found: <b style="color:var(--ink)">' + Math.min(10, state.clues) + ' / 10</b></p>' +
+    '<p class="dx">'+CASE.verdictDx+'</p>' +
+    '<p style="color:var(--muted);max-width:40rem;margin:10px auto 0">'+CASE.verdictSummary+'</p>' +
+  '</article>' +
+
+  '<h2 class="section-title">The numbers that made the diagnosis</h2>' +
+  '<div class="card table-card"><table><caption>Key findings against this patient — every threshold with its source</caption><thead><tr><th>Measure</th><th>Reference / threshold</th><th>This patient</th></tr></thead><tbody>'+CASE.numbers.map(function(r){return '<tr><th>'+r[0]+'</th><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'}).join('')+'</tbody></table></div>' +
+
+  '<h2 class="section-title">Traps this case was built on</h2><div class="grid two">'+CASE.traps.map(function(t){return '<article class="card trap"><span class="mark">!</span><p>'+t+'</p></article>'}).join('')+'</div>' +
+
+  '<h2 class="section-title">Reasoning review — every choice, every point</h2>' +
+  '<article class="card"><div class="review">' + reviewHtml + '</div></article>' +
+
+  '<div class="btn-row"><button class="btn" id="again-btn" type="button">Play again</button>' +
+  '<span class="pick-count">Same patient, sharper moves — options reshuffle every playthrough. Can you find all 10 clues?</span></div>';
+  scrollTop(); focusHead();
+  document.getElementById("again-btn").addEventListener("click", function(){
+    resetState(); renderIntro(); scrollTop();
+  });
+}
+
+renderIntro();
 </script>
 </body>
 </html>

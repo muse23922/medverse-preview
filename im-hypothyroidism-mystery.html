@@ -1,9 +1,13 @@
-<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"/>
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-<meta name="color-scheme" content="dark"/><link rel="icon" href="data:,"/>
+<meta name="color-scheme" content="dark"/>
+<link rel="icon" href="data:,"/>
 <title>MedVerse Clinical Mystery — Internal Medicine: Hypothyroidism</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#0c1116; --bg2:#10171f; --panel:#141d26; --panel2:#18232e;
@@ -192,68 +196,426 @@
     html{scroll-behavior:auto}
     .trace path{animation:none; stroke-dashoffset:0}
   }
+*{overflow-wrap:anywhere}table{table-layout:fixed;width:100%}</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hud" role="region" aria-label="Game progress">
+    <div class="hud-row">
+      <span class="brand"><b>MedVerse</b><span class="brand-long"> · Clinical Mystery · Hypothyroidism</span><span class="brand-short"> · Mystery</span></span>
+      <span class="hud-stats">
+        <span class="stat"><span class="dot"></span>Clues <b id="hud-clues">0 / 10</b></span>
+        <span class="stat score"><span class="dot"></span>Score <b id="hud-score">0 / 100</b></span>
+      </span>
+    </div>
+    <div class="progress" id="hud-progress" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="hud-stage" id="hud-stage">The case file is open — diagnosis unknown.</div>
+  </div>
 
-  @media (max-width:560px){
-    table{font-size:.86rem; table-layout:fixed}
-    th,td{padding:10px 8px; overflow-wrap:break-word}
-    caption{padding:12px 12px 4px}
-    td .val{white-space:normal}
-    td .chip{margin-inline-start:0}
-  }
+  <main id="app"></main>
 
+  <footer>
+    <p><a href="index.html" style="color:var(--teal);font-weight:700">← MedVerse home</a></p>
+    <p>MedVerse · Clinical Mystery — Internal Medicine, Hypothyroidism. A fictional patient, built for education only; real treatment decisions follow the patient's case and current guidelines.</p>
+    <p>Every medical number is labelled with its source: <span class="chip malzama">Malzama</span> from our Malzama, built from the handout, or <span class="chip standard">Standard external</span> a standard value from an external reference. The patient's own readings are part of the fictional case.</p>
+  </footer>
+</div>
 
-.lang-toggle{display:inline-flex;gap:6px}.lang-toggle button{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:6px 14px;font-weight:800}
-.lang-toggle button[aria-pressed="true"]{background:var(--teal-dim);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(79,179,169,.55)}
-.opt.correct{border-color:var(--teal)!important;background:var(--teal-dim)!important}
-.opt.wrongpick{border-color:var(--rose)!important;background:var(--rose-dim)!important}
-.opt:disabled{opacity:.92;cursor:default}
-.feedback{margin-top:14px}.hidden{display:none!important}
-.ar{direction:rtl;text-align:right;font-family:"Noto Naskh Arabic",serif;font-size:1.08rem}
-audio{width:100%;margin-top:10px}
-details{margin-top:12px;color:var(--muted)}summary{cursor:pointer;font-weight:700;color:var(--ink)}
-@media(max-width:480px){.wrap{padding:0 14px 48px}.hud{margin:0 -14px;padding-left:14px;padding-right:14px}.hud .brand,.brand{overflow:hidden;text-overflow:ellipsis;min-width:0}.hud-row>*{min-width:0}.brand{flex:1 1 0}.hud-tools{flex:0 0 auto;margin-top:0}.lang-toggle{flex:0 0 auto}.lang-toggle button{padding:6px 10px}}
-</style></head>
-<body><div class="wrap"><div class="hud"><div class="hud-row"><div class="brand"><b>MedVerse</b> · Clinical Mystery · Hypothyroidism</div>
-<div class="hud-stats"><span class="stat score"><span class="dot"></span>Score <b id="score">0</b>/6</span></div></div>
-<div class="progress"><span id="p0"></span><span id="p1"></span><span id="p2"></span><span id="p3"></span><span id="p4"></span><span id="p5"></span></div><div class="hud-stage" id="stage-label">Read the case, then commit — options shuffle every run</div></div>
-<header class="hero"><div class="crumb"><span>MedVerse</span><span class="dot"></span><span>Internal Medicine</span><span class="dot"></span><span class="here">mystery — Hypothyroidism</span></div>
-<h1>The Slow-Motion Patient</h1><p class="lede">Tired, cold, constipated, gaining weight — and easy to miss for years. Six tricky questions on the quiet gland.</p>
-<svg class="trace" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 32 H120 L145 12 L170 52 L195 32 H330 L355 8 L380 56 L405 32 H600"/></svg>
-<div class="legend"><span><b>Sources:</b> every medical claim is labelled.</span><span><span class="chip malzama">Malzama</span> from our Malzama, built from the course handout (Hypothyroidism handout)</span><span><span class="chip standard">Standard external</span> standard external knowledge</span><span>Uncertain numbers are omitted, not guessed.</span></div></header>
-<section class="card case-card"><span class="tag rose">The case</span><p class="present">A middle-aged woman describes a year of fatigue, cold intolerance, constipation, dry skin, hair thinning and modest weight gain. Examination: bradycardia, delayed relaxation of tendon reflexes, non-pitting puffiness of the eyelids, and a firm goitre.</p>
-<div class="vitals-strip"><span>Cold intolerance</span><span>Constipation</span><span>Bradycardia</span><span>Delayed reflex relaxation</span><span>Dry skin, hair loss</span></div></section>
-<section class="card how"><span class="tag teal">How it works</span><ol>
-<li><b>Commit first.</b> Each question locks when you answer — no changing your mind.</li>
-<li><b>Tricky by design.</b> Distractors are real neighbours of the answer, not jokes. Options shuffle on every load.</li>
-<li><b>Score:</b> one point per question. A perfect run is possible — the explanations teach the traps.</li></ol></section>
-<main id="stage"></main>
-<footer class="card" style="margin-top:28px"><p><b>MedVerse · Clinical Mystery — Hypothyroidism.</b> Educational case, not medical advice. <span class="chip malzama">Malzama</span> course handout material · <span class="chip standard">Standard external</span> standard external knowledge.</p></footer>
-</div><script>
-var Q=[{"q": "Thyroid function tests in primary hypothyroidism show…", "trap": "Trap: the pituitary shouts louder when the gland fails.", "opts": ["High TSH with low free T4", "Low TSH with low free T4", "High TSH with high free T4", "Low TSH with high free T4"], "ans": 0, "chip": "mal", "why": "In primary (gland) failure, low T4 removes feedback, so TSH rises. Low/normal TSH with low T4 points instead to pituitary (secondary) disease."}, {"q": "The commonest cause of hypothyroidism with a goitre in this setting is…", "trap": "Trap: goitre does not always mean iodine lack or overactivity.", "opts": ["Hashimoto's thyroiditis — autoimmune lymphocytic infiltration", "Graves' disease", "Toxic multinodular goitre", "Subacute thyroiditis in its first week"], "ans": 0, "chip": "mal", "why": "Hashimoto's thyroiditis is the classic autoimmune cause: lymphocytic infiltration, goitre, and eventually gland failure; anti-TPO antibodies are typically high."}, {"q": "Which examination sign is most characteristic of hypothyroidism?", "trap": "Trap: pick the sign that reflects slowed physiology, not a generic finding.", "opts": ["Delayed relaxation phase of tendon reflexes", "Fine tremor", "Lid lag", "Warm, sweaty palms"], "ans": 0, "chip": "mal", "why": "Everything slows — including reflex relaxation. Tremor, lid lag and sweaty palms belong to the hyperthyroid picture."}, {"q": "Why must levothyroxine be increased cautiously in an elderly patient with heart disease?", "trap": "Trap: replacing a 'slow' hormone can stress a vulnerable heart.", "opts": ["Thyroid hormone increases cardiac workload and can provoke angina or arrhythmia", "Levothyroxine directly blocks coronary arteries", "It causes immediate severe hypothyroidism", "It has no cardiac effects at any dose"], "ans": 0, "chip": "std", "why": "Restoring metabolic rate raises myocardial oxygen demand; in ischaemic heart disease, start low and titrate slowly, guided by TSH."}, {"q": "After changing the levothyroxine dose, when is it sensible to recheck TSH?", "trap": "Trap: checking too early misleads — the system equilibrates slowly.", "opts": ["After several weeks, once TSH has had time to equilibrate", "The next morning", "Only after a full year", "Never — symptoms alone are enough"], "ans": 0, "chip": "mal", "why": "Levothyroxine has a long half-life and TSH responds logarithmically and slowly; rechecking after several weeks avoids chasing noise. The aim is to normalise, not suppress, TSH."}, {"q": "A severely hypothyroid patient becomes drowsy and hypothermic during a cold spell with an infection. This emergency is…", "trap": "Trap: 'just tired and cold' can be the decompensation.", "opts": ["Myxoedema coma — precipitated by cold, infection or sedatives", "Thyroid storm", "Simple dehydration only", "Hypoglycaemia until proven otherwise, no thyroid link"], "ans": 0, "chip": "mal", "why": "Long-standing severe hypothyroidism can decompensate into myxoedema coma, precipitated by cold exposure, infection or drugs — a medical emergency."}]; var MAL='<span class="chip malzama">Malzama</span>', STD='<span class="chip standard">Standard external</span>';
-var score=0, idx=0, answered=[];
-function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=a[i];a[i]=a[j];a[j]=x;}return a;}
-function upd(){document.getElementById('score').textContent=score;
- for(var i=0;i<Q.length;i++){var el=document.getElementById('p'+i);el.className=i<idx?'done':(i===idx?'now':'');}
- document.getElementById('stage-label').textContent=idx<Q.length?('Question '+(idx+1)+' of '+Q.length):'Verdict';}
-function render(){
- var st=document.getElementById('stage'); upd();
- if(idx>=Q.length){ var perfect=score===Q.length;
-  st.innerHTML='<section class="card score-hero" style="margin-top:28px"><span class="tag '+(perfect?'teal':'amber')+'">Verdict</span>'+
-  '<div class="score-big">'+score+' / '+Q.length+'</div><p class="verdict-line">'+(perfect?'Perfect run — every trap avoided.':score>=Q.length-2?'Strong. Review the misses below and the case is yours.':'The traps did their job. Read the review, then run it again — options will shuffle.')+'</p>'+
-  '<div class="btn-row"><button class="btn" onclick="location.reload()">Run it again (reshuffled)</button></div></section>'+
-  '<section style="margin-top:28px"><h2>Reasoning review</h2>'+Q.map(function(q,i){return '<div class="card review-item" style="margin-top:12px"><b>'+(i+1)+'. '+q.q+'</b><p>'+(answered[i]?'✓ ':'✗ ')+q.why+' '+(q.chip==='mal'?MAL:STD)+'</p></div>';}).join('')+'</section>';
-  window.scrollTo(0,0); return; }
- var q=Q[idx]; var opts=shuffle(q.opts.map(function(o,i){return {t:o,ok:i===q.ans};}));
- st.innerHTML='<section style="margin-top:28px"><div class="stage-head"><div class="no">Question '+(idx+1)+' of '+Q.length+'</div><h2>'+q.q+'</h2><p class="diff">⚠ '+q.trap+'</p></div>'+
- '<div class="grid">'+opts.map(function(o,i){return '<button class="opt" data-ok="'+(o.ok?1:0)+'"><span class="opt-title">'+o.t+'</span></button>';}).join('')+'</div>'+
- '<div id="fb"></div></section>';
- st.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){
-   var ok=b.dataset.ok==='1'; if(ok)score++; answered[idx]=ok;
-   st.querySelectorAll('.opt').forEach(function(x){x.disabled=true; if(x.dataset.ok==='1')x.classList.add('correct');});
-   if(!ok)b.classList.add('wrongpick');
-   document.getElementById('fb').innerHTML='<div class="card feedback"><span class="tag '+(ok?'teal':'rose')+'">'+(ok?'Correct +1':'Not quite')+'</span><p>'+q.why+' '+(q.chip==='mal'?MAL:STD)+'</p><div class="btn-row"><button class="btn" id="next">'+(idx+1<Q.length?'Next question':'See verdict')+'</button></div></div>';
-   upd(); document.getElementById('next').onclick=function(){idx++;render();window.scrollTo(0,0);};
- };});
+<script>
+"use strict";
+var STD='<span class="chip standard">Standard external</span>';
+var MAL='<span class="chip malzama">Malzama</span>';
+var CASE={"slug": "im-hypothyroidism", "subject": "Internal Medicine", "title": "Hypothyroidism", "caseTitle": "Found cold, slow and barely breathing", "setting": "Emergency department — winter morning", "presentation": "<p>A 72-year-old woman is found at home drowsy and difficult to rouse. Her daughter says she has slowed down over months, gained weight and stopped going out. She feels strikingly cold to touch and breathes shallowly.</p>", "vitals": ["Temp 34.1°C", "HR 42/min", "BP 88/54 mmHg", "RR 8/min", "SpO<sub>2</sub> 91% on air"], "stages": [{"title": "Stage 1 — History", "sub": "Which questions explain both the months and tonight?", "diff": "Hard", "pick": 4, "pickLabel": "Choose 4", "options": [{"id": "a", "title": "Alcohol binge", "hint": "Ask about heavy drinking last night", "pts": 0, "kind": "low", "result": "<p>She rarely drinks and there is no alcohol in the flat.</p>", "why": "<p>Sedation matters here, but the named sedative and thyroid history are the discriminating facts.</p>"}, {"id": "b", "title": "Memory, mood and energy", "hint": "Ask about cognition and low mood", "pts": 3, "kind": "useful", "result": "<p>Months of forgetfulness, apathy and sleeping most of the day.</p>", "why": "<p>Supportive, but easily mislabelled as depression or dementia and not discriminating alone.</p>"}, {"id": "c", "title": "Thyroid treatment and adherence", "hint": "Ask about diagnosis, tablets and missed doses", "pts": 5, "kind": "clue", "result": "<p>She has Hashimoto hypothyroidism. Her levothyroxine ran out <b>4 months ago</b> and she never refilled it.</p>", "why": "<p>Untreated primary hypothyroidism is the substrate for decompensation.</p>"}, {"id": "d", "title": "Neck pain and fever", "hint": "Ask about a painful thyroid", "pts": 0, "kind": "wrong", "result": "<p>No neck pain; she has been hypothermic, not febrile.</p>", "why": "<p>Subacute thyroiditis does not explain this picture.</p>"}, {"id": "e", "title": "Heat intolerance and palpitations", "hint": "Ask about feeling hot and racing heart", "pts": 0, "kind": "wrong", "result": "<p>The opposite: she is always cold and her pulse is slow.</p>", "why": "<p>That is the hyperthyroid pattern and is absent here.</p>"}, {"id": "f", "title": "Recent iodine or amiodarone", "hint": "Ask about contrast and antiarrhythmics", "pts": 0, "kind": "low", "result": "<p>No recent contrast or amiodarone.</p>", "why": "<p>Possible causes of thyroid dysfunction in general, but not her documented story.</p>"}, {"id": "g", "title": "The last few days", "hint": "Ask about infection, cold exposure and sedatives", "pts": 5, "kind": "clue", "result": "<p>Two days of urinary frequency and confusion, a cold unheated flat, and a sleeping tablet last night.</p>", "why": "<p>Infection, cold and sedation are classic precipitants that tip severe hypothyroidism into coma.</p>"}, {"id": "h", "title": "Cold, weight, bowels and skin", "hint": "Ask about cold intolerance, weight, constipation and dryness", "pts": 5, "kind": "clue", "result": "<p>She wears layers indoors, gained 7 kg, opens her bowels every 4–5 days and has very dry skin.</p>", "why": "<p>A coherent chronic hypothyroid syndrome, not a one-night event.</p>"}], "no": "Stage 1 of 6"}, {"title": "Stage 2 — Examination", "sub": "Pick the bedside findings that clinch the syndrome.", "diff": "Hard", "pick": 3, "pickLabel": "Choose 3", "options": [{"id": "a", "title": "Temperature, pulse, BP and ventilation", "hint": "Assess the decompensation pattern together", "pts": 6, "kind": "clue", "result": "<p>Hypothermia, bradycardia, hypotension and shallow hypoventilation.</p>", "why": "<p>This cluster is myxoedema coma physiology, not uncomplicated hypothyroidism.</p>"}, {"id": "b", "title": "Skin and hair", "hint": "Dryness, coarseness and hair loss", "pts": 2, "kind": "useful", "result": "<p>Dry coarse skin, thinning outer eyebrows and brittle hair.</p>", "why": "<p>Tempting and supportive, but less decisive than oedema type, reflexes and vital-sign pattern.</p>"}, {"id": "c", "title": "Tender goitre", "hint": "Palpate for thyroid pain", "pts": 0, "kind": "low", "result": "<p>Thyroid is barely palpable and non-tender.</p>", "why": "<p>Atrophic Hashimoto disease often has a small gland; tenderness is not expected.</p>"}, {"id": "d", "title": "Face, tongue and oedema", "hint": "Look for puffiness, macroglossia and non-pitting oedema", "pts": 6, "kind": "clue", "result": "<p>Puffy face, enlarged tongue, periorbital swelling and firm non-pitting oedema of hands and legs.</p>", "why": "<p>Myxoedematous tissue infiltration separates this from ordinary fluid overload.</p>"}, {"id": "e", "title": "Reflexes", "hint": "Check ankle jerks and relaxation phase", "pts": 6, "kind": "clue", "result": "<p>Ankle jerks are present but relaxation is markedly delayed.</p>", "why": "<p>Delayed relaxation is a classic hypothyroid bedside sign.</p>"}, {"id": "f", "title": "Exophthalmos and lid lag", "hint": "Look for Graves eye signs", "pts": 0, "kind": "wrong", "result": "<p>No proptosis or lid lag.</p>", "why": "<p>Those point to Graves hyperthyroidism, the opposite state.</p>"}, {"id": "g", "title": "Fine tremor and warm palms", "hint": "Look for hypermetabolic signs", "pts": 0, "kind": "wrong", "result": "<p>No tremor; palms are cool and dry.</p>", "why": "<p>Again the opposite syndrome.</p>"}, {"id": "h", "title": "Fever and rash", "hint": "Look for a septic source on skin", "pts": 0, "kind": "low", "result": "<p>No rash and no fever; hypothermia can mask infection.</p>", "why": "<p>Absence of fever must not be used to exclude the urinary precipitant.</p>"}], "no": "Stage 2 of 6"}, {"title": "Stage 3 — Investigations", "sub": "Confirm, find precipitants, and do not delay treatment.", "diff": "Hard", "pick": 4, "pickLabel": "Choose 4", "options": [{"id": "a", "title": "Troponin alone", "hint": "Check myocardial injury", "pts": 0, "kind": "low", "result": "<p>Mildly raised and flat.</p>", "why": "<p>Does not explain hypothermia, bradycardia, oedema and delayed reflexes.</p>"}, {"id": "b", "title": "ECG", "hint": "Rate, voltage and intervals", "pts": 0, "kind": "low", "result": "<p>Sinus bradycardia with low voltage.</p>", "why": "<p>Supportive but non-specific; it does not confirm the cause or find the precipitant.</p>"}, {"id": "c", "title": "CT head before any treatment", "hint": "Exclude stroke first", "pts": 0, "kind": "wrong", "result": "<p>CT shows no acute bleed or large infarct.</p>", "why": "<p>Imaging may be needed, but making treatment wait for it while she hypoventilates is the error.</p>"}, {"id": "d", "title": "Electrolytes and renal function", "hint": "Sodium, potassium and kidney function", "pts": 5, "kind": "clue", "result": "<p>Hyponatraemia is present with mildly impaired renal function.</p>", "why": "<p>Common in myxoedema coma and affects fluid choices; rapid correction is not the goal.</p>"}, {"id": "e", "title": "ABG / VBG and glucose", "hint": "Ventilation and metabolic state", "pts": 5, "kind": "clue", "result": "<p>Hypercapnia with acidosis from hypoventilation; glucose is low.</p>", "why": "<p>Explains drowsiness beyond thyroid numbers and mandates airway/ventilation support.</p>"}, {"id": "f", "title": "Echocardiogram for effusion", "hint": "Look for pericardial fluid", "pts": 0, "kind": "low", "result": "<p>A small pericardial effusion is likely if imaged.</p>", "why": "<p>Partly true in severe hypothyroidism, but not the first investigation in a hypoventilating patient.</p>"}, {"id": "g", "title": "TSH and free T4", "hint": "Thyroid function tests", "pts": 5, "kind": "clue", "result": "<p>TSH is markedly raised; free T4 is very low.</p>", "why": "<p>Severe primary hypothyroidism is confirmed.</p>"}, {"id": "h", "title": "Cortisol sample, cultures and urinalysis", "hint": "Adrenal reserve and infection screen before steroids", "pts": 5, "kind": "clue", "result": "<p>Blood is drawn for cortisol, cultures sent, and urinalysis supports urinary infection.</p>", "why": "<p>Coexistent adrenal insufficiency must be covered and the precipitant treated; do not wait for results to give steroid.</p>"}], "no": "Stage 3 of 6"}], "rank": [{"id": "a", "label": "Stroke", "correctPos": 4, "pts": 2, "why": "Drowsiness fits, but the systemic cold-slow-oedematous picture does not."}, {"id": "b", "label": "Sepsis alone", "correctPos": 2, "pts": 4, "why": "Urinary infection is a precipitant, but sepsis alone does not explain months of hypothyroid features."}, {"id": "c", "label": "Sedative overdose", "correctPos": 5, "pts": 1, "why": "A sleeping tablet contributed, yet dose and chronic syndrome point beyond overdose alone."}, {"id": "d", "label": "Decompensated heart failure", "correctPos": 6, "pts": 1, "why": "Oedema and breathlessness overlap; non-pitting oedema, hypothermia and bradycardia do not."}, {"id": "e", "label": "Adrenal crisis", "correctPos": 3, "pts": 2, "why": "Hypotension and hyponatraemia overlap and it may coexist; thyroid failure is the main syndrome."}, {"id": "f", "label": "Myxoedema coma", "correctPos": 1, "pts": 6, "why": "Untreated Hashimoto disease plus hypothermia, bradycardia, hypoventilation, oedema and precipitants."}], "diagnosis": {"title": "Diagnosis", "sub": "Name the emergency, not just the gland.", "diff": "Hard", "options": [{"id": "a", "title": "Myxoedema coma from untreated Hashimoto hypothyroidism", "pts": 10, "kind": "correct", "why": "Severe hypothyroidism with hypothermia, bradycardia, hypoventilation and altered consciousness."}, {"id": "b", "title": "Septic shock alone", "pts": 0, "kind": "wrong", "why": "Infection precipitated collapse; it does not explain the chronic syndrome."}, {"id": "c", "title": "Uncomplicated hypothyroidism, safe for clinic follow-up", "pts": 0, "kind": "wrong", "why": "Altered consciousness with hypoventilation and hypotension is decompensation."}, {"id": "d", "title": "Hyperthyroid storm", "pts": 0, "kind": "wrong", "why": "She is cold, bradycardic and hypometabolic — the opposite state."}, {"id": "e", "title": "Primary adrenal crisis alone", "pts": 0, "kind": "wrong", "why": "Possible cofactor, but high TSH, very low free T4 and myxoedema signs make thyroid failure central."}, {"id": "f", "title": "Major stroke", "pts": 0, "kind": "wrong", "why": "No focal pattern and CT does not explain the systemic findings."}]}, "precipitant": {"title": "Precipitant", "sub": "What tipped severe hypothyroidism into coma?", "diff": "Hard", "options": [{"id": "a", "title": "Pregnancy", "pts": 0, "kind": "wrong", "why": "Not pregnant."}, {"id": "b", "title": "Stopped levothyroxine, urinary infection, cold exposure and a sedative", "pts": 6, "kind": "correct", "why": "All four are present in her story."}, {"id": "c", "title": "Heat wave and dehydration", "pts": 0, "kind": "wrong", "why": "She was in a cold flat and is hypothermic."}, {"id": "d", "title": "Excess levothyroxine tablets", "pts": 0, "kind": "wrong", "why": "She stopped treatment months ago."}, {"id": "e", "title": "Stopping beta-blockers", "pts": 0, "kind": "wrong", "why": "No beta-blocker history explains this syndrome."}, {"id": "f", "title": "Iodinated contrast last week", "pts": 0, "kind": "wrong", "why": "No contrast exposure."}]}, "firstMove": {"title": "First move", "sub": "She is drowsy and hypoventilating. Safest opening bundle?", "diff": "Hard", "options": [{"id": "a", "title": "Levothyroxine first and steroids only if cortisol later returns low", "pts": 0, "kind": "wrong", "why": "Thyroid hormone can unmask adrenal crisis; steroid cover comes first or with it."}, {"id": "b", "title": "Insulin infusion for drowsiness", "pts": 0, "kind": "wrong", "why": "Glucose is low, not high; hypoglycaemia needs correction, not insulin."}, {"id": "c", "title": "Oral levothyroxine and discharge home with a refill", "pts": 0, "kind": "wrong", "why": "Absorption and consciousness are unreliable; this is an ICU emergency."}, {"id": "d", "title": "ICU airway/ventilation support, draw cortisol then stress-dose hydrocortisone before/with IV levothyroxine, passive rewarming, treat infection, avoid sedatives", "pts": 12, "kind": "correct", "why": "Covers possible adrenal insufficiency, supports ventilation and treats precipitant without dangerous rapid rewarming."}, {"id": "e", "title": "Rapid aggressive external rewarming plus a sedative to keep her still", "pts": 0, "kind": "danger", "why": "Vasodilation and sedation can worsen hypotension and hypoventilation."}, {"id": "f", "title": "Furosemide for oedema before anything else", "pts": 0, "kind": "wrong", "why": "Myxoedema is not simple fluid overload and diuresis can worsen hypotension."}]}, "verdictDx": "<p><b>Myxoedema coma</b> from untreated Hashimoto hypothyroidism, precipitated by infection, cold and sedation.</p>", "verdictSummary": "Cold, slow, hypotensive and hypoventilating with non-pitting oedema and delayed reflex relaxation — after months without levothyroxine.", "numbers": [["Temperature", "<span class=\"chip malzama\">Malzama</span> Hypothermia is a cardinal decompensation feature", "34.1°C"], ["Heart rate", "<span class=\"chip malzama\">Malzama</span> Bradycardia fits severe hypothyroidism", "42/min"], ["TSH / free T4", "<span class=\"chip malzama\">Malzama</span> High TSH with low free T4 in primary hypothyroidism", "TSH markedly ↑, free T4 very ↓"], ["Sodium", "<span class=\"chip malzama\">Malzama</span> Hyponatraemia is common in myxoedema coma", "Low (patient result)"]], "traps": ["<p><b>Trap:</b> no fever, so no infection. Hypothermia masks fever; the urinary precipitant still needs treatment.</p>", "<p><b>Trap:</b> diuresing the oedema. Myxoedema is tissue infiltration, not a furosemide problem.</p>", "<p><b>Trap:</b> levothyroxine without steroid cover. Coexistent adrenal insufficiency can be unmasked.</p>", "<p><b>Trap:</b> aggressive rewarming and sedation. Both can deepen hypotension and hypoventilation.</p>"]};
+var STAGES=CASE.stages;
+var RANK_ITEMS=CASE.rank;
+var DIAGNOSIS=CASE.diagnosis;
+var PRECIPITANT=CASE.precipitant;
+var FIRST_MOVE=CASE.firstMove;
+var state;
+function mulberry32(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function shuffled(arr){
+  var out = arr.slice(), rng = state.rng;
+  for (var i = out.length - 1; i > 0; i--){ var j = Math.floor(rng() * (i + 1)); var tmp = out[i]; out[i] = out[j]; out[j] = tmp; }
+  return out;
 }
-render();
-</script></body></html>
+function resetState(){
+  var seed = (Date.now() ^ Math.floor(Math.random() * 0xFFFFFFFF)) >>> 0;
+  state = { stage:0, score:0, clues:0, review:[], selected:{}, revealed:false,
+            rankOrder:[], dxPick:null, precipPick:null, movePick:null, phase:"intro",
+            seed:seed, rng:mulberry32(seed) };
+}
+resetState();
+
+var app = document.getElementById("app");
+function esc(s){ return s; }
+function updateHUD(){
+  document.getElementById("hud-clues").textContent = Math.min(10, state.clues) + " / 10";
+  document.getElementById("hud-score").textContent = state.score + " / 100";
+  var bars = document.getElementById("hud-progress").children;
+  var labels = ["The case file is open — diagnosis unknown.",
+    "Stage 1 of 6 · History", "Stage 2 of 6 · Examination", "Stage 3 of 6 · Investigations",
+    "Stage 4 of 6 · Rank the differential", "Stage 5 of 6 · Commit to a diagnosis",
+    "Stage 6 of 6 · The first move", "Verdict"];
+  var cur = state.phase === "intro" ? 0 : state.phase === "verdict" ? 7 : state.stage + 1;
+  for (var i = 0; i < 6; i++){
+    bars[i].className = i < cur - 1 || state.phase === "verdict" ? "done" : (i === cur - 1 ? "now" : "");
+  }
+  document.getElementById("hud-stage").textContent = labels[cur];
+}
+function scrollTop(){ window.scrollTo({top:0, behavior:"smooth"}); }
+function focusHead(){
+  var h = app.querySelector("[data-focus]");
+  if (h){ h.setAttribute("tabindex","-1"); h.focus({preventScroll:true}); }
+}
+function ptsBadge(pts, max){
+  var cls = pts === max ? "good" : (pts > 0 ? "mid" : "zero");
+  return '<span class="pts ' + cls + '">+' + pts + (max ? " / " + max : "") + ' pts</span>';
+}
+function kindTag(kind){
+  if (kind === "clue") return '<span class="clue-badge">★ Clue found</span>';
+  if (kind === "correct") return '<span class="clue-badge" style="color:var(--teal)">✓ Correct</span>';
+  if (kind === "useful") return '<span class="clue-badge" style="color:var(--blue)">Useful, not decisive</span>';
+  if (kind === "danger") return '<span class="clue-badge" style="color:var(--rose)">Dangerous</span>';
+  if (kind === "wrong") return '<span class="clue-badge" style="color:var(--rose)">Wrong</span>';
+  return '<span class="clue-badge" style="color:var(--amber)">Low yield</span>';
+}
+
+/* ---------------- intro ---------------- */
+function renderIntro(){
+  state.phase = "intro"; updateHUD();
+  app.innerHTML =
+  '<header class="hero">' +
+    '<nav class="crumb"><span>MedVerse</span><span class="dot"></span><span>Clinical Mystery</span><span class="dot"></span><span class="here">'+CASE.subject+' · '+CASE.title+'</span></nav>' +
+    '<h1 data-focus>'+CASE.caseTitle+'</h1>' +
+    '<p class="lede">One patient, one unknown diagnosis, six stages. You choose what to ask, what to examine and what to order — with limited moves, exactly like a real shift. Every choice is scored, and your reasoning is reviewed at the end.</p>' +
+    '<svg class="trace" viewBox="0 0 1000 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0,32 L60,32 Q90,2 120,32 Q150,62 180,32 L240,32 Q270,2 300,32 Q330,62 360,32 L420,32 Q450,2 480,32 Q510,62 540,32 L600,32 Q630,2 660,32 Q690,62 720,32 L780,32 Q810,2 840,32 Q870,62 900,32 L1000,32"/></svg>' +
+    '<div class="legend"><span><b>Every number carries its source:</b></span>' +
+    '<span><span class="chip malzama">Malzama</span> from our Malzama, built from the handout</span>' +
+    '<span><span class="chip standard">Standard external</span> a standard value from an external reference</span></div>' +
+  '</header>' +
+  '<article class="card case-card"><span class="tag rose">'+CASE.setting+' · diagnosis unknown</span><p class="present">'+CASE.presentation+'</p><div class="vitals-strip">'+CASE.vitals.map(function(v){return '<span>'+v+'</span>'}).join('')+'</div></article>' +
+  '<article class="card how"><h3>How the mystery runs</h3><ol>' +
+    '<li><b>History</b> — ask 4 of 8 questions.</li>' +
+    '<li><b>Examination</b> — perform 3 of 8 examinations.</li>' +
+    '<li><b>Investigations</b> — order 4 of 8 tests and read the results.</li>' +
+    '<li><b>Differential</b> — rank six diagnoses, most to least likely.</li>' +
+    '<li><b>Commit</b> — name the diagnosis and its precipitant.</li>' +
+    '<li><b>First move</b> — choose what you do before anything else.</li>' +
+  '</ol><p style="margin-top:10px">Ten clues are hidden in the first three stages — and some tricky options sound right while answering the wrong question. Options shuffle every playthrough. Score is out of 100, and difficulty rises as the case narrows. Wasted moves and dangerous moves cost you — the verdict explains every point.</p></article>' +
+  '<div class="btn-row"><button class="btn" id="start-btn" type="button">Open the case →</button></div>';
+  document.getElementById("start-btn").addEventListener("click", function(){
+    state.stage = 0; state.phase = "stage"; renderPickStage();
+  });
+  focusHead();
+}
+
+/* ---------------- stages 1–3: pick N of 6 ---------------- */
+function renderPickStage(){
+  var st = STAGES[state.stage];
+  state.selected = {}; state.revealed = false; state.phase = "stage"; updateHUD();
+  var html = '<div class="stage-head"><span class="no">' + st.no + '</span>' +
+    '<h2 data-focus>' + st.title + '</h2><p class="stage-sub">' + st.sub + '</p>' +
+    '<p class="diff">' + st.diff + '</p></div><div class="grid two" id="opts">';
+  shuffled(st.options).forEach(function(o){
+    html += '<button class="opt" type="button" data-id="' + o.id + '" aria-pressed="false">' +
+      '<span class="box" aria-hidden="true"></span><span><span class="opt-title">' + o.title + '</span>' +
+      '<span class="opt-hint">' + o.hint + '</span><span class="slot"></span></span></button>';
+  });
+  html += '</div><div id="after"></div>' +
+    '<div class="btn-row"><button class="btn" id="reveal-btn" type="button" disabled>Reveal results</button>' +
+    '<span class="pick-count" id="pick-count">Choose ' + st.pick + ' ' + st.pickLabel + ' — 0 selected</span></div>';
+  app.innerHTML = html; scrollTop(); focusHead();
+
+  var btns = app.querySelectorAll(".opt");
+  btns.forEach(function(b){
+    b.addEventListener("click", function(){
+      if (state.revealed) return;
+      var id = b.getAttribute("data-id");
+      if (state.selected[id]){ delete state.selected[id]; b.setAttribute("aria-pressed","false"); b.querySelector(".box").textContent = ""; }
+      else {
+        if (Object.keys(state.selected).length >= st.pick) return;
+        state.selected[id] = true; b.setAttribute("aria-pressed","true"); b.querySelector(".box").textContent = "✓";
+      }
+      var n = Object.keys(state.selected).length;
+      document.getElementById("pick-count").textContent =
+        n === st.pick ? st.pick + " selected — ready to reveal." :
+        "Choose " + st.pick + " " + st.pickLabel + " — " + n + " selected";
+      document.getElementById("reveal-btn").disabled = n !== st.pick;
+    });
+  });
+  document.getElementById("reveal-btn").addEventListener("click", function(){ revealPickStage(st); });
+}
+
+function revealPickStage(st){
+  state.revealed = true;
+  var gained = 0, maxStage = 0, missed = [];
+  st.options.forEach(function(o){ if (o.kind === "clue" || o.kind === "useful") maxStage += 0; });
+  maxStage = state.stage === 2 ? 20 : 18;
+  st.options.forEach(function(o){
+    var b = app.querySelector('.opt[data-id="' + o.id + '"]');
+    b.disabled = true;
+    if (state.selected[o.id]){
+      gained += o.pts;
+      if (o.kind === "clue" && state.stage <= 2) state.clues = Math.min(10, state.clues + 1);
+      b.classList.add("revealed-" + (o.kind === "clue" ? "clue" : o.kind === "useful" ? "useful" : o.kind === "wrong" ? "wrong" : "low"));
+      b.querySelector(".slot").innerHTML =
+        '<span class="result">' + o.result + '<br>' + o.why + '</span>' +
+        '<span class="verdict-line">' + kindTag(o.kind) + ptsBadge(o.pts) + '</span>';
+      state.review.push({ where: st.no.split("·")[0].trim() + " — " + st.title.split("—")[0].trim(),
+        what: o.title, why: o.why.replace(/<[^>]+>/g,""), pts: o.pts, kind: o.kind });
+    } else if (o.kind === "clue"){
+      missed.push(o);
+      state.review.push({ where: st.no.split("·")[0].trim() + " — not chosen",
+        what: "Missed clue: " + o.title, why: o.why.replace(/<[^>]+>/g,""), pts: 0, kind: "missed" });
+    }
+  });
+  state.score += gained; updateHUD();
+  var after = '<div class="stage-score"><span>Stage score <b>+' + gained + ' / ' + maxStage + '</b></span>' +
+    '<span>Clues so far <b>' + Math.min(10, state.clues) + ' / 10</b></span><span>Total <b>' + state.score + ' / 100</b></span></div>';
+  if (missed.length){
+    after += '<article class="card missed"><span class="tag amber">Clue' + (missed.length > 1 ? "s" : "") + ' left behind</span>' +
+      '<p>You did not choose:</p><ul>' +
+      missed.map(function(o){ return '<li><b>' + o.title + '</b> — ' + o.result.replace(/<[^>]+>/g,"") + '</li>'; }).join("") +
+      '</ul><p style="margin-top:8px">The case moves on without ' + (missed.length > 1 ? "them" : "it") + ', as real cases do.</p></article>';
+  }
+  document.getElementById("after").innerHTML = after;
+  var row = app.querySelector(".btn-row");
+  row.innerHTML = '<button class="btn" id="next-btn" type="button">' +
+    (state.stage < 2 ? "Continue →" : "Rank the differential →") + '</button>';
+  document.getElementById("next-btn").addEventListener("click", function(){
+    state.stage += 1;
+    if (state.stage <= 2) renderPickStage(); else renderRank();
+  });
+  document.getElementById("next-btn").focus();
+}
+
+/* ---------------- stage 4: ranking ---------------- */
+function renderRank(){
+  state.phase = "stage"; state.rankOrder = []; updateHUD();
+  var html = '<div class="stage-head"><span class="no">Stage 4 of 6</span>' +
+    '<h2 data-focus>Rank the differential</h2>' +
+    '<p class="stage-sub">Tap the six diagnoses in order, most likely first. Tap a ranked diagnosis again to remove it, or reset and start over. Points are awarded for each diagnosis placed in its exact position.</p>' +
+    '<p class="diff">Difficulty: harder — several of these are partly true, and only one explains everything.</p></div>' +
+    '<div class="rank-list" id="rank-slots" aria-label="Your ranking"></div>' +
+    '<div class="grid two" id="rank-opts">';
+  shuffled(RANK_ITEMS).forEach(function(it){
+    html += '<button class="opt" type="button" data-id="' + it.id + '" aria-pressed="false">' +
+      '<span class="box" aria-hidden="true"></span><span><span class="opt-title">' + it.label + '</span><span class="slot"></span></span></button>';
+  });
+  html += '</div><div id="after"></div>' +
+    '<div class="btn-row"><button class="btn" id="rank-submit" type="button" disabled>Lock in ranking</button>' +
+    '<button class="btn ghost" id="rank-reset" type="button">Reset order</button>' +
+    '<span class="pick-count" id="rank-count">Tap diagnoses in order — 0 of 6 ranked</span></div>';
+  app.innerHTML = html; scrollTop(); focusHead();
+
+  function drawSlots(){
+    var slots = document.getElementById("rank-slots"), s = "";
+    for (var i = 0; i < RANK_ITEMS.length; i++){
+      var it = RANK_ITEMS.filter(function(x){ return x.id === state.rankOrder[i]; })[0];
+      s += '<div class="rank-slot' + (it ? " filled" : "") + '"><span class="rn">' + (i + 1) + '</span>' +
+        (it ? it.label : '<span>Tap a diagnosis below…</span>') + '</div>';
+    }
+    slots.innerHTML = s;
+    app.querySelectorAll("#rank-opts .opt").forEach(function(b){
+      var idx = state.rankOrder.indexOf(b.getAttribute("data-id"));
+      b.setAttribute("aria-pressed", idx >= 0 ? "true" : "false");
+      b.querySelector(".box").textContent = idx >= 0 ? String(idx + 1) : "";
+    });
+    document.getElementById("rank-count").textContent =
+      state.rankOrder.length === RANK_ITEMS.length ? "All six ranked — ready to lock in." :
+      "Tap diagnoses in order — " + state.rankOrder.length + " of 6 ranked";
+    document.getElementById("rank-submit").disabled = state.rankOrder.length !== RANK_ITEMS.length;
+  }
+  app.querySelectorAll("#rank-opts .opt").forEach(function(b){
+    b.addEventListener("click", function(){
+      var id = b.getAttribute("data-id"), idx = state.rankOrder.indexOf(id);
+      if (idx >= 0) state.rankOrder.splice(idx, 1);
+      else if (state.rankOrder.length < RANK_ITEMS.length) state.rankOrder.push(id);
+      drawSlots();
+    });
+  });
+  document.getElementById("rank-reset").addEventListener("click", function(){ state.rankOrder = []; drawSlots(); });
+  document.getElementById("rank-submit").addEventListener("click", revealRank);
+  drawSlots();
+}
+
+function revealRank(){
+  var gained = 0;
+  RANK_ITEMS.forEach(function(it){
+    var pos = state.rankOrder.indexOf(it.id) + 1;
+    var pts = pos === it.correctPos ? it.pts : 0;
+    gained += pts;
+    var b = app.querySelector('#rank-opts .opt[data-id="' + it.id + '"]');
+    b.disabled = true;
+    b.classList.add(pts > 0 ? "revealed-clue" : "revealed-low");
+    b.querySelector(".slot").innerHTML =
+      '<span class="result">You ranked it <b>#' + pos + '</b>; it belongs at <b>#' + it.correctPos + '</b>. ' + it.why + '</span>' +
+      '<span class="verdict-line">' + (pts > 0 ? '<span class="clue-badge">✓ Correct position</span>' : '<span class="clue-badge" style="color:var(--amber)">Wrong position</span>') + ptsBadge(pts, it.pts) + '</span>';
+    state.review.push({ where:"Stage 4 — Differential", what: it.label + " ranked #" + pos + " (belongs #" + it.correctPos + ")",
+      why: it.why, pts: pts, kind: pts > 0 ? "clue" : "low" });
+  });
+  state.score += gained; updateHUD();
+  document.getElementById("after").innerHTML =
+    '<div class="stage-score"><span>Stage score <b>+' + gained + ' / 16</b></span>' +
+    '<span>Correct order: <b>'+RANK_ITEMS.slice().sort(function(a,b){return a.correctPos-b.correctPos}).map(function(x){return x.label}).join(' → ')+'</b></span>' +
+    '<span>Total <b>' + state.score + ' / 100</b></span></div>';
+  var row = app.querySelector(".btn-row");
+  row.innerHTML = '<button class="btn" id="next-btn" type="button">Commit to a diagnosis →</button>';
+  document.getElementById("next-btn").addEventListener("click", function(){ state.stage = 4; renderCommit(); });
+  document.getElementById("next-btn").focus();
+}
+
+/* ---------------- stages 5–6: single choice blocks ---------------- */
+function choiceBlock(block, groupId){
+  var html = '<div class="stage-head"><h2' + (groupId === "dx" ? " data-focus" : "") + '>' + block.title + '</h2>' +
+    '<p class="stage-sub">' + block.sub + '</p>' +
+    (block.diff ? '<p class="diff">' + block.diff + '</p>' : '') + '</div>' +
+    '<div class="grid two" id="' + groupId + '-opts">';
+  shuffled(block.options).forEach(function(o){
+    html += '<button class="opt" type="button" data-group="' + groupId + '" data-id="' + o.id + '" aria-pressed="false">' +
+      '<span class="box" aria-hidden="true"></span><span><span class="opt-title">' + o.title + '</span><span class="slot"></span></span></button>';
+  });
+  return html + '</div>';
+}
+function wireChoice(groupId, onPick){
+  app.querySelectorAll('[data-group="' + groupId + '"]').forEach(function(b){
+    b.addEventListener("click", function(){
+      app.querySelectorAll('[data-group="' + groupId + '"]').forEach(function(x){
+        x.setAttribute("aria-pressed","false"); x.querySelector(".box").textContent = "";
+      });
+      b.setAttribute("aria-pressed","true"); b.querySelector(".box").textContent = "✓";
+      onPick(b.getAttribute("data-id"));
+    });
+  });
+}
+function revealChoice(block, groupId, pickedId, where){
+  var gained = 0;
+  block.options.forEach(function(o){
+    var b = app.querySelector('[data-group="' + groupId + '"][data-id="' + o.id + '"]');
+    b.disabled = true;
+    if (o.id === pickedId){
+      gained = o.pts;
+      b.classList.add((o.kind === "clue" || o.kind === "correct") ? "revealed-clue" : "revealed-wrong");
+      b.querySelector(".slot").innerHTML = '<span class="result">' + o.why + '</span>' +
+        '<span class="verdict-line">' + kindTag(o.kind) + ptsBadge(o.pts) + '</span>';
+      state.review.push({ where: where, what: o.title, why: o.why.replace(/<[^>]+>/g,""), pts: o.pts, kind: o.kind });
+    } else if (o.kind === "clue" || o.kind === "correct"){
+      b.classList.add("revealed-useful");
+      b.querySelector(".slot").innerHTML = '<span class="result"><b>This was the answer.</b> ' + o.why + '</span>';
+    }
+  });
+  return gained;
+}
+
+function renderCommit(){
+  state.phase = "stage"; state.dxPick = null; state.precipPick = null; updateHUD();
+  app.innerHTML = '<div class="stage-head"><span class="no">Stage 5 of 6</span></div>' +
+    choiceBlock(DIAGNOSIS, "dx") + choiceBlock(PRECIPITANT, "precip") +
+    '<div id="after"></div>' +
+    '<div class="btn-row"><button class="btn" id="commit-btn" type="button" disabled>Commit</button>' +
+    '<span class="pick-count" id="commit-count">Choose a diagnosis and a precipitant.</span></div>';
+  scrollTop(); focusHead();
+  function check(){
+    var ready = state.dxPick && state.precipPick;
+    document.getElementById("commit-btn").disabled = !ready;
+    document.getElementById("commit-count").textContent = ready ? "Ready to commit — no changing after this." :
+      (!state.dxPick && !state.precipPick) ? "Choose a diagnosis and a precipitant." :
+      !state.dxPick ? "Now choose the diagnosis." : "Now choose the precipitant.";
+  }
+  wireChoice("dx", function(id){ state.dxPick = id; check(); });
+  wireChoice("precip", function(id){ state.precipPick = id; check(); });
+  document.getElementById("commit-btn").addEventListener("click", function(){
+    var gained = revealChoice(DIAGNOSIS, "dx", state.dxPick, "Stage 5 — Diagnosis") +
+                 revealChoice(PRECIPITANT, "precip", state.precipPick, "Stage 5 — Precipitant");
+    state.score += gained; updateHUD();
+    document.getElementById("after").innerHTML =
+      '<div class="stage-score"><span>Stage score <b>+' + gained + ' / 16</b></span><span>Total <b>' + state.score + ' / 100</b></span></div>';
+    var row = app.querySelector(".btn-row");
+    row.innerHTML = '<button class="btn" id="next-btn" type="button">The first move →</button>';
+    document.getElementById("next-btn").addEventListener("click", function(){ state.stage = 5; renderFirstMove(); });
+    document.getElementById("next-btn").focus();
+  });
+}
+
+function renderFirstMove(){
+  state.phase = "stage"; state.movePick = null; updateHUD();
+  app.innerHTML = '<div class="stage-head"><span class="no">Stage 6 of 6</span></div>' +
+    choiceBlock(FIRST_MOVE, "move") +
+    '<div id="after"></div>' +
+    '<div class="btn-row"><button class="btn" id="move-btn" type="button" disabled>Do it</button>' +
+    '<span class="pick-count" id="move-count">Choose your first move.</span></div>';
+  scrollTop();
+  var h = app.querySelector("h2"); h.setAttribute("tabindex","-1"); h.focus({preventScroll:true});
+  wireChoice("move", function(id){
+    state.movePick = id;
+    document.getElementById("move-btn").disabled = false;
+    document.getElementById("move-count").textContent = "Ready — the patient is waiting.";
+  });
+  document.getElementById("move-btn").addEventListener("click", function(){
+    var gained = revealChoice(FIRST_MOVE, "move", state.movePick, "Stage 6 — First move");
+    state.score += gained; updateHUD();
+    document.getElementById("after").innerHTML =
+      '<div class="stage-score"><span>Stage score <b>+' + gained + ' / 12</b></span><span>Total <b>' + state.score + ' / 100</b></span></div>';
+    var row = app.querySelector(".btn-row");
+    row.innerHTML = '<button class="btn" id="next-btn" type="button">See the verdict →</button>';
+    document.getElementById("next-btn").addEventListener("click", renderVerdict);
+    document.getElementById("next-btn").focus();
+  });
+}
+
+/* ---------------- verdict ---------------- */
+function renderVerdict(){
+  state.phase = "verdict"; updateHUD();
+  try{
+    var key = "medverse:mystery:"+CASE.slug;
+    var prev = JSON.parse(localStorage.getItem(key) || "{}");
+    localStorage.setItem(key, JSON.stringify({
+      bestScore: Math.max(prev.bestScore || 0, state.score),
+      bestClues: Math.max(prev.bestClues || 0, Math.min(10, state.clues)),
+      lastScore: state.score, lastClues: Math.min(10, state.clues),
+      plays: (prev.plays || 0) + 1, completedAt: new Date().toISOString()
+    }));
+  }catch(e){}
+  var s = state.score;
+  var grade = s >= 85 ? "Consultant-level reasoning" :
+              s >= 70 ? "Strong — the case was yours to lose" :
+              s >= 50 ? "Getting there — the clues were closer than they looked" :
+                        "Rebuild the approach — replay and spend moves on mechanism, not detours";
+  var reviewHtml = state.review.map(function(r){
+    var cls = r.pts > 0 ? (r.kind === "useful" ? "mid" : "good") : "zero";
+    return '<div class="review-item"><div class="body"><div class="where">' + r.where + '</div>' +
+      '<div class="what">' + r.what + '</div><div class="why">' + r.why + '</div></div>' +
+      '<span class="pts ' + cls + '">+' + r.pts + ' pts</span></div>';
+  }).join("");
+
+  app.innerHTML =
+  '<article class="card score-hero"><span class="tag teal">Verdict</span>' +
+    '<div class="score-big" data-focus>' + s + '<small> / 100</small></div>' +
+    '<div class="grade">' + grade + '</div>' +
+    '<p style="color:var(--muted);margin-top:6px">Clues found: <b style="color:var(--ink)">' + Math.min(10, state.clues) + ' / 10</b></p>' +
+    '<p class="dx">'+CASE.verdictDx+'</p>' +
+    '<p style="color:var(--muted);max-width:40rem;margin:10px auto 0">'+CASE.verdictSummary+'</p>' +
+  '</article>' +
+
+  '<h2 class="section-title">The numbers that made the diagnosis</h2>' +
+  '<div class="card table-card"><table><caption>Key findings against this patient — every threshold with its source</caption><thead><tr><th>Measure</th><th>Reference / threshold</th><th>This patient</th></tr></thead><tbody>'+CASE.numbers.map(function(r){return '<tr><th>'+r[0]+'</th><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'}).join('')+'</tbody></table></div>' +
+
+  '<h2 class="section-title">Traps this case was built on</h2><div class="grid two">'+CASE.traps.map(function(t){return '<article class="card trap"><span class="mark">!</span><p>'+t+'</p></article>'}).join('')+'</div>' +
+
+  '<h2 class="section-title">Reasoning review — every choice, every point</h2>' +
+  '<article class="card"><div class="review">' + reviewHtml + '</div></article>' +
+
+  '<div class="btn-row"><button class="btn" id="again-btn" type="button">Play again</button>' +
+  '<span class="pick-count">Same patient, sharper moves — options reshuffle every playthrough. Can you find all 10 clues?</span></div>';
+  scrollTop(); focusHead();
+  document.getElementById("again-btn").addEventListener("click", function(){
+    resetState(); renderIntro(); scrollTop();
+  });
+}
+
+renderIntro();
+</script>
+</body>
+</html>

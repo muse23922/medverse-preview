@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="dark"/>
 <link rel="icon" href="data:,"/>
-<title>MedVerse Clinical Mystery — OB/GYN: Embryology &amp; Physiological Changes in Pregnancy</title>
+<title>MedVerse Clinical Mystery — Obstetrics: Physiology of Pregnancy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -196,129 +196,426 @@
     html{scroll-behavior:auto}
     .trace path{animation:none; stroke-dashoffset:0}
   }
-
-  @media (max-width:560px){
-    table{font-size:.86rem; table-layout:fixed}
-    th,td{padding:10px 8px; overflow-wrap:break-word}
-    caption{padding:12px 12px 4px}
-    td .val{white-space:normal}
-    td .chip{margin-inline-start:0}
-  }
-
-  .crosslinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-  .crosslinks a{color:var(--teal);font-weight:700;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:var(--panel)}
-  .crosslinks a:hover{border-color:var(--teal)}
-  audio{width:100%;max-width:560px}
-</style>
+*{overflow-wrap:anywhere}table{table-layout:fixed;width:100%}</style>
 </head>
 <body>
-
 <div class="wrap">
   <div class="hud" role="region" aria-label="Game progress">
     <div class="hud-row">
-      <span class="brand"><b>MedVerse</b><span class="brand-long"> · Clinical Mystery · OB/GYN</span><span class="brand-short"> · Mystery</span></span>
+      <span class="brand"><b>MedVerse</b><span class="brand-long"> · Clinical Mystery · Physiology of Pregnancy</span><span class="brand-short"> · Mystery</span></span>
       <span class="hud-stats">
-        <span class="stat"><span class="dot"></span>Questions <b id="hud-clues">0 / 10</b></span>
+        <span class="stat"><span class="dot"></span>Clues <b id="hud-clues">0 / 10</b></span>
         <span class="stat score"><span class="dot"></span>Score <b id="hud-score">0 / 100</b></span>
       </span>
     </div>
-    <div class="progress" id="hud-progress" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-    <div class="hud-stage" id="hud-stage"></div>
+    <div class="progress" id="hud-progress" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="hud-stage" id="hud-stage">The case file is open — diagnosis unknown.</div>
   </div>
+
   <main id="app"></main>
+
   <footer>
-    <p><b>MedVerse · Clinical Mystery — Embryology &amp; Physiological Changes in Pregnancy.</b> A fictional case, built for education only; real decisions follow the patient&rsquo;s case and current guidelines.</p>
-    <p>Sources: <span class="chip malzama">Malzama</span> OB/GYN course handouts — <i>Physiological changes during pregnancy</i> and <i>Embryology &amp; genetics</i> (handouts-old archive). Every number below is taken from those handouts; the patient&rsquo;s own readings are part of the fictional case.</p>
+    <p><a href="index.html" style="color:var(--teal);font-weight:700">← MedVerse home</a></p>
+    <p>MedVerse · Clinical Mystery — Obstetrics, Physiology of Pregnancy. A fictional patient, built for education only; real treatment decisions follow the patient's case and current guidelines.</p>
+    <p>Every medical number is labelled with its source: <span class="chip malzama">Malzama</span> from our Malzama, built from the handout, or <span class="chip standard">Standard external</span> a standard value from an external reference. The patient's own readings are part of the fictional case.</p>
   </footer>
 </div>
+
 <script>
 "use strict";
-var MAL='<span class="chip malzama">Malzama</span>', STD='<span class="chip standard">Standard external</span>';
-var DATA={"subject": "OB/GYN", "title": "Embryology & Physiological Changes in Pregnancy", "caseTitle": "The Healthy Woman Whose Labs Look Wrong", "lede": "A normal pregnancy rewrites almost every reference range you memorised. Ten tricky questions on which &lsquo;abnormal&rsquo; results are physiology — and which one is never normal.", "caseText": "A healthy woman in her third trimester comes for a routine antenatal visit. She feels well, but her file is full of results that would alarm you in any other adult: a lower haemoglobin than last year, a white cell count that looks infective, glucose in the urine, a soft systolic murmur, and a blood pressure lower than her booking value. Your job: separate adaptation from disease.", "vitals": ["Fictional case", "Third trimester", "Feels well", "No bleeding, no pain"], "legend": "<div class=\"legend\" aria-label=\"Source legend\"><span><b>Sources:</b> every medical claim is labelled.</span><span><span class=\"chip malzama\">Malzama</span> from the course material</span><span><span class=\"chip standard\">Standard external</span> standard knowledge beyond it</span></div>", "cross": "<nav class=\"crosslinks\" aria-label=\"Other modes for this topic\"><a href=\"ob-physiology-osce.html\">AI OSCE — OB Physiology</a><a href=\"ob-physiology-explain.html\">Explain the Impossible — OB Physiology</a><a href=\"index.html\">MedVerse home</a></nav>", "verdict": "Pregnancy is a <span>high-flow, diluted, hypercoagulable</span> state — most &lsquo;abnormal&rsquo; numbers are the adaptation, not the disease.", "traps": ["<b>Dilution is not anaemia:</b> plasma volume rises more than red cell mass, so haemoglobin falls while oxygen-carrying capacity rises.", "<b>Direction matters:</b> a systolic ejection murmur and a falling diastolic pressure can be normal; a diastolic murmur and a rising blood pressure never are.", "<b>Supine is not neutral:</b> the gravid uterus compresses the inferior vena cava, so position alone can drop cardiac output."], "questions": [{"q": "Her haemoglobin is lower than before pregnancy, yet she is not anaemic. Why?", "sub": "", "options": ["Red cell mass falls in pregnancy, so haemoglobin truly drops", "Plasma volume rises by up to 50% while red cell mass rises by about 30%, so the measured haemoglobin is diluted", "The placenta consumes her red cells in the third trimester", "Haemoglobin measurement is unreliable in pregnancy and should be ignored"], "correct": 1, "why": "Plasma volume increases up to 50% and red cell mass by about 30%; calculated haemoglobin and haematocrit fall by about 15%, with the nadir at 28–30 weeks — a physiologic dilutional effect, not anaemia.", "chip": "mal"}, {"q": "Which blood pressure pattern is the normal one in pregnancy?", "sub": "", "options": ["Systolic and diastolic both rise steadily from the first trimester", "Both decline early, reach a nadir by 24–28 weeks, then rise toward term without quite reaching the pre-pregnancy baseline", "Blood pressure is unchanged until labour, when it falls", "Diastolic rises while systolic falls, widening the pulse pressure"], "correct": 1, "why": "Both values decline early in the first trimester, nadir at 24–28 weeks, then gradually rise toward term but never quite to baseline. Diastolic falls more than systolic, by as much as 15 mm Hg — and blood pressure is never normally elevated in pregnancy.", "chip": "mal"}, {"q": "She feels faint lying flat on her back for the examination, and recovers on her left side. Mechanism?", "sub": "", "options": ["The fetus compresses her aorta, cutting off brain perfusion directly", "Cardiac output is lowest supine because the gravid uterus compresses the inferior vena cava and reduces venous return; it is highest in the left lateral position", "Progesterone causes sudden vasodilation whenever she lies flat", "Her blood pressure nadir at this gestation makes any lying position unsafe"], "correct": 1, "why": "Cardiac output depends on maternal position: lowest supine from inferior vena cava compression with decreased cardiac return, highest in the left lateral position.", "chip": "mal"}, {"q": "A soft systolic ejection murmur is heard along the left sternal border. The correct interpretation?", "sub": "", "options": ["Always pathological — refer for echocardiography before delivery", "Normal in pregnancy, from increased cardiac output passing through the aortic and pulmonary valves", "Normal only if she also has a diastolic murmur", "A sign of anaemia until proven otherwise"], "correct": 1, "why": "A systolic ejection murmur along the left sternal border is normal in pregnancy. The trap is the reverse: diastolic murmurs are never normal in pregnancy and must be investigated.", "chip": "mal"}, {"q": "Her white cell count is up to 16,000/mm³ in the third trimester with no fever or symptoms. Best reading?", "sub": "", "options": ["Occult infection until proven otherwise — start antibiotics", "WBC count rises progressively in pregnancy, with a mean value up to 16,000/mm³ in the third trimester", "Leukocytosis in pregnancy always means chorioamnionitis", "The count is meaningless because platelets also rise"], "correct": 1, "why": "WBC count increases progressively during pregnancy to a mean of up to 16,000/mm³ in the third trimester. Platelet reference range, by contrast, is unchanged.", "chip": "mal"}, {"q": "Glucose appears in her urine while her blood glucose is normal. Why can this be physiological?", "sub": "", "options": ["The placenta leaks glucose into the maternal urine", "GFR rises by about 50% and the tubular reabsorption threshold for glucose falls, so more filtered glucose escapes into urine", "Progesterone blocks all tubular reabsorption in pregnancy", "It cannot — glycosuria in pregnancy always means diabetes"], "correct": 1, "why": "GFR, renal plasma flow and creatinine clearance rise by about 50% by the end of the first trimester, and the glucose reabsorption threshold falls from 195 to 155 mg/dL, so urine glucose normally increases. Urine protein, however, remains unchanged.", "chip": "mal"}, {"q": "Her serum creatinine is lower than her pre-pregnancy value. A colleague calls it &lsquo;too good to be true&rsquo;. Who is right?", "sub": "", "options": ["The colleague — creatinine should rise as the kidneys work harder", "It is expected: increased GFR lowers serum BUN, creatinine and uric acid by about 25%", "It means she is overhydrated and needs fluid restriction", "Creatinine only falls after delivery, never during pregnancy"], "correct": 1, "why": "The roughly 50% rise in GFR causes about a 25% decrease in serum BUN, creatinine and uric acid — so a &lsquo;normal non-pregnant&rsquo; creatinine in pregnancy may actually signal renal impairment.", "chip": "mal"}, {"q": "Why is pregnancy a hypercoagulable state, and why does that pairing make sense?", "sub": "", "options": ["Platelets double, so clots form faster", "Coagulation factors V, VII, VIII, IX, XII and von Willebrand factor increase progressively, protecting against haemorrhage at delivery", "ESR rises, and sedimentation itself causes thrombosis", "Plasma volume expansion concentrates clotting factors"], "correct": 1, "why": "Factors V, VII, VIII, IX, XII and von Willebrand factor increase progressively, producing a hypercoagulable state. ESR also rises in pregnancy, but that is an effect of increased gamma globulins, not the clotting mechanism.", "chip": "mal"}, {"q": "Her arterial PCO₂ is about 30 mm Hg with a pH of 7.45. Interpretation?", "sub": "", "options": ["Respiratory failure — she is retaining acid", "Normal: tidal volume rises by up to 40% while respiratory rate is unchanged, producing a compensated respiratory alkalosis", "Metabolic alkalosis from vomiting, unrelated to pregnancy", "Impossible — PCO₂ never changes in pregnancy"], "correct": 1, "why": "Tidal volume and minute ventilation rise by up to 40% with respiratory rate unchanged; PCO₂ falls from 40 to 30 mm Hg and pH rises from 7.40 to 7.45, with renal bicarbonate loss compensating.", "chip": "mal"}, {"q": "Embryology trap: fertilisation and implantation — which sequence is correct?", "sub": "", "options": ["Fertilisation in the uterus, implantation in the oviduct", "Fertilisation usually in the distal oviduct; the morula enters the uterus around day 3 and the blastocyst implants on the endometrium around day 6, its outer layer becoming trophoblast/placenta", "Implantation first, then fertilisation inside the endometrium", "The inner cell mass becomes the placenta and the outer layer becomes the embryo"], "correct": 1, "why": "Fertilisation usually occurs in the distal oviduct. The morula enters the uterus on day 3, differentiates into a hollow blastocyst, and implants around day 6; the outer layer becomes trophoblast/placenta and the inner cell mass becomes the embryo.", "chip": "mal"}]};
+var STD='<span class="chip standard">Standard external</span>';
+var MAL='<span class="chip malzama">Malzama</span>';
+var CASE={"slug": "ob-physiology", "subject": "Obstetrics", "title": "Physiology of Pregnancy", "caseTitle": "Breathless, swollen and 'anaemic' at 30 weeks", "setting": "Antenatal clinic — routine visit, she asks for 'something for the water and the breathlessness'", "presentation": "A 27-year-old, gravida 2 para 1, at <b>30 weeks</b> reports 6 weeks of gradually increasing <b>breathlessness on climbing stairs</b>, evening <b>ankle swelling</b> and occasional <b>palpitations</b>. A neighbour told her this is 'heart failure and anaemia'. She feels fetal movements well. No diagnosis is given — work it out from what you choose to ask, examine and test.", "vitals": ["BP 108/68 mmHg", "HR 92/min", "RR 20/min", "SpO₂ 98% air", "Temp 36.8 °C"], "stages": [{"title": "Stage 1 · History", "sub": "Choose the questions that separate adaptation from disease", "diff": "Hard", "pick": 4, "pickLabel": "Pick 4 questions", "options": [{"id": "s1a", "title": "Any chest pain, coughing blood, or one leg much more swollen/painful?", "hint": "PE red flags", "pts": 5, "kind": "clue", "result": "None. Breathlessness is gradual, symmetrical ankle swelling only, no pleuritic pain or haemoptysis.", "why": "A gradual, symmetrical picture without PE red flags points away from pulmonary embolism — the dangerous mimic you must actively exclude."}, {"id": "s1b", "title": "Did you have breathlessness or swelling before pregnancy?", "hint": "Baseline", "pts": 0, "kind": "wrong", "result": "No — she was fully active, no asthma or cardiac history.", "why": "Useful background, but a negative past history alone does not explain the current physiology or exclude new disease."}, {"id": "s1c", "title": "Headache, visual change, epigastric pain, or sudden swelling of face/hands?", "hint": "Pre-eclampsia screen", "pts": 5, "kind": "clue", "result": "None. Swelling is ankles only, worse by evening, better after a night with legs up.", "why": "Dependent evening oedema without headache/visual/epigastric symptoms argues against pre-eclampsia, where oedema is more generalised and BP rises."}, {"id": "s1d", "title": "How much salt and water do you take? Should we restrict both?", "hint": "Diet trap", "pts": 0, "kind": "wrong", "result": "Normal diet; she already tried cutting fluids and felt worse and thirsty.", "why": "Trap: fluid/salt restriction does not treat physiological oedema and can compromise plasma-volume expansion."}, {"id": "s1e", "title": "Orthopnoea, waking gasping at night, or breathless at rest?", "hint": "Cardiac failure screen", "pts": 5, "kind": "clue", "result": "No. She sleeps flat on one pillow, never wakes gasping, and is comfortable at rest — only stairs provoke it.", "why": "Exertional dyspnoea with no orthopnoea/PND/rest dyspnoea fits progesterone-driven hyperventilation and raised diaphragm, not decompensated heart failure."}, {"id": "s1f", "title": "Heat intolerance, tremor, weight loss despite eating, diarrhoea?", "hint": "Thyroid screen", "pts": 3, "kind": "useful", "result": "Mild warmth only; weight is gaining appropriately, no tremor or diarrhoea.", "why": "Useful: palpitations + warmth suggest thyrotoxicosis, but appropriate weight gain makes it unlikely; pregnancy itself raises heart rate and warmth."}, {"id": "s1g", "title": "Exactly which week did the swelling start, morning or evening first?", "hint": "Timing detail", "pts": 0, "kind": "wrong", "result": "She cannot recall the exact week; evenings are worse.", "why": "The evening pattern was already the clue — chasing an exact week adds nothing and wastes a pick."}, {"id": "s1h", "title": "Any fever, burning urine, or reduced fetal movements?", "hint": "Infection / fetal", "pts": 0, "kind": "wrong", "result": "No fever or dysuria; movements are normal.", "why": "Reassuring, but it does not discriminate between the main cardiorespiratory differentials here."}], "no": "Stage 1 of 6"}, {"title": "Stage 2 · Examination", "sub": "Examine for the signs that would change management", "diff": "Hard", "pick": 3, "pickLabel": "Pick 3 examinations", "options": [{"id": "s2a", "title": "BP (seated, correct cuff) + urine dipstick for protein", "hint": "Pre-eclampsia gate", "pts": 6, "kind": "clue", "result": "BP 108/68, urine protein negative, no hyperreflexia/clonus.", "why": "Normal BP with no proteinuria at 30 weeks makes pre-eclampsia very unlikely despite the oedema."}, {"id": "s2b", "title": "Fundal height and fetal heart", "hint": "Fetal growth", "pts": 0, "kind": "wrong", "result": "Fundus appropriate for dates, fetal heart present and regular.", "why": "Reassuring for the fetus, but it does not explain her breathlessness, oedema or palpitations."}, {"id": "s2c", "title": "JVP, heart sounds/murmurs, lung bases, liver edge", "hint": "Cardiac failure signs", "pts": 6, "kind": "clue", "result": "JVP not raised, soft flow murmur only, lungs clear, no hepatomegaly, mild pitting ankle oedema.", "why": "No raised JVP, crackles or hepatomegaly = no congestion. A soft flow murmur is common with increased cardiac output in pregnancy."}, {"id": "s2d", "title": "Thyroid palpation and eye signs", "hint": "Goitre / Graves'", "pts": 0, "kind": "wrong", "result": "Thyroid just palpable, soft, no bruit, no eye signs.", "why": "Mild thyroid enlargement can be physiological; without eye signs/tremor/weight loss this does not make thyrotoxicosis."}, {"id": "s2e", "title": "Calf tenderness and leg circumference difference", "hint": "DVT signs", "pts": 6, "kind": "clue", "result": "Both calves soft, non-tender, equal circumference; oedema symmetrical.", "why": "Symmetrical painless oedema argues strongly against DVT as the cause of swelling/breathlessness."}, {"id": "s2f", "title": "Pallor of conjunctivae and koilonychia", "hint": "Anaemia signs", "pts": 2, "kind": "useful", "result": "Mild pallor, no koilonychia or angular stomatitis.", "why": "Useful prompt to check Hb/iron, but pallor is unreliable and mild Hb fall is expected from plasma-volume expansion."}, {"id": "s2g", "title": "BMI and waist circumference", "hint": "Metabolic", "pts": 0, "kind": "wrong", "result": "BMI in normal range for pregnancy booking.", "why": "Does not discriminate adaptation from PE, cardiac failure or pre-eclampsia in this presentation."}, {"id": "s2h", "title": "Breast and abdominal striae inspection", "hint": "Skin changes", "pts": 0, "kind": "wrong", "result": "Striae present.", "why": "A normal pregnancy change — zero discriminating value for breathlessness and oedema."}], "no": "Stage 2 of 6"}, {"title": "Stage 3 · Investigations", "sub": "Order only what settles the differential", "diff": "Hard", "pick": 4, "pickLabel": "Pick 4 investigations", "options": [{"id": "s3a", "title": "CBC + ferritin", "hint": "Dilution vs iron deficiency", "pts": 5, "kind": "clue", "result": "Hb 10.8 g/dL, MCV normal, ferritin normal.", "why": "Plasma volume rises more than red-cell mass, so Hb concentration falls — 'dilutional/physiological anaemia' — with normal iron stores."}, {"id": "s3b", "title": "ECG", "hint": "Palpitations", "pts": 0, "kind": "wrong", "result": "Sinus tachycardia tendency, otherwise normal; no ischaemic change.", "why": "Non-specific in pregnancy and does not separate adaptation from PE/thyroid disease here."}, {"id": "s3c", "title": "Pulse oximetry + respiratory exam already done; ABG if indicated", "hint": "Gas exchange", "pts": 5, "kind": "clue", "result": "SpO₂ 98% on air; no hypoxia. (Pregnancy normally lowers PaCO₂ via hyperventilation.)", "why": "Normal oxygenation with exertional-only dyspnoea fits physiological hyperventilation, not PE or pulmonary oedema."}, {"id": "s3d", "title": "TSH / free T4", "hint": "Thyroid mimic", "pts": 5, "kind": "clue", "result": "TSH low-normal for trimester, free T4 normal.", "why": "hCG and increased binding proteins shift thyroid tests in pregnancy; normal free T4 with weight gain argues against true thyrotoxicosis."}, {"id": "s3e", "title": "D-dimer", "hint": "PE test trap", "pts": 0, "kind": "wrong", "result": "Raised — as it commonly is in normal pregnancy.", "why": "Classic trap: D-dimer rises physiologically in pregnancy, so a raised value does not diagnose PE and can trigger needless anticoagulation/imaging."}, {"id": "s3f", "title": "Urine protein quantification + platelets/LFTs/creatinine", "hint": "Pre-eclampsia labs", "pts": 5, "kind": "clue", "result": "No significant proteinuria; platelets, LFTs and creatinine normal (creatinine low-normal).", "why": "Normal labs close the pre-eclampsia door; low-normal creatinine reflects increased GFR in pregnancy, not renal failure."}, {"id": "s3g", "title": "BNP and echocardiogram for everyone with ankle oedema", "hint": "Over-testing", "pts": 0, "kind": "wrong", "result": "Not indicated as a blanket test; no congestion signs to justify it first-line.", "why": "Trap of over-investigation: without orthopnoea, raised JVP or crackles, echo/BNP are not the first move."}, {"id": "s3h", "title": "Serum albumin alone to 'prove' malnutrition", "hint": "Albumin trap", "pts": 0, "kind": "wrong", "result": "Albumin mildly low.", "why": "Albumin concentration falls with plasma-volume expansion/haemodilution; alone it does not prove malnutrition or liver disease."}], "no": "Stage 3 of 6"}], "rank": [{"id": "r1", "label": "Physiological adaptation of pregnancy", "correctPos": 1, "pts": 6, "why": "Gradual exertional dyspnoea, dependent oedema, palpitations, dilutional Hb fall, normal BP/urine/oxygenation and no congestion."}, {"id": "r2", "label": "Iron-deficiency anaemia", "correctPos": 2, "pts": 4, "why": "Possible contributor to breathlessness/pallor, but ferritin/MCV normal and Hb fall is mild and dilutional."}, {"id": "r3", "label": "Pre-eclampsia", "correctPos": 3, "pts": 2, "why": "Oedema raises it, but BP normal, no proteinuria, no headache/visual/epigastric features, labs normal."}, {"id": "r4", "label": "Pulmonary embolism", "correctPos": 4, "pts": 2, "why": "Must exclude in any breathless pregnant patient, but gradual, no chest pain/haemoptysis, SpO₂ normal, legs symmetrical."}, {"id": "r5", "label": "Thyrotoxicosis", "correctPos": 5, "pts": 1, "why": "Palpitations/warmth overlap, but weight gain appropriate and free T4 normal."}, {"id": "r6", "label": "Decompensated cardiac disease", "correctPos": 6, "pts": 1, "why": "No orthopnoea/PND, JVP not raised, lungs clear — least supported."}], "diagnosis": {"title": "Diagnosis", "sub": "What best explains the whole picture?", "diff": "Hard", "options": [{"id": "d1", "title": "Pre-eclampsia with pulmonary oedema", "pts": 0, "kind": "wrong", "why": "Oedema alone is not pre-eclampsia: BP, urine and labs are normal and lungs are clear."}, {"id": "d2", "title": "Physiological cardiovascular/respiratory adaptation of pregnancy (incl. dilutional anaemia)", "pts": 10, "kind": "clue", "why": "Increased plasma volume and cardiac output, decreased systemic vascular resistance, progesterone hyperventilation and dependent oedema explain every feature."}, {"id": "d3", "title": "Pulmonary embolism", "pts": 0, "kind": "wrong", "why": "No pleuritic pain, haemoptysis, hypoxia or unilateral leg signs; course is gradual over weeks."}, {"id": "d4", "title": "Thyrotoxicosis", "pts": 0, "kind": "wrong", "why": "Palpitations overlap, but appropriate weight gain and normal free T4 argue against it."}, {"id": "d5", "title": "Iron-deficiency anaemia as sole cause", "pts": 0, "kind": "wrong", "why": "Ferritin/MCV normal; mild Hb fall is dilutional and does not explain oedema."}, {"id": "d6", "title": "Heart failure", "pts": 0, "kind": "wrong", "why": "No orthopnoea/PND, raised JVP, crackles or hepatomegaly."}]}, "precipitant": {"title": "Underlying mechanism", "sub": "What drives these changes?", "diff": "Hard", "options": [{"id": "p1", "title": "Plasma volume expanding more than red-cell mass, with increased cardiac output and reduced vascular resistance", "pts": 6, "kind": "clue", "why": "This haemodilution lowers Hb/albumin concentration while output rises — adaptation, not blood loss or failure."}, {"id": "p2", "title": "Excess salt and water intake", "pts": 0, "kind": "wrong", "why": "Restricting salt/fluid does not correct physiological oedema and may harm volume expansion."}, {"id": "p3", "title": "Placental anti-angiogenic factors causing endothelial leak", "pts": 0, "kind": "wrong", "why": "That is pre-eclampsia pathophysiology — BP/urine/labs here are normal."}, {"id": "p4", "title": "Venous thrombus obstructing return", "pts": 0, "kind": "wrong", "why": "Swelling is symmetrical and painless with equal calves."}, {"id": "p5", "title": "Autoimmune thyroid stimulation", "pts": 0, "kind": "wrong", "why": "No Graves' features and free T4 normal."}, {"id": "p6", "title": "Chronic blood loss", "pts": 0, "kind": "wrong", "why": "Ferritin normal, no bleeding history."}]}, "firstMove": {"title": "First move", "sub": "Safest next step now?", "diff": "Hard", "options": [{"id": "f1", "title": "Start a diuretic and restrict fluids for the oedema", "pts": 0, "kind": "wrong", "why": "Diuretics/fluid restriction treat congestion she does not have and can reduce placental perfusion."}, {"id": "f2", "title": "Anticoagulate because D-dimer is raised", "pts": 0, "kind": "wrong", "why": "D-dimer rises in normal pregnancy; anticoagulating on it alone exposes her to bleeding risk without a PE diagnosis."}, {"id": "f3", "title": "Reassure with explanation, routine antenatal care, iron-rich diet/iron only if indicated, leg elevation/activity, and clear red-flag return advice", "pts": 12, "kind": "clue", "why": "Correct: name the adaptation, keep surveillance (BP/urine/growth), and safety-net for chest pain, rest dyspnoea, headache/visual change, reduced movements or unilateral leg pain/swelling."}, {"id": "f4", "title": "Induce labour at 30 weeks to 'cure' breathlessness", "pts": 0, "kind": "wrong", "why": "No maternal/fetal indication; prematurity harm far outweighs physiological symptoms."}, {"id": "f5", "title": "Start antithyroid treatment for palpitations", "pts": 0, "kind": "wrong", "why": "Free T4 normal — treating a number would harm mother and fetus."}, {"id": "f6", "title": "Transfuse blood for Hb 10.8 g/dL", "pts": 0, "kind": "wrong", "why": "Dilutional fall with normal ferritin and no symptoms of severe anaemia is not a transfusion indication."}]}, "verdictDx": "Physiological adaptation of pregnancy — not PE, pre-eclampsia, heart failure or thyrotoxicosis", "verdictSummary": "Plasma volume and cardiac output rise, vascular resistance falls, progesterone drives hyperventilation and the enlarging uterus raises the diaphragm: exertional dyspnoea, dependent evening oedema, palpitations, a soft flow murmur and a dilutional Hb fall follow. Normal BP/urine, SpO₂, JVP/lungs and ferritin/free T4 are the discriminators. Manage with explanation, routine antenatal surveillance and explicit red-flag safety-netting — no diuretic, anticoagulant, transfusion or fluid restriction.", "numbers": [["Plasma volume rise", "<span class='chip'>Malzama</span> ~40–50% rise, exceeding red-cell mass rise", "Hb 10.8 g/dL, ferritin normal"], ["Cardiac output", "<span class='chip'>Malzama</span> rises ~30–50% in pregnancy", "HR 92/min, soft flow murmur"], ["Blood pressure", "<span class='chip'>Standard</span> pre-eclampsia threshold ≥140/90 mmHg", "108/68 mmHg, protein negative"], ["Oxygen saturation", "<span class='chip'>Standard</span> hypoxia would support PE/oedema", "98% on air"], ["GFR / creatinine", "<span class='chip'>Malzama</span> GFR rises, creatinine falls in pregnancy", "Creatinine low-normal"]], "traps": ["Raised D-dimer in normal pregnancy does not diagnose PE.", "Ankle oedema alone is not pre-eclampsia — check BP, urine and symptoms.", "Dilutional Hb fall ≠ iron deficiency or transfusion trigger; check ferritin.", "Diuretics/fluid restriction for physiological oedema can harm placental perfusion."]};
+var STAGES=CASE.stages;
+var RANK_ITEMS=CASE.rank;
+var DIAGNOSIS=CASE.diagnosis;
+var PRECIPITANT=CASE.precipitant;
+var FIRST_MOVE=CASE.firstMove;
 var state;
-function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-function shuffled(arr){var o=arr.slice();for(var i=o.length-1;i>0;i--){var j=Math.floor(state.rng()*(i+1));var x=o[i];o[i]=o[j];o[j]=x}return o}
-function reset(){var seed=(Date.now()^Math.floor(Math.random()*0xFFFFFFFF))>>>0;
- state={i:0,score:0,phase:"intro",sel:null,review:[],rng:mulberry32(seed),order:[]};
- state.order=DATA.questions.map(function(q){return shuffled(q.options.map(function(_,k){return k}))});}
-var app=document.getElementById("app");
-function hud(){document.getElementById("hud-score").textContent=state.score+" / 100";
- document.getElementById("hud-clues").textContent=(state.phase==="verdict"?DATA.questions.length:state.i)+" / "+DATA.questions.length;
- var bars=document.getElementById("hud-progress").children;
- for(var k=0;k<bars.length;k++)bars[k].className=(state.phase==="verdict"||k<state.i)?"done":(k===state.i&&state.phase!=="intro"?"now":"");
- document.getElementById("hud-stage").textContent=state.phase==="intro"?"Read the case, then commit — options shuffle every run.":
-  state.phase==="verdict"?"Verdict — every choice reviewed.":"Question "+(state.i+1)+" of "+DATA.questions.length+" · tricky on purpose";}
-function focusHead(){var h=app.querySelector("[data-focus]");if(h){h.setAttribute("tabindex","-1");h.focus({preventScroll:true})}}
-function goTop(){window.scrollTo({top:0,behavior:"smooth"});focusHead()}
-function grade(s){return s>=90?"Examiner-proof":s>=75?"Strong — traps mostly dodged":s>=60?"Passing, but the traps bit":"The traps won this round — review and rerun"}
-function render(){
- hud();
- if(state.phase==="intro"){
-  app.innerHTML='<header class="hero"><div class="crumb"><span>MedVerse</span><span class="dot"></span><span>'+DATA.subject+'</span><span class="dot"></span><span class="here">Clinical Mystery — '+DATA.title+'</span></div>'
-  +'<h1 data-focus>'+DATA.caseTitle+'</h1><p class="lede">'+DATA.lede+'</p>'
-  +'<svg class="trace" viewBox="0 0 900 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 H180 L205 14 L232 52 L258 34 H470 L495 10 L525 56 L550 34 H900"/></svg>'
-  +DATA.legend
-  +'<div class="card case-card"><span class="tag rose">The case</span><p class="present">'+DATA.caseText+'</p><div class="vitals-strip">'
-  +DATA.vitals.map(function(v){return '<span>'+v+'</span>'}).join("")+'</div></div>'
-  +'<div class="card how"><span class="tag teal">How the mystery runs</span><ol>'
-  +'<li><b>10 tricky questions</b>, 10 points each — distractors are real exam traps, not filler.</li>'
-  +'<li><b>Options shuffle</b> on every run and every restart, so letters never memorise the answer.</li>'
-  +'<li><b>Commit, then learn</b> — each reveal explains why the trap was tempting.</li></ol>'
-  +'<div class="btn-row"><button class="btn" id="start-btn" type="button">Start the mystery</button></div></div>'+DATA.cross+'</header>';
-  document.getElementById("start-btn").addEventListener("click",function(){state.phase="q";render();goTop()});
-  return;
- }
- if(state.phase==="verdict"){
-  var rows=state.review.map(function(r,k){
-   return '<div class="review-item"><div class="body"><div class="where">Question '+(k+1)+'</div><div class="what">'+r.q+'</div>'
-   +'<div class="why">You chose: <b>'+r.picked+'</b>'+(r.ok?"":' · Correct: <b>'+r.correct+'</b>')+'<br>'+r.why+(r.chip==="mal"?MAL:STD)+'</div></div>'
-   +'<span class="pts '+(r.ok?"good":"zero")+'">'+(r.ok?"+10":"0")+' pts</span></div>'}).join("");
-  app.innerHTML='<div class="card score-hero"><div class="score-big" data-focus>'+state.score+'<small> / 100</small></div>'
-  +'<div class="grade">'+grade(state.score)+'</div><p class="dx">'+DATA.verdict+'</p>'
-  +'<div class="btn-row" style="justify-content:center"><button class="btn" id="again-btn" type="button">Rerun — options reshuffle</button></div></div>'
-  +'<h2 class="section-title">Traps this case was built on</h2><div class="grid">'
-  +DATA.traps.map(function(t){return '<div class="card"><div class="trap"><span class="mark">!</span><p>'+t+'</p></div></div>'}).join("")+'</div>'
-  +'<h2 class="section-title">Reasoning review — every choice, every point</h2><div class="card review">'+rows+'</div>'+DATA.cross;
-  document.getElementById("again-btn").addEventListener("click",function(){reset();state.phase="q";render();goTop()});
-  return;
- }
- var q=DATA.questions[state.i], ord=state.order[state.i];
- var letters=["A","B","C","D","E"];
- app.innerHTML='<div class="stage-head"><span class="no">Question '+(state.i+1)+' of '+DATA.questions.length+'</span>'
-  +'<h2 data-focus>'+q.q+'</h2><p class="stage-sub">'+(q.sub||"One best answer. The wrong options are wrong for a reason worth knowing.")+'</p>'
-  +'<span class="diff">Tricky — read every option before committing.</span></div>'
-  +'<div class="grid" id="opts" role="group" aria-label="Answer options">'
-  +ord.map(function(oi,pos){return '<button class="opt" type="button" data-oi="'+oi+'" aria-pressed="false"><span class="box">'+letters[pos]+'</span><span><span class="opt-title">'+q.options[oi]+'</span><span class="result" hidden></span></span></button>'}).join("")
-  +'</div><div class="btn-row"><button class="btn" id="commit-btn" type="button" disabled>Commit answer</button>'
-  +'<span class="pick-count" id="pick-count">Pick one option</span></div>'
-  +'<div id="after"></div>';
- var btns=app.querySelectorAll("#opts .opt");
- btns.forEach(function(b){b.addEventListener("click",function(){
-   state.sel=parseInt(b.getAttribute("data-oi"),10);
-   btns.forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
-   document.getElementById("commit-btn").disabled=false;
-   document.getElementById("pick-count").textContent="Committed answers cannot be changed";
- })});
- document.getElementById("commit-btn").addEventListener("click",function(){
-   var ok=state.sel===q.correct; if(ok)state.score+=10;
-   state.review.push({q:q.q,picked:q.options[state.sel],correct:q.options[q.correct],ok:ok,why:q.why,chip:q.chip});
-   btns.forEach(function(b){b.disabled=true;var oi=parseInt(b.getAttribute("data-oi"),10);
-     if(oi===q.correct)b.classList.add("revealed-clue");
-     if(oi===state.sel&&!ok)b.classList.add("revealed-wrong");
-     if(oi===q.correct||oi===state.sel){var r=b.querySelector(".result");r.hidden=false;
-       r.innerHTML=(oi===q.correct?"<b>Correct.</b> ":"<b>Your pick — the trap.</b> ")+(oi===q.correct?q.why:"")+(oi===q.correct?(q.chip==="mal"?MAL:STD):"");}
-   });
-   this.disabled=true; document.getElementById("pick-count").textContent=ok?"+10 pts":"0 pts — see the correct option";
-   hud();
-   var last=state.i===DATA.questions.length-1;
-   document.getElementById("after").innerHTML='<div class="stage-score"><span>Score so far <b>'+state.score+' / 100</b></span>'
-    +'<button class="btn" id="next-btn" type="button" style="margin-inline-start:auto">'+(last?"See the verdict":"Next question")+'</button></div>';
-   document.getElementById("next-btn").addEventListener("click",function(){
-     if(last){state.phase="verdict"}else{state.i++;state.sel=null} render();goTop()});
-   document.getElementById("next-btn").focus();
- });
+function mulberry32(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function shuffled(arr){
+  var out = arr.slice(), rng = state.rng;
+  for (var i = out.length - 1; i > 0; i--){ var j = Math.floor(rng() * (i + 1)); var tmp = out[i]; out[i] = out[j]; out[j] = tmp; }
+  return out;
 }
-reset();render();
+function resetState(){
+  var seed = (Date.now() ^ Math.floor(Math.random() * 0xFFFFFFFF)) >>> 0;
+  state = { stage:0, score:0, clues:0, review:[], selected:{}, revealed:false,
+            rankOrder:[], dxPick:null, precipPick:null, movePick:null, phase:"intro",
+            seed:seed, rng:mulberry32(seed) };
+}
+resetState();
+
+var app = document.getElementById("app");
+function esc(s){ return s; }
+function updateHUD(){
+  document.getElementById("hud-clues").textContent = Math.min(10, state.clues) + " / 10";
+  document.getElementById("hud-score").textContent = state.score + " / 100";
+  var bars = document.getElementById("hud-progress").children;
+  var labels = ["The case file is open — diagnosis unknown.",
+    "Stage 1 of 6 · History", "Stage 2 of 6 · Examination", "Stage 3 of 6 · Investigations",
+    "Stage 4 of 6 · Rank the differential", "Stage 5 of 6 · Commit to a diagnosis",
+    "Stage 6 of 6 · The first move", "Verdict"];
+  var cur = state.phase === "intro" ? 0 : state.phase === "verdict" ? 7 : state.stage + 1;
+  for (var i = 0; i < 6; i++){
+    bars[i].className = i < cur - 1 || state.phase === "verdict" ? "done" : (i === cur - 1 ? "now" : "");
+  }
+  document.getElementById("hud-stage").textContent = labels[cur];
+}
+function scrollTop(){ window.scrollTo({top:0, behavior:"smooth"}); }
+function focusHead(){
+  var h = app.querySelector("[data-focus]");
+  if (h){ h.setAttribute("tabindex","-1"); h.focus({preventScroll:true}); }
+}
+function ptsBadge(pts, max){
+  var cls = pts === max ? "good" : (pts > 0 ? "mid" : "zero");
+  return '<span class="pts ' + cls + '">+' + pts + (max ? " / " + max : "") + ' pts</span>';
+}
+function kindTag(kind){
+  if (kind === "clue") return '<span class="clue-badge">★ Clue found</span>';
+  if (kind === "correct") return '<span class="clue-badge" style="color:var(--teal)">✓ Correct</span>';
+  if (kind === "useful") return '<span class="clue-badge" style="color:var(--blue)">Useful, not decisive</span>';
+  if (kind === "danger") return '<span class="clue-badge" style="color:var(--rose)">Dangerous</span>';
+  if (kind === "wrong") return '<span class="clue-badge" style="color:var(--rose)">Wrong</span>';
+  return '<span class="clue-badge" style="color:var(--amber)">Low yield</span>';
+}
+
+/* ---------------- intro ---------------- */
+function renderIntro(){
+  state.phase = "intro"; updateHUD();
+  app.innerHTML =
+  '<header class="hero">' +
+    '<nav class="crumb"><span>MedVerse</span><span class="dot"></span><span>Clinical Mystery</span><span class="dot"></span><span class="here">'+CASE.subject+' · '+CASE.title+'</span></nav>' +
+    '<h1 data-focus>'+CASE.caseTitle+'</h1>' +
+    '<p class="lede">One patient, one unknown diagnosis, six stages. You choose what to ask, what to examine and what to order — with limited moves, exactly like a real shift. Every choice is scored, and your reasoning is reviewed at the end.</p>' +
+    '<svg class="trace" viewBox="0 0 1000 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0,32 L60,32 Q90,2 120,32 Q150,62 180,32 L240,32 Q270,2 300,32 Q330,62 360,32 L420,32 Q450,2 480,32 Q510,62 540,32 L600,32 Q630,2 660,32 Q690,62 720,32 L780,32 Q810,2 840,32 Q870,62 900,32 L1000,32"/></svg>' +
+    '<div class="legend"><span><b>Every number carries its source:</b></span>' +
+    '<span><span class="chip malzama">Malzama</span> from our Malzama, built from the handout</span>' +
+    '<span><span class="chip standard">Standard external</span> a standard value from an external reference</span></div>' +
+  '</header>' +
+  '<article class="card case-card"><span class="tag rose">'+CASE.setting+' · diagnosis unknown</span><p class="present">'+CASE.presentation+'</p><div class="vitals-strip">'+CASE.vitals.map(function(v){return '<span>'+v+'</span>'}).join('')+'</div></article>' +
+  '<article class="card how"><h3>How the mystery runs</h3><ol>' +
+    '<li><b>History</b> — ask 4 of 8 questions.</li>' +
+    '<li><b>Examination</b> — perform 3 of 8 examinations.</li>' +
+    '<li><b>Investigations</b> — order 4 of 8 tests and read the results.</li>' +
+    '<li><b>Differential</b> — rank six diagnoses, most to least likely.</li>' +
+    '<li><b>Commit</b> — name the diagnosis and its precipitant.</li>' +
+    '<li><b>First move</b> — choose what you do before anything else.</li>' +
+  '</ol><p style="margin-top:10px">Ten clues are hidden in the first three stages — and some tricky options sound right while answering the wrong question. Options shuffle every playthrough. Score is out of 100, and difficulty rises as the case narrows. Wasted moves and dangerous moves cost you — the verdict explains every point.</p></article>' +
+  '<div class="btn-row"><button class="btn" id="start-btn" type="button">Open the case →</button></div>';
+  document.getElementById("start-btn").addEventListener("click", function(){
+    state.stage = 0; state.phase = "stage"; renderPickStage();
+  });
+  focusHead();
+}
+
+/* ---------------- stages 1–3: pick N of 6 ---------------- */
+function renderPickStage(){
+  var st = STAGES[state.stage];
+  state.selected = {}; state.revealed = false; state.phase = "stage"; updateHUD();
+  var html = '<div class="stage-head"><span class="no">' + st.no + '</span>' +
+    '<h2 data-focus>' + st.title + '</h2><p class="stage-sub">' + st.sub + '</p>' +
+    '<p class="diff">' + st.diff + '</p></div><div class="grid two" id="opts">';
+  shuffled(st.options).forEach(function(o){
+    html += '<button class="opt" type="button" data-id="' + o.id + '" aria-pressed="false">' +
+      '<span class="box" aria-hidden="true"></span><span><span class="opt-title">' + o.title + '</span>' +
+      '<span class="opt-hint">' + o.hint + '</span><span class="slot"></span></span></button>';
+  });
+  html += '</div><div id="after"></div>' +
+    '<div class="btn-row"><button class="btn" id="reveal-btn" type="button" disabled>Reveal results</button>' +
+    '<span class="pick-count" id="pick-count">Choose ' + st.pick + ' ' + st.pickLabel + ' — 0 selected</span></div>';
+  app.innerHTML = html; scrollTop(); focusHead();
+
+  var btns = app.querySelectorAll(".opt");
+  btns.forEach(function(b){
+    b.addEventListener("click", function(){
+      if (state.revealed) return;
+      var id = b.getAttribute("data-id");
+      if (state.selected[id]){ delete state.selected[id]; b.setAttribute("aria-pressed","false"); b.querySelector(".box").textContent = ""; }
+      else {
+        if (Object.keys(state.selected).length >= st.pick) return;
+        state.selected[id] = true; b.setAttribute("aria-pressed","true"); b.querySelector(".box").textContent = "✓";
+      }
+      var n = Object.keys(state.selected).length;
+      document.getElementById("pick-count").textContent =
+        n === st.pick ? st.pick + " selected — ready to reveal." :
+        "Choose " + st.pick + " " + st.pickLabel + " — " + n + " selected";
+      document.getElementById("reveal-btn").disabled = n !== st.pick;
+    });
+  });
+  document.getElementById("reveal-btn").addEventListener("click", function(){ revealPickStage(st); });
+}
+
+function revealPickStage(st){
+  state.revealed = true;
+  var gained = 0, maxStage = 0, missed = [];
+  st.options.forEach(function(o){ if (o.kind === "clue" || o.kind === "useful") maxStage += 0; });
+  maxStage = state.stage === 2 ? 20 : 18;
+  st.options.forEach(function(o){
+    var b = app.querySelector('.opt[data-id="' + o.id + '"]');
+    b.disabled = true;
+    if (state.selected[o.id]){
+      gained += o.pts;
+      if (o.kind === "clue" && state.stage <= 2) state.clues = Math.min(10, state.clues + 1);
+      b.classList.add("revealed-" + (o.kind === "clue" ? "clue" : o.kind === "useful" ? "useful" : o.kind === "wrong" ? "wrong" : "low"));
+      b.querySelector(".slot").innerHTML =
+        '<span class="result">' + o.result + '<br>' + o.why + '</span>' +
+        '<span class="verdict-line">' + kindTag(o.kind) + ptsBadge(o.pts) + '</span>';
+      state.review.push({ where: st.no.split("·")[0].trim() + " — " + st.title.split("—")[0].trim(),
+        what: o.title, why: o.why.replace(/<[^>]+>/g,""), pts: o.pts, kind: o.kind });
+    } else if (o.kind === "clue"){
+      missed.push(o);
+      state.review.push({ where: st.no.split("·")[0].trim() + " — not chosen",
+        what: "Missed clue: " + o.title, why: o.why.replace(/<[^>]+>/g,""), pts: 0, kind: "missed" });
+    }
+  });
+  state.score += gained; updateHUD();
+  var after = '<div class="stage-score"><span>Stage score <b>+' + gained + ' / ' + maxStage + '</b></span>' +
+    '<span>Clues so far <b>' + Math.min(10, state.clues) + ' / 10</b></span><span>Total <b>' + state.score + ' / 100</b></span></div>';
+  if (missed.length){
+    after += '<article class="card missed"><span class="tag amber">Clue' + (missed.length > 1 ? "s" : "") + ' left behind</span>' +
+      '<p>You did not choose:</p><ul>' +
+      missed.map(function(o){ return '<li><b>' + o.title + '</b> — ' + o.result.replace(/<[^>]+>/g,"") + '</li>'; }).join("") +
+      '</ul><p style="margin-top:8px">The case moves on without ' + (missed.length > 1 ? "them" : "it") + ', as real cases do.</p></article>';
+  }
+  document.getElementById("after").innerHTML = after;
+  var row = app.querySelector(".btn-row");
+  row.innerHTML = '<button class="btn" id="next-btn" type="button">' +
+    (state.stage < 2 ? "Continue →" : "Rank the differential →") + '</button>';
+  document.getElementById("next-btn").addEventListener("click", function(){
+    state.stage += 1;
+    if (state.stage <= 2) renderPickStage(); else renderRank();
+  });
+  document.getElementById("next-btn").focus();
+}
+
+/* ---------------- stage 4: ranking ---------------- */
+function renderRank(){
+  state.phase = "stage"; state.rankOrder = []; updateHUD();
+  var html = '<div class="stage-head"><span class="no">Stage 4 of 6</span>' +
+    '<h2 data-focus>Rank the differential</h2>' +
+    '<p class="stage-sub">Tap the six diagnoses in order, most likely first. Tap a ranked diagnosis again to remove it, or reset and start over. Points are awarded for each diagnosis placed in its exact position.</p>' +
+    '<p class="diff">Difficulty: harder — several of these are partly true, and only one explains everything.</p></div>' +
+    '<div class="rank-list" id="rank-slots" aria-label="Your ranking"></div>' +
+    '<div class="grid two" id="rank-opts">';
+  shuffled(RANK_ITEMS).forEach(function(it){
+    html += '<button class="opt" type="button" data-id="' + it.id + '" aria-pressed="false">' +
+      '<span class="box" aria-hidden="true"></span><span><span class="opt-title">' + it.label + '</span><span class="slot"></span></span></button>';
+  });
+  html += '</div><div id="after"></div>' +
+    '<div class="btn-row"><button class="btn" id="rank-submit" type="button" disabled>Lock in ranking</button>' +
+    '<button class="btn ghost" id="rank-reset" type="button">Reset order</button>' +
+    '<span class="pick-count" id="rank-count">Tap diagnoses in order — 0 of 6 ranked</span></div>';
+  app.innerHTML = html; scrollTop(); focusHead();
+
+  function drawSlots(){
+    var slots = document.getElementById("rank-slots"), s = "";
+    for (var i = 0; i < RANK_ITEMS.length; i++){
+      var it = RANK_ITEMS.filter(function(x){ return x.id === state.rankOrder[i]; })[0];
+      s += '<div class="rank-slot' + (it ? " filled" : "") + '"><span class="rn">' + (i + 1) + '</span>' +
+        (it ? it.label : '<span>Tap a diagnosis below…</span>') + '</div>';
+    }
+    slots.innerHTML = s;
+    app.querySelectorAll("#rank-opts .opt").forEach(function(b){
+      var idx = state.rankOrder.indexOf(b.getAttribute("data-id"));
+      b.setAttribute("aria-pressed", idx >= 0 ? "true" : "false");
+      b.querySelector(".box").textContent = idx >= 0 ? String(idx + 1) : "";
+    });
+    document.getElementById("rank-count").textContent =
+      state.rankOrder.length === RANK_ITEMS.length ? "All six ranked — ready to lock in." :
+      "Tap diagnoses in order — " + state.rankOrder.length + " of 6 ranked";
+    document.getElementById("rank-submit").disabled = state.rankOrder.length !== RANK_ITEMS.length;
+  }
+  app.querySelectorAll("#rank-opts .opt").forEach(function(b){
+    b.addEventListener("click", function(){
+      var id = b.getAttribute("data-id"), idx = state.rankOrder.indexOf(id);
+      if (idx >= 0) state.rankOrder.splice(idx, 1);
+      else if (state.rankOrder.length < RANK_ITEMS.length) state.rankOrder.push(id);
+      drawSlots();
+    });
+  });
+  document.getElementById("rank-reset").addEventListener("click", function(){ state.rankOrder = []; drawSlots(); });
+  document.getElementById("rank-submit").addEventListener("click", revealRank);
+  drawSlots();
+}
+
+function revealRank(){
+  var gained = 0;
+  RANK_ITEMS.forEach(function(it){
+    var pos = state.rankOrder.indexOf(it.id) + 1;
+    var pts = pos === it.correctPos ? it.pts : 0;
+    gained += pts;
+    var b = app.querySelector('#rank-opts .opt[data-id="' + it.id + '"]');
+    b.disabled = true;
+    b.classList.add(pts > 0 ? "revealed-clue" : "revealed-low");
+    b.querySelector(".slot").innerHTML =
+      '<span class="result">You ranked it <b>#' + pos + '</b>; it belongs at <b>#' + it.correctPos + '</b>. ' + it.why + '</span>' +
+      '<span class="verdict-line">' + (pts > 0 ? '<span class="clue-badge">✓ Correct position</span>' : '<span class="clue-badge" style="color:var(--amber)">Wrong position</span>') + ptsBadge(pts, it.pts) + '</span>';
+    state.review.push({ where:"Stage 4 — Differential", what: it.label + " ranked #" + pos + " (belongs #" + it.correctPos + ")",
+      why: it.why, pts: pts, kind: pts > 0 ? "clue" : "low" });
+  });
+  state.score += gained; updateHUD();
+  document.getElementById("after").innerHTML =
+    '<div class="stage-score"><span>Stage score <b>+' + gained + ' / 16</b></span>' +
+    '<span>Correct order: <b>'+RANK_ITEMS.slice().sort(function(a,b){return a.correctPos-b.correctPos}).map(function(x){return x.label}).join(' → ')+'</b></span>' +
+    '<span>Total <b>' + state.score + ' / 100</b></span></div>';
+  var row = app.querySelector(".btn-row");
+  row.innerHTML = '<button class="btn" id="next-btn" type="button">Commit to a diagnosis →</button>';
+  document.getElementById("next-btn").addEventListener("click", function(){ state.stage = 4; renderCommit(); });
+  document.getElementById("next-btn").focus();
+}
+
+/* ---------------- stages 5–6: single choice blocks ---------------- */
+function choiceBlock(block, groupId){
+  var html = '<div class="stage-head"><h2' + (groupId === "dx" ? " data-focus" : "") + '>' + block.title + '</h2>' +
+    '<p class="stage-sub">' + block.sub + '</p>' +
+    (block.diff ? '<p class="diff">' + block.diff + '</p>' : '') + '</div>' +
+    '<div class="grid two" id="' + groupId + '-opts">';
+  shuffled(block.options).forEach(function(o){
+    html += '<button class="opt" type="button" data-group="' + groupId + '" data-id="' + o.id + '" aria-pressed="false">' +
+      '<span class="box" aria-hidden="true"></span><span><span class="opt-title">' + o.title + '</span><span class="slot"></span></span></button>';
+  });
+  return html + '</div>';
+}
+function wireChoice(groupId, onPick){
+  app.querySelectorAll('[data-group="' + groupId + '"]').forEach(function(b){
+    b.addEventListener("click", function(){
+      app.querySelectorAll('[data-group="' + groupId + '"]').forEach(function(x){
+        x.setAttribute("aria-pressed","false"); x.querySelector(".box").textContent = "";
+      });
+      b.setAttribute("aria-pressed","true"); b.querySelector(".box").textContent = "✓";
+      onPick(b.getAttribute("data-id"));
+    });
+  });
+}
+function revealChoice(block, groupId, pickedId, where){
+  var gained = 0;
+  block.options.forEach(function(o){
+    var b = app.querySelector('[data-group="' + groupId + '"][data-id="' + o.id + '"]');
+    b.disabled = true;
+    if (o.id === pickedId){
+      gained = o.pts;
+      b.classList.add((o.kind === "clue" || o.kind === "correct") ? "revealed-clue" : "revealed-wrong");
+      b.querySelector(".slot").innerHTML = '<span class="result">' + o.why + '</span>' +
+        '<span class="verdict-line">' + kindTag(o.kind) + ptsBadge(o.pts) + '</span>';
+      state.review.push({ where: where, what: o.title, why: o.why.replace(/<[^>]+>/g,""), pts: o.pts, kind: o.kind });
+    } else if (o.kind === "clue" || o.kind === "correct"){
+      b.classList.add("revealed-useful");
+      b.querySelector(".slot").innerHTML = '<span class="result"><b>This was the answer.</b> ' + o.why + '</span>';
+    }
+  });
+  return gained;
+}
+
+function renderCommit(){
+  state.phase = "stage"; state.dxPick = null; state.precipPick = null; updateHUD();
+  app.innerHTML = '<div class="stage-head"><span class="no">Stage 5 of 6</span></div>' +
+    choiceBlock(DIAGNOSIS, "dx") + choiceBlock(PRECIPITANT, "precip") +
+    '<div id="after"></div>' +
+    '<div class="btn-row"><button class="btn" id="commit-btn" type="button" disabled>Commit</button>' +
+    '<span class="pick-count" id="commit-count">Choose a diagnosis and a precipitant.</span></div>';
+  scrollTop(); focusHead();
+  function check(){
+    var ready = state.dxPick && state.precipPick;
+    document.getElementById("commit-btn").disabled = !ready;
+    document.getElementById("commit-count").textContent = ready ? "Ready to commit — no changing after this." :
+      (!state.dxPick && !state.precipPick) ? "Choose a diagnosis and a precipitant." :
+      !state.dxPick ? "Now choose the diagnosis." : "Now choose the precipitant.";
+  }
+  wireChoice("dx", function(id){ state.dxPick = id; check(); });
+  wireChoice("precip", function(id){ state.precipPick = id; check(); });
+  document.getElementById("commit-btn").addEventListener("click", function(){
+    var gained = revealChoice(DIAGNOSIS, "dx", state.dxPick, "Stage 5 — Diagnosis") +
+                 revealChoice(PRECIPITANT, "precip", state.precipPick, "Stage 5 — Precipitant");
+    state.score += gained; updateHUD();
+    document.getElementById("after").innerHTML =
+      '<div class="stage-score"><span>Stage score <b>+' + gained + ' / 16</b></span><span>Total <b>' + state.score + ' / 100</b></span></div>';
+    var row = app.querySelector(".btn-row");
+    row.innerHTML = '<button class="btn" id="next-btn" type="button">The first move →</button>';
+    document.getElementById("next-btn").addEventListener("click", function(){ state.stage = 5; renderFirstMove(); });
+    document.getElementById("next-btn").focus();
+  });
+}
+
+function renderFirstMove(){
+  state.phase = "stage"; state.movePick = null; updateHUD();
+  app.innerHTML = '<div class="stage-head"><span class="no">Stage 6 of 6</span></div>' +
+    choiceBlock(FIRST_MOVE, "move") +
+    '<div id="after"></div>' +
+    '<div class="btn-row"><button class="btn" id="move-btn" type="button" disabled>Do it</button>' +
+    '<span class="pick-count" id="move-count">Choose your first move.</span></div>';
+  scrollTop();
+  var h = app.querySelector("h2"); h.setAttribute("tabindex","-1"); h.focus({preventScroll:true});
+  wireChoice("move", function(id){
+    state.movePick = id;
+    document.getElementById("move-btn").disabled = false;
+    document.getElementById("move-count").textContent = "Ready — the patient is waiting.";
+  });
+  document.getElementById("move-btn").addEventListener("click", function(){
+    var gained = revealChoice(FIRST_MOVE, "move", state.movePick, "Stage 6 — First move");
+    state.score += gained; updateHUD();
+    document.getElementById("after").innerHTML =
+      '<div class="stage-score"><span>Stage score <b>+' + gained + ' / 12</b></span><span>Total <b>' + state.score + ' / 100</b></span></div>';
+    var row = app.querySelector(".btn-row");
+    row.innerHTML = '<button class="btn" id="next-btn" type="button">See the verdict →</button>';
+    document.getElementById("next-btn").addEventListener("click", renderVerdict);
+    document.getElementById("next-btn").focus();
+  });
+}
+
+/* ---------------- verdict ---------------- */
+function renderVerdict(){
+  state.phase = "verdict"; updateHUD();
+  try{
+    var key = "medverse:mystery:"+CASE.slug;
+    var prev = JSON.parse(localStorage.getItem(key) || "{}");
+    localStorage.setItem(key, JSON.stringify({
+      bestScore: Math.max(prev.bestScore || 0, state.score),
+      bestClues: Math.max(prev.bestClues || 0, Math.min(10, state.clues)),
+      lastScore: state.score, lastClues: Math.min(10, state.clues),
+      plays: (prev.plays || 0) + 1, completedAt: new Date().toISOString()
+    }));
+  }catch(e){}
+  var s = state.score;
+  var grade = s >= 85 ? "Consultant-level reasoning" :
+              s >= 70 ? "Strong — the case was yours to lose" :
+              s >= 50 ? "Getting there — the clues were closer than they looked" :
+                        "Rebuild the approach — replay and spend moves on mechanism, not detours";
+  var reviewHtml = state.review.map(function(r){
+    var cls = r.pts > 0 ? (r.kind === "useful" ? "mid" : "good") : "zero";
+    return '<div class="review-item"><div class="body"><div class="where">' + r.where + '</div>' +
+      '<div class="what">' + r.what + '</div><div class="why">' + r.why + '</div></div>' +
+      '<span class="pts ' + cls + '">+' + r.pts + ' pts</span></div>';
+  }).join("");
+
+  app.innerHTML =
+  '<article class="card score-hero"><span class="tag teal">Verdict</span>' +
+    '<div class="score-big" data-focus>' + s + '<small> / 100</small></div>' +
+    '<div class="grade">' + grade + '</div>' +
+    '<p style="color:var(--muted);margin-top:6px">Clues found: <b style="color:var(--ink)">' + Math.min(10, state.clues) + ' / 10</b></p>' +
+    '<p class="dx">'+CASE.verdictDx+'</p>' +
+    '<p style="color:var(--muted);max-width:40rem;margin:10px auto 0">'+CASE.verdictSummary+'</p>' +
+  '</article>' +
+
+  '<h2 class="section-title">The numbers that made the diagnosis</h2>' +
+  '<div class="card table-card"><table><caption>Key findings against this patient — every threshold with its source</caption><thead><tr><th>Measure</th><th>Reference / threshold</th><th>This patient</th></tr></thead><tbody>'+CASE.numbers.map(function(r){return '<tr><th>'+r[0]+'</th><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'}).join('')+'</tbody></table></div>' +
+
+  '<h2 class="section-title">Traps this case was built on</h2><div class="grid two">'+CASE.traps.map(function(t){return '<article class="card trap"><span class="mark">!</span><p>'+t+'</p></article>'}).join('')+'</div>' +
+
+  '<h2 class="section-title">Reasoning review — every choice, every point</h2>' +
+  '<article class="card"><div class="review">' + reviewHtml + '</div></article>' +
+
+  '<div class="btn-row"><button class="btn" id="again-btn" type="button">Play again</button>' +
+  '<span class="pick-count">Same patient, sharper moves — options reshuffle every playthrough. Can you find all 10 clues?</span></div>';
+  scrollTop(); focusHead();
+  document.getElementById("again-btn").addEventListener("click", function(){
+    resetState(); renderIntro(); scrollTop();
+  });
+}
+
+renderIntro();
 </script>
 </body>
 </html>

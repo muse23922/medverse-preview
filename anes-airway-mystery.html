@@ -1,178 +1,621 @@
-<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"/>
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-<meta name="color-scheme" content="dark"/><link rel="icon" href="data:,"/>
-<title>MedVerse Clinical Mystery — Anesthesia: Airway</title>
+<meta name="color-scheme" content="dark"/>
+<link rel="icon" href="data:,"/>
+<title>MedVerse Clinical Mystery — Anaesthesia: Airway Management</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0c1116;--bg2:#10171f;--panel:#141d26;--panel2:#18232e;--line:#263442;--line-soft:#1d2936;--ink:#edf3f6;--muted:#a7b6c1;--faint:#8fa3b1;--teal:#4fb3a9;--teal-dim:#17332f;--amber:#d9a45b;--amber-dim:#352a18;--rose:#d97b7b;--rose-dim:#372022;--blue:#7fa8c9;--radius:18px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;color:var(--ink);background:radial-gradient(900px 480px at 85% -120px,rgba(79,179,169,.14),transparent 60%),radial-gradient(700px 420px at 0% 300px,rgba(127,168,201,.08),transparent 60%),var(--bg);font-family:"Manrope",system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.65}
-.wrap{max-width:1020px;margin:0 auto;padding:0 18px 56px}
-button{font:inherit;cursor:pointer;min-height:44px}button:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
-.chip{display:inline-flex;align-items:center;gap:5px;vertical-align:middle;font-size:.72rem;font-weight:700;line-height:1;padding:4px 8px;border-radius:999px;border:1px solid;white-space:nowrap;margin-inline-start:6px;direction:ltr}
-.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
-.chip.malzama{color:var(--teal);background:var(--teal-dim);border-color:rgba(79,179,169,.4)}
-.chip.standard{color:var(--amber);background:var(--amber-dim);border-color:rgba(217,164,91,.4)}
-.hud{position:sticky;top:0;z-index:20;margin:0 -18px;padding:12px 18px 10px;background:rgba(12,17,22,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
-.hud-row{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
-.brand{color:var(--faint);font-size:.88rem;font-weight:600}.brand b{color:var(--teal)}
-.hud-stats{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.stat{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:.88rem;color:var(--muted);font-weight:600}
-.stat b{color:var(--ink)}.stat .dot{width:8px;height:8px;border-radius:50%;background:var(--teal)}
-.progress{display:flex;gap:6px;margin-top:10px}.progress span{flex:1;height:6px;border-radius:999px;background:var(--line-soft)}
-.progress span.done{background:var(--teal)}.progress span.now{background:var(--amber)}
-.hero{padding:30px 0 6px}.crumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--faint);font-size:.85rem;margin-bottom:12px}
-.crumb .dot{width:4px;height:4px;border-radius:50%;background:var(--faint)}.crumb .here{color:var(--teal);font-weight:700}
-h1{font-size:clamp(1.9rem,5.6vw,3rem);line-height:1.2;margin:0 0 8px;font-weight:800}h1 .accent{color:var(--teal)}
-.lede{color:var(--muted);max-width:46rem;margin:0;font-size:1.02rem}.lede b{color:var(--ink)}
-.trace{display:block;width:100%;height:52px;margin-top:16px}.trace path{stroke:var(--teal);stroke-width:2.5;fill:none;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 3s ease forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-.legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:14px;padding:14px 16px;background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;font-size:.9rem;color:var(--muted)}
-.legend b{color:var(--ink)}
-.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line-soft);border-radius:var(--radius);padding:18px;margin-top:16px}
-.card h3{margin:0 0 8px;font-size:1.08rem}.card p{margin:6px 0;color:var(--muted)}
-.tag{display:inline-block;font-size:.78rem;font-weight:800;padding:3px 10px;border-radius:999px;margin-bottom:10px}
-.tag.rose{color:var(--rose);background:var(--rose-dim)}.tag.amber{color:var(--amber);background:var(--amber-dim)}
-.tag.teal{color:var(--teal);background:var(--teal-dim)}.tag.blue{color:var(--blue);background:rgba(127,168,201,.12)}
-.case-card{border-color:rgba(217,123,123,.35)}.present{font-size:1.1rem;color:var(--ink);line-height:1.65}
-.patient{display:flex;gap:12px;align-items:flex-start;margin-top:16px}
-.avatar{flex:0 0 auto;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--amber-dim);color:var(--amber);border:1px solid rgba(217,164,91,.4)}
-.patient.examiner .avatar{background:var(--teal-dim);color:var(--teal);border-color:rgba(79,179,169,.4)}
-.bubble{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line-soft);border-radius:16px;padding:14px 16px;color:var(--muted)}
-.bubble .who{display:block;font-size:.8rem;font-weight:800;color:var(--faint);margin-bottom:4px}
-.bubble [dir=rtl]{color:var(--ink);font-weight:600}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:14px;border:1px solid rgba(79,179,169,.5);background:var(--teal-dim);color:var(--ink);font-weight:800}
-.btn:disabled{opacity:.45;cursor:not-allowed}.btn.ghost{background:transparent;border-color:var(--line);color:var(--muted)}
-.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}.pick-count{color:var(--faint);font-size:.92rem;font-weight:600}
-.stage-head{margin-top:28px}.stage-head .no{color:var(--teal);font-weight:800;font-size:.9rem}
-h2{font-size:1.45rem;margin:2px 0 4px;line-height:1.35}.stage-sub{color:var(--muted);margin:0;max-width:46rem}
-.diff{font-size:.85rem;color:var(--amber);font-weight:700}
-.grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px}
-.opt{text-align:start;width:100%;color:var(--ink);background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line-soft);border-radius:var(--radius);padding:16px 18px;display:flex;gap:12px;align-items:flex-start;line-height:1.55}
-.opt:hover:not(:disabled){border-color:var(--line)}
-.opt .box{flex:0 0 auto;width:26px;height:26px;border-radius:8px;margin-top:2px;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:.85rem;color:var(--teal);background:var(--bg2)}
-.opt .opt-title{font-weight:700;display:block}.opt .opt-hint{color:var(--faint);font-size:.92rem;display:block;margin-top:2px}
-.opt .ar-q{display:block;color:var(--ink);font-weight:700;margin-top:4px}.opt .en-q{display:block;color:var(--faint);font-size:.88rem;margin-top:2px}
-.opt[aria-pressed=true]{border-color:var(--teal);background:linear-gradient(180deg,#1a2b30,var(--panel))}
-.opt[aria-pressed=true] .box{background:var(--teal-dim);border-color:var(--teal)}
-.opt:disabled{cursor:default;opacity:1}
-.opt.revealed-clue{border-color:rgba(79,179,169,.55)}.opt.revealed-useful{border-color:rgba(127,168,201,.5)}
-.opt.revealed-low{border-color:rgba(217,164,91,.45)}.opt.revealed-wrong{border-color:rgba(217,123,123,.55)}
-.opt .result{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line-soft);color:var(--muted);display:block}
-.opt .result b{color:var(--ink)}
-.pts{font-weight:800;font-size:.85rem;padding:3px 10px;border-radius:999px;display:inline-block;margin-top:8px}
-.pts.good{color:var(--teal);background:var(--teal-dim)}.pts.mid{color:var(--blue);background:rgba(127,168,201,.12)}
-.pts.zero{color:var(--amber);background:var(--amber-dim)}.pts.neg{color:var(--rose);background:var(--rose-dim)}
-.stage-score{margin-top:16px;padding:14px 16px;background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;color:var(--muted)}
-.stage-score b{color:var(--ink)}
-.score-hero{text-align:center;padding:30px 18px;margin-top:24px;border-color:rgba(79,179,169,.4)}
-.score-big{font-size:clamp(3rem,10vw,4.6rem);font-weight:800;line-height:1;color:var(--teal)}
-.score-big small{font-size:1.3rem;color:var(--faint)}
-.dx{font-size:1.2rem;font-weight:800;line-height:1.55;margin-top:14px}.dx span{color:var(--teal)}
-.trap{display:flex;gap:12px;align-items:flex-start;margin-top:12px;color:var(--muted)}.trap b{color:var(--ink)}
-.trap .mark{flex:0 0 auto;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--rose-dim);color:var(--rose);font-weight:800}
-.lang-toggle{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
-.lang-toggle button{background:transparent;border:0;color:var(--muted);padding:6px 14px;font-weight:800;min-height:36px}
-.lang-toggle button[aria-pressed=true]{background:var(--teal-dim);color:var(--ink)}
-.audio-box{margin-top:16px;padding:14px 16px;border:1px solid rgba(79,179,169,.4);border-radius:14px;background:var(--panel)}
-.audio-label{display:block;font-size:.9rem;font-weight:700;color:var(--muted);margin-bottom:8px}
-.audio-box audio{width:100%;height:40px;display:block}.voice-note{color:var(--faint);font-size:.88rem}
-.term{direction:ltr;unicode-bidi:isolate;font-weight:700;color:var(--ink)}
-body.mix{font-family:"Manrope","Noto Naskh Arabic",system-ui,sans-serif}
-.chain{margin:10px 0 0;padding-inline-start:22px;color:var(--muted)}.chain li{margin:7px 0}.chain b{color:var(--ink)}
-.say-it{margin-top:14px;padding:14px 16px;border-inline-start:4px solid var(--teal);background:var(--bg2);border-radius:12px;color:var(--muted)}
-.say-it b{color:var(--ink)}
-.reveal{display:none}.reveal.open{display:block;animation:fade .5s ease}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
-.verdict{margin-top:14px;padding:13px 16px;border-radius:14px;color:var(--muted)}
-.verdict.good{background:var(--teal-dim)}.verdict.miss{background:var(--amber-dim)}.verdict b{color:var(--ink)}
-.opt.right{border-color:var(--teal)}.opt.wrong{border-color:var(--rose)}
-footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line-soft);color:var(--faint);font-size:.9rem}
-footer p{margin:4px 0}footer a{color:var(--teal);font-weight:700}
-@media(min-width:760px){.wrap{padding:0 28px 64px}.hud{margin-inline:-28px;padding-inline:28px}.grid.two{grid-template-columns:1fr 1fr}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.trace path{animation:none;stroke-dashoffset:0}.reveal.open{animation:none}}
-</style></head>
-<body><div class="wrap">
-<div class="hud" role="region" aria-label="Progress"><div class="hud-row">
-<span class="brand"><b>MedVerse</b> · Clinical Mystery · Anesthesia</span>
-<span class="hud-stats"><span class="stat"><span class="dot"></span>Score <b id="hud-score">0 / 100</b></span></span></div>
-<div class="progress" id="hud-progress" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-<div class="hud-stage" id="hud-stage" style="color:var(--faint);font-size:.8rem;margin-top:6px;font-weight:600"></div></div>
-<main id="app"></main>
-<footer><p><a href="index.html">← MedVerse home</a> · <a href="anes-airway-mystery.html">Mystery</a> · <a href="anes-airway-osce.html">OSCE</a> · <a href="anes-airway-explain.html">Explain</a></p>
-<p><b>MedVerse · Clinical Mystery — Anesthesia: Airway.</b> A fictional patient, built for education only — not medical advice. Oxygenation, not intubation, is the goal: every airway plan is a plan to keep oxygen moving.</p>
-<p>Sources: <span class="chip malzama">Malzama</span> topic from the Malzama / course material · <span class="chip standard">Standard external</span> standard reference beyond it. No invented numbers and no doses are given.</p></footer>
-</div><script>var DATA={"hudStart": "The case file is open — predicted difficulty is a gift; use it.", "hudEnd": "Verdict time.", "h1": "The airway that<br/><span class='accent'>warned you.</span>", "lede": "Difficult airways rarely ambush — they announce themselves to whoever examines. <b>Assessment, positioning, preoxygenation and a shared rescue plan</b> are the difference between drama and routine.", "caseTag": "The case — elective list, first patient", "caseText": "Mrs Samia, 54, for thyroidectomy. She is <b>obese, short-necked, mouth opening limited</b>, Mallampati class III, neck movement reduced by arthritis, and she <b>snores with witnessed apnoeas</b>. A previous anesthetic record says: “<b>Difficult mask ventilation; intubation eventually successful.</b>” The list is busy and someone says: “Just induce, we'll manage.”", "how": "<ol class='chain'><li><b>Investigate</b> — each stage, pick the 3 moves that matter most. Tricky options sound thorough.</li><li><b>Clues and costs</b> — sharp moves earn points; wasted or dangerous moves cost you.</li><li><b>Verdict</b> — the diagnosis, the traps, and the take-home, with every claim source-labelled.</li></ol>", "startLabel": "Open the case file", "stages": [{"no": "Stage 1 of 4", "title": "Assess the airway properly", "sub": "Pick the 3 assessment elements that predict trouble.", "diff": "Difficulty: no single test suffices — combine.", "pick": 3, "options": [{"id": "history-airway", "title": "Previous airway history", "hint": "Difficult mask ventilation/intubation records, sleep apnoea, reflux, dentition.", "pts": 10, "kind": "clue", "result": "<b>Documented difficult mask ventilation + OSA.</b>", "why": "Previous difficulty is the strongest predictor of future difficulty.{MAL}"}, {"id": "exam-combo", "title": "Combined examination: mouth opening, Mallampati, thyromental distance, neck movement", "hint": "Multiple predictors together outperform any one alone.", "pts": 8, "kind": "clue", "result": "<b>Limited opening, Mallampati III, short thyromental distance, stiff neck.</b>", "why": "Airway tests individually are weak; combined assessment plus history stratifies risk.{MAL}"}, {"id": "mask-factors", "title": "Predict difficult mask ventilation too", "hint": "Obesity, beard, edentulous, snoring/OSA, age — mask seal and patency factors.", "pts": 7, "kind": "clue", "result": "<b>Obesity + OSA + short neck: mask ventilation predicted difficult.</b>", "why": "Plan for ventilation failure, not only intubation failure.{STD}"}, {"id": "mallampati-only", "title": "Mallampati alone decides everything", "hint": "Class III means impossible; class I means guaranteed easy.", "pts": -5, "kind": "wrong", "result": "<b>False reassurance and false alarm both follow.</b>", "why": "Mallampati has limited sensitivity and specificity alone.{STD}"}, {"id": "ignore-record", "title": "Ignore the old record — that was another anesthetist", "hint": "Fresh start optimism.", "pts": -5, "kind": "wrong", "result": "<b>The warning was the gift; you returned it.</b>", "why": "Airway history must be sought, believed and documented.{MAL}"}, {"id": "teeth-only", "title": "Check teeth only", "hint": "Dental damage is the airway exam.", "pts": 0, "kind": "low", "result": "<b>Teeth matter; prediction needs more.</b>", "why": "Dentition is one element among many.{MAL}"}]}, {"no": "Stage 2 of 4", "title": "Prepare: position, oxygen, people, equipment", "sub": "Pick the 3 preparations that buy safety.", "diff": "Difficulty: preparation is treatment.", "pick": 3, "options": [{"id": "position", "title": "Optimal positioning: ramped/head-elevated for obesity", "hint": "Align airway axes; head-up improves mask ventilation and apnoea tolerance.", "pts": 10, "kind": "clue", "result": "<b>Ramped position; mask seal and view both improve.</b>", "why": "Positioning is an airway intervention, especially in obesity.{MAL}"}, {"id": "preoxy", "title": "Preoxygenation to denitrogenate and extend safe apnoea", "hint": "Tight mask seal, adequate time, nasal oxygen where used.", "pts": 8, "kind": "clue", "result": "<b>End-tidal oxygen rises; safe apnoea time lengthens.</b>", "why": "Preoxygenation fills the oxygen reservoir before apnoea.{MAL}"}, {"id": "team-equipment", "title": "Skilled help present + difficult-airway equipment checked", "hint": "Videolaryngoscope, supraglottic airway, bougie, front-of-neck kit, suction.", "pts": 7, "kind": "clue", "result": "<b>Second anesthetist present; trolley checked aloud.</b>", "why": "Help and equipment summoned before crisis, not during.{STD}"}, {"id": "just-induce", "title": "Just induce — we'll manage", "hint": "Busy list pressure.", "pts": -5, "kind": "wrong", "result": "<b>Predicted difficulty becomes unplanned crisis.</b>", "why": "Elective predicted difficulty deserves planned technique, possibly awake approach.{MAL}"}, {"id": "no-suction", "title": "Skip suction check", "hint": "It worked yesterday.", "pts": 0, "kind": "low", "result": "<b>Secretions/vomitus meet dead suction.</b>", "why": "Checked equipment is part of the plan.{STD}"}, {"id": "flat-obese", "title": "Flat supine, small pillow, hope", "hint": "Positioning is comfort only.", "pts": -5, "kind": "wrong", "result": "<b>Mask ventilation and view both worsen.</b>", "why": "Ramping changes airway geometry in obesity.{MAL}"}]}, {"no": "Stage 3 of 4", "title": "Choose the technique", "sub": "Pick the 3 decision principles for a predicted difficult airway.", "diff": "Difficulty: awake vs asleep is judgement, not bravado.", "pick": 3, "options": [{"id": "awake-consider", "title": "Consider awake tracheal intubation when difficulty is predicted and cooperation allows", "hint": "Airway reflexes and spontaneous ventilation preserved; topicalisation and sedation carefully.", "pts": 10, "kind": "clue", "result": "<b>Discussed with patient; consent and cooperation secured.</b>", "why": "Awake intubation is the gold-standard approach for predicted difficult intubation with difficult ventilation.{MAL}"}, {"id": "oxygenation-goal", "title": "Goal is oxygenation, not intubation at all costs", "hint": "Mask, supraglottic airway and front-of-neck access are rescue oxygenation steps.", "pts": 8, "kind": "clue", "result": "<b>Plan A–D shared: intubation, supraglottic, mask, front-of-neck.</b>", "why": "Fixation on the tube kills; oxygenation saves.{STD}"}, {"id": "attempts-limit", "title": "Limit attempts; change something each time", "hint": "Position, device, operator, adjunct — and call for help early.", "pts": 7, "kind": "clue", "result": "<b>Attempts capped; each change deliberate.</b>", "why": "Repeated identical attempts cause trauma and oedema, worsening the airway.{STD}"}, {"id": "persist", "title": "Persist with direct laryngoscopy until success", "hint": "Determination as technique.", "pts": -5, "kind": "wrong", "result": "<b>Bleeding, oedema, cannot ventilate.</b>", "why": "Attempt limits exist because trauma converts difficult to impossible.{STD}"}, {"id": "paralyse-hope", "title": "Paralyse first, assess ventilation later, in predicted difficulty", "hint": "Commit before testing.", "pts": -5, "kind": "wrong", "result": "<b>Cannot ventilate, cannot intubate — unplanned.</b>", "why": "In predicted difficulty, preserve spontaneous ventilation until airway secured or plan dictates otherwise.{MAL}"}, {"id": "no-plan-d", "title": "No front-of-neck plan — too rare to prepare", "hint": "Plan D is pessimism.", "pts": 0, "kind": "low", "result": "<b>Rare is exactly when rehearsed plans matter.</b>", "why": "Cannot-intubate-cannot-oxygenate needs a declared, equipped rescue.{STD}"}]}, {"no": "Stage 4 of 4", "title": "Confirm, document, hand over", "sub": "Pick the 3 closing moves.", "diff": "Difficulty: the tube is in — now prove and record it.", "pick": 3, "options": [{"id": "capnography", "title": "Confirm with waveform capnography", "hint": "Sustained exhaled CO2 waveform is the standard confirmation.", "pts": 10, "kind": "clue", "result": "<b>Waveform present with every breath; tube secured.</b>", "why": "Capnography confirms tracheal placement and monitors ventilation continuously.{MAL}"}, {"id": "document", "title": "Document airway grade, devices, attempts and what worked", "hint": "Alert record, patient informed, letter/card where systems exist.", "pts": 8, "kind": "clue", "result": "<b>Future anesthetists inherit knowledge, not surprise.</b>", "why": "Documentation is a gift to the next team and the patient.{STD}"}, {"id": "extubation-plan", "title": "Plan extubation as carefully as intubation", "hint": "Awake, positioned, suctioned, help and reintubation equipment ready.", "pts": 7, "kind": "clue", "result": "<b>Extubated awake, ramped, uneventful.</b>", "why": "Extubation is a high-risk airway moment, especially after difficulty and thyroid surgery.{MAL}"}, {"id": "auscultation-only", "title": "Confirm by auscultation alone", "hint": "Chest sounds fine.", "pts": -5, "kind": "wrong", "result": "<b>Oesophageal intubation missed by ear.</b>", "why": "Capnography, not auscultation, is the confirmation standard.{MAL}"}, {"id": "no-record", "title": "Don't document difficulty — avoid alarming patient", "hint": "Silence as kindness.", "pts": -5, "kind": "wrong", "result": "<b>Next anesthetist walks in blind.</b>", "why": "Inform patient and record; alerts save lives.{STD}"}, {"id": "deep-extubate", "title": "Deep extubation to avoid coughing, unplanned", "hint": "Smooth at all costs.", "pts": 0, "kind": "low", "result": "<b>Obstruction in a difficult airway, unprepared.</b>", "why": "Extubation strategy matches airway risk.{MAL}"}]}], "verdictDx": "Verdict: <span>predicted difficult airway, planned awake approach, oxygenation preserved.</span>", "verdictText": "Combined assessment, ramped positioning, preoxygenation, help and equipment, attempt limits and capnography turned a warned airway into a controlled one.{MAL}", "traps": ["<b>Mallampati alone</b> neither rules in nor rules out difficulty.{STD}", "<b>Fixation on intubation</b> over oxygenation is the lethal error.{STD}", "<b>Auscultation alone</b> misses oesophageal intubation; waveform capnography confirms.{MAL}"], "takeHome": "<ol class='chain'><li>History + combined examination predict difficulty; believe old records.{MAL}</li><li>Position, preoxygenate, summon help, check equipment — before induction.{MAL}</li><li>Oxygenation is the goal; limit attempts; plan A–D including front-of-neck.{STD}</li><li>Confirm with capnography, document, plan extubation.{MAL}</li></ol>", "subject": "Anesthesia", "title": "Airway", "mode": "Clinical Mystery", "trace": "<svg class=\"trace\" viewBox=\"0 0 1000 64\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M0,32 L60,32 Q90,2 120,32 Q150,62 180,32 L240,32 Q270,2 300,32 Q330,62 360,32 L420,32 Q450,2 480,32 Q510,62 540,32 L600,32 Q630,2 660,32 Q690,62 720,32 L780,32 Q810,2 840,32 Q870,62 900,32 L1000,32\"/></svg>", "legend": "<div class=\"legend\"><span><b>Every claim carries its source:</b></span><span><span class=\"chip malzama\">Malzama</span> topic from the Malzama / course material</span><span><span class=\"chip standard\">Standard external</span> standard reference beyond it — no invented numbers, no doses</span></div>"};
+  :root{
+    --bg:#0c1116; --bg2:#10171f; --panel:#141d26; --panel2:#18232e;
+    --line:#263442; --line-soft:#1d2936;
+    --ink:#edf3f6; --muted:#a7b6c1; --faint:#7e919f;
+    --teal:#4fb3a9; --teal-dim:#17332f; --amber:#d9a45b; --amber-dim:#352a18;
+    --rose:#d97b7b; --rose-dim:#372022; --blue:#7fa8c9;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink);
+    background:
+      radial-gradient(900px 480px at 85% -120px, rgba(79,179,169,.14), transparent 60%),
+      radial-gradient(700px 420px at 0% 240px, rgba(127,168,201,.08), transparent 60%),
+      var(--bg);
+    font-family:"Manrope", system-ui, sans-serif;
+    font-size:16px; line-height:1.7;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  .wrap{max-width:1020px; margin:0 auto; padding:0 18px 56px}
+  button{font:inherit; cursor:pointer; min-height:44px}
+  button:focus-visible, a:focus-visible{outline:2px solid var(--teal); outline-offset:2px}
+  [tabindex="-1"]:focus{outline:none}
+
+  /* ---------- source chips ---------- */
+  .chip{display:inline-flex; align-items:center; gap:5px; vertical-align:middle;
+    font-size:.72rem; font-weight:700; line-height:1; padding:4px 8px; border-radius:999px;
+    border:1px solid; white-space:nowrap; margin-inline-start:6px}
+  .chip::before{content:""; width:6px; height:6px; border-radius:50%; background:currentColor}
+  .chip.malzama{color:var(--teal); background:var(--teal-dim); border-color:rgba(79,179,169,.4)}
+  .chip.standard{color:var(--amber); background:var(--amber-dim); border-color:rgba(217,164,91,.4)}
+  .val{font-weight:800; color:var(--ink); white-space:nowrap}
+  .unit{color:var(--faint); font-size:.85em}
+
+  /* ---------- HUD ---------- */
+  .hud{position:sticky; top:0; z-index:20; margin:0 -18px; padding:12px 18px 10px;
+    background:rgba(12,17,22,.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--line-soft)}
+  .hud-row{display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center; justify-content:space-between}
+  .hud .brand{color:var(--faint); font-size:.85rem; font-weight:600; white-space:nowrap}
+  .hud .brand .brand-long{display:none}
+  @media (min-width:560px){ .hud .brand .brand-long{display:inline} .hud .brand .brand-short{display:none} }
+  .hud .brand b{color:var(--teal)}
+  .hud-stats{display:flex; gap:8px; flex-wrap:wrap}
+  .stat{display:inline-flex; align-items:center; gap:7px; padding:5px 12px; border-radius:999px;
+    border:1px solid var(--line); background:var(--panel); font-size:.88rem; color:var(--muted); font-weight:600}
+  .stat b{color:var(--ink); font-weight:800}
+  .stat .dot{width:8px;height:8px;border-radius:50%;background:var(--amber)}
+  .stat.score .dot{background:var(--teal)}
+  .progress{display:flex; gap:6px; margin-top:10px}
+  .progress span{flex:1; height:6px; border-radius:999px; background:var(--line-soft)}
+  .progress span.done{background:var(--teal)}
+  .progress span.now{background:var(--amber)}
+  .hud-stage{color:var(--faint); font-size:.8rem; margin-top:6px; font-weight:600}
+
+  /* ---------- hero / intro ---------- */
+  .hero{padding:30px 0 6px}
+  .crumb{display:flex; flex-wrap:wrap; gap:8px; align-items:center; color:var(--faint); font-size:.85rem; margin-bottom:12px}
+  .crumb .dot{width:4px;height:4px;border-radius:50%;background:var(--faint)}
+  .crumb .here{color:var(--teal); font-weight:700}
+  h1{font-size:clamp(1.9rem,5.6vw,3.1rem); line-height:1.2; margin:0 0 8px; font-weight:800}
+  .lede{color:var(--muted); max-width:44rem; margin:0; font-size:1.02rem}
+  .trace{display:block; width:100%; height:64px; margin-top:18px}
+  .trace path{stroke:var(--teal); stroke-width:2.5; fill:none; stroke-linecap:round;
+    stroke-dasharray:1400; stroke-dashoffset:1400; animation:draw 3.2s ease forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .legend{display:flex; flex-wrap:wrap; gap:10px 22px; margin-top:14px; padding:14px 16px;
+    background:var(--panel); border:1px solid var(--line-soft); border-radius:14px; font-size:.9rem; color:var(--muted)}
+  .legend b{color:var(--ink)}
+
+  .card{background:linear-gradient(180deg,var(--panel2),var(--panel)); border:1px solid var(--line-soft);
+    border-radius:var(--radius); padding:18px}
+  .card h3{margin:0 0 8px; font-size:1.08rem}
+  .card p{margin:0; color:var(--muted)}
+  .tag{display:inline-block; font-size:.78rem; font-weight:800; padding:3px 10px; border-radius:999px; margin-bottom:10px}
+  .tag.rose{color:var(--rose); background:var(--rose-dim)}
+  .tag.amber{color:var(--amber); background:var(--amber-dim)}
+  .tag.teal{color:var(--teal); background:var(--teal-dim)}
+  .tag.blue{color:var(--blue); background:rgba(127,168,201,.12)}
+
+  .case-card{margin-top:22px; border-color:rgba(217,123,123,.35)}
+  .case-card .present{font-size:1.12rem; color:var(--ink); line-height:1.65}
+  .vitals-strip{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}
+  .vitals-strip span{border:1px solid var(--line); border-radius:999px; padding:5px 12px; font-size:.88rem; color:var(--muted)}
+  .how{margin-top:14px}
+  .how ol{margin:8px 0 0; padding-inline-start:22px; color:var(--muted)}
+  .how li{margin:5px 0}
+  .how b{color:var(--ink)}
+
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:12px 22px; border-radius:14px; border:1px solid rgba(79,179,169,.5);
+    background:var(--teal-dim); color:var(--ink); font-weight:800; font-size:1rem}
+  .btn:hover:not(:disabled){border-color:var(--teal)}
+  .btn:disabled{opacity:.45; cursor:not-allowed}
+  .btn.ghost{background:transparent; border-color:var(--line); color:var(--muted); font-weight:700}
+  .btn-row{display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; align-items:center}
+  .pick-count{color:var(--faint); font-size:.92rem; font-weight:600}
+
+  /* ---------- stage ---------- */
+  .stage-head{margin-top:28px}
+  .stage-head .no{color:var(--teal); font-weight:800; font-size:.9rem}
+  h2{font-size:1.5rem; margin:2px 0 4px; line-height:1.35}
+  .stage-sub{color:var(--muted); margin:0 0 6px; max-width:46rem}
+  .diff{font-size:.82rem; color:var(--amber); font-weight:700}
+  .grid{display:grid; grid-template-columns:1fr; gap:14px; margin-top:16px}
+  .opt{text-align:start; width:100%; color:var(--ink);
+    background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line-soft); border-radius:var(--radius); padding:16px 18px;
+    display:flex; gap:12px; align-items:flex-start; line-height:1.55}
+  .opt:hover:not(:disabled){border-color:var(--line)}
+  .opt .box{flex:0 0 auto; width:26px; height:26px; border-radius:8px; margin-top:2px;
+    border:1.5px solid var(--line); display:grid; place-items:center;
+    font-weight:800; font-size:.85rem; color:var(--teal); background:var(--bg2)}
+  .opt .opt-title{font-weight:700; display:block}
+  .opt .opt-hint{color:var(--faint); font-size:.9rem; display:block; margin-top:2px}
+  .opt[aria-pressed="true"]{border-color:var(--teal); background:linear-gradient(180deg,#1a2b30,var(--panel))}
+  .opt[aria-pressed="true"] .box{background:var(--teal-dim); border-color:var(--teal)}
+  .opt:disabled{cursor:default; opacity:1}
+  .opt.revealed-clue{border-color:rgba(79,179,169,.55)}
+  .opt.revealed-useful{border-color:rgba(127,168,201,.5)}
+  .opt.revealed-low{border-color:rgba(217,164,91,.45)}
+  .opt.revealed-wrong{border-color:rgba(217,123,123,.55)}
+  .opt .result{margin-top:10px; padding-top:10px; border-top:1px dashed var(--line-soft); color:var(--muted); display:block}
+  .opt .result b{color:var(--ink)}
+  .opt .verdict-line{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:10px}
+  .pts{font-weight:800; font-size:.85rem; padding:3px 10px; border-radius:999px}
+  .pts.good{color:var(--teal); background:var(--teal-dim)}
+  .pts.mid{color:var(--blue); background:rgba(127,168,201,.12)}
+  .pts.zero{color:var(--amber); background:var(--amber-dim)}
+  .clue-badge{font-weight:800; font-size:.8rem; color:var(--amber)}
+  .missed{margin-top:16px; border-color:rgba(217,164,91,.4)}
+  .missed ul{margin:8px 0 0; padding-inline-start:20px; color:var(--muted)}
+  .missed b{color:var(--ink)}
+  .stage-score{margin-top:16px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;
+    padding:14px 16px; background:var(--panel); border:1px solid var(--line-soft); border-radius:14px; color:var(--muted)}
+  .stage-score b{color:var(--ink)}
+
+  /* ranking */
+  .rank-list{display:grid; gap:10px; margin-top:16px}
+  .rank-slot{display:flex; gap:12px; align-items:center; padding:12px 16px; border-radius:14px;
+    border:1.5px dashed #3d556b; color:var(--muted); background:rgba(127,168,201,.05);
+    min-height:52px; font-weight:700}
+  .rank-slot.filled{border-style:solid; border-color:rgba(79,179,169,.5); color:var(--ink); background:var(--panel)}
+  .rank-slot .rn{flex:0 0 auto; width:30px; height:30px; border-radius:9px; display:grid; place-items:center;
+    background:var(--teal-dim); color:var(--teal); font-weight:800}
+  .rank-slot .pts{margin-inline-start:auto}
+
+  /* verdict */
+  .score-hero{text-align:center; padding:30px 18px; margin-top:24px; border-color:rgba(79,179,169,.4)}
+  .score-big{font-size:clamp(3rem,10vw,4.6rem); font-weight:800; line-height:1; color:var(--teal)}
+  .score-big small{font-size:1.3rem; color:var(--faint); font-weight:700}
+  .grade{font-size:1.15rem; font-weight:800; margin-top:8px}
+  .dx{font-size:1.25rem; font-weight:800; line-height:1.5; margin-top:14px}
+  .dx span{color:var(--teal)}
+  .table-card{padding:6px 0; overflow:hidden; margin-top:14px}
+  table{width:100%; border-collapse:collapse; font-size:.96rem}
+  caption{text-align:start; padding:12px 18px 4px; color:var(--faint); font-size:.88rem}
+  th,td{padding:12px 14px; text-align:start; vertical-align:top; border-top:1px solid var(--line-soft)}
+  thead th{border-top:0; color:var(--muted); font-size:.88rem}
+  tbody th{color:var(--ink)}
+  td{color:var(--muted)}
+  td .cell{display:flex; flex-direction:column; align-items:flex-start; gap:4px}
+  .trap{display:flex; gap:12px; align-items:flex-start}
+  .trap .mark{flex:0 0 auto; width:30px; height:30px; border-radius:9px; display:grid; place-items:center;
+    background:var(--rose-dim); color:var(--rose); font-weight:800; margin-top:3px}
+  .review{margin-top:14px; display:grid; gap:0}
+  .review-item{display:flex; gap:12px; align-items:flex-start; padding:13px 2px; border-top:1px solid var(--line-soft)}
+  .review-item:first-child{border-top:0}
+  .review-item .body{flex:1; min-width:0}
+  .review-item .where{color:var(--faint); font-size:.8rem; font-weight:700}
+  .review-item .what{font-weight:700}
+  .review-item .why{color:var(--muted); font-size:.93rem}
+  .review-item .pts{flex:0 0 auto; margin-top:2px}
+  .section-title{margin-top:34px}
+  footer{margin-top:48px; padding-top:20px; border-top:1px solid var(--line-soft); color:var(--faint); font-size:.9rem}
+  footer p{margin:4px 0}
+
+  @media (min-width:760px){
+    .wrap{padding:0 28px 64px}
+    .hud{margin-inline:-28px; padding-inline:28px}
+    .grid.two{grid-template-columns:1fr 1fr}
+    td .cell{flex-direction:row; align-items:center; gap:8px; flex-wrap:wrap}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .trace path{animation:none; stroke-dashoffset:0}
+  }
+*{overflow-wrap:anywhere}table{table-layout:fixed;width:100%}</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hud" role="region" aria-label="Game progress">
+    <div class="hud-row">
+      <span class="brand"><b>MedVerse</b><span class="brand-long"> · Clinical Mystery · Airway Management</span><span class="brand-short"> · Mystery</span></span>
+      <span class="hud-stats">
+        <span class="stat"><span class="dot"></span>Clues <b id="hud-clues">0 / 10</b></span>
+        <span class="stat score"><span class="dot"></span>Score <b id="hud-score">0 / 100</b></span>
+      </span>
+    </div>
+    <div class="progress" id="hud-progress" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="hud-stage" id="hud-stage">The case file is open — diagnosis unknown.</div>
+  </div>
+
+  <main id="app"></main>
+
+  <footer>
+    <p><a href="index.html" style="color:var(--teal);font-weight:700">← MedVerse home</a></p>
+    <p>MedVerse · Clinical Mystery — Anaesthesia, Airway Management. A fictional patient, built for education only; real treatment decisions follow the patient's case and current guidelines.</p>
+    <p>Every medical number is labelled with its source: <span class="chip malzama">Malzama</span> from our Malzama, built from the handout, or <span class="chip standard">Standard external</span> a standard value from an external reference. The patient's own readings are part of the fictional case.</p>
+  </footer>
+</div>
+
+<script>
 "use strict";
-var MAL='<span class="chip malzama">Malzama</span>',STD='<span class="chip standard">Standard external</span>';
-function chipify(s){return String(s).split("{MAL}").join(MAL).split("{STD}").join(STD)}
-var state={stage:-1,score:0,selected:{},revealed:false};
-function shuffled(a){var o=a.slice();for(var i=o.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=o[i];o[i]=o[j];o[j]=t}return o}
-function maxScore(){var m=0;DATA.stages.forEach(function(st){var p=st.options.map(function(o){return o.pts}).sort(function(a,b){return b-a});for(var i=0;i<st.pick;i++)m+=Math.max(0,p[i])});return m}
-function hud(){document.getElementById('hud-score').textContent=state.score+' / '+maxScore();
- var seg=document.querySelectorAll('#hud-progress span');
- seg.forEach(function(s,i){s.className=i<state.stage?'done':(i===state.stage?'now':'')});
- document.getElementById('hud-stage').textContent=state.stage<0?DATA.hudStart:(state.stage>=DATA.stages.length?DATA.hudEnd:DATA.stages[state.stage].no+' — '+DATA.stages[state.stage].title)}
+var STD='<span class="chip standard">Standard external</span>';
+var MAL='<span class="chip malzama">Malzama</span>';
+var CASE={"slug": "anes-airway", "subject": "Anaesthesia", "title": "Airway Management", "caseTitle": "The Airway You Must Not Lose", "setting": "Emergency theatre, category-1 caesarean section, fetal distress", "presentation": "38-week pregnant woman, BMI 42, severe pre-eclampsia, now category-1 section for fetal bradycardia. She ate 3 hours ago, has reflux, a short thick neck, receding chin, mouth opening barely two fingers, and facial/tongue oedema. Platelets have fallen and the anaesthetist is told 'spinal is probably out'. The obstetrician says: 'Knife in five minutes — just put her to sleep.' The junior anaesthetist reaches for a standard laryngoscope, supine and flat.", "vitals": ["BP 168/108", "HR 112", "RR 22", "Temp 36.9°C", "SpO2 95% air"], "stages": [{"title": "Stage 1 — History", "sub": "Minutes matter. Choose questions that change the airway plan. Answers revealed as you pick.", "diff": "Hard", "pick": 4, "pickLabel": "Pick 4 questions", "options": [{"id": "h1", "title": "Previous anaesthetics/airway: difficult intubation, awake fibreoptic, alert card/letter?", "hint": "History predicts future", "pts": 5, "kind": "clue", "result": "Previous GA 5 years ago: 'difficult intubation, multiple attempts, videolaryngoscope eventually' — letter in notes, no alert bracelet.", "why": "Previous difficult intubation is the strongest predictor; plan must start at videolaryngoscopy/awake strategy, not repeat direct laryngoscopy."}, {"id": "h2", "title": "Fasting, reflux, last meal, antacid prophylaxis", "hint": "Aspiration risk", "pts": 5, "kind": "clue", "result": "Full meal 3 hours ago, severe reflux, no antacid yet. Labour + pregnancy + opioids delay gastric emptying.", "why": "Full stomach + pregnancy = high aspiration risk; rapid-sequence principles and suction/prophylaxis matter."}, {"id": "h3", "title": "Pre-eclampsia severity: headache, visual change, epigastric pain, urine output, medicines", "hint": "Airway oedema + BP response", "pts": 5, "kind": "clue", "result": "Headache, visual spots, epigastric pain, oliguria, on antihypertensive and magnesium infusion per obstetric team.", "why": "Severe pre-eclampsia causes airway oedema (worse intubation) and dangerous hypertensive response to laryngoscopy."}, {"id": "h4", "title": "Allergies, last medicines, bleeding, platelets/coagulopathy history", "hint": "Neuraxial safety", "pts": 0, "kind": "low", "result": "No drug allergy; bruising easily today. Platelet result pending in Stage 3.", "why": "Useful: coagulopathy may remove spinal option, forcing GA airway plan."}, {"id": "h5", "title": "Birth plan preferences and music choices", "hint": "Patient experience", "pts": 0, "kind": "wrong", "result": "She wanted a calm birth playlist. Now terrified and in pain.", "why": "Experience matters, but in category-1 with this airway, safety planning takes the minutes."}, {"id": "h6", "title": "Detailed past medical history: asthma, diabetes, cardiac disease", "hint": "Comorbidity screen", "pts": 3, "kind": "useful", "result": "Gestational diabetes, mild asthma (inhaler rarely), no cardiac disease. Wheeze-free today.", "why": "Asthma/diabetes affect drug/airway reactivity choices; no cardiac lesion compounding pre-eclampsia."}, {"id": "h7", "title": "Smoking/alcohol/substance history in detail", "hint": "Lifestyle screen", "pts": 0, "kind": "low", "result": "Non-smoker, no alcohol in pregnancy.", "why": "Low yield in the next five minutes."}, {"id": "h8", "title": "Family history of malignant hyperthermia", "hint": "Rare catastrophe", "pts": 0, "kind": "low", "result": "No family anaesthetic problems.", "why": "Routine question; does not change this airway plan."}], "no": "Stage 1 of 6"}, {"title": "Stage 2 — Examination / Airway assessment", "sub": "Examine the airway you are about to bet her oxygenation on.", "diff": "Hard", "pick": 3, "pickLabel": "Pick 3 examinations", "options": [{"id": "e1", "title": "Airway: Mallampati, mouth opening, thyromental distance, neck movement/circumference, dentition, chin", "hint": "Predict difficulty", "pts": 6, "kind": "clue", "result": "Mallampati IV, mouth opening ~2.5 cm, short thyromental distance, large neck circumference, receding chin, limited neck extension, oedematous tongue.", "why": "Multiple predictors stack: predicted difficult intubation AND difficult mask ventilation/supraglottic rescue."}, {"id": "e2", "title": "Positioning & preoxygenation assessment: ramped/head-elevated, apnoeic oxygenation, suction check", "hint": "Optimise first attempt", "pts": 6, "kind": "clue", "result": "Supine flat she desaturates and is hypotensive from aortocaval compression; ramped + left tilt + tight mask preoxygenation improves SpO2 and view.", "why": "First attempt must be best attempt: ramped, tilted, preoxygenated, suction on, senior present."}, {"id": "e3", "title": "Cardiovascular/neurological: BP trend, reflexes/clonus, lung bases (pulmonary oedema), urine output", "hint": "Pre-eclampsia severity", "pts": 6, "kind": "clue", "result": "BP 168/108 despite treatment, brisk reflexes with clonus, bases clear, oliguric.", "why": "Severe disease: laryngoscopy pressor response and fluid/pulmonary oedema risks shape induction (specialist-guided, no doses here)."}, {"id": "e4", "title": "Spine examination for spinal/epidural", "hint": "Neuraxial feasibility", "pts": 2, "kind": "useful", "result": "Landmarks impalpable (BMI/oedema), she cannot sit still with pain/distress. Technically very difficult.", "why": "Useful, but platelet/coagulopathy result and urgency may remove neuraxial anyway."}, {"id": "e5", "title": "Abdominal/obstetric exam: fetal heart, contractions", "hint": "Surgical urgency", "pts": 0, "kind": "low", "result": "Fetal bradycardia persists; obstetrician ready.", "why": "Confirms category-1 urgency; does not make a flat standard intubation safe."}, {"id": "e6", "title": "Full respiratory exam for asthma severity", "hint": "Wheeze hunt", "pts": 0, "kind": "wrong", "result": "Chest clear, no wheeze, speaking in short phrases due pain/anxiety.", "why": "Asthma is mild/inactive; airway anatomy/oedema is the threat."}, {"id": "e7", "title": "Dentition cosmetic assessment / loose teeth only", "hint": "Dental risk", "pts": 0, "kind": "low", "result": "No loose teeth; prominent upper incisors noted.", "why": "Prominent incisors worsen laryngoscopy, but isolated dental check misses the stacked predictors."}, {"id": "e8", "title": "BMI calculation and weight-based dose arithmetic now", "hint": "Numbers first", "pts": 0, "kind": "wrong", "result": "BMI 42 already known; calculating doses while she lies flat hypoxic delays positioning/help.", "why": "Arithmetic matters later with senior; positioning, help and plan come first. No doses in this game."}], "no": "Stage 2 of 6"}, {"title": "Stage 3 — Investigations", "sub": "Pick results that remove options or confirm the plan.", "diff": "Hard", "pick": 4, "pickLabel": "Pick 4 investigations", "options": [{"id": "i1", "title": "Platelets, coagulation, FBC, U&E/LFT, group & save/crossmatch", "hint": "Neuraxial + bleeding", "pts": 5, "kind": "clue", "result": "Platelets low and falling with abnormal LFTs (HELLP pattern), coagulation borderline. Neuraxial judged unsafe by senior.", "why": "Thrombocytopenia/coagulopathy removes spinal escape route — GA airway plan must succeed."}, {"id": "i2", "title": "Previous anaesthetic chart/letter retrieval", "hint": "What worked before", "pts": 5, "kind": "clue", "result": "Chart: grade III view direct laryngoscopy, videolaryngoscope grade I, smaller tube, bougie used. No front-of-neck needed.", "why": "Repeating the failed technique is the trap; replicate what worked, first attempt."}, {"id": "i3", "title": "Continuous monitoring: ECG, SpO2, capnography ready, BP cycling, urinary output", "hint": "Detect failure early", "pts": 5, "kind": "clue", "result": "Monitors attached, capnography checked, suction ×2 working, difficult-airway trolley in room.", "why": "Capnography confirms tracheal placement; monitoring/trolley readiness is part of the plan, not extras."}, {"id": "i4", "title": "Bedside airway ultrasound / nasendoscopy if immediately available without delay", "hint": "Extra prediction", "pts": 5, "kind": "clue", "result": "Not immediately available; senior decides not to delay category-1 delivery for it.", "why": "Useful adjuncts never justify delaying a category-1 section with a declared plan."}, {"id": "i5", "title": "CT neck to measure airway", "hint": "Imaging prediction", "pts": 0, "kind": "wrong", "result": "Would delay delivery, radiation/transfer risk, no change to immediate plan.", "why": "Imaging has no role in a category-1 predicted difficult airway."}, {"id": "i6", "title": "Arterial blood gas before induction routinely", "hint": "Oxygenation numbers", "pts": 0, "kind": "low", "result": "SpO2 monitored; ABG would delay and not change airway strategy.", "why": "ABG later if indicated; preoxygenation/positioning now."}, {"id": "i7", "title": "Repeat platelet count in 1 hour before deciding", "hint": "Wait for trend", "pts": 0, "kind": "wrong", "result": "Fetal bradycardia ongoing; trend already falling with HELLP pattern.", "why": "Waiting loses fetus and risks mother; decide on current senior assessment."}, {"id": "i8", "title": "Chest X-ray for pulmonary oedema screen", "hint": "Fluid status", "pts": 0, "kind": "low", "result": "Bases clear, SpO2 95%; CXR delays theatre.", "why": "Clinical exam + monitoring suffice now; imaging post-delivery if indicated."}], "no": "Stage 3 of 6"}], "rank": [{"id": "r1", "label": "Failed/difficult intubation with hypoxia (predicted difficult airway + oedema + obesity + pregnancy)", "correctPos": 1, "pts": 5, "why": "Stacked predictors + previous difficulty + pre-eclamptic oedema."}, {"id": "r2", "label": "Aspiration of gastric contents (full stomach, reflux, pregnancy, emergency GA)", "correctPos": 2, "pts": 4, "why": "Meal 3 h ago, reflux, labour — aspiration prophylaxis/RSI principles essential."}, {"id": "r3", "label": "Hypertensive crisis / intracranial bleed on laryngoscopy (severe pre-eclampsia)", "correctPos": 3, "pts": 3, "why": "BP 168/108, headache/visual symptoms/clonus; pressor response must be blunted specialist-guided."}, {"id": "r4", "label": "Spinal haematoma if neuraxial attempted with low/falling platelets", "correctPos": 4, "pts": 2, "why": "HELLP pattern removes neuraxial; attempting it trades airway risk for cord risk."}, {"id": "r5", "label": "Aortocaval compression / hypotension supine flat", "correctPos": 5, "pts": 1, "why": "Left tilt/ramped positioning mitigates; flat supine worsens it."}, {"id": "r6", "label": "Malignant hyperthermia", "correctPos": 6, "pts": 1, "why": "No history; generic risk, not case driver."}], "diagnosis": {"title": "Diagnosis", "sub": "What is the main anaesthetic problem?", "diff": "Hard", "options": [{"id": "d1", "title": "Routine category-1 section — standard GA, supine, direct laryngoscopy", "hint": "Speed is safety", "pts": 0, "kind": "wrong", "result": "Dangerous.", "why": "Ignores predicted difficult airway, aspiration and pre-eclampsia."}, {"id": "d2", "title": "Predicted difficult airway + high aspiration risk + severe pre-eclampsia, neuraxial unsafe — GA with declared difficult-airway plan", "hint": "Stacked risks", "pts": 10, "kind": "clue", "result": "Correct.", "why": "Anatomy, oedema, obesity, pregnancy, full stomach, hypertension and coagulopathy converge."}, {"id": "d3", "title": "Spinal anaesthesia is clearly safest regardless of platelets", "hint": "Avoid airway at all costs", "pts": 0, "kind": "wrong", "result": "Dangerous.", "why": "Low/falling platelets + HELLP + impalpable landmarks + urgency make neuraxial unsafe/impractical."}, {"id": "d4", "title": "Asthma exacerbation causing hypoxia", "hint": "Mild asthma history", "pts": 0, "kind": "wrong", "result": "Wrong.", "why": "Chest clear; anatomy/oedema is the threat."}, {"id": "d5", "title": "Pulmonary oedema as main problem", "hint": "Pre-eclampsia + dyspnoea", "pts": 0, "kind": "low", "result": "Wrong as main.", "why": "Bases clear; airway/aspiration/BP dominate."}, {"id": "d6", "title": "Anxiety causing breathlessness", "hint": "Terrified patient", "pts": 0, "kind": "wrong", "result": "Wrong.", "why": "Objective predictors and severe pre-eclampsia explain risk."}]}, "precipitant": {"title": "Precipitant", "sub": "What precipitated the airway danger now?", "diff": "Hard", "options": [{"id": "p1", "title": "Severe pre-eclampsia airway oedema + pregnancy/obesity anatomy + full stomach + coagulopathy removing neuraxial option", "hint": "Convergence", "pts": 6, "kind": "clue", "result": "Correct.", "why": "No single cause: oedema worsens a predicted difficult airway while HELLP removes the spinal alternative."}, {"id": "p2", "title": "Fetal bradycardia", "hint": "Category-1 trigger", "pts": 0, "kind": "low", "result": "Wrong as airway cause.", "why": "Urgency trigger, not airway anatomy/oedema cause."}, {"id": "p3", "title": "Eating 3 hours ago alone", "hint": "Full stomach", "pts": 0, "kind": "low", "result": "Incomplete.", "why": "Aspiration contributor, but intubation difficulty is anatomical/oedema."}, {"id": "p4", "title": "Junior anaesthetist's inexperience alone", "hint": "Blame the junior", "pts": 0, "kind": "wrong", "result": "Wrong.", "why": "Experience matters (call senior), but predictors/oedema/coagulopathy are patient factors."}, {"id": "p5", "title": "Obstetrician demanding speed", "hint": "Pressure", "pts": 0, "kind": "wrong", "result": "Wrong as root cause.", "why": "Pressure is a human-factors risk to manage, not the airway pathology."}, {"id": "p6", "title": "Mild asthma", "hint": "Airway reactivity", "pts": 0, "kind": "low", "result": "Wrong.", "why": "Inactive asthma does not predict this difficulty."}]}, "firstMove": {"title": "First move", "sub": "Obstetrician: 'Knife in five.' First move?", "diff": "Hard", "options": [{"id": "f1", "title": "Induce supine flat, standard direct laryngoscopy, repeat attempts until tube in", "hint": "Speed first", "pts": 0, "kind": "wrong", "result": "Dangerous.", "why": "Flat, unoptimised, repeated attempts cause hypoxia, aspiration, airway trauma/oedema and hypertensive surge."}, {"id": "f2", "title": "Call senior/help, declare difficult-airway plan aloud, ramped + left tilt, meticulous preoxygenation/apnoeic oxygenation, suction/antacid prophylaxis, videolaryngoscope first attempt with bougie/smaller tube ready, supraglottic + front-of-neck rescue marked/ready, pressor-response plan specialist-guided, limit attempts and oxygenate between", "hint": "Best first attempt + rescue", "pts": 12, "kind": "clue", "result": "Correct.", "why": "Optimise position/oxygenation, use what worked before first, declare Plans B/C/D, protect against aspiration and hypertensive response — no doses, senior-led."}, {"id": "f3", "title": "Attempt spinal repeatedly despite platelets to avoid GA", "hint": "Avoid airway", "pts": 0, "kind": "wrong", "result": "Dangerous.", "why": "Spinal haematoma risk + delay + impalpable landmarks."}, {"id": "f4", "title": "Awake fibreoptic intubation taking 30 minutes while fetal bradycardia continues, without senior discussion", "hint": "Safest airway in isolation", "pts": 0, "kind": "wrong", "result": "Wrong in context.", "why": "Awake techniques are gold standard for some predicted difficult airways, but category-1 fetal distress + full stomach/oedema/distress require senior balanced decision, not reflex delay."}, {"id": "f5", "title": "Inhalational induction preserving spontaneous ventilation, no airway plan declared", "hint": "Keep her breathing", "pts": 0, "kind": "wrong", "result": "Dangerous.", "why": "Slow, aspiration risk, obstruction in obesity/oedema, hypertensive response uncontrolled."}, {"id": "f6", "title": "Postpone section until platelets recover and she is fasted", "hint": "Wait for safety", "pts": 0, "kind": "wrong", "result": "Dangerous.", "why": "Fetal bradycardia + severe pre-eclampsia/HELLP: delivery is treatment; delay endangers both."}]}, "verdictDx": "Predicted difficult airway in severe pre-eclampsia — senior, declared plan, best first attempt", "verdictSummary": "Obesity, receding chin, Mallampati IV, limited mouth opening/neck movement, pre-eclamptic airway oedema and previous difficult intubation predict failure, while full stomach, severe hypertension and HELLP coagulopathy remove easy alternatives. Senior help, ramped/tilted positioning, preoxygenation, videolaryngoscopy first with rescue plans declared, and aspiration/pressor protection beat speed, repetition or neuraxial bravado.", "numbers": [["Mouth opening", "<span class=\"chip\">Airway</span> &lt;3 cm predicts difficulty", "~2.5 cm"], ["Mallampati", "<span class=\"chip\">Airway</span> III–IV predicts difficulty", "IV, oedematous tongue"], ["BMI", "<span class=\"chip\">Obesity</span> ≥40 = class III obesity", "42"], ["Blood pressure", "<span class=\"chip\">Severe pre-eclampsia</span> ≥160/110 = severe hypertension", "168/108 with symptoms"]], "traps": ["Repeating direct laryngoscopy flat and supine because 'knife in five' — first attempt must be best attempt.", "Attempting spinal despite low/falling platelets/HELLP to avoid the airway.", "Repeated intubation attempts without oxygenating, calling help or moving to rescue plans.", "Reflex awake fibreoptic or postponement without senior balancing of category-1 fetal/maternal risk."], "clues": [{"id": "clue1", "text": "Previous difficult intubation, VL succeeded", "pts": 2}, {"id": "clue2", "text": "Mallampati IV, mouth opening 2.5 cm, receding chin", "pts": 2}, {"id": "clue3", "text": "Facial/tongue oedema, BP 168/108, clonus", "pts": 2}, {"id": "clue4", "text": "Meal 3 hours ago + reflux", "pts": 2}, {"id": "clue5", "text": "Platelets low/falling — neuraxial unsafe", "pts": 2}]};
+var STAGES=CASE.stages;
+var RANK_ITEMS=CASE.rank;
+var DIAGNOSIS=CASE.diagnosis;
+var PRECIPITANT=CASE.precipitant;
+var FIRST_MOVE=CASE.firstMove;
+var state;
+function mulberry32(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function shuffled(arr){
+  var out = arr.slice(), rng = state.rng;
+  for (var i = out.length - 1; i > 0; i--){ var j = Math.floor(rng() * (i + 1)); var tmp = out[i]; out[i] = out[j]; out[j] = tmp; }
+  return out;
+}
+function resetState(){
+  var seed = (Date.now() ^ Math.floor(Math.random() * 0xFFFFFFFF)) >>> 0;
+  state = { stage:0, score:0, clues:0, review:[], selected:{}, revealed:false,
+            rankOrder:[], dxPick:null, precipPick:null, movePick:null, phase:"intro",
+            seed:seed, rng:mulberry32(seed) };
+}
+resetState();
+
+var app = document.getElementById("app");
+function esc(s){ return s; }
+function updateHUD(){
+  document.getElementById("hud-clues").textContent = Math.min(10, state.clues) + " / 10";
+  document.getElementById("hud-score").textContent = state.score + " / 100";
+  var bars = document.getElementById("hud-progress").children;
+  var labels = ["The case file is open — diagnosis unknown.",
+    "Stage 1 of 6 · History", "Stage 2 of 6 · Examination", "Stage 3 of 6 · Investigations",
+    "Stage 4 of 6 · Rank the differential", "Stage 5 of 6 · Commit to a diagnosis",
+    "Stage 6 of 6 · The first move", "Verdict"];
+  var cur = state.phase === "intro" ? 0 : state.phase === "verdict" ? 7 : state.stage + 1;
+  for (var i = 0; i < 6; i++){
+    bars[i].className = i < cur - 1 || state.phase === "verdict" ? "done" : (i === cur - 1 ? "now" : "");
+  }
+  document.getElementById("hud-stage").textContent = labels[cur];
+}
+function scrollTop(){ window.scrollTo({top:0, behavior:"smooth"}); }
+function focusHead(){
+  var h = app.querySelector("[data-focus]");
+  if (h){ h.setAttribute("tabindex","-1"); h.focus({preventScroll:true}); }
+}
+function ptsBadge(pts, max){
+  var cls = pts === max ? "good" : (pts > 0 ? "mid" : "zero");
+  return '<span class="pts ' + cls + '">+' + pts + (max ? " / " + max : "") + ' pts</span>';
+}
+function kindTag(kind){
+  if (kind === "clue") return '<span class="clue-badge">★ Clue found</span>';
+  if (kind === "correct") return '<span class="clue-badge" style="color:var(--teal)">✓ Correct</span>';
+  if (kind === "useful") return '<span class="clue-badge" style="color:var(--blue)">Useful, not decisive</span>';
+  if (kind === "danger") return '<span class="clue-badge" style="color:var(--rose)">Dangerous</span>';
+  if (kind === "wrong") return '<span class="clue-badge" style="color:var(--rose)">Wrong</span>';
+  return '<span class="clue-badge" style="color:var(--amber)">Low yield</span>';
+}
+
+/* ---------------- intro ---------------- */
 function renderIntro(){
- document.getElementById('app').innerHTML=
- '<header class="hero"><div class="crumb"><span>MedVerse</span><span class="dot"></span><span>'+DATA.subject+'</span><span class="dot"></span><span class="here">'+DATA.mode+' — '+DATA.title+'</span></div>'+
- '<h1>'+DATA.h1+'</h1><p class="lede">'+DATA.lede+'</p>'+DATA.trace+DATA.legend+'</header>'+
- (DATA.patient?'<div class="patient"><div class="avatar" aria-hidden="true">'+DATA.patient.avatar+'</div><div class="bubble"><span class="who">'+DATA.patient.who+'</span><span dir="rtl" lang="ar">«'+DATA.patient.ar+'»</span><br>'+DATA.patient.en+'</div></div>':'')+
- '<section class="card case-card"><span class="tag rose">'+DATA.caseTag+'</span><p class="present">'+chipify(DATA.caseText)+'</p></section>'+
- '<section class="card"><span class="tag teal">How this works</span>'+DATA.how+'</section>'+
- '<div class="btn-row"><button class="btn" id="start" type="button">'+DATA.startLabel+'</button><span class="pick-count">Options shuffle every playthrough — tricky options sound thorough.</span></div>';
- document.getElementById('start').onclick=function(){state.stage=0;renderStage()};
- hud();
+  state.phase = "intro"; updateHUD();
+  app.innerHTML =
+  '<header class="hero">' +
+    '<nav class="crumb"><span>MedVerse</span><span class="dot"></span><span>Clinical Mystery</span><span class="dot"></span><span class="here">'+CASE.subject+' · '+CASE.title+'</span></nav>' +
+    '<h1 data-focus>'+CASE.caseTitle+'</h1>' +
+    '<p class="lede">One patient, one unknown diagnosis, six stages. You choose what to ask, what to examine and what to order — with limited moves, exactly like a real shift. Every choice is scored, and your reasoning is reviewed at the end.</p>' +
+    '<svg class="trace" viewBox="0 0 1000 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0,32 L60,32 Q90,2 120,32 Q150,62 180,32 L240,32 Q270,2 300,32 Q330,62 360,32 L420,32 Q450,2 480,32 Q510,62 540,32 L600,32 Q630,2 660,32 Q690,62 720,32 L780,32 Q810,2 840,32 Q870,62 900,32 L1000,32"/></svg>' +
+    '<div class="legend"><span><b>Every number carries its source:</b></span>' +
+    '<span><span class="chip malzama">Malzama</span> from our Malzama, built from the handout</span>' +
+    '<span><span class="chip standard">Standard external</span> a standard value from an external reference</span></div>' +
+  '</header>' +
+  '<article class="card case-card"><span class="tag rose">'+CASE.setting+' · diagnosis unknown</span><p class="present">'+CASE.presentation+'</p><div class="vitals-strip">'+CASE.vitals.map(function(v){return '<span>'+v+'</span>'}).join('')+'</div></article>' +
+  '<article class="card how"><h3>How the mystery runs</h3><ol>' +
+    '<li><b>History</b> — ask 4 of 8 questions.</li>' +
+    '<li><b>Examination</b> — perform 3 of 8 examinations.</li>' +
+    '<li><b>Investigations</b> — order 4 of 8 tests and read the results.</li>' +
+    '<li><b>Differential</b> — rank six diagnoses, most to least likely.</li>' +
+    '<li><b>Commit</b> — name the diagnosis and its precipitant.</li>' +
+    '<li><b>First move</b> — choose what you do before anything else.</li>' +
+  '</ol><p style="margin-top:10px">Ten clues are hidden in the first three stages — and some tricky options sound right while answering the wrong question. Options shuffle every playthrough. Score is out of 100, and difficulty rises as the case narrows. Wasted moves and dangerous moves cost you — the verdict explains every point.</p></article>' +
+  '<div class="btn-row"><button class="btn" id="start-btn" type="button">Open the case →</button></div>';
+  document.getElementById("start-btn").addEventListener("click", function(){
+    state.stage = 0; state.phase = "stage"; renderPickStage();
+  });
+  focusHead();
 }
-function renderStage(){
- var st=DATA.stages[state.stage];state.selected={};state.revealed=false;
- var html='<div class="stage-head"><span class="no">'+st.no+'</span><h2>'+st.title+'</h2><p class="stage-sub">'+chipify(st.sub)+'</p><p class="diff">'+st.diff+'</p></div>';
- if(st.bubble)html+='<div class="patient'+(st.bubble.examiner?' examiner':'')+'"><div class="avatar" aria-hidden="true">'+st.bubble.avatar+'</div><div class="bubble"><span class="who">'+st.bubble.who+'</span>'+(st.bubble.ar?'<span dir="rtl" lang="ar">«'+st.bubble.ar+'»</span><br>':'')+st.bubble.en+'</div></div>';
- html+='<div class="grid two">';
- shuffled(st.options).forEach(function(o){
-   var hint=o.ar?'<span class="ar-q" dir="rtl" lang="ar">«'+o.ar+'»</span><span class="en-q">Examiner (English): '+o.hint+'</span>':'<span class="opt-hint">'+o.hint+'</span>';
-   html+='<button class="opt" type="button" data-id="'+o.id+'" aria-pressed="false"><span class="box" aria-hidden="true"></span><span style="flex:1;min-width:0"><span class="opt-title">'+o.title+'</span>'+hint+'<span class="slot"></span></span></button>';
- });
- html+='</div><div class="btn-row"><button class="btn" id="submit" type="button" disabled>Lock in my '+st.pick+' choices</button><span class="pick-count" id="pick-count">Pick '+st.pick+' of '+st.options.length+'</span></div><div id="after"></div>';
- document.getElementById('app').innerHTML=html;hud();window.scrollTo({top:0,behavior:'smooth'});
- document.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){
-   if(state.revealed)return;var id=b.getAttribute('data-id');
-   if(state.selected[id]){delete state.selected[id];b.setAttribute('aria-pressed','false');b.querySelector('.box').textContent='';}
-   else{if(Object.keys(state.selected).length>=st.pick)return;state.selected[id]=true;b.setAttribute('aria-pressed','true');b.querySelector('.box').textContent='✓';}
-   var n=Object.keys(state.selected).length;
-   document.getElementById('submit').disabled=n!==st.pick;
-   document.getElementById('pick-count').textContent=n+' / '+st.pick+' picked';
- }});
- document.getElementById('submit').onclick=function(){reveal(st)};
+
+/* ---------------- stages 1–3: pick N of 6 ---------------- */
+function renderPickStage(){
+  var st = STAGES[state.stage];
+  state.selected = {}; state.revealed = false; state.phase = "stage"; updateHUD();
+  var html = '<div class="stage-head"><span class="no">' + st.no + '</span>' +
+    '<h2 data-focus>' + st.title + '</h2><p class="stage-sub">' + st.sub + '</p>' +
+    '<p class="diff">' + st.diff + '</p></div><div class="grid two" id="opts">';
+  shuffled(st.options).forEach(function(o){
+    html += '<button class="opt" type="button" data-id="' + o.id + '" aria-pressed="false">' +
+      '<span class="box" aria-hidden="true"></span><span><span class="opt-title">' + o.title + '</span>' +
+      '<span class="opt-hint">' + o.hint + '</span><span class="slot"></span></span></button>';
+  });
+  html += '</div><div id="after"></div>' +
+    '<div class="btn-row"><button class="btn" id="reveal-btn" type="button" disabled>Reveal results</button>' +
+    '<span class="pick-count" id="pick-count">Choose ' + st.pick + ' ' + st.pickLabel + ' — 0 selected</span></div>';
+  app.innerHTML = html; scrollTop(); focusHead();
+
+  var btns = app.querySelectorAll(".opt");
+  btns.forEach(function(b){
+    b.addEventListener("click", function(){
+      if (state.revealed) return;
+      var id = b.getAttribute("data-id");
+      if (state.selected[id]){ delete state.selected[id]; b.setAttribute("aria-pressed","false"); b.querySelector(".box").textContent = ""; }
+      else {
+        if (Object.keys(state.selected).length >= st.pick) return;
+        state.selected[id] = true; b.setAttribute("aria-pressed","true"); b.querySelector(".box").textContent = "✓";
+      }
+      var n = Object.keys(state.selected).length;
+      document.getElementById("pick-count").textContent =
+        n === st.pick ? st.pick + " selected — ready to reveal." :
+        "Choose " + st.pick + " " + st.pickLabel + " — " + n + " selected";
+      document.getElementById("reveal-btn").disabled = n !== st.pick;
+    });
+  });
+  document.getElementById("reveal-btn").addEventListener("click", function(){ revealPickStage(st); });
 }
-function reveal(st){
- state.revealed=true;var gained=0;
- document.querySelectorAll('.opt').forEach(function(b){
-   var o=st.options.filter(function(x){return x.id===b.getAttribute('data-id')})[0];
-   var picked=!!state.selected[o.id];b.disabled=true;
-   b.classList.add('revealed-'+o.kind);
-   if(picked)gained+=o.pts;
-   var cls=o.pts>=7?'good':o.pts>0?'mid':o.pts<0?'neg':'zero';
-   b.querySelector('.slot').innerHTML='<span class="result">'+chipify(o.result)+'<br>'+chipify(o.why)+'</span><span class="pts '+cls+'">'+(picked?(o.pts>0?'+':'')+o.pts+' pts':'not picked · worth '+o.pts)+'</span>';
- });
- state.score+=gained;
- var last=state.stage===DATA.stages.length-1;
- document.getElementById('after').innerHTML='<div class="stage-score">This stage: <b>'+(gained>0?'+':'')+gained+' pts</b> · Running total <b>'+state.score+' / '+maxScore()+'</b></div>'+
- '<div class="btn-row"><button class="btn" id="next" type="button">'+(last?'See the verdict':'Next stage')+'</button></div>';
- document.getElementById('submit').disabled=true;hud();
- document.getElementById('next').onclick=function(){state.stage++;if(state.stage>=DATA.stages.length)renderVerdict();else renderStage()};
- document.getElementById('after').scrollIntoView({behavior:'smooth',block:'nearest'});
+
+function revealPickStage(st){
+  state.revealed = true;
+  var gained = 0, maxStage = 0, missed = [];
+  st.options.forEach(function(o){ if (o.kind === "clue" || o.kind === "useful") maxStage += 0; });
+  maxStage = state.stage === 2 ? 20 : 18;
+  st.options.forEach(function(o){
+    var b = app.querySelector('.opt[data-id="' + o.id + '"]');
+    b.disabled = true;
+    if (state.selected[o.id]){
+      gained += o.pts;
+      if (o.kind === "clue" && state.stage <= 2) state.clues = Math.min(10, state.clues + 1);
+      b.classList.add("revealed-" + (o.kind === "clue" ? "clue" : o.kind === "useful" ? "useful" : o.kind === "wrong" ? "wrong" : "low"));
+      b.querySelector(".slot").innerHTML =
+        '<span class="result">' + o.result + '<br>' + o.why + '</span>' +
+        '<span class="verdict-line">' + kindTag(o.kind) + ptsBadge(o.pts) + '</span>';
+      state.review.push({ where: st.no.split("·")[0].trim() + " — " + st.title.split("—")[0].trim(),
+        what: o.title, why: o.why.replace(/<[^>]+>/g,""), pts: o.pts, kind: o.kind });
+    } else if (o.kind === "clue"){
+      missed.push(o);
+      state.review.push({ where: st.no.split("·")[0].trim() + " — not chosen",
+        what: "Missed clue: " + o.title, why: o.why.replace(/<[^>]+>/g,""), pts: 0, kind: "missed" });
+    }
+  });
+  state.score += gained; updateHUD();
+  var after = '<div class="stage-score"><span>Stage score <b>+' + gained + ' / ' + maxStage + '</b></span>' +
+    '<span>Clues so far <b>' + Math.min(10, state.clues) + ' / 10</b></span><span>Total <b>' + state.score + ' / 100</b></span></div>';
+  if (missed.length){
+    after += '<article class="card missed"><span class="tag amber">Clue' + (missed.length > 1 ? "s" : "") + ' left behind</span>' +
+      '<p>You did not choose:</p><ul>' +
+      missed.map(function(o){ return '<li><b>' + o.title + '</b> — ' + o.result.replace(/<[^>]+>/g,"") + '</li>'; }).join("") +
+      '</ul><p style="margin-top:8px">The case moves on without ' + (missed.length > 1 ? "them" : "it") + ', as real cases do.</p></article>';
+  }
+  document.getElementById("after").innerHTML = after;
+  var row = app.querySelector(".btn-row");
+  row.innerHTML = '<button class="btn" id="next-btn" type="button">' +
+    (state.stage < 2 ? "Continue →" : "Rank the differential →") + '</button>';
+  document.getElementById("next-btn").addEventListener("click", function(){
+    state.stage += 1;
+    if (state.stage <= 2) renderPickStage(); else renderRank();
+  });
+  document.getElementById("next-btn").focus();
 }
+
+/* ---------------- stage 4: ranking ---------------- */
+function renderRank(){
+  state.phase = "stage"; state.rankOrder = []; updateHUD();
+  var html = '<div class="stage-head"><span class="no">Stage 4 of 6</span>' +
+    '<h2 data-focus>Rank the differential</h2>' +
+    '<p class="stage-sub">Tap the six diagnoses in order, most likely first. Tap a ranked diagnosis again to remove it, or reset and start over. Points are awarded for each diagnosis placed in its exact position.</p>' +
+    '<p class="diff">Difficulty: harder — several of these are partly true, and only one explains everything.</p></div>' +
+    '<div class="rank-list" id="rank-slots" aria-label="Your ranking"></div>' +
+    '<div class="grid two" id="rank-opts">';
+  shuffled(RANK_ITEMS).forEach(function(it){
+    html += '<button class="opt" type="button" data-id="' + it.id + '" aria-pressed="false">' +
+      '<span class="box" aria-hidden="true"></span><span><span class="opt-title">' + it.label + '</span><span class="slot"></span></span></button>';
+  });
+  html += '</div><div id="after"></div>' +
+    '<div class="btn-row"><button class="btn" id="rank-submit" type="button" disabled>Lock in ranking</button>' +
+    '<button class="btn ghost" id="rank-reset" type="button">Reset order</button>' +
+    '<span class="pick-count" id="rank-count">Tap diagnoses in order — 0 of 6 ranked</span></div>';
+  app.innerHTML = html; scrollTop(); focusHead();
+
+  function drawSlots(){
+    var slots = document.getElementById("rank-slots"), s = "";
+    for (var i = 0; i < RANK_ITEMS.length; i++){
+      var it = RANK_ITEMS.filter(function(x){ return x.id === state.rankOrder[i]; })[0];
+      s += '<div class="rank-slot' + (it ? " filled" : "") + '"><span class="rn">' + (i + 1) + '</span>' +
+        (it ? it.label : '<span>Tap a diagnosis below…</span>') + '</div>';
+    }
+    slots.innerHTML = s;
+    app.querySelectorAll("#rank-opts .opt").forEach(function(b){
+      var idx = state.rankOrder.indexOf(b.getAttribute("data-id"));
+      b.setAttribute("aria-pressed", idx >= 0 ? "true" : "false");
+      b.querySelector(".box").textContent = idx >= 0 ? String(idx + 1) : "";
+    });
+    document.getElementById("rank-count").textContent =
+      state.rankOrder.length === RANK_ITEMS.length ? "All six ranked — ready to lock in." :
+      "Tap diagnoses in order — " + state.rankOrder.length + " of 6 ranked";
+    document.getElementById("rank-submit").disabled = state.rankOrder.length !== RANK_ITEMS.length;
+  }
+  app.querySelectorAll("#rank-opts .opt").forEach(function(b){
+    b.addEventListener("click", function(){
+      var id = b.getAttribute("data-id"), idx = state.rankOrder.indexOf(id);
+      if (idx >= 0) state.rankOrder.splice(idx, 1);
+      else if (state.rankOrder.length < RANK_ITEMS.length) state.rankOrder.push(id);
+      drawSlots();
+    });
+  });
+  document.getElementById("rank-reset").addEventListener("click", function(){ state.rankOrder = []; drawSlots(); });
+  document.getElementById("rank-submit").addEventListener("click", revealRank);
+  drawSlots();
+}
+
+function revealRank(){
+  var gained = 0;
+  RANK_ITEMS.forEach(function(it){
+    var pos = state.rankOrder.indexOf(it.id) + 1;
+    var pts = pos === it.correctPos ? it.pts : 0;
+    gained += pts;
+    var b = app.querySelector('#rank-opts .opt[data-id="' + it.id + '"]');
+    b.disabled = true;
+    b.classList.add(pts > 0 ? "revealed-clue" : "revealed-low");
+    b.querySelector(".slot").innerHTML =
+      '<span class="result">You ranked it <b>#' + pos + '</b>; it belongs at <b>#' + it.correctPos + '</b>. ' + it.why + '</span>' +
+      '<span class="verdict-line">' + (pts > 0 ? '<span class="clue-badge">✓ Correct position</span>' : '<span class="clue-badge" style="color:var(--amber)">Wrong position</span>') + ptsBadge(pts, it.pts) + '</span>';
+    state.review.push({ where:"Stage 4 — Differential", what: it.label + " ranked #" + pos + " (belongs #" + it.correctPos + ")",
+      why: it.why, pts: pts, kind: pts > 0 ? "clue" : "low" });
+  });
+  state.score += gained; updateHUD();
+  document.getElementById("after").innerHTML =
+    '<div class="stage-score"><span>Stage score <b>+' + gained + ' / 16</b></span>' +
+    '<span>Correct order: <b>'+RANK_ITEMS.slice().sort(function(a,b){return a.correctPos-b.correctPos}).map(function(x){return x.label}).join(' → ')+'</b></span>' +
+    '<span>Total <b>' + state.score + ' / 100</b></span></div>';
+  var row = app.querySelector(".btn-row");
+  row.innerHTML = '<button class="btn" id="next-btn" type="button">Commit to a diagnosis →</button>';
+  document.getElementById("next-btn").addEventListener("click", function(){ state.stage = 4; renderCommit(); });
+  document.getElementById("next-btn").focus();
+}
+
+/* ---------------- stages 5–6: single choice blocks ---------------- */
+function choiceBlock(block, groupId){
+  var html = '<div class="stage-head"><h2' + (groupId === "dx" ? " data-focus" : "") + '>' + block.title + '</h2>' +
+    '<p class="stage-sub">' + block.sub + '</p>' +
+    (block.diff ? '<p class="diff">' + block.diff + '</p>' : '') + '</div>' +
+    '<div class="grid two" id="' + groupId + '-opts">';
+  shuffled(block.options).forEach(function(o){
+    html += '<button class="opt" type="button" data-group="' + groupId + '" data-id="' + o.id + '" aria-pressed="false">' +
+      '<span class="box" aria-hidden="true"></span><span><span class="opt-title">' + o.title + '</span><span class="slot"></span></span></button>';
+  });
+  return html + '</div>';
+}
+function wireChoice(groupId, onPick){
+  app.querySelectorAll('[data-group="' + groupId + '"]').forEach(function(b){
+    b.addEventListener("click", function(){
+      app.querySelectorAll('[data-group="' + groupId + '"]').forEach(function(x){
+        x.setAttribute("aria-pressed","false"); x.querySelector(".box").textContent = "";
+      });
+      b.setAttribute("aria-pressed","true"); b.querySelector(".box").textContent = "✓";
+      onPick(b.getAttribute("data-id"));
+    });
+  });
+}
+function revealChoice(block, groupId, pickedId, where){
+  var gained = 0;
+  block.options.forEach(function(o){
+    var b = app.querySelector('[data-group="' + groupId + '"][data-id="' + o.id + '"]');
+    b.disabled = true;
+    if (o.id === pickedId){
+      gained = o.pts;
+      b.classList.add((o.kind === "clue" || o.kind === "correct") ? "revealed-clue" : "revealed-wrong");
+      b.querySelector(".slot").innerHTML = '<span class="result">' + o.why + '</span>' +
+        '<span class="verdict-line">' + kindTag(o.kind) + ptsBadge(o.pts) + '</span>';
+      state.review.push({ where: where, what: o.title, why: o.why.replace(/<[^>]+>/g,""), pts: o.pts, kind: o.kind });
+    } else if (o.kind === "clue" || o.kind === "correct"){
+      b.classList.add("revealed-useful");
+      b.querySelector(".slot").innerHTML = '<span class="result"><b>This was the answer.</b> ' + o.why + '</span>';
+    }
+  });
+  return gained;
+}
+
+function renderCommit(){
+  state.phase = "stage"; state.dxPick = null; state.precipPick = null; updateHUD();
+  app.innerHTML = '<div class="stage-head"><span class="no">Stage 5 of 6</span></div>' +
+    choiceBlock(DIAGNOSIS, "dx") + choiceBlock(PRECIPITANT, "precip") +
+    '<div id="after"></div>' +
+    '<div class="btn-row"><button class="btn" id="commit-btn" type="button" disabled>Commit</button>' +
+    '<span class="pick-count" id="commit-count">Choose a diagnosis and a precipitant.</span></div>';
+  scrollTop(); focusHead();
+  function check(){
+    var ready = state.dxPick && state.precipPick;
+    document.getElementById("commit-btn").disabled = !ready;
+    document.getElementById("commit-count").textContent = ready ? "Ready to commit — no changing after this." :
+      (!state.dxPick && !state.precipPick) ? "Choose a diagnosis and a precipitant." :
+      !state.dxPick ? "Now choose the diagnosis." : "Now choose the precipitant.";
+  }
+  wireChoice("dx", function(id){ state.dxPick = id; check(); });
+  wireChoice("precip", function(id){ state.precipPick = id; check(); });
+  document.getElementById("commit-btn").addEventListener("click", function(){
+    var gained = revealChoice(DIAGNOSIS, "dx", state.dxPick, "Stage 5 — Diagnosis") +
+                 revealChoice(PRECIPITANT, "precip", state.precipPick, "Stage 5 — Precipitant");
+    state.score += gained; updateHUD();
+    document.getElementById("after").innerHTML =
+      '<div class="stage-score"><span>Stage score <b>+' + gained + ' / 16</b></span><span>Total <b>' + state.score + ' / 100</b></span></div>';
+    var row = app.querySelector(".btn-row");
+    row.innerHTML = '<button class="btn" id="next-btn" type="button">The first move →</button>';
+    document.getElementById("next-btn").addEventListener("click", function(){ state.stage = 5; renderFirstMove(); });
+    document.getElementById("next-btn").focus();
+  });
+}
+
+function renderFirstMove(){
+  state.phase = "stage"; state.movePick = null; updateHUD();
+  app.innerHTML = '<div class="stage-head"><span class="no">Stage 6 of 6</span></div>' +
+    choiceBlock(FIRST_MOVE, "move") +
+    '<div id="after"></div>' +
+    '<div class="btn-row"><button class="btn" id="move-btn" type="button" disabled>Do it</button>' +
+    '<span class="pick-count" id="move-count">Choose your first move.</span></div>';
+  scrollTop();
+  var h = app.querySelector("h2"); h.setAttribute("tabindex","-1"); h.focus({preventScroll:true});
+  wireChoice("move", function(id){
+    state.movePick = id;
+    document.getElementById("move-btn").disabled = false;
+    document.getElementById("move-count").textContent = "Ready — the patient is waiting.";
+  });
+  document.getElementById("move-btn").addEventListener("click", function(){
+    var gained = revealChoice(FIRST_MOVE, "move", state.movePick, "Stage 6 — First move");
+    state.score += gained; updateHUD();
+    document.getElementById("after").innerHTML =
+      '<div class="stage-score"><span>Stage score <b>+' + gained + ' / 12</b></span><span>Total <b>' + state.score + ' / 100</b></span></div>';
+    var row = app.querySelector(".btn-row");
+    row.innerHTML = '<button class="btn" id="next-btn" type="button">See the verdict →</button>';
+    document.getElementById("next-btn").addEventListener("click", renderVerdict);
+    document.getElementById("next-btn").focus();
+  });
+}
+
+/* ---------------- verdict ---------------- */
 function renderVerdict(){
- var m=maxScore(),pct=Math.round(100*state.score/m);
- var grade=pct>=85?'Consultant-level reasoning.':pct>=65?'Strong — the traps nearly had you.':pct>=45?'Getting there — review the traps below.':'The tricky options won this round — replay and hunt them.';
- var html='<section class="card score-hero"><div class="score-big">'+state.score+'<small> / '+m+'</small></div><p class="dx">'+grade+'</p><p class="dx">'+chipify(DATA.verdictDx)+'</p><p style="color:var(--muted)">'+chipify(DATA.verdictText)+'</p></section>';
- html+='<section class="card"><span class="tag rose">The traps that catch people</span>';
- DATA.traps.forEach(function(t){html+='<div class="trap"><span class="mark" aria-hidden="true">!</span><span>'+chipify(t)+'</span></div>'});
- html+='</section><section class="card"><span class="tag teal">Take-home</span>'+DATA.takeHome+'</section>';
- html+='<div class="btn-row"><button class="btn" id="replay" type="button">Play again — options reshuffle</button><a class="btn ghost" href="index.html" style="text-decoration:none">MedVerse home</a></div>';
- document.getElementById('app').innerHTML=html;hud();window.scrollTo({top:0,behavior:'smooth'});
- document.getElementById('replay').onclick=function(){state={stage:-1,score:0,selected:{},revealed:false};renderIntro()};
+  state.phase = "verdict"; updateHUD();
+  try{
+    var key = "medverse:mystery:"+CASE.slug;
+    var prev = JSON.parse(localStorage.getItem(key) || "{}");
+    localStorage.setItem(key, JSON.stringify({
+      bestScore: Math.max(prev.bestScore || 0, state.score),
+      bestClues: Math.max(prev.bestClues || 0, Math.min(10, state.clues)),
+      lastScore: state.score, lastClues: Math.min(10, state.clues),
+      plays: (prev.plays || 0) + 1, completedAt: new Date().toISOString()
+    }));
+  }catch(e){}
+  var s = state.score;
+  var grade = s >= 85 ? "Consultant-level reasoning" :
+              s >= 70 ? "Strong — the case was yours to lose" :
+              s >= 50 ? "Getting there — the clues were closer than they looked" :
+                        "Rebuild the approach — replay and spend moves on mechanism, not detours";
+  var reviewHtml = state.review.map(function(r){
+    var cls = r.pts > 0 ? (r.kind === "useful" ? "mid" : "good") : "zero";
+    return '<div class="review-item"><div class="body"><div class="where">' + r.where + '</div>' +
+      '<div class="what">' + r.what + '</div><div class="why">' + r.why + '</div></div>' +
+      '<span class="pts ' + cls + '">+' + r.pts + ' pts</span></div>';
+  }).join("");
+
+  app.innerHTML =
+  '<article class="card score-hero"><span class="tag teal">Verdict</span>' +
+    '<div class="score-big" data-focus>' + s + '<small> / 100</small></div>' +
+    '<div class="grade">' + grade + '</div>' +
+    '<p style="color:var(--muted);margin-top:6px">Clues found: <b style="color:var(--ink)">' + Math.min(10, state.clues) + ' / 10</b></p>' +
+    '<p class="dx">'+CASE.verdictDx+'</p>' +
+    '<p style="color:var(--muted);max-width:40rem;margin:10px auto 0">'+CASE.verdictSummary+'</p>' +
+  '</article>' +
+
+  '<h2 class="section-title">The numbers that made the diagnosis</h2>' +
+  '<div class="card table-card"><table><caption>Key findings against this patient — every threshold with its source</caption><thead><tr><th>Measure</th><th>Reference / threshold</th><th>This patient</th></tr></thead><tbody>'+CASE.numbers.map(function(r){return '<tr><th>'+r[0]+'</th><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'}).join('')+'</tbody></table></div>' +
+
+  '<h2 class="section-title">Traps this case was built on</h2><div class="grid two">'+CASE.traps.map(function(t){return '<article class="card trap"><span class="mark">!</span><p>'+t+'</p></article>'}).join('')+'</div>' +
+
+  '<h2 class="section-title">Reasoning review — every choice, every point</h2>' +
+  '<article class="card"><div class="review">' + reviewHtml + '</div></article>' +
+
+  '<div class="btn-row"><button class="btn" id="again-btn" type="button">Play again</button>' +
+  '<span class="pick-count">Same patient, sharper moves — options reshuffle every playthrough. Can you find all 10 clues?</span></div>';
+  scrollTop(); focusHead();
+  document.getElementById("again-btn").addEventListener("click", function(){
+    resetState(); renderIntro(); scrollTop();
+  });
 }
+
 renderIntro();
-</script></body></html>
+</script>
+</body>
+</html>
