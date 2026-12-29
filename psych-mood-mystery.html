@@ -1,0 +1,178 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="dark"/><link rel="icon" href="data:,"/>
+<title>MedVerse Clinical Mystery — Psychiatry: Mood Disorders</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c1116;--bg2:#10171f;--panel:#141d26;--panel2:#18232e;--line:#263442;--line-soft:#1d2936;--ink:#edf3f6;--muted:#a7b6c1;--faint:#8fa3b1;--teal:#4fb3a9;--teal-dim:#17332f;--amber:#d9a45b;--amber-dim:#352a18;--rose:#d97b7b;--rose-dim:#372022;--blue:#7fa8c9;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:radial-gradient(900px 480px at 85% -120px,rgba(79,179,169,.14),transparent 60%),radial-gradient(700px 420px at 0% 300px,rgba(127,168,201,.08),transparent 60%),var(--bg);font-family:"Manrope",system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.65}
+.wrap{max-width:1020px;margin:0 auto;padding:0 18px 56px}
+button{font:inherit;cursor:pointer;min-height:44px}button:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.chip{display:inline-flex;align-items:center;gap:5px;vertical-align:middle;font-size:.72rem;font-weight:700;line-height:1;padding:4px 8px;border-radius:999px;border:1px solid;white-space:nowrap;margin-inline-start:6px;direction:ltr}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.chip.malzama{color:var(--teal);background:var(--teal-dim);border-color:rgba(79,179,169,.4)}
+.chip.standard{color:var(--amber);background:var(--amber-dim);border-color:rgba(217,164,91,.4)}
+.hud{position:sticky;top:0;z-index:20;margin:0 -18px;padding:12px 18px 10px;background:rgba(12,17,22,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
+.hud-row{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
+.brand{color:var(--faint);font-size:.88rem;font-weight:600}.brand b{color:var(--teal)}
+.hud-stats{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.stat{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:.88rem;color:var(--muted);font-weight:600}
+.stat b{color:var(--ink)}.stat .dot{width:8px;height:8px;border-radius:50%;background:var(--teal)}
+.progress{display:flex;gap:6px;margin-top:10px}.progress span{flex:1;height:6px;border-radius:999px;background:var(--line-soft)}
+.progress span.done{background:var(--teal)}.progress span.now{background:var(--amber)}
+.hero{padding:30px 0 6px}.crumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--faint);font-size:.85rem;margin-bottom:12px}
+.crumb .dot{width:4px;height:4px;border-radius:50%;background:var(--faint)}.crumb .here{color:var(--teal);font-weight:700}
+h1{font-size:clamp(1.9rem,5.6vw,3rem);line-height:1.2;margin:0 0 8px;font-weight:800}h1 .accent{color:var(--teal)}
+.lede{color:var(--muted);max-width:46rem;margin:0;font-size:1.02rem}.lede b{color:var(--ink)}
+.trace{display:block;width:100%;height:52px;margin-top:16px}.trace path{stroke:var(--teal);stroke-width:2.5;fill:none;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 3s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:14px;padding:14px 16px;background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;font-size:.9rem;color:var(--muted)}
+.legend b{color:var(--ink)}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line-soft);border-radius:var(--radius);padding:18px;margin-top:16px}
+.card h3{margin:0 0 8px;font-size:1.08rem}.card p{margin:6px 0;color:var(--muted)}
+.tag{display:inline-block;font-size:.78rem;font-weight:800;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+.tag.rose{color:var(--rose);background:var(--rose-dim)}.tag.amber{color:var(--amber);background:var(--amber-dim)}
+.tag.teal{color:var(--teal);background:var(--teal-dim)}.tag.blue{color:var(--blue);background:rgba(127,168,201,.12)}
+.case-card{border-color:rgba(217,123,123,.35)}.present{font-size:1.1rem;color:var(--ink);line-height:1.65}
+.patient{display:flex;gap:12px;align-items:flex-start;margin-top:16px}
+.avatar{flex:0 0 auto;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--amber-dim);color:var(--amber);border:1px solid rgba(217,164,91,.4)}
+.patient.examiner .avatar{background:var(--teal-dim);color:var(--teal);border-color:rgba(79,179,169,.4)}
+.bubble{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line-soft);border-radius:16px;padding:14px 16px;color:var(--muted)}
+.bubble .who{display:block;font-size:.8rem;font-weight:800;color:var(--faint);margin-bottom:4px}
+.bubble [dir=rtl]{color:var(--ink);font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:14px;border:1px solid rgba(79,179,169,.5);background:var(--teal-dim);color:var(--ink);font-weight:800}
+.btn:disabled{opacity:.45;cursor:not-allowed}.btn.ghost{background:transparent;border-color:var(--line);color:var(--muted)}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}.pick-count{color:var(--faint);font-size:.92rem;font-weight:600}
+.stage-head{margin-top:28px}.stage-head .no{color:var(--teal);font-weight:800;font-size:.9rem}
+h2{font-size:1.45rem;margin:2px 0 4px;line-height:1.35}.stage-sub{color:var(--muted);margin:0;max-width:46rem}
+.diff{font-size:.85rem;color:var(--amber);font-weight:700}
+.grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px}
+.opt{text-align:start;width:100%;color:var(--ink);background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line-soft);border-radius:var(--radius);padding:16px 18px;display:flex;gap:12px;align-items:flex-start;line-height:1.55}
+.opt:hover:not(:disabled){border-color:var(--line)}
+.opt .box{flex:0 0 auto;width:26px;height:26px;border-radius:8px;margin-top:2px;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:.85rem;color:var(--teal);background:var(--bg2)}
+.opt .opt-title{font-weight:700;display:block}.opt .opt-hint{color:var(--faint);font-size:.92rem;display:block;margin-top:2px}
+.opt .ar-q{display:block;color:var(--ink);font-weight:700;margin-top:4px}.opt .en-q{display:block;color:var(--faint);font-size:.88rem;margin-top:2px}
+.opt[aria-pressed=true]{border-color:var(--teal);background:linear-gradient(180deg,#1a2b30,var(--panel))}
+.opt[aria-pressed=true] .box{background:var(--teal-dim);border-color:var(--teal)}
+.opt:disabled{cursor:default;opacity:1}
+.opt.revealed-clue{border-color:rgba(79,179,169,.55)}.opt.revealed-useful{border-color:rgba(127,168,201,.5)}
+.opt.revealed-low{border-color:rgba(217,164,91,.45)}.opt.revealed-wrong{border-color:rgba(217,123,123,.55)}
+.opt .result{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line-soft);color:var(--muted);display:block}
+.opt .result b{color:var(--ink)}
+.pts{font-weight:800;font-size:.85rem;padding:3px 10px;border-radius:999px;display:inline-block;margin-top:8px}
+.pts.good{color:var(--teal);background:var(--teal-dim)}.pts.mid{color:var(--blue);background:rgba(127,168,201,.12)}
+.pts.zero{color:var(--amber);background:var(--amber-dim)}.pts.neg{color:var(--rose);background:var(--rose-dim)}
+.stage-score{margin-top:16px;padding:14px 16px;background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;color:var(--muted)}
+.stage-score b{color:var(--ink)}
+.score-hero{text-align:center;padding:30px 18px;margin-top:24px;border-color:rgba(79,179,169,.4)}
+.score-big{font-size:clamp(3rem,10vw,4.6rem);font-weight:800;line-height:1;color:var(--teal)}
+.score-big small{font-size:1.3rem;color:var(--faint)}
+.dx{font-size:1.2rem;font-weight:800;line-height:1.55;margin-top:14px}.dx span{color:var(--teal)}
+.trap{display:flex;gap:12px;align-items:flex-start;margin-top:12px;color:var(--muted)}.trap b{color:var(--ink)}
+.trap .mark{flex:0 0 auto;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--rose-dim);color:var(--rose);font-weight:800}
+.lang-toggle{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang-toggle button{background:transparent;border:0;color:var(--muted);padding:6px 14px;font-weight:800;min-height:36px}
+.lang-toggle button[aria-pressed=true]{background:var(--teal-dim);color:var(--ink)}
+.audio-box{margin-top:16px;padding:14px 16px;border:1px solid rgba(79,179,169,.4);border-radius:14px;background:var(--panel)}
+.audio-label{display:block;font-size:.9rem;font-weight:700;color:var(--muted);margin-bottom:8px}
+.audio-box audio{width:100%;height:40px;display:block}.voice-note{color:var(--faint);font-size:.88rem}
+.term{direction:ltr;unicode-bidi:isolate;font-weight:700;color:var(--ink)}
+body.mix{font-family:"Manrope","Noto Naskh Arabic",system-ui,sans-serif}
+.chain{margin:10px 0 0;padding-inline-start:22px;color:var(--muted)}.chain li{margin:7px 0}.chain b{color:var(--ink)}
+.say-it{margin-top:14px;padding:14px 16px;border-inline-start:4px solid var(--teal);background:var(--bg2);border-radius:12px;color:var(--muted)}
+.say-it b{color:var(--ink)}
+.reveal{display:none}.reveal.open{display:block;animation:fade .5s ease}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.verdict{margin-top:14px;padding:13px 16px;border-radius:14px;color:var(--muted)}
+.verdict.good{background:var(--teal-dim)}.verdict.miss{background:var(--amber-dim)}.verdict b{color:var(--ink)}
+.opt.right{border-color:var(--teal)}.opt.wrong{border-color:var(--rose)}
+footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line-soft);color:var(--faint);font-size:.9rem}
+footer p{margin:4px 0}footer a{color:var(--teal);font-weight:700}
+@media(min-width:760px){.wrap{padding:0 28px 64px}.hud{margin-inline:-28px;padding-inline:28px}.grid.two{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.trace path{animation:none;stroke-dashoffset:0}.reveal.open{animation:none}}
+</style></head>
+<body><div class="wrap">
+<div class="hud" role="region" aria-label="Progress"><div class="hud-row">
+<span class="brand"><b>MedVerse</b> · Clinical Mystery · Psychiatry</span>
+<span class="hud-stats"><span class="stat"><span class="dot"></span>Score <b id="hud-score">0 / 100</b></span></span></div>
+<div class="progress" id="hud-progress" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<div class="hud-stage" id="hud-stage" style="color:var(--faint);font-size:.8rem;margin-top:6px;font-weight:600"></div></div>
+<main id="app"></main>
+<footer><p><a href="index.html">← MedVerse home</a> · <a href="psych-mood-mystery.html">Mystery</a> · <a href="psych-mood-osce.html">OSCE</a> · <a href="psych-mood-explain.html">Explain</a></p>
+<p><b>MedVerse · Clinical Mystery — Psychiatry: Mood Disorders.</b> A fictional patient, built for education only — not medical advice. If you are struggling, tell someone you trust or seek urgent help from local emergency services — effective treatment exists and asking is a strength.</p>
+<p>Sources: <span class="chip malzama">Malzama</span> topic from the Malzama / course material · <span class="chip standard">Standard external</span> standard reference beyond it. No invented numbers and no doses are given.</p></footer>
+</div><script>var DATA={"hudStart": "The case file is open — mood is a syndrome, not a feeling.", "hudEnd": "Verdict time.", "h1": "The winter that<br/><span class='accent'>wouldn't lift.</span>", "lede": "Sadness is human. A <b>depressive episode</b> is a syndrome — mood, body, thought and function together. And the twist in this case changes the treatment completely.", "caseTag": "The case — GP referral", "caseText": "Hoda, 38, a pharmacist, has felt <b>low and empty for three months</b>: no pleasure in her children, waking at 4 a.m., weight loss, exhaustion, guilt that she is “a burden”, and she has stopped working. Her husband adds, almost as an aside: “Last spring she was the opposite — <b>barely slept for a week, talked nonstop, started three businesses</b> and spent savings. Then it passed.”", "how": "<ol class='chain'><li><b>Investigate</b> — each stage, pick the 3 moves that matter most. Tricky options sound thorough.</li><li><b>Clues and costs</b> — sharp moves earn points; wasted or dangerous moves cost you.</li><li><b>Verdict</b> — the diagnosis, the traps, and the take-home, with every claim source-labelled.</li></ol>", "startLabel": "Open the case file", "stages": [{"no": "Stage 1 of 4", "title": "Build the depressive syndrome", "sub": "Pick the 3 findings that make this an episode, not a bad week.", "diff": "Difficulty: core symptoms first, severity second.", "pick": 3, "options": [{"id": "core", "title": "Core symptoms: low mood + anhedonia + fatigue", "hint": "Persistent, most of the day, nearly every day, for weeks.", "pts": 10, "kind": "clue", "result": "<b>Three months of low mood, loss of pleasure and exhaustion.</b>", "why": "Core depressive symptoms sustained over at least two weeks define an episode in standard criteria.{STD}"}, {"id": "biological", "title": "Biological symptoms", "hint": "Early waking, appetite/weight change, psychomotor slowing, loss of libido.", "pts": 8, "kind": "clue", "result": "<b>4 a.m. waking, weight loss, slowed movements.</b>", "why": "Biological (melancholic) features grade severity and predict treatment response.{MAL}"}, {"id": "cognitive", "title": "Depressive cognitions + function", "hint": "Guilt, worthlessness, poor concentration; work and family function collapsed.", "pts": 7, "kind": "clue", "result": "<b>“I'm a burden” — and she cannot work or enjoy her children.</b>", "why": "Negative cognitions about self, world and future (Beck's triad) plus functional impairment complete the syndrome.{MAL}"}, {"id": "sad-week", "title": "Call any sad week depression", "hint": "Three bad days after an argument qualify.", "pts": -5, "kind": "wrong", "result": "<b>Normal sadness medicalised; real episodes trivialised.</b>", "why": "Duration, pervasiveness and function separate episode from emotion.{STD}"}, {"id": "labs-only", "title": "Thyroid test only — mood will explain itself", "hint": "One lab, no interview.", "pts": 0, "kind": "low", "result": "<b>Hypothyroidism mimics depression and must be excluded — after history.</b>", "why": "Organic screen complements, never replaces, syndrome assessment.{STD}"}, {"id": "cheer-up", "title": "Advise her to cheer up and exercise more", "hint": "Willpower prescription.", "pts": -5, "kind": "wrong", "result": "<b>Guilt deepens: “I can't even do that.”</b>", "why": "Behavioural activation is structured treatment, not dismissal.{STD}"}]}, {"no": "Stage 2 of 4", "title": "Assess risk — safely and directly", "sub": "Pick the 3 risk moves that protect her.", "diff": "Difficulty: asking well is a skill; avoiding is the danger.", "pick": 3, "options": [{"id": "ask-direct", "title": "Ask directly about thoughts of self-harm", "hint": "Calm, non-judgmental, in private; intent and protective factors.", "pts": 10, "kind": "clue", "result": "<b>Passive thoughts that family would be better off without her; no intent; children and faith anchor her.</b>", "why": "Direct enquiry is safe and necessary; it does not plant ideas.{STD}"}, {"id": "protective", "title": "Map protective factors and support", "hint": "Children, husband, faith, reasons for living, who notices deterioration.", "pts": 8, "kind": "clue", "result": "<b>Husband engaged; sister nearby; she sought help.</b>", "why": "Risk formulation balances risk and protective factors, dynamically.{STD}"}, {"id": "safety-plan", "title": "Agree a safety plan and follow-up interval", "hint": "Warning signs, coping steps, contacts, crisis route, booked review.", "pts": 7, "kind": "clue", "result": "<b>Written plan; review in days, not months.</b>", "why": "Collaborative safety planning reduces risk; vague reassurance does not.{STD}"}, {"id": "avoid-ask", "title": "Avoid asking — you might give her the idea", "hint": "Protect her by silence.", "pts": -5, "kind": "wrong", "result": "<b>Risk stays hidden until crisis.</b>", "why": "Evidence: asking about self-harm does not increase it.{STD}"}, {"id": "promise-secret", "title": "Promise absolute secrecy whatever she says", "hint": "Trust through guarantees.", "pts": -5, "kind": "wrong", "result": "<b>You may have to break it to save her life — trust destroyed.</b>", "why": "Confidentiality has safety limits, stated upfront.{MAL}"}, {"id": "score-only", "title": "Use a risk score as the whole assessment", "hint": "Number decides discharge.", "pts": 0, "kind": "low", "result": "<b>Scores do not predict individual acts.</b>", "why": "Formulation beats score-only decisions.{STD}"}]}, {"no": "Stage 3 of 4", "title": "The twist: last spring", "sub": "Pick the 3 moves that reinterpret the case.", "diff": "Difficulty: the aside is the diagnosis.", "pick": 3, "options": [{"id": "hypomania", "title": "Characterise last spring: elevated mood, decreased need for sleep, pressured speech, grandiosity, spending", "hint": "Duration, function, psychosis, hospitalisation — mania vs hypomania.", "pts": 10, "kind": "clue", "result": "<b>A week of barely sleeping yet energetic, nonstop talking, three businesses, savings spent; no psychosis, no admission.</b>", "why": "That is a hypomanic/manic episode pattern — bipolar spectrum until proven otherwise.{MAL}"}, {"id": "bipolar-dx", "title": "Reformulate: bipolar depression, not unipolar", "hint": "Depressive episode in a person with prior (hypo)mania.", "pts": 8, "kind": "clue", "result": "<b>Diagnosis changes; treatment changes with it.</b>", "why": "Bipolar depression is commonly misdiagnosed as unipolar for years; history of highs must be asked in every depression.{STD}"}, {"id": "collateral", "title": "Collateral history for highs she may not report", "hint": "Husband's account, records, spending, sleep witnesses.", "pts": 7, "kind": "clue", "result": "<b>Husband confirms two similar springs.</b>", "why": "Patients rarely volunteer hypomania — it felt good. Collateral is diagnostic.{STD}"}, {"id": "ignore-spring", "title": "Ignore spring — treat today's depression only", "hint": "Past is past.", "pts": -5, "kind": "wrong", "result": "<b>Antidepressant alone may destabilise bipolar mood.</b>", "why": "Treating bipolar depression as unipolar risks switching into mania.{MAL}"}, {"id": "personality", "title": "Call spring her “real personality”", "hint": "She is just energetic sometimes.", "pts": 0, "kind": "low", "result": "<b>Decreased need for sleep + spending + pressured speech is episodic illness.</b>", "why": "Episodicity and impairment separate temperament from (hypo)mania.{MAL}"}, {"id": "ad-alone", "title": "Start antidepressant alone immediately", "hint": "Standard depression protocol.", "pts": -5, "kind": "wrong", "result": "<b>Risk of manic switch and cycle acceleration.</b>", "why": "Bipolar depression needs mood-stabilising strategy and specialist input.{MAL}"}]}, {"no": "Stage 4 of 4", "title": "Treat the bipolar picture", "sub": "Pick the 3 management pillars. Principles, no doses.", "diff": "Difficulty: stabilise first, lift carefully.", "pick": 3, "options": [{"id": "refer-mood", "title": "Psychiatric referral; mood-stabilising treatment strategy", "hint": "Agents with bipolar-depression evidence; monitor mood chart.", "pts": 10, "kind": "clue", "result": "<b>Specialist plan; sleep and mood charted daily.</b>", "why": "Bipolar depression treatment differs from unipolar; monitoring is treatment.{MAL}"}, {"id": "psychoed", "title": "Psychoeducation: sleep, routine, relapse signature", "hint": "Regular sleep/wake, early warning signs for both poles.", "pts": 8, "kind": "clue", "result": "<b>Couple learns spring warning signs: less sleep, faster speech.</b>", "why": "Sleep disruption triggers episodes; routine is prophylaxis.{STD}"}, {"id": "psych-therapy", "title": "Psychological therapy + family support", "hint": "Structured therapy adapted for bipolar disorder; carer support.", "pts": 7, "kind": "clue", "result": "<b>Husband included; guilt cognitions addressed.</b>", "why": "Combined treatment outperforms medication alone for function and relapse.{STD}"}, {"id": "ad-push", "title": "Push antidepressant dose until mood lifts", "hint": "More is better.", "pts": -5, "kind": "wrong", "result": "<b>Switch risk rises.</b>", "why": "In bipolar depression, antidepressant monotherapy is the trap.{MAL}"}, {"id": "no-monitoring", "title": "No mood or sleep monitoring", "hint": "Review in six months.", "pts": 0, "kind": "low", "result": "<b>Switches and relapses missed.</b>", "why": "Charting catches poles early.{STD}"}, {"id": "blame", "title": "Blame her spending and guilt as character", "hint": "Moral formulation.", "pts": -5, "kind": "wrong", "result": "<b>Shame delays help next episode.</b>", "why": "Episodes are illness; responsibility is supported, not shamed.{STD}"}]}], "verdictDx": "Diagnosis: <span>bipolar disorder, current depressive episode</span> — the spring changed everything.", "verdictText": "A full depressive syndrome plus a prior week of elevated mood, decreased need for sleep, pressured speech and spending equals bipolar depression, with different treatment and monitoring.{MAL}", "traps": ["<b>Never treat depression without asking about highs</b> — bipolar depression hides as unipolar for years.{STD}", "<b>Asking about self-harm is safe;</b> avoiding the question is the risk.{STD}", "<b>Antidepressant alone in bipolar depression</b> can switch mood into mania.{MAL}"], "takeHome": "<ol class='chain'><li>Depressive episode = core + biological + cognitive symptoms, sustained, with functional impairment.{MAL}</li><li>Risk: ask directly, map protectors, safety-plan, book follow-up.{STD}</li><li>Always screen for prior (hypo)mania and collateral highs.{MAL}</li></ol>", "subject": "Psychiatry", "title": "Mood Disorders", "mode": "Clinical Mystery", "trace": "<svg class=\"trace\" viewBox=\"0 0 1000 64\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M0,32 L60,32 Q90,2 120,32 Q150,62 180,32 L240,32 Q270,2 300,32 Q330,62 360,32 L420,32 Q450,2 480,32 Q510,62 540,32 L600,32 Q630,2 660,32 Q690,62 720,32 L780,32 Q810,2 840,32 Q870,62 900,32 L1000,32\"/></svg>", "legend": "<div class=\"legend\"><span><b>Every claim carries its source:</b></span><span><span class=\"chip malzama\">Malzama</span> topic from the Malzama / course material</span><span><span class=\"chip standard\">Standard external</span> standard reference beyond it — no invented numbers, no doses</span></div>"};
+"use strict";
+var MAL='<span class="chip malzama">Malzama</span>',STD='<span class="chip standard">Standard external</span>';
+function chipify(s){return String(s).split("{MAL}").join(MAL).split("{STD}").join(STD)}
+var state={stage:-1,score:0,selected:{},revealed:false};
+function shuffled(a){var o=a.slice();for(var i=o.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=o[i];o[i]=o[j];o[j]=t}return o}
+function maxScore(){var m=0;DATA.stages.forEach(function(st){var p=st.options.map(function(o){return o.pts}).sort(function(a,b){return b-a});for(var i=0;i<st.pick;i++)m+=Math.max(0,p[i])});return m}
+function hud(){document.getElementById('hud-score').textContent=state.score+' / '+maxScore();
+ var seg=document.querySelectorAll('#hud-progress span');
+ seg.forEach(function(s,i){s.className=i<state.stage?'done':(i===state.stage?'now':'')});
+ document.getElementById('hud-stage').textContent=state.stage<0?DATA.hudStart:(state.stage>=DATA.stages.length?DATA.hudEnd:DATA.stages[state.stage].no+' — '+DATA.stages[state.stage].title)}
+function renderIntro(){
+ document.getElementById('app').innerHTML=
+ '<header class="hero"><div class="crumb"><span>MedVerse</span><span class="dot"></span><span>'+DATA.subject+'</span><span class="dot"></span><span class="here">'+DATA.mode+' — '+DATA.title+'</span></div>'+
+ '<h1>'+DATA.h1+'</h1><p class="lede">'+DATA.lede+'</p>'+DATA.trace+DATA.legend+'</header>'+
+ (DATA.patient?'<div class="patient"><div class="avatar" aria-hidden="true">'+DATA.patient.avatar+'</div><div class="bubble"><span class="who">'+DATA.patient.who+'</span><span dir="rtl" lang="ar">«'+DATA.patient.ar+'»</span><br>'+DATA.patient.en+'</div></div>':'')+
+ '<section class="card case-card"><span class="tag rose">'+DATA.caseTag+'</span><p class="present">'+chipify(DATA.caseText)+'</p></section>'+
+ '<section class="card"><span class="tag teal">How this works</span>'+DATA.how+'</section>'+
+ '<div class="btn-row"><button class="btn" id="start" type="button">'+DATA.startLabel+'</button><span class="pick-count">Options shuffle every playthrough — tricky options sound thorough.</span></div>';
+ document.getElementById('start').onclick=function(){state.stage=0;renderStage()};
+ hud();
+}
+function renderStage(){
+ var st=DATA.stages[state.stage];state.selected={};state.revealed=false;
+ var html='<div class="stage-head"><span class="no">'+st.no+'</span><h2>'+st.title+'</h2><p class="stage-sub">'+chipify(st.sub)+'</p><p class="diff">'+st.diff+'</p></div>';
+ if(st.bubble)html+='<div class="patient'+(st.bubble.examiner?' examiner':'')+'"><div class="avatar" aria-hidden="true">'+st.bubble.avatar+'</div><div class="bubble"><span class="who">'+st.bubble.who+'</span>'+(st.bubble.ar?'<span dir="rtl" lang="ar">«'+st.bubble.ar+'»</span><br>':'')+st.bubble.en+'</div></div>';
+ html+='<div class="grid two">';
+ shuffled(st.options).forEach(function(o){
+   var hint=o.ar?'<span class="ar-q" dir="rtl" lang="ar">«'+o.ar+'»</span><span class="en-q">Examiner (English): '+o.hint+'</span>':'<span class="opt-hint">'+o.hint+'</span>';
+   html+='<button class="opt" type="button" data-id="'+o.id+'" aria-pressed="false"><span class="box" aria-hidden="true"></span><span style="flex:1;min-width:0"><span class="opt-title">'+o.title+'</span>'+hint+'<span class="slot"></span></span></button>';
+ });
+ html+='</div><div class="btn-row"><button class="btn" id="submit" type="button" disabled>Lock in my '+st.pick+' choices</button><span class="pick-count" id="pick-count">Pick '+st.pick+' of '+st.options.length+'</span></div><div id="after"></div>';
+ document.getElementById('app').innerHTML=html;hud();window.scrollTo({top:0,behavior:'smooth'});
+ document.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){
+   if(state.revealed)return;var id=b.getAttribute('data-id');
+   if(state.selected[id]){delete state.selected[id];b.setAttribute('aria-pressed','false');b.querySelector('.box').textContent='';}
+   else{if(Object.keys(state.selected).length>=st.pick)return;state.selected[id]=true;b.setAttribute('aria-pressed','true');b.querySelector('.box').textContent='✓';}
+   var n=Object.keys(state.selected).length;
+   document.getElementById('submit').disabled=n!==st.pick;
+   document.getElementById('pick-count').textContent=n+' / '+st.pick+' picked';
+ }});
+ document.getElementById('submit').onclick=function(){reveal(st)};
+}
+function reveal(st){
+ state.revealed=true;var gained=0;
+ document.querySelectorAll('.opt').forEach(function(b){
+   var o=st.options.filter(function(x){return x.id===b.getAttribute('data-id')})[0];
+   var picked=!!state.selected[o.id];b.disabled=true;
+   b.classList.add('revealed-'+o.kind);
+   if(picked)gained+=o.pts;
+   var cls=o.pts>=7?'good':o.pts>0?'mid':o.pts<0?'neg':'zero';
+   b.querySelector('.slot').innerHTML='<span class="result">'+chipify(o.result)+'<br>'+chipify(o.why)+'</span><span class="pts '+cls+'">'+(picked?(o.pts>0?'+':'')+o.pts+' pts':'not picked · worth '+o.pts)+'</span>';
+ });
+ state.score+=gained;
+ var last=state.stage===DATA.stages.length-1;
+ document.getElementById('after').innerHTML='<div class="stage-score">This stage: <b>'+(gained>0?'+':'')+gained+' pts</b> · Running total <b>'+state.score+' / '+maxScore()+'</b></div>'+
+ '<div class="btn-row"><button class="btn" id="next" type="button">'+(last?'See the verdict':'Next stage')+'</button></div>';
+ document.getElementById('submit').disabled=true;hud();
+ document.getElementById('next').onclick=function(){state.stage++;if(state.stage>=DATA.stages.length)renderVerdict();else renderStage()};
+ document.getElementById('after').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function renderVerdict(){
+ var m=maxScore(),pct=Math.round(100*state.score/m);
+ var grade=pct>=85?'Consultant-level reasoning.':pct>=65?'Strong — the traps nearly had you.':pct>=45?'Getting there — review the traps below.':'The tricky options won this round — replay and hunt them.';
+ var html='<section class="card score-hero"><div class="score-big">'+state.score+'<small> / '+m+'</small></div><p class="dx">'+grade+'</p><p class="dx">'+chipify(DATA.verdictDx)+'</p><p style="color:var(--muted)">'+chipify(DATA.verdictText)+'</p></section>';
+ html+='<section class="card"><span class="tag rose">The traps that catch people</span>';
+ DATA.traps.forEach(function(t){html+='<div class="trap"><span class="mark" aria-hidden="true">!</span><span>'+chipify(t)+'</span></div>'});
+ html+='</section><section class="card"><span class="tag teal">Take-home</span>'+DATA.takeHome+'</section>';
+ html+='<div class="btn-row"><button class="btn" id="replay" type="button">Play again — options reshuffle</button><a class="btn ghost" href="index.html" style="text-decoration:none">MedVerse home</a></div>';
+ document.getElementById('app').innerHTML=html;hud();window.scrollTo({top:0,behavior:'smooth'});
+ document.getElementById('replay').onclick=function(){state={stage:-1,score:0,selected:{},revealed:false};renderIntro()};
+}
+renderIntro();
+</script></body></html>

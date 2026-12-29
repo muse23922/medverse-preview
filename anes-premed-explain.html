@@ -1,0 +1,187 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="dark"/><link rel="icon" href="data:,"/>
+<title>MedVerse Explain the Impossible — Anesthesia: Premedication &amp;amp; Risk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c1116;--bg2:#10171f;--panel:#141d26;--panel2:#18232e;--line:#263442;--line-soft:#1d2936;--ink:#edf3f6;--muted:#a7b6c1;--faint:#8fa3b1;--teal:#4fb3a9;--teal-dim:#17332f;--amber:#d9a45b;--amber-dim:#352a18;--rose:#d97b7b;--rose-dim:#372022;--blue:#7fa8c9;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:radial-gradient(900px 480px at 85% -120px,rgba(79,179,169,.14),transparent 60%),radial-gradient(700px 420px at 0% 300px,rgba(127,168,201,.08),transparent 60%),var(--bg);font-family:"Manrope",system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.65}
+.wrap{max-width:1020px;margin:0 auto;padding:0 18px 56px}
+button{font:inherit;cursor:pointer;min-height:44px}button:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.chip{display:inline-flex;align-items:center;gap:5px;vertical-align:middle;font-size:.72rem;font-weight:700;line-height:1;padding:4px 8px;border-radius:999px;border:1px solid;white-space:nowrap;margin-inline-start:6px;direction:ltr}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.chip.malzama{color:var(--teal);background:var(--teal-dim);border-color:rgba(79,179,169,.4)}
+.chip.standard{color:var(--amber);background:var(--amber-dim);border-color:rgba(217,164,91,.4)}
+.hud{position:sticky;top:0;z-index:20;margin:0 -18px;padding:12px 18px 10px;background:rgba(12,17,22,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
+.hud-row{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
+.brand{color:var(--faint);font-size:.88rem;font-weight:600}.brand b{color:var(--teal)}
+.hud-stats{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.stat{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:.88rem;color:var(--muted);font-weight:600}
+.stat b{color:var(--ink)}.stat .dot{width:8px;height:8px;border-radius:50%;background:var(--teal)}
+.progress{display:flex;gap:6px;margin-top:10px}.progress span{flex:1;height:6px;border-radius:999px;background:var(--line-soft)}
+.progress span.done{background:var(--teal)}.progress span.now{background:var(--amber)}
+.hero{padding:30px 0 6px}.crumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--faint);font-size:.85rem;margin-bottom:12px}
+.crumb .dot{width:4px;height:4px;border-radius:50%;background:var(--faint)}.crumb .here{color:var(--teal);font-weight:700}
+h1{font-size:clamp(1.9rem,5.6vw,3rem);line-height:1.2;margin:0 0 8px;font-weight:800}h1 .accent{color:var(--teal)}
+.lede{color:var(--muted);max-width:46rem;margin:0;font-size:1.02rem}.lede b{color:var(--ink)}
+.trace{display:block;width:100%;height:52px;margin-top:16px}.trace path{stroke:var(--teal);stroke-width:2.5;fill:none;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 3s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:14px;padding:14px 16px;background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;font-size:.9rem;color:var(--muted)}
+.legend b{color:var(--ink)}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line-soft);border-radius:var(--radius);padding:18px;margin-top:16px}
+.card h3{margin:0 0 8px;font-size:1.08rem}.card p{margin:6px 0;color:var(--muted)}
+.tag{display:inline-block;font-size:.78rem;font-weight:800;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+.tag.rose{color:var(--rose);background:var(--rose-dim)}.tag.amber{color:var(--amber);background:var(--amber-dim)}
+.tag.teal{color:var(--teal);background:var(--teal-dim)}.tag.blue{color:var(--blue);background:rgba(127,168,201,.12)}
+.case-card{border-color:rgba(217,123,123,.35)}.present{font-size:1.1rem;color:var(--ink);line-height:1.65}
+.patient{display:flex;gap:12px;align-items:flex-start;margin-top:16px}
+.avatar{flex:0 0 auto;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--amber-dim);color:var(--amber);border:1px solid rgba(217,164,91,.4)}
+.patient.examiner .avatar{background:var(--teal-dim);color:var(--teal);border-color:rgba(79,179,169,.4)}
+.bubble{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line-soft);border-radius:16px;padding:14px 16px;color:var(--muted)}
+.bubble .who{display:block;font-size:.8rem;font-weight:800;color:var(--faint);margin-bottom:4px}
+.bubble [dir=rtl]{color:var(--ink);font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:14px;border:1px solid rgba(79,179,169,.5);background:var(--teal-dim);color:var(--ink);font-weight:800}
+.btn:disabled{opacity:.45;cursor:not-allowed}.btn.ghost{background:transparent;border-color:var(--line);color:var(--muted)}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}.pick-count{color:var(--faint);font-size:.92rem;font-weight:600}
+.stage-head{margin-top:28px}.stage-head .no{color:var(--teal);font-weight:800;font-size:.9rem}
+h2{font-size:1.45rem;margin:2px 0 4px;line-height:1.35}.stage-sub{color:var(--muted);margin:0;max-width:46rem}
+.diff{font-size:.85rem;color:var(--amber);font-weight:700}
+.grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px}
+.opt{text-align:start;width:100%;color:var(--ink);background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line-soft);border-radius:var(--radius);padding:16px 18px;display:flex;gap:12px;align-items:flex-start;line-height:1.55}
+.opt:hover:not(:disabled){border-color:var(--line)}
+.opt .box{flex:0 0 auto;width:26px;height:26px;border-radius:8px;margin-top:2px;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:.85rem;color:var(--teal);background:var(--bg2)}
+.opt .opt-title{font-weight:700;display:block}.opt .opt-hint{color:var(--faint);font-size:.92rem;display:block;margin-top:2px}
+.opt .ar-q{display:block;color:var(--ink);font-weight:700;margin-top:4px}.opt .en-q{display:block;color:var(--faint);font-size:.88rem;margin-top:2px}
+.opt[aria-pressed=true]{border-color:var(--teal);background:linear-gradient(180deg,#1a2b30,var(--panel))}
+.opt[aria-pressed=true] .box{background:var(--teal-dim);border-color:var(--teal)}
+.opt:disabled{cursor:default;opacity:1}
+.opt.revealed-clue{border-color:rgba(79,179,169,.55)}.opt.revealed-useful{border-color:rgba(127,168,201,.5)}
+.opt.revealed-low{border-color:rgba(217,164,91,.45)}.opt.revealed-wrong{border-color:rgba(217,123,123,.55)}
+.opt .result{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line-soft);color:var(--muted);display:block}
+.opt .result b{color:var(--ink)}
+.pts{font-weight:800;font-size:.85rem;padding:3px 10px;border-radius:999px;display:inline-block;margin-top:8px}
+.pts.good{color:var(--teal);background:var(--teal-dim)}.pts.mid{color:var(--blue);background:rgba(127,168,201,.12)}
+.pts.zero{color:var(--amber);background:var(--amber-dim)}.pts.neg{color:var(--rose);background:var(--rose-dim)}
+.stage-score{margin-top:16px;padding:14px 16px;background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;color:var(--muted)}
+.stage-score b{color:var(--ink)}
+.score-hero{text-align:center;padding:30px 18px;margin-top:24px;border-color:rgba(79,179,169,.4)}
+.score-big{font-size:clamp(3rem,10vw,4.6rem);font-weight:800;line-height:1;color:var(--teal)}
+.score-big small{font-size:1.3rem;color:var(--faint)}
+.dx{font-size:1.2rem;font-weight:800;line-height:1.55;margin-top:14px}.dx span{color:var(--teal)}
+.trap{display:flex;gap:12px;align-items:flex-start;margin-top:12px;color:var(--muted)}.trap b{color:var(--ink)}
+.trap .mark{flex:0 0 auto;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--rose-dim);color:var(--rose);font-weight:800}
+.lang-toggle{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang-toggle button{background:transparent;border:0;color:var(--muted);padding:6px 14px;font-weight:800;min-height:36px}
+.lang-toggle button[aria-pressed=true]{background:var(--teal-dim);color:var(--ink)}
+.audio-box{margin-top:16px;padding:14px 16px;border:1px solid rgba(79,179,169,.4);border-radius:14px;background:var(--panel)}
+.audio-label{display:block;font-size:.9rem;font-weight:700;color:var(--muted);margin-bottom:8px}
+.audio-box audio{width:100%;height:40px;display:block}.voice-note{color:var(--faint);font-size:.88rem}
+.term{direction:ltr;unicode-bidi:isolate;font-weight:700;color:var(--ink)}
+body.mix{font-family:"Manrope","Noto Naskh Arabic",system-ui,sans-serif}
+.chain{margin:10px 0 0;padding-inline-start:22px;color:var(--muted)}.chain li{margin:7px 0}.chain b{color:var(--ink)}
+.say-it{margin-top:14px;padding:14px 16px;border-inline-start:4px solid var(--teal);background:var(--bg2);border-radius:12px;color:var(--muted)}
+.say-it b{color:var(--ink)}
+.reveal{display:none}.reveal.open{display:block;animation:fade .5s ease}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.verdict{margin-top:14px;padding:13px 16px;border-radius:14px;color:var(--muted)}
+.verdict.good{background:var(--teal-dim)}.verdict.miss{background:var(--amber-dim)}.verdict b{color:var(--ink)}
+.opt.right{border-color:var(--teal)}.opt.wrong{border-color:var(--rose)}
+footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line-soft);color:var(--faint);font-size:.9rem}
+footer p{margin:4px 0}footer a{color:var(--teal);font-weight:700}
+@media(min-width:760px){.wrap{padding:0 28px 64px}.hud{margin-inline:-28px;padding-inline:28px}.grid.two{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.trace path{animation:none;stroke-dashoffset:0}.reveal.open{animation:none}}
+</style></head>
+<body><div class="wrap">
+<div class="hud" role="region" aria-label="Progress"><div class="hud-row">
+<span class="brand"><b>MedVerse</b> · Explain the Impossible · Anesthesia</span>
+<span class="hud-stats"><span class="lang-toggle" role="group" aria-label="Language"><button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button><button type="button" class="lang-btn" data-lang="mix" aria-pressed="false">Mix · عربي</button></span>
+<span class="stat"><span class="dot"></span>Predicted <b id="hud-score">0 / 3</b></span></span></div>
+<div class="progress" id="hud-progress" aria-hidden="true"><span></span><span></span><span></span></div></div>
+<header class="hero"><div class="crumb"><span>MedVerse</span><span class="dot"></span><span>Anesthesia</span><span class="dot"></span><span class="here">Explain the Impossible — Premedication &amp; Risk</span></div>
+<h1 data-en="Explain it like I'm not a doctor." data-mix="اشرحها كأني مش دكتور.">Explain it like I'm not a doctor.</h1>
+<p class="lede" data-en="Three impossible-sounding things about &lt;b&gt;premedication and risk&lt;/b&gt;: tomorrow&#x27;s safety decided tonight, an empty stomach as medicine, and calm as a drug target. Predict, picture, mechanism." data-mix="تلات حاجات شكلها مستحيل في &lt;span class=&#x27;term&#x27;&gt;premedication&lt;/span&gt; والخطر: أمان بكرة بيتقرر الليلة، ومعدة فاضية كدوا، والهدوء كهدف دوائي. توقّع، صورة، ميكانيزم.">Three impossible-sounding things about <b>premedication and risk</b>: tomorrow's safety decided tonight, an empty stomach as medicine, and calm as a drug target. Predict, picture, mechanism.</p><svg class="trace" viewBox="0 0 1000 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0,32 L60,32 Q90,2 120,32 Q150,62 180,32 L240,32 Q270,2 300,32 Q330,62 360,32 L420,32 Q450,2 480,32 Q510,62 540,32 L600,32 Q630,2 660,32 Q690,62 720,32 L780,32 Q810,2 840,32 Q870,62 900,32 L1000,32"/></svg><div class="legend"><span><b>Every claim carries its source:</b></span><span><span class="chip malzama">Malzama</span> topic from the Malzama / course material</span><span><span class="chip standard">Standard external</span> standard reference beyond it — no invented numbers, no doses</span></div>
+<div class="audio-box"><span class="audio-label">Listen — the whole topic in about a minute</span>
+<audio controls preload="metadata" src="audio/anes-premed-en.mp3" data-en="audio/anes-premed-en.mp3" data-mix="audio/anes-premed-mix.mp3" aria-label="Audio summary: Premedication &amp; Risk"></audio>
+<p class="voice-note" id="voice-note">Audio narration: Aria voice — Vanessa was unavailable for this render.</p></div>
+<section class="card"><span class="tag teal" data-en="How this works" data-mix="إزاي ده بيشتغل">How this works</span>
+<ol class="chain"><li data-en="<b>Predict</b> — pick the explanation that makes sense. Guessing is the point; options shuffle." data-mix="<b>توقّع</b> — اختار التفسير اللي شايفه منطقي. التخمين هو المقصود، والاختيارات بتتخلط."><b>Predict</b> — pick the explanation that makes sense. Guessing is the point; options shuffle.</li>
+<li data-en="<b>Analogy</b> — the same idea as something from everyday life." data-mix="<b>التشبيه</b> — نفس الفكرة على شكل حاجة من الحياة اليومية."><b>Analogy</b> — the same idea as something from everyday life.</li>
+<li data-en="<b>Real mechanism</b> — step by step, medical terms in English once the idea lands." data-mix="<b>الميكانيزم الحقيقي</b> — خطوة خطوة، والمصطلحات الطبية بالإنجليزي بعد ما الفكرة توصلك."><b>Real mechanism</b> — step by step, medical terms in English once the idea lands.</li></ol></section>
+</header><section class="card predict" data-chapter="1" style="margin-top:28px">
+<span class="tag teal" data-en="Chapter 1 of 3" data-mix="الفصل 1 من 3">Chapter 1 of 3</span>
+<h2 data-en="How is tomorrow&#x27;s safety decided tonight?" data-mix="إزاي أمان بكرة بيتقرر الليلة؟">How is tomorrow's safety decided tonight?</h2>
+<p class="stage-sub" data-en="The operation is tomorrow, yet the anesthetist visits tonight, asks about stairs and snoring, and looks in the mouth. What can tonight change?" data-mix="العملية بكرة، ومع ذلك دكتور التخدير بيزور الليلة، بيسأل عن السلم والشخير، وبيبص في البُق. الليلة ممكن تغيّر إيه؟">The operation is tomorrow, yet the anesthetist visits tonight, asks about stairs and snoring, and looks in the mouth. What can tonight change?</p>
+<h3 style="margin-top:18px" data-en="Predict: what does preop assessment actually buy?" data-mix="توقّع: التقييم قبل العملية بيكسب إيه فعلًا؟">Predict: what does preop assessment actually buy?</h3>
+<div class="grid two"><button class="opt" type="button" data-correct="false"><span class="box" aria-hidden="true">?</span><span data-en="Paperwork for the file." data-mix="ورق للملف.">Paperwork for the file.</span></button><button class="opt" type="button" data-correct="true"><span class="box" aria-hidden="true">?</span><span data-en="Time: to stratify risk, optimise what is modifiable, plan the airway and consent — before crisis." data-mix="وقت: لتصنيف الخطر، وتحسين القابل للتعديل، وتخطيط مجرى الهوا والموافقة — قبل الأزمة.">Time: to stratify risk, optimise what is modifiable, plan the airway and consent — before crisis.</span></button><button class="opt" type="button" data-correct="false"><span class="box" aria-hidden="true">?</span><span data-en="Nothing — anesthesia starts at induction." data-mix="ولا حاجة — التخدير بيبدأ عند التحفيز.">Nothing — anesthesia starts at induction.</span></button></div><div class="verdict" hidden></div>
+<div class="reveal"><h3 style="margin-top:20px" data-en="The analogy — a pilot&#x27;s pre-flight check" data-mix="التشبيه — فحص الطيار قبل الطيران">The analogy — a pilot's pre-flight check</h3>
+<p data-en="Pilots inspect before takeoff because altitude is a bad place to discover problems. Preoperative assessment is the pre-flight check: cardiopulmonary reserve (stairs), comorbidity and medications, airway anatomy, previous anesthesia. ASA grading is the weather report shared with the whole crew.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;" data-mix="الطيارين بيفحصوا قبل الإقلاع عشان الارتفاع مكان وحش لاكتشاف المشاكل. التقييم قبل العملية هو فحص ما قبل الطيران: احتياطي القلب والرئة (السلم)، الأمراض والأدوية، تشريح مجرى الهوا، والتخدير السابق. تصنيف &lt;span class=&#x27;term&#x27;&gt;ASA&lt;/span&gt; هو تقرير الطقس اللي بيشاركه الطاقم كله.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;">Pilots inspect before takeoff because altitude is a bad place to discover problems. Preoperative assessment is the pre-flight check: cardiopulmonary reserve (stairs), comorbidity and medications, airway anatomy, previous anesthesia. ASA grading is the weather report shared with the whole crew.<span class="chip standard">Standard external</span></p>
+<h3 style="margin-top:18px" data-en="The real mechanism — assessment and ASA" data-mix="الميكانيزم الحقيقي — التقييم والـ&lt;span class=&#x27;term&#x27;&gt;ASA&lt;/span&gt;">The real mechanism — assessment and ASA</h3>
+<ol class="chain"><li data-en="Functional capacity and cardiopulmonary symptoms predict perioperative risk.&lt;span class=&quot;chip malzama&quot;&gt;Malzama&lt;/span&gt;" data-mix="القدرة الوظيفية وأعراض القلب والرئة بتتنبأ بخطر حوالين العملية.&lt;span class=&quot;chip malzama&quot;&gt;Malzama&lt;/span&gt;">Functional capacity and cardiopulmonary symptoms predict perioperative risk.<span class="chip malzama">Malzama</span></li><li data-en="Medication reconciliation and allergy history prevent surprises.&lt;span class=&quot;chip malzama&quot;&gt;Malzama&lt;/span&gt;" data-mix="مراجعة الأدوية وتاريخ الحساسية بتمنع المفاجآت.&lt;span class=&quot;chip malzama&quot;&gt;Malzama&lt;/span&gt;">Medication reconciliation and allergy history prevent surprises.<span class="chip malzama">Malzama</span></li><li data-en="&lt;b&gt;ASA status&lt;/b&gt; grades systemic disease severity for team communication.&lt;span class=&quot;chip malzama&quot;&gt;Malzama&lt;/span&gt;" data-mix="حالة &lt;span class=&#x27;term&#x27;&gt;ASA&lt;/span&gt; بتصنف شدة المرض الجهازي لتواصل الفريق.&lt;span class=&quot;chip malzama&quot;&gt;Malzama&lt;/span&gt;"><b>ASA status</b> grades systemic disease severity for team communication.<span class="chip malzama">Malzama</span></li><li data-en="Investigations are targeted, not routine for all.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;" data-mix="الفحوصات موجهة، مش روتين للكل.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;">Investigations are targeted, not routine for all.<span class="chip standard">Standard external</span></li></ol>
+<p class="say-it" data-en="&lt;b&gt;Say it in one line:&lt;/b&gt; anesthesia is a flight — the pre-flight check is tonight." data-mix="&lt;b&gt;قولها في سطر:&lt;/b&gt; التخدير رحلة طيران — فحص ما قبل الطيران الليلة."><b>Say it in one line:</b> anesthesia is a flight — the pre-flight check is tonight.</p></div></section><section class="card predict" data-chapter="2" style="margin-top:28px">
+<span class="tag teal" data-en="Chapter 2 of 3" data-mix="الفصل 2 من 3">Chapter 2 of 3</span>
+<h2 data-en="An empty stomach as medicine?" data-mix="معدة فاضية كدوا؟">An empty stomach as medicine?</h2>
+<p class="stage-sub" data-en="“Nothing to eat or drink” sounds like cruelty before surgery. Yet clear fluids are allowed closer to surgery than a fatty meal. Why the difference?" data-mix="«ممنوع الأكل والشرب» شكلها قسوة قبل العملية. ومع ذلك السوائل الصافية مسموحة أقرب للعملية من أكلة دهنية. ليه الفرق؟">“Nothing to eat or drink” sounds like cruelty before surgery. Yet clear fluids are allowed closer to surgery than a fatty meal. Why the difference?</p>
+<h3 style="margin-top:18px" data-en="Predict: what is fasting protecting against?" data-mix="توقّع: الصيام بيحمي من إيه؟">Predict: what is fasting protecting against?</h3>
+<div class="grid two"><button class="opt" type="button" data-correct="false"><span class="box" aria-hidden="true">?</span><span data-en="Hunger making patients cooperative." data-mix="الجوع بيخلي المرضى متعاونين.">Hunger making patients cooperative.</span></button><button class="opt" type="button" data-correct="true"><span class="box" aria-hidden="true">?</span><span data-en="Aspiration: stomach contents entering lungs when protective reflexes are abolished; fatty food empties slowest." data-mix="الشفط: محتويات المعدة تدخل الرئة لما ردود الفعل الحامية بتتلغي؛ والأكل الدهني بيفرغ أبطأ.">Aspiration: stomach contents entering lungs when protective reflexes are abolished; fatty food empties slowest.</span></button><button class="opt" type="button" data-correct="false"><span class="box" aria-hidden="true">?</span><span data-en="Surgeons preferring empty abdomens." data-mix="الجراحين بيفضّلوا بطون فاضية.">Surgeons preferring empty abdomens.</span></button></div><div class="verdict" hidden></div>
+<div class="reveal"><h3 style="margin-top:20px" data-en="The analogy — a bottle tipped while asleep" data-mix="التشبيه — إزازة اتقلبت وانت نايم">The analogy — a bottle tipped while asleep</h3>
+<p data-en="Awake, you cough and swallow to protect your airway. Under anesthesia those guards sleep too. A full stomach is a tipped bottle beside an open drain — contents can flow into lungs and cause chemical injury. Fasting empties the bottle; clear fluids empty fastest, fatty meals slowest.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;" data-mix="وانت صاحي، بتكح وتبلع عشان تحمي مجرى الهوا. تحت التخدير الحراس دول بيناموا كمان. المعدة المليانة إزازة مقلوبة جنب مصرف مفتوح — المحتويات ممكن تتدفق للرئة وتعمل إصابة كيميائية. الصيام بيفضّي الإزازة؛ السوائل الصافية بتفرغ أسرع، والأكل الدهني أبطأ.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;">Awake, you cough and swallow to protect your airway. Under anesthesia those guards sleep too. A full stomach is a tipped bottle beside an open drain — contents can flow into lungs and cause chemical injury. Fasting empties the bottle; clear fluids empty fastest, fatty meals slowest.<span class="chip standard">Standard external</span></p>
+<h3 style="margin-top:18px" data-en="The real mechanism — fasting intervals" data-mix="الميكانيزم الحقيقي — فترات الصيام">The real mechanism — fasting intervals</h3>
+<ol class="chain"><li data-en="Standard guidance: clear fluids about &lt;b&gt;2 hours&lt;/b&gt;, light meal &lt;b&gt;6 hours&lt;/b&gt;, fatty food &lt;b&gt;8 hours&lt;/b&gt; before elective anesthesia.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;" data-mix="إرشاد قياسي: سوائل صافية حوالي &lt;b&gt;ساعتين&lt;/b&gt;، وجبة خفيفة &lt;b&gt;٦ ساعات&lt;/b&gt;، أكل دهني &lt;b&gt;٨ ساعات&lt;/b&gt; قبل التخدير الاختياري.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;">Standard guidance: clear fluids about <b>2 hours</b>, light meal <b>6 hours</b>, fatty food <b>8 hours</b> before elective anesthesia.<span class="chip standard">Standard external</span></li><li data-en="Aspiration prophylaxis is added for high-risk stomachs per protocol.&lt;span class=&quot;chip malzama&quot;&gt;Malzama&lt;/span&gt;" data-mix="وقاية الشفط بتتضاف للمعدات عالية الخطر حسب البروتوكول.&lt;span class=&quot;chip malzama&quot;&gt;Malzama&lt;/span&gt;">Aspiration prophylaxis is added for high-risk stomachs per protocol.<span class="chip malzama">Malzama</span></li><li data-en="Emergency and full-stomach cases change induction technique.&lt;span class=&quot;chip malzama&quot;&gt;Malzama&lt;/span&gt;" data-mix="حالات الطوارئ والمعدة المليانة بتغيّر تقنية التحفيز.&lt;span class=&quot;chip malzama&quot;&gt;Malzama&lt;/span&gt;">Emergency and full-stomach cases change induction technique.<span class="chip malzama">Malzama</span></li><li data-en="Prolonged unnecessary fasting harms comfort and glucose control.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;" data-mix="الصيام الطويل غير الضروري بيضر الراحة وضبط السكر.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;">Prolonged unnecessary fasting harms comfort and glucose control.<span class="chip standard">Standard external</span></li></ol>
+<p class="say-it" data-en="&lt;b&gt;Say it in one line:&lt;/b&gt; fasting empties the bottle before the guards sleep." data-mix="&lt;b&gt;قولها في سطر:&lt;/b&gt; الصيام بيفضّي الإزازة قبل ما الحراس يناموا."><b>Say it in one line:</b> fasting empties the bottle before the guards sleep.</p></div></section><section class="card predict" data-chapter="3" style="margin-top:28px">
+<span class="tag teal" data-en="Chapter 3 of 3" data-mix="الفصل 3 من 3">Chapter 3 of 3</span>
+<h2 data-en="Calm as a drug target?" data-mix="الهدوء كهدف دوائي؟">Calm as a drug target?</h2>
+<p class="stage-sub" data-en="Premedication once meant drying secretions for ether. Modern premedication treats anxiety, acid and nausea — selectively. Why not sedate everyone heavily?" data-mix="التمهيد الدوائي كان زمان يعني تجفيف الإفرازات للإيثر. التمهيد الحديث بيعالج القلق والحموضة والغثيان — باختيار. ليه ما نخدّرش الكل تقيل؟">Premedication once meant drying secretions for ether. Modern premedication treats anxiety, acid and nausea — selectively. Why not sedate everyone heavily?</p>
+<h3 style="margin-top:18px" data-en="Predict: what does heavy routine sedation risk?" data-mix="توقّع: التخدير الروتيني التقيل بيخاطر بإيه؟">Predict: what does heavy routine sedation risk?</h3>
+<div class="grid two"><button class="opt" type="button" data-correct="false"><span class="box" aria-hidden="true">?</span><span data-en="Nothing — quiet is safe." data-mix="ولا حاجة — الهدوء أمان.">Nothing — quiet is safe.</span></button><button class="opt" type="button" data-correct="true"><span class="box" aria-hidden="true">?</span><span data-en="Airway obstruction and respiratory depression, especially with sleep apnoea — sedation must match risk and monitoring." data-mix="انسداد مجرى الهوا وتثبيط التنفس، خصوصًا مع انقطاع النفس النومي — التخدير لازم يناسب الخطر والمتابعة.">Airway obstruction and respiratory depression, especially with sleep apnoea — sedation must match risk and monitoring.</span></button><button class="opt" type="button" data-correct="false"><span class="box" aria-hidden="true">?</span><span data-en="Patients remembering the ward." data-mix="المرضى يفتكروا العنبر.">Patients remembering the ward.</span></button></div><div class="verdict" hidden></div>
+<div class="reveal"><h3 style="margin-top:20px" data-en="The analogy — a menu, not a set meal" data-mix="التشبيه — قائمة، مش وجبة ثابتة">The analogy — a menu, not a set meal</h3>
+<p data-en="Premedication is a menu ordered by goal: anxiolysis for terror, acid suppression for aspiration risk, antiemetics for nausea-prone patients, selective anticholinergics for specific indications. Ordering everything for everyone is not generosity — it is side effects without benefit.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;" data-mix="التمهيد الدوائي قائمة بتتطلب بالهدف: تهدئة قلق للرعب، تثبيط حموضة لخطر الشفط، مضادات غثيان للمعرضين له، ومضادات كولين مختارة لدواعي محددة. طلب كل حاجة للكل مش كرم — دي أعراض جانبية من غير فايدة.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;">Premedication is a menu ordered by goal: anxiolysis for terror, acid suppression for aspiration risk, antiemetics for nausea-prone patients, selective anticholinergics for specific indications. Ordering everything for everyone is not generosity — it is side effects without benefit.<span class="chip standard">Standard external</span></p>
+<h3 style="margin-top:18px" data-en="The real mechanism — goal-directed premedication" data-mix="الميكانيزم الحقيقي — تمهيد موجه بالهدف">The real mechanism — goal-directed premedication</h3>
+<ol class="chain"><li data-en="&lt;b&gt;Anxiolysis&lt;/b&gt; targets severe preoperative anxiety, with monitoring.&lt;span class=&quot;chip malzama&quot;&gt;Malzama&lt;/span&gt;" data-mix="&lt;b&gt;تهدئة القلق&lt;/b&gt; بتستهدف القلق الشديد قبل العملية، مع متابعة.&lt;span class=&quot;chip malzama&quot;&gt;Malzama&lt;/span&gt;"><b>Anxiolysis</b> targets severe preoperative anxiety, with monitoring.<span class="chip malzama">Malzama</span></li><li data-en="&lt;b&gt;Aspiration and nausea prophylaxis&lt;/b&gt; are risk-stratified.&lt;span class=&quot;chip malzama&quot;&gt;Malzama&lt;/span&gt;" data-mix="&lt;b&gt;وقاية الشفط والغثيان&lt;/b&gt; مصنفة بالخطر.&lt;span class=&quot;chip malzama&quot;&gt;Malzama&lt;/span&gt;"><b>Aspiration and nausea prophylaxis</b> are risk-stratified.<span class="chip malzama">Malzama</span></li><li data-en="Routine anticholinergic premedication is largely historical; use is selective.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;" data-mix="مضاد الكولين الروتيني تاريخي غالبًا؛ والاستخدام مختار.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;">Routine anticholinergic premedication is largely historical; use is selective.<span class="chip standard">Standard external</span></li><li data-en="Continue most chronic medications; adjust specific agents by protocol.&lt;span class=&quot;chip malzama&quot;&gt;Malzama&lt;/span&gt;" data-mix="كمّل أغلب الأدوية المزمنة؛ وظبط أدوية محددة بالبروتوكول.&lt;span class=&quot;chip malzama&quot;&gt;Malzama&lt;/span&gt;">Continue most chronic medications; adjust specific agents by protocol.<span class="chip malzama">Malzama</span></li></ol>
+<p class="say-it" data-en="&lt;b&gt;Say it in one line:&lt;/b&gt; premedicate by goal, monitor by risk — menu, not ritual." data-mix="&lt;b&gt;قولها في سطر:&lt;/b&gt; مهّد بالهدف، وتابع بالخطر — قائمة، مش طقس."><b>Say it in one line:</b> premedicate by goal, monitor by risk — menu, not ritual.</p></div></section>
+<section class="card score-hero" id="finale" hidden><p class="dx" data-en="Now you can explain &lt;span&gt;premedication and risk&lt;/span&gt; the night before." data-mix="دلوقتي تقدر تشرح &lt;span class=&#x27;term&#x27;&gt;premedication&lt;/span&gt; والخطر من الليلة اللي قبلها.">Now you can explain <span>premedication and risk</span> the night before.</p>
+<div class="btn-row" style="justify-content:center"><button class="btn ghost" type="button" onclick="location.reload()">Start again</button></div></section>
+<footer><p><a href="index.html">← MedVerse home</a> · <a href="anes-premed-mystery.html">Mystery</a> · <a href="anes-premed-osce.html">OSCE</a> · <a href="anes-premed-explain.html">Explain</a></p>
+<p><b>MedVerse · Explain the Impossible — Anesthesia: Premedication &amp; Risk.</b> An educational explainer, not medical advice. Premedication is individualised: the safest plan is the one matched to this patient, this operation, and this airway.</p>
+<p>Sources: <span class="chip malzama">Malzama</span> topic from the Malzama / course material · <span class="chip standard">Standard external</span> standard reference beyond it. No invented numbers and no doses are given.</p></footer>
+</div><script>
+(function(){
+"use strict";var lang='en',answered={},correct=0,total=document.querySelectorAll('.predict').length;
+function shuffled(a){var o=a.slice();for(var i=o.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=o[i];o[i]=o[j];o[j]=t}return o}
+document.querySelectorAll('.predict .grid').forEach(function(g){shuffled([].slice.call(g.children)).forEach(function(c){g.appendChild(c)})});
+var STR={en:{listen:'Listen — the whole topic in about a minute',voice:'Audio narration: Aria voice — Vanessa was unavailable for this render.',good:'<b>Exactly right.</b> Now see it as an everyday picture, then as the real mechanism.',miss:'<b>Good guess — here is the twist.</b> The highlighted answer is the one that holds up. The analogy below shows why.'},
+mix:{listen:'اسمع — الموضوع كله في حوالي دقيقة',voice:'التعليق الصوتي: صوت Aria — صوت Vanessa ماكانش متاح في التسجيل ده.',good:'<b>صح بالظبط.</b> دلوقتي شوفها صورة من الحياة اليومية، وبعدين الميكانيزم الحقيقي.',miss:'<b>تخمين كويس — بس في لفة هنا.</b> الإجابة المتعلّمة هي اللي بتصمد. التشبيه اللي تحت بيوريك ليه.'}};
+function hud(){document.getElementById('hud-score').textContent=correct+' / '+total;
+ document.querySelectorAll('#hud-progress span').forEach(function(s,i){s.className=answered[i+1]?'done':(i===Object.keys(answered).length?'now':'')});
+ if(Object.keys(answered).length===total)document.getElementById('finale').hidden=false;}
+function verdict(card){var v=card.querySelector('.verdict');if(!card.dataset.verdict)return;
+ v.className='verdict '+card.dataset.verdict;v.innerHTML=STR[lang][card.dataset.verdict];}
+function setLang(l){lang=l;document.body.classList.toggle('mix',l==='mix');
+ document.documentElement.lang=l==='mix'?'ar':'en';
+ document.querySelectorAll('.lang-btn').forEach(function(b){var on=b.dataset.lang===l;b.setAttribute('aria-pressed',on?'true':'false')});
+ document.querySelectorAll('[data-en]').forEach(function(e){e.innerHTML=e.dataset[l];
+   if(l==='mix'){e.setAttribute('dir','rtl');e.setAttribute('lang','ar')}else{e.removeAttribute('dir');e.removeAttribute('lang')}});
+ document.querySelectorAll('.audio-label').forEach(function(e){e.textContent=STR[l].listen});
+ document.getElementById('voice-note').textContent=STR[l].voice;
+ document.querySelectorAll('.audio-box audio').forEach(function(a){var src=a.getAttribute('data-'+l);
+   if(a.getAttribute('src')!==src){var was=!a.paused;a.pause();a.setAttribute('src',src);a.load();if(was){var p=a.play();if(p&&p.catch)p.catch(function(){})}}});
+ document.querySelectorAll('.predict').forEach(verdict);
+ try{localStorage.setItem('medverse-lang',l)}catch(e){}}
+document.querySelectorAll('.lang-btn').forEach(function(b){b.onclick=function(){setLang(b.dataset.lang)}});
+document.querySelectorAll('.predict').forEach(function(card){
+ var ch=card.dataset.chapter;
+ card.querySelectorAll('.opt').forEach(function(opt){opt.onclick=function(){
+  if(answered[ch])return;answered[ch]=true;
+  var right=opt.dataset.correct==='true';if(right)correct++;
+  card.querySelectorAll('.opt').forEach(function(o){o.disabled=true;
+    if(o.dataset.correct==='true')o.classList.add('right');else if(o===opt)o.classList.add('wrong')});
+  card.dataset.verdict=right?'good':'miss';
+  var v=card.querySelector('.verdict');v.hidden=false;verdict(card);
+  card.querySelector('.reveal').classList.add('open');hud();
+  card.querySelector('.reveal').scrollIntoView({behavior:'smooth',block:'nearest'});
+ }});
+});
+try{if(localStorage.getItem('medverse-lang')==='mix')setLang('mix')}catch(e){}
+hud();
+})();
+</script></body></html>

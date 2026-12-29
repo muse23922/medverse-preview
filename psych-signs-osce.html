@@ -1,0 +1,178 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="dark"/><link rel="icon" href="data:,"/>
+<title>MedVerse AI OSCE — Psychiatry: Signs &amp;amp; Symptoms</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c1116;--bg2:#10171f;--panel:#141d26;--panel2:#18232e;--line:#263442;--line-soft:#1d2936;--ink:#edf3f6;--muted:#a7b6c1;--faint:#8fa3b1;--teal:#4fb3a9;--teal-dim:#17332f;--amber:#d9a45b;--amber-dim:#352a18;--rose:#d97b7b;--rose-dim:#372022;--blue:#7fa8c9;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:radial-gradient(900px 480px at 85% -120px,rgba(79,179,169,.14),transparent 60%),radial-gradient(700px 420px at 0% 300px,rgba(127,168,201,.08),transparent 60%),var(--bg);font-family:"Manrope",system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.65}
+.wrap{max-width:1020px;margin:0 auto;padding:0 18px 56px}
+button{font:inherit;cursor:pointer;min-height:44px}button:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.chip{display:inline-flex;align-items:center;gap:5px;vertical-align:middle;font-size:.72rem;font-weight:700;line-height:1;padding:4px 8px;border-radius:999px;border:1px solid;white-space:nowrap;margin-inline-start:6px;direction:ltr}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.chip.malzama{color:var(--teal);background:var(--teal-dim);border-color:rgba(79,179,169,.4)}
+.chip.standard{color:var(--amber);background:var(--amber-dim);border-color:rgba(217,164,91,.4)}
+.hud{position:sticky;top:0;z-index:20;margin:0 -18px;padding:12px 18px 10px;background:rgba(12,17,22,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
+.hud-row{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
+.brand{color:var(--faint);font-size:.88rem;font-weight:600}.brand b{color:var(--teal)}
+.hud-stats{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.stat{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:.88rem;color:var(--muted);font-weight:600}
+.stat b{color:var(--ink)}.stat .dot{width:8px;height:8px;border-radius:50%;background:var(--teal)}
+.progress{display:flex;gap:6px;margin-top:10px}.progress span{flex:1;height:6px;border-radius:999px;background:var(--line-soft)}
+.progress span.done{background:var(--teal)}.progress span.now{background:var(--amber)}
+.hero{padding:30px 0 6px}.crumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--faint);font-size:.85rem;margin-bottom:12px}
+.crumb .dot{width:4px;height:4px;border-radius:50%;background:var(--faint)}.crumb .here{color:var(--teal);font-weight:700}
+h1{font-size:clamp(1.9rem,5.6vw,3rem);line-height:1.2;margin:0 0 8px;font-weight:800}h1 .accent{color:var(--teal)}
+.lede{color:var(--muted);max-width:46rem;margin:0;font-size:1.02rem}.lede b{color:var(--ink)}
+.trace{display:block;width:100%;height:52px;margin-top:16px}.trace path{stroke:var(--teal);stroke-width:2.5;fill:none;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 3s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:14px;padding:14px 16px;background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;font-size:.9rem;color:var(--muted)}
+.legend b{color:var(--ink)}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line-soft);border-radius:var(--radius);padding:18px;margin-top:16px}
+.card h3{margin:0 0 8px;font-size:1.08rem}.card p{margin:6px 0;color:var(--muted)}
+.tag{display:inline-block;font-size:.78rem;font-weight:800;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+.tag.rose{color:var(--rose);background:var(--rose-dim)}.tag.amber{color:var(--amber);background:var(--amber-dim)}
+.tag.teal{color:var(--teal);background:var(--teal-dim)}.tag.blue{color:var(--blue);background:rgba(127,168,201,.12)}
+.case-card{border-color:rgba(217,123,123,.35)}.present{font-size:1.1rem;color:var(--ink);line-height:1.65}
+.patient{display:flex;gap:12px;align-items:flex-start;margin-top:16px}
+.avatar{flex:0 0 auto;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--amber-dim);color:var(--amber);border:1px solid rgba(217,164,91,.4)}
+.patient.examiner .avatar{background:var(--teal-dim);color:var(--teal);border-color:rgba(79,179,169,.4)}
+.bubble{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line-soft);border-radius:16px;padding:14px 16px;color:var(--muted)}
+.bubble .who{display:block;font-size:.8rem;font-weight:800;color:var(--faint);margin-bottom:4px}
+.bubble [dir=rtl]{color:var(--ink);font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:14px;border:1px solid rgba(79,179,169,.5);background:var(--teal-dim);color:var(--ink);font-weight:800}
+.btn:disabled{opacity:.45;cursor:not-allowed}.btn.ghost{background:transparent;border-color:var(--line);color:var(--muted)}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}.pick-count{color:var(--faint);font-size:.92rem;font-weight:600}
+.stage-head{margin-top:28px}.stage-head .no{color:var(--teal);font-weight:800;font-size:.9rem}
+h2{font-size:1.45rem;margin:2px 0 4px;line-height:1.35}.stage-sub{color:var(--muted);margin:0;max-width:46rem}
+.diff{font-size:.85rem;color:var(--amber);font-weight:700}
+.grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px}
+.opt{text-align:start;width:100%;color:var(--ink);background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line-soft);border-radius:var(--radius);padding:16px 18px;display:flex;gap:12px;align-items:flex-start;line-height:1.55}
+.opt:hover:not(:disabled){border-color:var(--line)}
+.opt .box{flex:0 0 auto;width:26px;height:26px;border-radius:8px;margin-top:2px;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:.85rem;color:var(--teal);background:var(--bg2)}
+.opt .opt-title{font-weight:700;display:block}.opt .opt-hint{color:var(--faint);font-size:.92rem;display:block;margin-top:2px}
+.opt .ar-q{display:block;color:var(--ink);font-weight:700;margin-top:4px}.opt .en-q{display:block;color:var(--faint);font-size:.88rem;margin-top:2px}
+.opt[aria-pressed=true]{border-color:var(--teal);background:linear-gradient(180deg,#1a2b30,var(--panel))}
+.opt[aria-pressed=true] .box{background:var(--teal-dim);border-color:var(--teal)}
+.opt:disabled{cursor:default;opacity:1}
+.opt.revealed-clue{border-color:rgba(79,179,169,.55)}.opt.revealed-useful{border-color:rgba(127,168,201,.5)}
+.opt.revealed-low{border-color:rgba(217,164,91,.45)}.opt.revealed-wrong{border-color:rgba(217,123,123,.55)}
+.opt .result{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line-soft);color:var(--muted);display:block}
+.opt .result b{color:var(--ink)}
+.pts{font-weight:800;font-size:.85rem;padding:3px 10px;border-radius:999px;display:inline-block;margin-top:8px}
+.pts.good{color:var(--teal);background:var(--teal-dim)}.pts.mid{color:var(--blue);background:rgba(127,168,201,.12)}
+.pts.zero{color:var(--amber);background:var(--amber-dim)}.pts.neg{color:var(--rose);background:var(--rose-dim)}
+.stage-score{margin-top:16px;padding:14px 16px;background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;color:var(--muted)}
+.stage-score b{color:var(--ink)}
+.score-hero{text-align:center;padding:30px 18px;margin-top:24px;border-color:rgba(79,179,169,.4)}
+.score-big{font-size:clamp(3rem,10vw,4.6rem);font-weight:800;line-height:1;color:var(--teal)}
+.score-big small{font-size:1.3rem;color:var(--faint)}
+.dx{font-size:1.2rem;font-weight:800;line-height:1.55;margin-top:14px}.dx span{color:var(--teal)}
+.trap{display:flex;gap:12px;align-items:flex-start;margin-top:12px;color:var(--muted)}.trap b{color:var(--ink)}
+.trap .mark{flex:0 0 auto;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--rose-dim);color:var(--rose);font-weight:800}
+.lang-toggle{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang-toggle button{background:transparent;border:0;color:var(--muted);padding:6px 14px;font-weight:800;min-height:36px}
+.lang-toggle button[aria-pressed=true]{background:var(--teal-dim);color:var(--ink)}
+.audio-box{margin-top:16px;padding:14px 16px;border:1px solid rgba(79,179,169,.4);border-radius:14px;background:var(--panel)}
+.audio-label{display:block;font-size:.9rem;font-weight:700;color:var(--muted);margin-bottom:8px}
+.audio-box audio{width:100%;height:40px;display:block}.voice-note{color:var(--faint);font-size:.88rem}
+.term{direction:ltr;unicode-bidi:isolate;font-weight:700;color:var(--ink)}
+body.mix{font-family:"Manrope","Noto Naskh Arabic",system-ui,sans-serif}
+.chain{margin:10px 0 0;padding-inline-start:22px;color:var(--muted)}.chain li{margin:7px 0}.chain b{color:var(--ink)}
+.say-it{margin-top:14px;padding:14px 16px;border-inline-start:4px solid var(--teal);background:var(--bg2);border-radius:12px;color:var(--muted)}
+.say-it b{color:var(--ink)}
+.reveal{display:none}.reveal.open{display:block;animation:fade .5s ease}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.verdict{margin-top:14px;padding:13px 16px;border-radius:14px;color:var(--muted)}
+.verdict.good{background:var(--teal-dim)}.verdict.miss{background:var(--amber-dim)}.verdict b{color:var(--ink)}
+.opt.right{border-color:var(--teal)}.opt.wrong{border-color:var(--rose)}
+footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line-soft);color:var(--faint);font-size:.9rem}
+footer p{margin:4px 0}footer a{color:var(--teal);font-weight:700}
+@media(min-width:760px){.wrap{padding:0 28px 64px}.hud{margin-inline:-28px;padding-inline:28px}.grid.two{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.trace path{animation:none;stroke-dashoffset:0}.reveal.open{animation:none}}
+</style></head>
+<body><div class="wrap">
+<div class="hud" role="region" aria-label="Progress"><div class="hud-row">
+<span class="brand"><b>MedVerse</b> · AI OSCE · Psychiatry</span>
+<span class="hud-stats"><span class="stat"><span class="dot"></span>Score <b id="hud-score">0 / 100</b></span></span></div>
+<div class="progress" id="hud-progress" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<div class="hud-stage" id="hud-stage" style="color:var(--faint);font-size:.8rem;margin-top:6px;font-weight:600"></div></div>
+<main id="app"></main>
+<footer><p><a href="index.html">← MedVerse home</a> · <a href="psych-signs-mystery.html">Mystery</a> · <a href="psych-signs-osce.html">OSCE</a> · <a href="psych-signs-explain.html">Explain</a></p>
+<p><b>MedVerse · AI OSCE — Psychiatry: Signs &amp; Symptoms.</b> A fictional patient, built for education only — not medical advice. If you or someone you know is in crisis, seek urgent help from local emergency services or a trusted clinician — support works and you do not have to face it alone.</p>
+<p>Sources: <span class="chip malzama">Malzama</span> topic from the Malzama / course material · <span class="chip standard">Standard external</span> standard reference beyond it. No invented numbers and no doses are given.</p></footer>
+</div><script>var DATA={"hudStart": "Station: phenomenology — the patient speaks Arabic; you think in English.", "hudEnd": "Station complete.", "h1": "OSCE: “أنا بسمع<br/><span class='accent'>ناس بتتكلم عني”</span>", "lede": "A 24-year-old man, brought by his brother. Your task: <b>explore the phenomena in Egyptian Arabic</b>, examine, formulate, and plan — while the examiner listens in English.", "caseTag": "Station brief — 8 minutes", "caseText": "Karim, 24, withdrawn for months, hears neighbours commenting on him, believes thoughts are inserted into his head. <b>Take a focused history, assess mental state and risk, and present your formulation.</b>", "how": "<ol class='chain'><li><b>Talk to the patient in Egyptian Arabic</b> — the questions you pick are shown in Arabic; your reasoning stays in English for the examiner.</li><li><b>Four stations in one</b> — history, examination, formulation and management, then viva-style judgement.</li><li><b>Structured feedback</b> — every pick is explained and scored; options shuffle every run.</li></ol>", "startLabel": "Enter the station", "patient": {"avatar": "ك", "who": "Karim · 24 · المريض", "ar": "يا دكتور، الجيران بيعلّقوا على كل حاجة بعملها من ورا الحيطة، وفي أفكار بتتحط في دماغي مش بتاعتي. أنا تعبت ومش عارف أركّز في أي حاجة.", "en": "“Doctor, the neighbours comment on everything I do through the wall, and thoughts get put into my head that aren't mine. I'm exhausted and can't concentrate on anything.”"}, "stages": [{"no": "Stage 1 of 4", "title": "History — ask Karim (in Arabic)", "sub": "Pick the 3 questions that classify the perception and the belief.", "diff": "Difficulty: phenomenology, not small talk.", "pick": 3, "options": [{"id": "q-voices", "title": "Clarify the voices: content, person, reality", "hint": "What do they say? Through your ears? Can others hear them?", "pts": 10, "kind": "clue", "result": "<b>Third-person commentary through his ears; nobody else hears it; he is certain it is real.</b>", "why": "Hallucination without insight — a first-rank symptom when voices comment in the third person.{MAL}", "ar": "الأصوات دي بتقول إيه بالظبط؟ وبتسمعها بودانك زي ما بتسمعني دلوقتي؟"}, {"id": "q-insertion", "title": "Clarify thought insertion", "hint": "Do the thoughts feel yours, or placed from outside?", "pts": 8, "kind": "clue", "result": "<b>“بتوصل جاهزة، مش بتاعتي.”</b> They arrive finished; not his.", "why": "Passivity phenomenon — thought insertion. Ask whose they feel like, not just what they are.{MAL}", "ar": "الأفكار دي بتحس إنها بتاعتك، ولا في حد بيحطها في دماغك من برّه؟"}, {"id": "q-course", "title": "Course, function and prodrome", "hint": "When did it start? Study, friends, self-care — what changed first?", "pts": 7, "kind": "clue", "result": "<b>Gradual decline over months: quit studying, lost friends, stopped caring for himself — before voices peaked.</b>", "why": "Insidious onset with negative symptoms and functional decline fits schizophrenia spectrum.{MAL}", "ar": "الكلام ده بدأ من إمتى؟ ودراستك وصحابك واهتمامك بنفسك اتغيّروا إزاي؟"}, {"id": "q-argue", "title": "Challenge the belief directly", "hint": "Walls can't talk — surely you see that?", "pts": -5, "kind": "wrong", "result": "<b>He withdraws and answers in monosyllables.</b>", "why": "Confrontation kills disclosure. Explore, don't debate.{MAL}", "ar": "بس الحيطة ما بتتكلمش يا كريم، أكيد انت عارف كده؟"}, {"id": "q-possession", "title": "Ask only about possession and evil eye", "hint": "Has anyone done this to you spiritually?", "pts": 0, "kind": "low", "result": "<b>Family believes it; you learn nothing about phenomenology or risk.</b>", "why": "Cultural formulation matters, but it cannot replace phenomenological enquiry.{STD}", "ar": "انت شايف إن ده ممكن يكون حسد أو عمل؟"}, {"id": "q-loud", "title": "Ask only about loudness and frequency", "hint": "How loud, how many times a day?", "pts": 0, "kind": "low", "result": "<b>Numbers without classification.</b>", "why": "Content, person, commands and insight classify; volume does not.{STD}", "ar": "الصوت عالي قد إيه؟ وبييجي كام مرة في اليوم؟"}], "bubble": {"avatar": "ك", "who": "Karim · المريض", "ar": "الأصوات بتعلّق عليّا طول اليوم… «دلوقتي بياكل، دلوقتي بيكدب». وأنا متأكد إنها حقيقية.", "en": "“The voices comment on me all day… ‘now he's eating, now he's lying.’ And I'm sure they're real.”"}}, {"no": "Stage 2 of 4", "title": "Mental state examination", "sub": "Pick the 3 MSE domains you must not miss here.", "diff": "Difficulty: MSE is a checklist with a purpose — every domain earns its place.", "pick": 3, "options": [{"id": "mse-thought", "title": "Thought content and form", "hint": "Delusions, passivity, loosening of associations.", "pts": 10, "kind": "clue", "result": "<b>Delusions of reference and persecution; thought insertion; tangential answers.</b>", "why": "Content and form are separate MSE headings — examiners check you separate them.{MAL}"}, {"id": "mse-perception", "title": "Perception and insight", "hint": "Hallucinations in all modalities; does he see himself as ill?", "pts": 8, "kind": "clue", "result": "<b>Auditory hallucinations only; insight absent — “I'm not ill, they target me.”</b>", "why": "Insight is graded (illness? symptoms? need for treatment?), not yes/no.{STD}"}, {"id": "mse-risk-mood", "title": "Mood, cognition and risk", "hint": "Depressive symptoms, orientation/memory screen, harm to self/others, self-neglect.", "pts": 7, "kind": "clue", "result": "<b>Flat mood, no suicidal ideas, cognition grossly intact, eating poorly.</b>", "why": "Mood and cognition exclude mimics; risk includes self-neglect.{STD}"}, {"id": "mse-iq", "title": "Formal IQ testing in the station", "hint": "Full psychometric battery now.", "pts": 0, "kind": "low", "result": "<b>Not an MSE domain and not feasible here.</b>", "why": "Cognition is screened (orientation, attention, memory), not IQ-tested, in MSE.{MAL}"}, {"id": "mse-physical-only", "title": "Skip MSE; do a full physical instead", "hint": "Reflexes and fundoscopy will explain voices.", "pts": 0, "kind": "low", "result": "<b>Physical exam matters for organic screen — but the station asks for MSE.</b>", "why": "Balance: brief organic screen plus complete MSE, not either alone.{STD}"}, {"id": "mse-labels", "title": "Write labels without examples", "hint": "“Delusional. Hallucinating.” — no quotes.", "pts": -5, "kind": "wrong", "result": "<b>The examiner cannot verify a single phenomenon.</b>", "why": "Always record verbatim examples; labels without evidence score nothing.{MAL}"}], "bubble": {"avatar": "E", "who": "Examiner", "examiner": true, "en": "“Present your mental state examination. Give me his own words as evidence.”"}}, {"no": "Stage 3 of 4", "title": "Formulation and management", "sub": "Pick the 3 moves that make a safe, credible plan.", "diff": "Difficulty: the kind-sounding option is the dangerous one.", "pick": 3, "options": [{"id": "plan-refer", "title": "Urgent psychiatry referral, early-intervention pathway", "hint": "First-episode psychosis; family involved with consent.", "pts": 10, "kind": "clue", "result": "<b>Accepted — especially when you explain the illness model respectfully.</b>", "why": "Early intervention in first-episode psychosis improves long-term outcome.{STD}"}, {"id": "plan-organic", "title": "Baseline organic screen before labelling", "hint": "History of substances, physical exam, basic labs per local protocol.", "pts": 8, "kind": "clue", "result": "<b>No substances, no fever, no neurological signs.</b>", "why": "Exclude delirium, substance-induced and medical causes in every first episode.{STD}"}, {"id": "plan-family", "title": "Family psychoeducation and safety plan", "hint": "What psychosis is, warning signs, who to call, follow-up date.", "pts": 7, "kind": "clue", "result": "<b>Brother agrees to supervise meals and attend follow-up.</b>", "why": "Family work reduces relapse; a named contact and date make the plan real.{STD}"}, {"id": "plan-home", "title": "Reassure and discharge — he is calm", "hint": "No follow-up needed unless worse.", "pts": -5, "kind": "wrong", "result": "<b>Calm psychosis deteriorates quietly at home.</b>", "why": "Self-neglect and untreated psychosis are risks even without agitation.{STD}"}, {"id": "plan-sedate", "title": "Heavy sedation as the whole plan", "hint": "Sleep it off; review in a month.", "pts": -5, "kind": "wrong", "result": "<b>No assessment, no trust, no treatment of psychosis.</b>", "why": "Sedation ≠ antipsychotic treatment; both need indication and monitoring.{MAL}"}, {"id": "plan-promise", "title": "Promise full cure in days", "hint": "Guarantee the voices will stop this week.", "pts": 0, "kind": "low", "result": "<b>Broken promises break alliance.</b>", "why": "Honest, hopeful timelines: gradual improvement, ongoing support.{STD}"}], "bubble": {"avatar": "E", "who": "Examiner", "examiner": true, "en": "“What is your formulation, and what will you actually do today?”"}}, {"no": "Stage 4 of 4", "title": "Viva — judgement calls", "sub": "Pick the 3 statements that are true and safe.", "diff": "Difficulty: each trap is a half-truth.", "pick": 3, "options": [{"id": "v-first", "title": "Third-person commenting voices are a first-rank symptom", "hint": "Schneiderian, pointing to schizophrenia spectrum.", "pts": 10, "kind": "clue", "result": "<b>True</b> — with thought insertion, echo de la pensée, passivity phenomena.", "why": "First-rank symptoms are specific pointers, not a complete diagnosis alone.{MAL}"}, {"id": "v-illusion", "title": "Illusion = misinterpretation of a real stimulus", "hint": "Hallucination = perception without stimulus.", "pts": 8, "kind": "clue", "result": "<b>True</b> — the classic pair examiners test.", "why": "Illusions occur in delirium and sensory impairment; hallucinations in psychosis and organic states.{MAL}"}, {"id": "v-negative", "title": "Negative symptoms predict disability", "hint": "Avolition and alogia matter functionally.", "pts": 7, "kind": "clue", "result": "<b>True</b> — often more disabling than voices.", "why": "Treatment must target function and rehabilitation, not only positive symptoms.{STD}"}, {"id": "v-obsession", "title": "A repeated delusional belief is an obsession", "hint": "Repetition defines obsession.", "pts": 0, "kind": "low", "result": "<b>False</b> — obsessions are resisted and ego-dystonic.", "why": "Repetition alone does not make an obsession.{STD}"}, {"id": "v-insight", "title": "No insight means he is just being difficult", "hint": "Insight is a character trait.", "pts": -5, "kind": "wrong", "result": "<b>False and stigmatising</b> — impaired insight is part of the illness.", "why": "Anosognosia in psychosis is neurological, not stubbornness.{STD}"}, {"id": "v-violence", "title": "Most people with psychosis are violent", "hint": "Assume dangerousness.", "pts": -5, "kind": "wrong", "result": "<b>False</b> — most are not; they are more often victims.", "why": "Risk is individual and assessed, never assumed from diagnosis.{STD}"}], "bubble": {"avatar": "E", "who": "Examiner", "examiner": true, "en": "“Three true statements, please. Choose carefully — half-truths fail.”"}}], "verdictDx": "Station verdict: <span>phenomenology named, risk assessed, referral made.</span>", "verdictText": "You separated hallucination from illusion, delusion from obsession, and content from form — then acted on first-episode psychosis without confrontation or false promises.{MAL}", "traps": ["<b>Arguing with delusions</b> loses the patient and the marks; explore verbatim instead.{MAL}", "<b>Labels without quotes</b> prove nothing — examiners want his exact words.{MAL}", "<b>Calm ≠ safe:</b> self-neglect and untreated psychosis need a plan and follow-up.{STD}"], "takeHome": "<ol class='chain'><li>Ask in Arabic, think in English, present with verbatim examples.{MAL}</li><li>MSE: appearance, speech, mood/affect, thought content/form, perception, cognition, insight, risk.{MAL}</li><li>First-episode psychosis = organic screen + risk + urgent referral + family plan.{STD}</li></ol>", "subject": "Psychiatry", "title": "Signs &amp; Symptoms", "mode": "AI OSCE", "trace": "<svg class=\"trace\" viewBox=\"0 0 1000 64\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M0,32 L60,32 Q90,2 120,32 Q150,62 180,32 L240,32 Q270,2 300,32 Q330,62 360,32 L420,32 Q450,2 480,32 Q510,62 540,32 L600,32 Q630,2 660,32 Q690,62 720,32 L780,32 Q810,2 840,32 Q870,62 900,32 L1000,32\"/></svg>", "legend": "<div class=\"legend\"><span><b>Every claim carries its source:</b></span><span><span class=\"chip malzama\">Malzama</span> topic from the Malzama / course material</span><span><span class=\"chip standard\">Standard external</span> standard reference beyond it — no invented numbers, no doses</span></div>"};
+"use strict";
+var MAL='<span class="chip malzama">Malzama</span>',STD='<span class="chip standard">Standard external</span>';
+function chipify(s){return String(s).split("{MAL}").join(MAL).split("{STD}").join(STD)}
+var state={stage:-1,score:0,selected:{},revealed:false};
+function shuffled(a){var o=a.slice();for(var i=o.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=o[i];o[i]=o[j];o[j]=t}return o}
+function maxScore(){var m=0;DATA.stages.forEach(function(st){var p=st.options.map(function(o){return o.pts}).sort(function(a,b){return b-a});for(var i=0;i<st.pick;i++)m+=Math.max(0,p[i])});return m}
+function hud(){document.getElementById('hud-score').textContent=state.score+' / '+maxScore();
+ var seg=document.querySelectorAll('#hud-progress span');
+ seg.forEach(function(s,i){s.className=i<state.stage?'done':(i===state.stage?'now':'')});
+ document.getElementById('hud-stage').textContent=state.stage<0?DATA.hudStart:(state.stage>=DATA.stages.length?DATA.hudEnd:DATA.stages[state.stage].no+' — '+DATA.stages[state.stage].title)}
+function renderIntro(){
+ document.getElementById('app').innerHTML=
+ '<header class="hero"><div class="crumb"><span>MedVerse</span><span class="dot"></span><span>'+DATA.subject+'</span><span class="dot"></span><span class="here">'+DATA.mode+' — '+DATA.title+'</span></div>'+
+ '<h1>'+DATA.h1+'</h1><p class="lede">'+DATA.lede+'</p>'+DATA.trace+DATA.legend+'</header>'+
+ (DATA.patient?'<div class="patient"><div class="avatar" aria-hidden="true">'+DATA.patient.avatar+'</div><div class="bubble"><span class="who">'+DATA.patient.who+'</span><span dir="rtl" lang="ar">«'+DATA.patient.ar+'»</span><br>'+DATA.patient.en+'</div></div>':'')+
+ '<section class="card case-card"><span class="tag rose">'+DATA.caseTag+'</span><p class="present">'+chipify(DATA.caseText)+'</p></section>'+
+ '<section class="card"><span class="tag teal">How this works</span>'+DATA.how+'</section>'+
+ '<div class="btn-row"><button class="btn" id="start" type="button">'+DATA.startLabel+'</button><span class="pick-count">Options shuffle every playthrough — tricky options sound thorough.</span></div>';
+ document.getElementById('start').onclick=function(){state.stage=0;renderStage()};
+ hud();
+}
+function renderStage(){
+ var st=DATA.stages[state.stage];state.selected={};state.revealed=false;
+ var html='<div class="stage-head"><span class="no">'+st.no+'</span><h2>'+st.title+'</h2><p class="stage-sub">'+chipify(st.sub)+'</p><p class="diff">'+st.diff+'</p></div>';
+ if(st.bubble)html+='<div class="patient'+(st.bubble.examiner?' examiner':'')+'"><div class="avatar" aria-hidden="true">'+st.bubble.avatar+'</div><div class="bubble"><span class="who">'+st.bubble.who+'</span>'+(st.bubble.ar?'<span dir="rtl" lang="ar">«'+st.bubble.ar+'»</span><br>':'')+st.bubble.en+'</div></div>';
+ html+='<div class="grid two">';
+ shuffled(st.options).forEach(function(o){
+   var hint=o.ar?'<span class="ar-q" dir="rtl" lang="ar">«'+o.ar+'»</span><span class="en-q">Examiner (English): '+o.hint+'</span>':'<span class="opt-hint">'+o.hint+'</span>';
+   html+='<button class="opt" type="button" data-id="'+o.id+'" aria-pressed="false"><span class="box" aria-hidden="true"></span><span style="flex:1;min-width:0"><span class="opt-title">'+o.title+'</span>'+hint+'<span class="slot"></span></span></button>';
+ });
+ html+='</div><div class="btn-row"><button class="btn" id="submit" type="button" disabled>Lock in my '+st.pick+' choices</button><span class="pick-count" id="pick-count">Pick '+st.pick+' of '+st.options.length+'</span></div><div id="after"></div>';
+ document.getElementById('app').innerHTML=html;hud();window.scrollTo({top:0,behavior:'smooth'});
+ document.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){
+   if(state.revealed)return;var id=b.getAttribute('data-id');
+   if(state.selected[id]){delete state.selected[id];b.setAttribute('aria-pressed','false');b.querySelector('.box').textContent='';}
+   else{if(Object.keys(state.selected).length>=st.pick)return;state.selected[id]=true;b.setAttribute('aria-pressed','true');b.querySelector('.box').textContent='✓';}
+   var n=Object.keys(state.selected).length;
+   document.getElementById('submit').disabled=n!==st.pick;
+   document.getElementById('pick-count').textContent=n+' / '+st.pick+' picked';
+ }});
+ document.getElementById('submit').onclick=function(){reveal(st)};
+}
+function reveal(st){
+ state.revealed=true;var gained=0;
+ document.querySelectorAll('.opt').forEach(function(b){
+   var o=st.options.filter(function(x){return x.id===b.getAttribute('data-id')})[0];
+   var picked=!!state.selected[o.id];b.disabled=true;
+   b.classList.add('revealed-'+o.kind);
+   if(picked)gained+=o.pts;
+   var cls=o.pts>=7?'good':o.pts>0?'mid':o.pts<0?'neg':'zero';
+   b.querySelector('.slot').innerHTML='<span class="result">'+chipify(o.result)+'<br>'+chipify(o.why)+'</span><span class="pts '+cls+'">'+(picked?(o.pts>0?'+':'')+o.pts+' pts':'not picked · worth '+o.pts)+'</span>';
+ });
+ state.score+=gained;
+ var last=state.stage===DATA.stages.length-1;
+ document.getElementById('after').innerHTML='<div class="stage-score">This stage: <b>'+(gained>0?'+':'')+gained+' pts</b> · Running total <b>'+state.score+' / '+maxScore()+'</b></div>'+
+ '<div class="btn-row"><button class="btn" id="next" type="button">'+(last?'See the verdict':'Next stage')+'</button></div>';
+ document.getElementById('submit').disabled=true;hud();
+ document.getElementById('next').onclick=function(){state.stage++;if(state.stage>=DATA.stages.length)renderVerdict();else renderStage()};
+ document.getElementById('after').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function renderVerdict(){
+ var m=maxScore(),pct=Math.round(100*state.score/m);
+ var grade=pct>=85?'Consultant-level reasoning.':pct>=65?'Strong — the traps nearly had you.':pct>=45?'Getting there — review the traps below.':'The tricky options won this round — replay and hunt them.';
+ var html='<section class="card score-hero"><div class="score-big">'+state.score+'<small> / '+m+'</small></div><p class="dx">'+grade+'</p><p class="dx">'+chipify(DATA.verdictDx)+'</p><p style="color:var(--muted)">'+chipify(DATA.verdictText)+'</p></section>';
+ html+='<section class="card"><span class="tag rose">The traps that catch people</span>';
+ DATA.traps.forEach(function(t){html+='<div class="trap"><span class="mark" aria-hidden="true">!</span><span>'+chipify(t)+'</span></div>'});
+ html+='</section><section class="card"><span class="tag teal">Take-home</span>'+DATA.takeHome+'</section>';
+ html+='<div class="btn-row"><button class="btn" id="replay" type="button">Play again — options reshuffle</button><a class="btn ghost" href="index.html" style="text-decoration:none">MedVerse home</a></div>';
+ document.getElementById('app').innerHTML=html;hud();window.scrollTo({top:0,behavior:'smooth'});
+ document.getElementById('replay').onclick=function(){state={stage:-1,score:0,selected:{},revealed:false};renderIntro()};
+}
+renderIntro();
+</script></body></html>

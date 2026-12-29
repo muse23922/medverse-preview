@@ -1,0 +1,178 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="dark"/><link rel="icon" href="data:,"/>
+<title>MedVerse Clinical Mystery — Psychiatry: Schizophrenia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c1116;--bg2:#10171f;--panel:#141d26;--panel2:#18232e;--line:#263442;--line-soft:#1d2936;--ink:#edf3f6;--muted:#a7b6c1;--faint:#8fa3b1;--teal:#4fb3a9;--teal-dim:#17332f;--amber:#d9a45b;--amber-dim:#352a18;--rose:#d97b7b;--rose-dim:#372022;--blue:#7fa8c9;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:radial-gradient(900px 480px at 85% -120px,rgba(79,179,169,.14),transparent 60%),radial-gradient(700px 420px at 0% 300px,rgba(127,168,201,.08),transparent 60%),var(--bg);font-family:"Manrope",system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.65}
+.wrap{max-width:1020px;margin:0 auto;padding:0 18px 56px}
+button{font:inherit;cursor:pointer;min-height:44px}button:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.chip{display:inline-flex;align-items:center;gap:5px;vertical-align:middle;font-size:.72rem;font-weight:700;line-height:1;padding:4px 8px;border-radius:999px;border:1px solid;white-space:nowrap;margin-inline-start:6px;direction:ltr}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.chip.malzama{color:var(--teal);background:var(--teal-dim);border-color:rgba(79,179,169,.4)}
+.chip.standard{color:var(--amber);background:var(--amber-dim);border-color:rgba(217,164,91,.4)}
+.hud{position:sticky;top:0;z-index:20;margin:0 -18px;padding:12px 18px 10px;background:rgba(12,17,22,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
+.hud-row{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
+.brand{color:var(--faint);font-size:.88rem;font-weight:600}.brand b{color:var(--teal)}
+.hud-stats{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.stat{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:.88rem;color:var(--muted);font-weight:600}
+.stat b{color:var(--ink)}.stat .dot{width:8px;height:8px;border-radius:50%;background:var(--teal)}
+.progress{display:flex;gap:6px;margin-top:10px}.progress span{flex:1;height:6px;border-radius:999px;background:var(--line-soft)}
+.progress span.done{background:var(--teal)}.progress span.now{background:var(--amber)}
+.hero{padding:30px 0 6px}.crumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--faint);font-size:.85rem;margin-bottom:12px}
+.crumb .dot{width:4px;height:4px;border-radius:50%;background:var(--faint)}.crumb .here{color:var(--teal);font-weight:700}
+h1{font-size:clamp(1.9rem,5.6vw,3rem);line-height:1.2;margin:0 0 8px;font-weight:800}h1 .accent{color:var(--teal)}
+.lede{color:var(--muted);max-width:46rem;margin:0;font-size:1.02rem}.lede b{color:var(--ink)}
+.trace{display:block;width:100%;height:52px;margin-top:16px}.trace path{stroke:var(--teal);stroke-width:2.5;fill:none;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 3s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:14px;padding:14px 16px;background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;font-size:.9rem;color:var(--muted)}
+.legend b{color:var(--ink)}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line-soft);border-radius:var(--radius);padding:18px;margin-top:16px}
+.card h3{margin:0 0 8px;font-size:1.08rem}.card p{margin:6px 0;color:var(--muted)}
+.tag{display:inline-block;font-size:.78rem;font-weight:800;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+.tag.rose{color:var(--rose);background:var(--rose-dim)}.tag.amber{color:var(--amber);background:var(--amber-dim)}
+.tag.teal{color:var(--teal);background:var(--teal-dim)}.tag.blue{color:var(--blue);background:rgba(127,168,201,.12)}
+.case-card{border-color:rgba(217,123,123,.35)}.present{font-size:1.1rem;color:var(--ink);line-height:1.65}
+.patient{display:flex;gap:12px;align-items:flex-start;margin-top:16px}
+.avatar{flex:0 0 auto;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--amber-dim);color:var(--amber);border:1px solid rgba(217,164,91,.4)}
+.patient.examiner .avatar{background:var(--teal-dim);color:var(--teal);border-color:rgba(79,179,169,.4)}
+.bubble{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line-soft);border-radius:16px;padding:14px 16px;color:var(--muted)}
+.bubble .who{display:block;font-size:.8rem;font-weight:800;color:var(--faint);margin-bottom:4px}
+.bubble [dir=rtl]{color:var(--ink);font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:14px;border:1px solid rgba(79,179,169,.5);background:var(--teal-dim);color:var(--ink);font-weight:800}
+.btn:disabled{opacity:.45;cursor:not-allowed}.btn.ghost{background:transparent;border-color:var(--line);color:var(--muted)}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}.pick-count{color:var(--faint);font-size:.92rem;font-weight:600}
+.stage-head{margin-top:28px}.stage-head .no{color:var(--teal);font-weight:800;font-size:.9rem}
+h2{font-size:1.45rem;margin:2px 0 4px;line-height:1.35}.stage-sub{color:var(--muted);margin:0;max-width:46rem}
+.diff{font-size:.85rem;color:var(--amber);font-weight:700}
+.grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px}
+.opt{text-align:start;width:100%;color:var(--ink);background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line-soft);border-radius:var(--radius);padding:16px 18px;display:flex;gap:12px;align-items:flex-start;line-height:1.55}
+.opt:hover:not(:disabled){border-color:var(--line)}
+.opt .box{flex:0 0 auto;width:26px;height:26px;border-radius:8px;margin-top:2px;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:.85rem;color:var(--teal);background:var(--bg2)}
+.opt .opt-title{font-weight:700;display:block}.opt .opt-hint{color:var(--faint);font-size:.92rem;display:block;margin-top:2px}
+.opt .ar-q{display:block;color:var(--ink);font-weight:700;margin-top:4px}.opt .en-q{display:block;color:var(--faint);font-size:.88rem;margin-top:2px}
+.opt[aria-pressed=true]{border-color:var(--teal);background:linear-gradient(180deg,#1a2b30,var(--panel))}
+.opt[aria-pressed=true] .box{background:var(--teal-dim);border-color:var(--teal)}
+.opt:disabled{cursor:default;opacity:1}
+.opt.revealed-clue{border-color:rgba(79,179,169,.55)}.opt.revealed-useful{border-color:rgba(127,168,201,.5)}
+.opt.revealed-low{border-color:rgba(217,164,91,.45)}.opt.revealed-wrong{border-color:rgba(217,123,123,.55)}
+.opt .result{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line-soft);color:var(--muted);display:block}
+.opt .result b{color:var(--ink)}
+.pts{font-weight:800;font-size:.85rem;padding:3px 10px;border-radius:999px;display:inline-block;margin-top:8px}
+.pts.good{color:var(--teal);background:var(--teal-dim)}.pts.mid{color:var(--blue);background:rgba(127,168,201,.12)}
+.pts.zero{color:var(--amber);background:var(--amber-dim)}.pts.neg{color:var(--rose);background:var(--rose-dim)}
+.stage-score{margin-top:16px;padding:14px 16px;background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;color:var(--muted)}
+.stage-score b{color:var(--ink)}
+.score-hero{text-align:center;padding:30px 18px;margin-top:24px;border-color:rgba(79,179,169,.4)}
+.score-big{font-size:clamp(3rem,10vw,4.6rem);font-weight:800;line-height:1;color:var(--teal)}
+.score-big small{font-size:1.3rem;color:var(--faint)}
+.dx{font-size:1.2rem;font-weight:800;line-height:1.55;margin-top:14px}.dx span{color:var(--teal)}
+.trap{display:flex;gap:12px;align-items:flex-start;margin-top:12px;color:var(--muted)}.trap b{color:var(--ink)}
+.trap .mark{flex:0 0 auto;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--rose-dim);color:var(--rose);font-weight:800}
+.lang-toggle{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang-toggle button{background:transparent;border:0;color:var(--muted);padding:6px 14px;font-weight:800;min-height:36px}
+.lang-toggle button[aria-pressed=true]{background:var(--teal-dim);color:var(--ink)}
+.audio-box{margin-top:16px;padding:14px 16px;border:1px solid rgba(79,179,169,.4);border-radius:14px;background:var(--panel)}
+.audio-label{display:block;font-size:.9rem;font-weight:700;color:var(--muted);margin-bottom:8px}
+.audio-box audio{width:100%;height:40px;display:block}.voice-note{color:var(--faint);font-size:.88rem}
+.term{direction:ltr;unicode-bidi:isolate;font-weight:700;color:var(--ink)}
+body.mix{font-family:"Manrope","Noto Naskh Arabic",system-ui,sans-serif}
+.chain{margin:10px 0 0;padding-inline-start:22px;color:var(--muted)}.chain li{margin:7px 0}.chain b{color:var(--ink)}
+.say-it{margin-top:14px;padding:14px 16px;border-inline-start:4px solid var(--teal);background:var(--bg2);border-radius:12px;color:var(--muted)}
+.say-it b{color:var(--ink)}
+.reveal{display:none}.reveal.open{display:block;animation:fade .5s ease}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.verdict{margin-top:14px;padding:13px 16px;border-radius:14px;color:var(--muted)}
+.verdict.good{background:var(--teal-dim)}.verdict.miss{background:var(--amber-dim)}.verdict b{color:var(--ink)}
+.opt.right{border-color:var(--teal)}.opt.wrong{border-color:var(--rose)}
+footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line-soft);color:var(--faint);font-size:.9rem}
+footer p{margin:4px 0}footer a{color:var(--teal);font-weight:700}
+@media(min-width:760px){.wrap{padding:0 28px 64px}.hud{margin-inline:-28px;padding-inline:28px}.grid.two{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.trace path{animation:none;stroke-dashoffset:0}.reveal.open{animation:none}}
+</style></head>
+<body><div class="wrap">
+<div class="hud" role="region" aria-label="Progress"><div class="hud-row">
+<span class="brand"><b>MedVerse</b> · Clinical Mystery · Psychiatry</span>
+<span class="hud-stats"><span class="stat"><span class="dot"></span>Score <b id="hud-score">0 / 100</b></span></span></div>
+<div class="progress" id="hud-progress" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<div class="hud-stage" id="hud-stage" style="color:var(--faint);font-size:.8rem;margin-top:6px;font-weight:600"></div></div>
+<main id="app"></main>
+<footer><p><a href="index.html">← MedVerse home</a> · <a href="psych-schizophrenia-mystery.html">Mystery</a> · <a href="psych-schizophrenia-osce.html">OSCE</a> · <a href="psych-schizophrenia-explain.html">Explain</a></p>
+<p><b>MedVerse · Clinical Mystery — Psychiatry: Schizophrenia.</b> A fictional patient, built for education only — not medical advice. Recovery is real and individual: many people with schizophrenia study, work and raise families with treatment and support.</p>
+<p>Sources: <span class="chip malzama">Malzama</span> topic from the Malzama / course material · <span class="chip standard">Standard external</span> standard reference beyond it. No invented numbers and no doses are given.</p></footer>
+</div><script>var DATA={"hudStart": "The case file is open — duration and decline decide.", "hudEnd": "Verdict time.", "h1": "Six months of<br/><span class='accent'>fading away.</span>", "lede": "Voices alone do not make schizophrenia. The diagnosis lives in <b>duration, decline and exclusion</b> — and the traps are the illnesses that imitate it for a week.", "caseTag": "The case — brought by his mother", "caseText": "Omar, 22, was a sociable student. Over <b>eight months</b> he has withdrawn, stopped attending lectures, and now believes classmates <b>broadcast his thoughts</b> and that a voice <b>comments on his actions</b>. He sleeps poorly, eats little, and his mother says: “He is not himself anymore.” No fever, no drugs, mood neither high nor deeply low.", "how": "<ol class='chain'><li><b>Investigate</b> — each stage, pick the 3 moves that matter most. Tricky options sound thorough.</li><li><b>Clues and costs</b> — sharp moves earn points; wasted or dangerous moves cost you.</li><li><b>Verdict</b> — the diagnosis, the traps, and the take-home, with every claim source-labelled.</li></ol>", "startLabel": "Open the case file", "stages": [{"no": "Stage 1 of 4", "title": "Establish the syndrome", "sub": "Pick the 3 findings that build the diagnosis.", "diff": "Difficulty: symptoms are loud; criteria are quiet.", "pick": 3, "options": [{"id": "positive", "title": "Positive symptoms: delusions + hallucinations", "hint": "Thought broadcasting, commenting voice — first-rank phenomena.", "pts": 10, "kind": "clue", "result": "<b>Present daily, with no insight.</b>", "why": "Positive symptoms are added experiences; first-rank symptoms point strongly to schizophrenia.{MAL}"}, {"id": "negative-decline", "title": "Negative symptoms + functional decline", "hint": "Withdrawal, avolition, alogia; studies collapsed.", "pts": 8, "kind": "clue", "result": "<b>Decline preceded the voices by months.</b>", "why": "Negative symptoms and deterioration from previous function are core, not incidental.{MAL}"}, {"id": "duration", "title": "Duration: continuous disturbance over months", "hint": "Prodrome, active phase, residual — total course matters.", "pts": 7, "kind": "clue", "result": "<b>Eight months of continuous change.</b>", "why": "Schizophrenia requires a sustained course — classically at least six months of disturbance in DSM criteria — not a brief storm.{STD}"}, {"id": "one-week", "title": "Diagnose schizophrenia from one bad week", "hint": "Voices for seven days are enough.", "pts": -5, "kind": "wrong", "result": "<b>Brief psychosis, substances and mood episodes all imitate a week.</b>", "why": "Duration criteria exist to prevent exactly this error.{STD}"}, {"id": "split", "title": "Explain it as “split personality”", "hint": "Two personalities alternating.", "pts": -5, "kind": "wrong", "result": "<b>His mother repeats it to neighbours; stigma doubles.</b>", "why": "Schizophrenia is not dissociative identity disorder; the split is from reality, not into personalities.{STD}"}, {"id": "iq-drop", "title": "Attribute decline to laziness", "hint": "He could study if he tried.", "pts": 0, "kind": "low", "result": "<b>Avolition is a symptom, not a character flaw.</b>", "why": "Negative symptoms mimic laziness and are misread by families and students alike.{MAL}"}]}, {"no": "Stage 2 of 4", "title": "Exclude the imitators", "sub": "Pick the 3 exclusions that protect the diagnosis.", "diff": "Difficulty: every mimic is a real disease with different treatment.", "pick": 3, "options": [{"id": "mood-excl", "title": "Exclude mood disorder with psychotic features", "hint": "Are psychotic symptoms only inside depressive/manic episodes?", "pts": 10, "kind": "clue", "result": "<b>Voices persist with neutral mood; no manic or major depressive episode.</b>", "why": "If psychosis lives only inside mood episodes, mood disorder leads; schizoaffective sits between.{MAL}"}, {"id": "substance-organic", "title": "Exclude substances and organic causes", "hint": "Cannabis, stimulants, steroids, thyroid, seizures, delirium screen.", "pts": 8, "kind": "clue", "result": "<b>No substances; alert, oriented, afebrile; basic screen unremarkable.</b>", "why": "First-episode psychosis always earns an organic and substance screen.{STD}"}, {"id": "brief", "title": "Distinguish brief psychotic disorder", "hint": "Sudden onset, short duration, full return to baseline.", "pts": 7, "kind": "clue", "result": "<b>Insidious onset over months, no return to baseline.</b>", "why": "Course separates brief psychosis from schizophrenia more than symptom intensity does.{STD}"}, {"id": "mri-all", "title": "MRI and EEG for every voice, before history", "hint": "Machines before questions.", "pts": 0, "kind": "low", "result": "<b>Investigations follow indications from history and examination.</b>", "why": "Targeted workup beats blanket scanning.{STD}"}, {"id": "trauma-only", "title": "Assume trauma explains everything, stop assessing", "hint": "No need for phenomenology now.", "pts": 0, "kind": "low", "result": "<b>Trauma matters and coexists — it does not erase first-rank symptoms.</b>", "why": "Formulation holds multiple causes; assessment still completes.{STD}"}, {"id": "possession-delay", "title": "Delay assessment for months of rituals first", "hint": "Return if not cured.", "pts": -5, "kind": "wrong", "result": "<b>Untreated psychosis duration lengthens; outcome worsens.</b>", "why": "Respect beliefs and assess in parallel; delay is the harm.{STD}"}]}, {"no": "Stage 3 of 4", "title": "Treat the whole illness", "sub": "Pick the 3 pillars of management. No doses — principles.", "diff": "Difficulty: the pill is one pillar, not the building.", "pick": 3, "options": [{"id": "antipsychotic", "title": "Antipsychotic medication, chosen and monitored", "hint": "Efficacy, side-effect profile, metabolic monitoring, adherence plan.", "pts": 10, "kind": "clue", "result": "<b>Voices soften over weeks; weight, lipids, glucose and movement effects monitored.</b>", "why": "Antipsychotics treat positive symptoms; monitoring for metabolic and extrapyramidal effects is mandatory care.{MAL}"}, {"id": "psychosocial", "title": "Psychosocial rehabilitation and family work", "hint": "Supported education/work, social skills, family psychoeducation.", "pts": 8, "kind": "clue", "result": "<b>Mother learns warning signs; Omar re-enters one course.</b>", "why": "Function recovers through rehabilitation and family support, not medication alone.{STD}"}, {"id": "physical-health", "title": "Physical health care", "hint": "Smoking, weight, diabetes and cardiovascular risk screening.", "pts": 7, "kind": "clue", "result": "<b>He smokes heavily and has gained weight — addressed, not ignored.</b>", "why": "People with schizophrenia die early mainly from physical illness; parity of care matters.{STD}"}, {"id": "sedation-plan", "title": "Sedation as the long-term plan", "hint": "Keep him asleep and quiet.", "pts": -5, "kind": "wrong", "result": "<b>Quiet, untreated, deteriorating.</b>", "why": "Sedation is not antipsychotic treatment.{MAL}"}, {"id": "stop-early", "title": "Stop medication at first improvement", "hint": "Voices gone for a week = cured.", "pts": -5, "kind": "wrong", "result": "<b>Relapse follows within months.</b>", "why": "Maintenance treatment prevents relapse; stopping is a shared, gradual decision after sustained remission.{STD}"}, {"id": "no-monitoring", "title": "No monitoring — modern drugs are harmless", "hint": "Skip weight and labs.", "pts": 0, "kind": "low", "result": "<b>Metabolic harm accumulates silently.</b>", "why": "Second-generation antipsychotics need metabolic monitoring.{MAL}"}]}, {"no": "Stage 4 of 4", "title": "Prognosis and relapse prevention", "sub": "Pick the 3 honest, useful statements.", "diff": "Difficulty: hope and honesty must coexist.", "pick": 3, "options": [{"id": "early", "title": "Early treatment improves outcome", "hint": "Duration of untreated psychosis matters.", "pts": 10, "kind": "clue", "result": "<b>True — a reason for urgent referral, not blame.</b>", "why": "Shorter untreated psychosis associates with better recovery.{STD}"}, {"id": "relapse-signs", "title": "Relapse signature and crisis plan", "hint": "His early signs: sleep loss, withdrawal, suspiciousness.", "pts": 8, "kind": "clue", "result": "<b>Family spots signs weeks earlier next time.</b>", "why": "Personalised early-warning plans prevent full relapse.{STD}"}, {"id": "recovery", "title": "Recovery is possible and individual", "hint": "Many work, study and parent with support.", "pts": 7, "kind": "clue", "result": "<b>Hope with a plan, not a promise.</b>", "why": "Outcomes vary widely; stigma is not prognosis.{STD}"}, {"id": "lifelong-ward", "title": "He will need lifelong hospitalisation", "hint": "Prepare the family for the worst only.", "pts": -5, "kind": "wrong", "result": "<b>Most care is community-based.</b>", "why": "Hospital is for episodes and risk, not a life sentence.{STD}"}, {"id": "dangerous", "title": "He is dangerous because of the diagnosis", "hint": "Warn everyone.", "pts": -5, "kind": "wrong", "result": "<b>Most people with schizophrenia are not violent.</b>", "why": "Risk is individual; diagnosis is not dangerousness.{STD}"}, {"id": "genes-only", "title": "It is purely genetic; environment is irrelevant", "hint": "Nothing can be modified.", "pts": 0, "kind": "low", "result": "<b>Stress, cannabis, sleep and support all modify course.</b>", "why": "Biopsychosocial causation; modifiable factors matter.{MAL}"}]}], "verdictDx": "Diagnosis: <span>schizophrenia</span> — sustained psychosis with negative symptoms and decline, mimics excluded.", "verdictText": "Positive symptoms shout, but duration, negative symptoms, functional decline and exclusion of mood/substance/organic causes make the diagnosis.{MAL}", "traps": ["<b>One week of voices ≠ schizophrenia</b> — duration criteria protect against mislabelling brief or substance-induced psychosis.{STD}", "<b>“Split personality”</b> is a different disorder; repeating it doubles stigma.{STD}", "<b>Stopping medication at first improvement</b> invites relapse; maintenance and monitoring are the plan.{STD}"], "takeHome": "<ol class='chain'><li>Syndrome + duration + decline + exclusions = diagnosis.{MAL}</li><li>Treatment pillars: antipsychotic with monitoring, psychosocial rehabilitation, family work, physical health.{MAL}</li><li>Relapse signature, crisis plan, honest hope.{STD}</li></ol>", "subject": "Psychiatry", "title": "Schizophrenia", "mode": "Clinical Mystery", "trace": "<svg class=\"trace\" viewBox=\"0 0 1000 64\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M0,32 L60,32 Q90,2 120,32 Q150,62 180,32 L240,32 Q270,2 300,32 Q330,62 360,32 L420,32 Q450,2 480,32 Q510,62 540,32 L600,32 Q630,2 660,32 Q690,62 720,32 L780,32 Q810,2 840,32 Q870,62 900,32 L1000,32\"/></svg>", "legend": "<div class=\"legend\"><span><b>Every claim carries its source:</b></span><span><span class=\"chip malzama\">Malzama</span> topic from the Malzama / course material</span><span><span class=\"chip standard\">Standard external</span> standard reference beyond it — no invented numbers, no doses</span></div>"};
+"use strict";
+var MAL='<span class="chip malzama">Malzama</span>',STD='<span class="chip standard">Standard external</span>';
+function chipify(s){return String(s).split("{MAL}").join(MAL).split("{STD}").join(STD)}
+var state={stage:-1,score:0,selected:{},revealed:false};
+function shuffled(a){var o=a.slice();for(var i=o.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=o[i];o[i]=o[j];o[j]=t}return o}
+function maxScore(){var m=0;DATA.stages.forEach(function(st){var p=st.options.map(function(o){return o.pts}).sort(function(a,b){return b-a});for(var i=0;i<st.pick;i++)m+=Math.max(0,p[i])});return m}
+function hud(){document.getElementById('hud-score').textContent=state.score+' / '+maxScore();
+ var seg=document.querySelectorAll('#hud-progress span');
+ seg.forEach(function(s,i){s.className=i<state.stage?'done':(i===state.stage?'now':'')});
+ document.getElementById('hud-stage').textContent=state.stage<0?DATA.hudStart:(state.stage>=DATA.stages.length?DATA.hudEnd:DATA.stages[state.stage].no+' — '+DATA.stages[state.stage].title)}
+function renderIntro(){
+ document.getElementById('app').innerHTML=
+ '<header class="hero"><div class="crumb"><span>MedVerse</span><span class="dot"></span><span>'+DATA.subject+'</span><span class="dot"></span><span class="here">'+DATA.mode+' — '+DATA.title+'</span></div>'+
+ '<h1>'+DATA.h1+'</h1><p class="lede">'+DATA.lede+'</p>'+DATA.trace+DATA.legend+'</header>'+
+ (DATA.patient?'<div class="patient"><div class="avatar" aria-hidden="true">'+DATA.patient.avatar+'</div><div class="bubble"><span class="who">'+DATA.patient.who+'</span><span dir="rtl" lang="ar">«'+DATA.patient.ar+'»</span><br>'+DATA.patient.en+'</div></div>':'')+
+ '<section class="card case-card"><span class="tag rose">'+DATA.caseTag+'</span><p class="present">'+chipify(DATA.caseText)+'</p></section>'+
+ '<section class="card"><span class="tag teal">How this works</span>'+DATA.how+'</section>'+
+ '<div class="btn-row"><button class="btn" id="start" type="button">'+DATA.startLabel+'</button><span class="pick-count">Options shuffle every playthrough — tricky options sound thorough.</span></div>';
+ document.getElementById('start').onclick=function(){state.stage=0;renderStage()};
+ hud();
+}
+function renderStage(){
+ var st=DATA.stages[state.stage];state.selected={};state.revealed=false;
+ var html='<div class="stage-head"><span class="no">'+st.no+'</span><h2>'+st.title+'</h2><p class="stage-sub">'+chipify(st.sub)+'</p><p class="diff">'+st.diff+'</p></div>';
+ if(st.bubble)html+='<div class="patient'+(st.bubble.examiner?' examiner':'')+'"><div class="avatar" aria-hidden="true">'+st.bubble.avatar+'</div><div class="bubble"><span class="who">'+st.bubble.who+'</span>'+(st.bubble.ar?'<span dir="rtl" lang="ar">«'+st.bubble.ar+'»</span><br>':'')+st.bubble.en+'</div></div>';
+ html+='<div class="grid two">';
+ shuffled(st.options).forEach(function(o){
+   var hint=o.ar?'<span class="ar-q" dir="rtl" lang="ar">«'+o.ar+'»</span><span class="en-q">Examiner (English): '+o.hint+'</span>':'<span class="opt-hint">'+o.hint+'</span>';
+   html+='<button class="opt" type="button" data-id="'+o.id+'" aria-pressed="false"><span class="box" aria-hidden="true"></span><span style="flex:1;min-width:0"><span class="opt-title">'+o.title+'</span>'+hint+'<span class="slot"></span></span></button>';
+ });
+ html+='</div><div class="btn-row"><button class="btn" id="submit" type="button" disabled>Lock in my '+st.pick+' choices</button><span class="pick-count" id="pick-count">Pick '+st.pick+' of '+st.options.length+'</span></div><div id="after"></div>';
+ document.getElementById('app').innerHTML=html;hud();window.scrollTo({top:0,behavior:'smooth'});
+ document.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){
+   if(state.revealed)return;var id=b.getAttribute('data-id');
+   if(state.selected[id]){delete state.selected[id];b.setAttribute('aria-pressed','false');b.querySelector('.box').textContent='';}
+   else{if(Object.keys(state.selected).length>=st.pick)return;state.selected[id]=true;b.setAttribute('aria-pressed','true');b.querySelector('.box').textContent='✓';}
+   var n=Object.keys(state.selected).length;
+   document.getElementById('submit').disabled=n!==st.pick;
+   document.getElementById('pick-count').textContent=n+' / '+st.pick+' picked';
+ }});
+ document.getElementById('submit').onclick=function(){reveal(st)};
+}
+function reveal(st){
+ state.revealed=true;var gained=0;
+ document.querySelectorAll('.opt').forEach(function(b){
+   var o=st.options.filter(function(x){return x.id===b.getAttribute('data-id')})[0];
+   var picked=!!state.selected[o.id];b.disabled=true;
+   b.classList.add('revealed-'+o.kind);
+   if(picked)gained+=o.pts;
+   var cls=o.pts>=7?'good':o.pts>0?'mid':o.pts<0?'neg':'zero';
+   b.querySelector('.slot').innerHTML='<span class="result">'+chipify(o.result)+'<br>'+chipify(o.why)+'</span><span class="pts '+cls+'">'+(picked?(o.pts>0?'+':'')+o.pts+' pts':'not picked · worth '+o.pts)+'</span>';
+ });
+ state.score+=gained;
+ var last=state.stage===DATA.stages.length-1;
+ document.getElementById('after').innerHTML='<div class="stage-score">This stage: <b>'+(gained>0?'+':'')+gained+' pts</b> · Running total <b>'+state.score+' / '+maxScore()+'</b></div>'+
+ '<div class="btn-row"><button class="btn" id="next" type="button">'+(last?'See the verdict':'Next stage')+'</button></div>';
+ document.getElementById('submit').disabled=true;hud();
+ document.getElementById('next').onclick=function(){state.stage++;if(state.stage>=DATA.stages.length)renderVerdict();else renderStage()};
+ document.getElementById('after').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function renderVerdict(){
+ var m=maxScore(),pct=Math.round(100*state.score/m);
+ var grade=pct>=85?'Consultant-level reasoning.':pct>=65?'Strong — the traps nearly had you.':pct>=45?'Getting there — review the traps below.':'The tricky options won this round — replay and hunt them.';
+ var html='<section class="card score-hero"><div class="score-big">'+state.score+'<small> / '+m+'</small></div><p class="dx">'+grade+'</p><p class="dx">'+chipify(DATA.verdictDx)+'</p><p style="color:var(--muted)">'+chipify(DATA.verdictText)+'</p></section>';
+ html+='<section class="card"><span class="tag rose">The traps that catch people</span>';
+ DATA.traps.forEach(function(t){html+='<div class="trap"><span class="mark" aria-hidden="true">!</span><span>'+chipify(t)+'</span></div>'});
+ html+='</section><section class="card"><span class="tag teal">Take-home</span>'+DATA.takeHome+'</section>';
+ html+='<div class="btn-row"><button class="btn" id="replay" type="button">Play again — options reshuffle</button><a class="btn ghost" href="index.html" style="text-decoration:none">MedVerse home</a></div>';
+ document.getElementById('app').innerHTML=html;hud();window.scrollTo({top:0,behavior:'smooth'});
+ document.getElementById('replay').onclick=function(){state={stage:-1,score:0,selected:{},revealed:false};renderIntro()};
+}
+renderIntro();
+</script></body></html>

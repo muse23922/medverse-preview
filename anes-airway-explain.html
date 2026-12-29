@@ -1,0 +1,187 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="dark"/><link rel="icon" href="data:,"/>
+<title>MedVerse Explain the Impossible — Anesthesia: Airway</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c1116;--bg2:#10171f;--panel:#141d26;--panel2:#18232e;--line:#263442;--line-soft:#1d2936;--ink:#edf3f6;--muted:#a7b6c1;--faint:#8fa3b1;--teal:#4fb3a9;--teal-dim:#17332f;--amber:#d9a45b;--amber-dim:#352a18;--rose:#d97b7b;--rose-dim:#372022;--blue:#7fa8c9;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:radial-gradient(900px 480px at 85% -120px,rgba(79,179,169,.14),transparent 60%),radial-gradient(700px 420px at 0% 300px,rgba(127,168,201,.08),transparent 60%),var(--bg);font-family:"Manrope",system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.65}
+.wrap{max-width:1020px;margin:0 auto;padding:0 18px 56px}
+button{font:inherit;cursor:pointer;min-height:44px}button:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.chip{display:inline-flex;align-items:center;gap:5px;vertical-align:middle;font-size:.72rem;font-weight:700;line-height:1;padding:4px 8px;border-radius:999px;border:1px solid;white-space:nowrap;margin-inline-start:6px;direction:ltr}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.chip.malzama{color:var(--teal);background:var(--teal-dim);border-color:rgba(79,179,169,.4)}
+.chip.standard{color:var(--amber);background:var(--amber-dim);border-color:rgba(217,164,91,.4)}
+.hud{position:sticky;top:0;z-index:20;margin:0 -18px;padding:12px 18px 10px;background:rgba(12,17,22,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
+.hud-row{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
+.brand{color:var(--faint);font-size:.88rem;font-weight:600}.brand b{color:var(--teal)}
+.hud-stats{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.stat{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:.88rem;color:var(--muted);font-weight:600}
+.stat b{color:var(--ink)}.stat .dot{width:8px;height:8px;border-radius:50%;background:var(--teal)}
+.progress{display:flex;gap:6px;margin-top:10px}.progress span{flex:1;height:6px;border-radius:999px;background:var(--line-soft)}
+.progress span.done{background:var(--teal)}.progress span.now{background:var(--amber)}
+.hero{padding:30px 0 6px}.crumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--faint);font-size:.85rem;margin-bottom:12px}
+.crumb .dot{width:4px;height:4px;border-radius:50%;background:var(--faint)}.crumb .here{color:var(--teal);font-weight:700}
+h1{font-size:clamp(1.9rem,5.6vw,3rem);line-height:1.2;margin:0 0 8px;font-weight:800}h1 .accent{color:var(--teal)}
+.lede{color:var(--muted);max-width:46rem;margin:0;font-size:1.02rem}.lede b{color:var(--ink)}
+.trace{display:block;width:100%;height:52px;margin-top:16px}.trace path{stroke:var(--teal);stroke-width:2.5;fill:none;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 3s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:14px;padding:14px 16px;background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;font-size:.9rem;color:var(--muted)}
+.legend b{color:var(--ink)}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line-soft);border-radius:var(--radius);padding:18px;margin-top:16px}
+.card h3{margin:0 0 8px;font-size:1.08rem}.card p{margin:6px 0;color:var(--muted)}
+.tag{display:inline-block;font-size:.78rem;font-weight:800;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+.tag.rose{color:var(--rose);background:var(--rose-dim)}.tag.amber{color:var(--amber);background:var(--amber-dim)}
+.tag.teal{color:var(--teal);background:var(--teal-dim)}.tag.blue{color:var(--blue);background:rgba(127,168,201,.12)}
+.case-card{border-color:rgba(217,123,123,.35)}.present{font-size:1.1rem;color:var(--ink);line-height:1.65}
+.patient{display:flex;gap:12px;align-items:flex-start;margin-top:16px}
+.avatar{flex:0 0 auto;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--amber-dim);color:var(--amber);border:1px solid rgba(217,164,91,.4)}
+.patient.examiner .avatar{background:var(--teal-dim);color:var(--teal);border-color:rgba(79,179,169,.4)}
+.bubble{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line-soft);border-radius:16px;padding:14px 16px;color:var(--muted)}
+.bubble .who{display:block;font-size:.8rem;font-weight:800;color:var(--faint);margin-bottom:4px}
+.bubble [dir=rtl]{color:var(--ink);font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:14px;border:1px solid rgba(79,179,169,.5);background:var(--teal-dim);color:var(--ink);font-weight:800}
+.btn:disabled{opacity:.45;cursor:not-allowed}.btn.ghost{background:transparent;border-color:var(--line);color:var(--muted)}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}.pick-count{color:var(--faint);font-size:.92rem;font-weight:600}
+.stage-head{margin-top:28px}.stage-head .no{color:var(--teal);font-weight:800;font-size:.9rem}
+h2{font-size:1.45rem;margin:2px 0 4px;line-height:1.35}.stage-sub{color:var(--muted);margin:0;max-width:46rem}
+.diff{font-size:.85rem;color:var(--amber);font-weight:700}
+.grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px}
+.opt{text-align:start;width:100%;color:var(--ink);background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line-soft);border-radius:var(--radius);padding:16px 18px;display:flex;gap:12px;align-items:flex-start;line-height:1.55}
+.opt:hover:not(:disabled){border-color:var(--line)}
+.opt .box{flex:0 0 auto;width:26px;height:26px;border-radius:8px;margin-top:2px;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:.85rem;color:var(--teal);background:var(--bg2)}
+.opt .opt-title{font-weight:700;display:block}.opt .opt-hint{color:var(--faint);font-size:.92rem;display:block;margin-top:2px}
+.opt .ar-q{display:block;color:var(--ink);font-weight:700;margin-top:4px}.opt .en-q{display:block;color:var(--faint);font-size:.88rem;margin-top:2px}
+.opt[aria-pressed=true]{border-color:var(--teal);background:linear-gradient(180deg,#1a2b30,var(--panel))}
+.opt[aria-pressed=true] .box{background:var(--teal-dim);border-color:var(--teal)}
+.opt:disabled{cursor:default;opacity:1}
+.opt.revealed-clue{border-color:rgba(79,179,169,.55)}.opt.revealed-useful{border-color:rgba(127,168,201,.5)}
+.opt.revealed-low{border-color:rgba(217,164,91,.45)}.opt.revealed-wrong{border-color:rgba(217,123,123,.55)}
+.opt .result{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line-soft);color:var(--muted);display:block}
+.opt .result b{color:var(--ink)}
+.pts{font-weight:800;font-size:.85rem;padding:3px 10px;border-radius:999px;display:inline-block;margin-top:8px}
+.pts.good{color:var(--teal);background:var(--teal-dim)}.pts.mid{color:var(--blue);background:rgba(127,168,201,.12)}
+.pts.zero{color:var(--amber);background:var(--amber-dim)}.pts.neg{color:var(--rose);background:var(--rose-dim)}
+.stage-score{margin-top:16px;padding:14px 16px;background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;color:var(--muted)}
+.stage-score b{color:var(--ink)}
+.score-hero{text-align:center;padding:30px 18px;margin-top:24px;border-color:rgba(79,179,169,.4)}
+.score-big{font-size:clamp(3rem,10vw,4.6rem);font-weight:800;line-height:1;color:var(--teal)}
+.score-big small{font-size:1.3rem;color:var(--faint)}
+.dx{font-size:1.2rem;font-weight:800;line-height:1.55;margin-top:14px}.dx span{color:var(--teal)}
+.trap{display:flex;gap:12px;align-items:flex-start;margin-top:12px;color:var(--muted)}.trap b{color:var(--ink)}
+.trap .mark{flex:0 0 auto;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--rose-dim);color:var(--rose);font-weight:800}
+.lang-toggle{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang-toggle button{background:transparent;border:0;color:var(--muted);padding:6px 14px;font-weight:800;min-height:36px}
+.lang-toggle button[aria-pressed=true]{background:var(--teal-dim);color:var(--ink)}
+.audio-box{margin-top:16px;padding:14px 16px;border:1px solid rgba(79,179,169,.4);border-radius:14px;background:var(--panel)}
+.audio-label{display:block;font-size:.9rem;font-weight:700;color:var(--muted);margin-bottom:8px}
+.audio-box audio{width:100%;height:40px;display:block}.voice-note{color:var(--faint);font-size:.88rem}
+.term{direction:ltr;unicode-bidi:isolate;font-weight:700;color:var(--ink)}
+body.mix{font-family:"Manrope","Noto Naskh Arabic",system-ui,sans-serif}
+.chain{margin:10px 0 0;padding-inline-start:22px;color:var(--muted)}.chain li{margin:7px 0}.chain b{color:var(--ink)}
+.say-it{margin-top:14px;padding:14px 16px;border-inline-start:4px solid var(--teal);background:var(--bg2);border-radius:12px;color:var(--muted)}
+.say-it b{color:var(--ink)}
+.reveal{display:none}.reveal.open{display:block;animation:fade .5s ease}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.verdict{margin-top:14px;padding:13px 16px;border-radius:14px;color:var(--muted)}
+.verdict.good{background:var(--teal-dim)}.verdict.miss{background:var(--amber-dim)}.verdict b{color:var(--ink)}
+.opt.right{border-color:var(--teal)}.opt.wrong{border-color:var(--rose)}
+footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line-soft);color:var(--faint);font-size:.9rem}
+footer p{margin:4px 0}footer a{color:var(--teal);font-weight:700}
+@media(min-width:760px){.wrap{padding:0 28px 64px}.hud{margin-inline:-28px;padding-inline:28px}.grid.two{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.trace path{animation:none;stroke-dashoffset:0}.reveal.open{animation:none}}
+</style></head>
+<body><div class="wrap">
+<div class="hud" role="region" aria-label="Progress"><div class="hud-row">
+<span class="brand"><b>MedVerse</b> · Explain the Impossible · Anesthesia</span>
+<span class="hud-stats"><span class="lang-toggle" role="group" aria-label="Language"><button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button><button type="button" class="lang-btn" data-lang="mix" aria-pressed="false">Mix · عربي</button></span>
+<span class="stat"><span class="dot"></span>Predicted <b id="hud-score">0 / 3</b></span></span></div>
+<div class="progress" id="hud-progress" aria-hidden="true"><span></span><span></span><span></span></div></div>
+<header class="hero"><div class="crumb"><span>MedVerse</span><span class="dot"></span><span>Anesthesia</span><span class="dot"></span><span class="here">Explain the Impossible — Airway</span></div>
+<h1 data-en="Explain it like I'm not a doctor." data-mix="اشرحها كأني مش دكتور.">Explain it like I'm not a doctor.</h1>
+<p class="lede" data-en="Three impossible-sounding things about &lt;b&gt;the airway&lt;/b&gt;: breathing through a keyhole, an oxygen tank inside you, and why the tube is not the goal. Predict, picture, mechanism." data-mix="تلات حاجات شكلها مستحيل في &lt;span class=&#x27;term&#x27;&gt;airway&lt;/span&gt;: تنفس من خرم مفتاح، وخزان أكسجين جواك، وليه الأنبوبة مش الهدف. توقّع، صورة، ميكانيزم.">Three impossible-sounding things about <b>the airway</b>: breathing through a keyhole, an oxygen tank inside you, and why the tube is not the goal. Predict, picture, mechanism.</p><svg class="trace" viewBox="0 0 1000 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0,32 L60,32 Q90,2 120,32 Q150,62 180,32 L240,32 Q270,2 300,32 Q330,62 360,32 L420,32 Q450,2 480,32 Q510,62 540,32 L600,32 Q630,2 660,32 Q690,62 720,32 L780,32 Q810,2 840,32 Q870,62 900,32 L1000,32"/></svg><div class="legend"><span><b>Every claim carries its source:</b></span><span><span class="chip malzama">Malzama</span> topic from the Malzama / course material</span><span><span class="chip standard">Standard external</span> standard reference beyond it — no invented numbers, no doses</span></div>
+<div class="audio-box"><span class="audio-label">Listen — the whole topic in about a minute</span>
+<audio controls preload="metadata" src="audio/anes-airway-en.mp3" data-en="audio/anes-airway-en.mp3" data-mix="audio/anes-airway-mix.mp3" aria-label="Audio summary: Airway"></audio>
+<p class="voice-note" id="voice-note">Audio narration: Aria voice — Vanessa was unavailable for this render.</p></div>
+<section class="card"><span class="tag teal" data-en="How this works" data-mix="إزاي ده بيشتغل">How this works</span>
+<ol class="chain"><li data-en="<b>Predict</b> — pick the explanation that makes sense. Guessing is the point; options shuffle." data-mix="<b>توقّع</b> — اختار التفسير اللي شايفه منطقي. التخمين هو المقصود، والاختيارات بتتخلط."><b>Predict</b> — pick the explanation that makes sense. Guessing is the point; options shuffle.</li>
+<li data-en="<b>Analogy</b> — the same idea as something from everyday life." data-mix="<b>التشبيه</b> — نفس الفكرة على شكل حاجة من الحياة اليومية."><b>Analogy</b> — the same idea as something from everyday life.</li>
+<li data-en="<b>Real mechanism</b> — step by step, medical terms in English once the idea lands." data-mix="<b>الميكانيزم الحقيقي</b> — خطوة خطوة، والمصطلحات الطبية بالإنجليزي بعد ما الفكرة توصلك."><b>Real mechanism</b> — step by step, medical terms in English once the idea lands.</li></ol></section>
+</header><section class="card predict" data-chapter="1" style="margin-top:28px">
+<span class="tag teal" data-en="Chapter 1 of 3" data-mix="الفصل 1 من 3">Chapter 1 of 3</span>
+<h2 data-en="Breathing through a keyhole?" data-mix="تنفس من خرم مفتاح؟">Breathing through a keyhole?</h2>
+<p class="stage-sub" data-en="Mouth opening, neck movement, jaw size — tiny measurements decide whether a tube can pass. Why is the airway such a narrow door?" data-mix="فتحة البُق وحركة الرقبة وحجم الفك — قياسات صغيرة بتقرر الأنبوبة تعدّي ولا لأ. ليه مجرى الهوا باب ضيق كده؟">Mouth opening, neck movement, jaw size — tiny measurements decide whether a tube can pass. Why is the airway such a narrow door?</p>
+<h3 style="margin-top:18px" data-en="Predict: what makes intubation difficult?" data-mix="توقّع: إيه اللي بيصعّب تركيب الأنبوبة؟">Predict: what makes intubation difficult?</h3>
+<div class="grid two"><button class="opt" type="button" data-correct="false"><span class="box" aria-hidden="true">?</span><span data-en="Bad luck only." data-mix="حظ وحش بس.">Bad luck only.</span></button><button class="opt" type="button" data-correct="true"><span class="box" aria-hidden="true">?</span><span data-en="Anatomy and alignment: limited opening, short neck, stiff joints and obesity narrow the view and the passage — predicted by combined examination and history." data-mix="التشريح والمحاذاة: فتحة محدودة ورقبة قصيرة ومفاصل ناشفة وسمنة بيضيّقوا الرؤية والممر — وبيتتنبأ بيهم بالفحص المركب والتاريخ.">Anatomy and alignment: limited opening, short neck, stiff joints and obesity narrow the view and the passage — predicted by combined examination and history.</span></button><button class="opt" type="button" data-correct="false"><span class="box" aria-hidden="true">?</span><span data-en="The tube is always too big." data-mix="الأنبوبة دايمًا كبيرة أوي.">The tube is always too big.</span></button></div><div class="verdict" hidden></div>
+<div class="reveal"><h3 style="margin-top:20px" data-en="The analogy — threading a curved tunnel" data-mix="التشبيه — تعدية نفق منحني">The analogy — threading a curved tunnel</h3>
+<p data-en="The airway is a curved tunnel from mouth to windpipe. Intubation threads a tube around the bend while looking for the entrance to the trachea. Positioning straightens the tunnel; obesity and stiff necks add bends. Previous difficulty is a map annotation: “narrow here” — believe maps.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;" data-mix="مجرى الهوا نفق منحني من البُق للقصبة الهوائية. تركيب الأنبوبة بيعدّي أنبوبة حوالين المنحنى وانت بتدور على مدخل القصبة. الوضعية بتعدّل النفق؛ والسمنة والرقبة الناشفة بيزوّدوا منحنيات. الصعوبة السابقة علامة على الخريطة: «ضيق هنا» — صدّق الخرايط.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;">The airway is a curved tunnel from mouth to windpipe. Intubation threads a tube around the bend while looking for the entrance to the trachea. Positioning straightens the tunnel; obesity and stiff necks add bends. Previous difficulty is a map annotation: “narrow here” — believe maps.<span class="chip standard">Standard external</span></p>
+<h3 style="margin-top:18px" data-en="The real mechanism — predicting difficulty" data-mix="الميكانيزم الحقيقي — التنبؤ بالصعوبة">The real mechanism — predicting difficulty</h3>
+<ol class="chain"><li data-en="Combine &lt;b&gt;mouth opening, Mallampati, thyromental distance, neck movement&lt;/b&gt; and history.&lt;span class=&quot;chip malzama&quot;&gt;Malzama&lt;/span&gt;" data-mix="اجمع &lt;b&gt;فتحة البُق والـ&lt;span class=&#x27;term&#x27;&gt;Mallampati&lt;/span&gt; ومسافة الذقن والغدة وحركة الرقبة&lt;/b&gt; والتاريخ.&lt;span class=&quot;chip malzama&quot;&gt;Malzama&lt;/span&gt;">Combine <b>mouth opening, Mallampati, thyromental distance, neck movement</b> and history.<span class="chip malzama">Malzama</span></li><li data-en="Predict &lt;b&gt;mask ventilation&lt;/b&gt; difficulty separately from intubation difficulty.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;" data-mix="اتنبأ بصعوبة &lt;b&gt;التنفس بالقناع&lt;/b&gt; منفصلة عن صعوبة الأنبوبة.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;">Predict <b>mask ventilation</b> difficulty separately from intubation difficulty.<span class="chip standard">Standard external</span></li><li data-en="No single test rules difficulty in or out alone.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;" data-mix="مفيش اختبار واحد بيحسم الصعوبة لوحده.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;">No single test rules difficulty in or out alone.<span class="chip standard">Standard external</span></li><li data-en="Ramped positioning improves view and ventilation in obesity.&lt;span class=&quot;chip malzama&quot;&gt;Malzama&lt;/span&gt;" data-mix="الوضعية المائلة بتحسّن الرؤية والتنفس في السمنة.&lt;span class=&quot;chip malzama&quot;&gt;Malzama&lt;/span&gt;">Ramped positioning improves view and ventilation in obesity.<span class="chip malzama">Malzama</span></li></ol>
+<p class="say-it" data-en="&lt;b&gt;Say it in one line:&lt;/b&gt; straighten the tunnel, read the map, believe the warning." data-mix="&lt;b&gt;قولها في سطر:&lt;/b&gt; عدّل النفق، اقرا الخريطة، وصدّق التحذير."><b>Say it in one line:</b> straighten the tunnel, read the map, believe the warning.</p></div></section><section class="card predict" data-chapter="2" style="margin-top:28px">
+<span class="tag teal" data-en="Chapter 2 of 3" data-mix="الفصل 2 من 3">Chapter 2 of 3</span>
+<h2 data-en="An oxygen tank inside you?" data-mix="خزان أكسجين جواك؟">An oxygen tank inside you?</h2>
+<p class="stage-sub" data-en="Before anesthesia you breathe oxygen through a tight mask for minutes — then stop breathing during intubation, yet saturation holds. Where was the oxygen stored?" data-mix="قبل التخدير بتتنفس أكسجين من قناع محكم لدقايق — وبعدين تقف عن التنفس وقت تركيب الأنبوبة، ومع ذلك التشبع ثابت. الأكسجين كان متخزن فين؟">Before anesthesia you breathe oxygen through a tight mask for minutes — then stop breathing during intubation, yet saturation holds. Where was the oxygen stored?</p>
+<h3 style="margin-top:18px" data-en="Predict: what does preoxygenation fill?" data-mix="توقّع: الأكسجة المسبقة بتملى إيه؟">Predict: what does preoxygenation fill?</h3>
+<div class="grid two"><button class="opt" type="button" data-correct="false"><span class="box" aria-hidden="true">?</span><span data-en="The stomach." data-mix="المعدة.">The stomach.</span></button><button class="opt" type="button" data-correct="true"><span class="box" aria-hidden="true">?</span><span data-en="The lungs&#x27; functional residual capacity — washing out nitrogen and filling the reservoir with oxygen, extending safe apnoea time." data-mix="السعة الوظيفية المتبقية للرئة — بتغسل النيتروجين وتملى الخزان أكسجين، وبتطوّل وقت انقطاع النفس الآمن.">The lungs' functional residual capacity — washing out nitrogen and filling the reservoir with oxygen, extending safe apnoea time.</span></button><button class="opt" type="button" data-correct="false"><span class="box" aria-hidden="true">?</span><span data-en="The blood vessels directly, like a transfusion." data-mix="الأوعية الدموية مباشرة، زي نقل دم.">The blood vessels directly, like a transfusion.</span></button></div><div class="verdict" hidden></div>
+<div class="reveal"><h3 style="margin-top:20px" data-en="The analogy — filling the tank before the tunnel" data-mix="التشبيه — ملء الخزان قبل النفق">The analogy — filling the tank before the tunnel</h3>
+<p data-en="Preoxygenation is filling your tank before a tunnel with no petrol stations. The tank is the air left in your lungs after a normal breath out. Fill it with oxygen instead of nitrogen-rich air, and the engine — your body — runs longer before the gauge falls. Obesity shrinks the tank; head-up positioning enlarges it.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;" data-mix="الأكسجة المسبقة ملء الخزان قبل نفق من غير بنزينات. الخزان هو الهوا اللي فاضل في رئتك بعد زفير عادي. املاه أكسجين بدل هوا غني بالنيتروجين، والموتور — جسمك — هيشتغل أطول قبل ما المؤشر ينزل. السمنة بتصغّر الخزان؛ ورفع الراس بيكبّره.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;">Preoxygenation is filling your tank before a tunnel with no petrol stations. The tank is the air left in your lungs after a normal breath out. Fill it with oxygen instead of nitrogen-rich air, and the engine — your body — runs longer before the gauge falls. Obesity shrinks the tank; head-up positioning enlarges it.<span class="chip standard">Standard external</span></p>
+<h3 style="margin-top:18px" data-en="The real mechanism — preoxygenation" data-mix="الميكانيزم الحقيقي — الأكسجة المسبقة">The real mechanism — preoxygenation</h3>
+<ol class="chain"><li data-en="&lt;b&gt;Denitrogenation&lt;/b&gt; replaces lung nitrogen with oxygen, extending safe apnoea.&lt;span class=&quot;chip malzama&quot;&gt;Malzama&lt;/span&gt;" data-mix="&lt;b&gt;إزالة النيتروجين&lt;/b&gt; بتبدّل نيتروجين الرئة بأكسجين، وبتطوّل انقطاع النفس الآمن.&lt;span class=&quot;chip malzama&quot;&gt;Malzama&lt;/span&gt;"><b>Denitrogenation</b> replaces lung nitrogen with oxygen, extending safe apnoea.<span class="chip malzama">Malzama</span></li><li data-en="Tight mask seal and adequate time determine effectiveness.&lt;span class=&quot;chip malzama&quot;&gt;Malzama&lt;/span&gt;" data-mix="إحكام القناع والوقت الكافي بيحددوا الفعالية.&lt;span class=&quot;chip malzama&quot;&gt;Malzama&lt;/span&gt;">Tight mask seal and adequate time determine effectiveness.<span class="chip malzama">Malzama</span></li><li data-en="Head-elevated positioning improves reservoir and mask ventilation.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;" data-mix="رفع الراس بيحسّن الخزان والتنفس بالقناع.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;">Head-elevated positioning improves reservoir and mask ventilation.<span class="chip standard">Standard external</span></li><li data-en="Desaturation is faster with small reservoir: obesity, pregnancy, lung disease.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;" data-mix="التشبع بينزل أسرع مع خزان صغير: سمنة وحمل ومرض رئة.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;">Desaturation is faster with small reservoir: obesity, pregnancy, lung disease.<span class="chip standard">Standard external</span></li></ol>
+<p class="say-it" data-en="&lt;b&gt;Say it in one line:&lt;/b&gt; fill the lung tank with oxygen before the apnoea tunnel." data-mix="&lt;b&gt;قولها في سطر:&lt;/b&gt; املى خزان الرئة أكسجين قبل نفق انقطاع النفس."><b>Say it in one line:</b> fill the lung tank with oxygen before the apnoea tunnel.</p></div></section><section class="card predict" data-chapter="3" style="margin-top:28px">
+<span class="tag teal" data-en="Chapter 3 of 3" data-mix="الفصل 3 من 3">Chapter 3 of 3</span>
+<h2 data-en="Why is the tube not the goal?" data-mix="ليه الأنبوبة مش الهدف؟">Why is the tube not the goal?</h2>
+<p class="stage-sub" data-en="In a crisis, guidelines tell anesthetists to abandon intubation attempts and oxygenate by mask, supraglottic airway, even front-of-neck access. Isn&#x27;t the tube the whole point?" data-mix="في الأزمة، الإرشادات بتقول لدكاترة التخدير يسيبوا محاولات الأنبوبة ويأكسجوا بالقناع أو مجرى فوق المزمار أو حتى من الرقبة. مش الأنبوبة هي الهدف كله؟">In a crisis, guidelines tell anesthetists to abandon intubation attempts and oxygenate by mask, supraglottic airway, even front-of-neck access. Isn't the tube the whole point?</p>
+<h3 style="margin-top:18px" data-en="Predict: what kills in airway crises?" data-mix="توقّع: إيه اللي بيقتل في أزمات مجرى الهوا؟">Predict: what kills in airway crises?</h3>
+<div class="grid two"><button class="opt" type="button" data-correct="false"><span class="box" aria-hidden="true">?</span><span data-en="Failure to place a tube, specifically." data-mix="الفشل في تركيب أنبوبة، تحديدًا.">Failure to place a tube, specifically.</span></button><button class="opt" type="button" data-correct="true"><span class="box" aria-hidden="true">?</span><span data-en="Failure to oxygenate — fixation on intubation while saturation falls." data-mix="الفشل في الأكسجة — التثبيت على الأنبوبة والتشبع بينزل.">Failure to oxygenate — fixation on intubation while saturation falls.</span></button><button class="opt" type="button" data-correct="false"><span class="box" aria-hidden="true">?</span><span data-en="Waking the patient up." data-mix="تصحية المريض.">Waking the patient up.</span></button></div><div class="verdict" hidden></div>
+<div class="reveal"><h3 style="margin-top:20px" data-en="The analogy — any road into the city" data-mix="التشبيه — أي طريق للمدينة">The analogy — any road into the city</h3>
+<p data-en="Oxygen is supplies reaching a city; the tracheal tube is the motorway. If the motorway is blocked, supplies still arrive by side roads — mask, supraglottic airway — or, in extremis, a new gate through the front of the neck. Insisting on the motorway while the city starves is fixation, the lethal error.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;" data-mix="الأكسجين إمدادات واصلة لمدينة؛ وأنبوبة القصبة هي الطريق السريع. لو الطريق السريع مقفول، الإمدادات لسه توصل بطرق جانبية — قناع، مجرى فوق المزمار — أو في أقصى الحالات بوابة جديدة من قدام الرقبة. الإصرار على الطريق السريع والمدينة بتجوع هو التثبيت، الغلطة القاتلة.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;">Oxygen is supplies reaching a city; the tracheal tube is the motorway. If the motorway is blocked, supplies still arrive by side roads — mask, supraglottic airway — or, in extremis, a new gate through the front of the neck. Insisting on the motorway while the city starves is fixation, the lethal error.<span class="chip standard">Standard external</span></p>
+<h3 style="margin-top:18px" data-en="The real mechanism — plan A to D" data-mix="الميكانيزم الحقيقي — خطة أ لحد د">The real mechanism — plan A to D</h3>
+<ol class="chain"><li data-en="Declare &lt;b&gt;plan A–D&lt;/b&gt;: intubation, supraglottic airway, mask ventilation, front-of-neck access.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;" data-mix="اعلن &lt;b&gt;خطة أ–د&lt;/b&gt;: أنبوبة، مجرى فوق المزمار، تنفس بالقناع، وصول من قدام الرقبة.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;">Declare <b>plan A–D</b>: intubation, supraglottic airway, mask ventilation, front-of-neck access.<span class="chip standard">Standard external</span></li><li data-en="&lt;b&gt;Limit attempts&lt;/b&gt; and change something each time; call help early.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;" data-mix="&lt;b&gt;حدّد المحاولات&lt;/b&gt; وغيّر حاجة كل مرة؛ ونادي مساعدة بدري.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;"><b>Limit attempts</b> and change something each time; call help early.<span class="chip standard">Standard external</span></li><li data-en="Confirm tube placement with &lt;b&gt;waveform capnography&lt;/b&gt;.&lt;span class=&quot;chip malzama&quot;&gt;Malzama&lt;/span&gt;" data-mix="أكّد مكان الأنبوبة بـ&lt;b&gt;موجة قياس ثاني أكسيد الكربون&lt;/b&gt;.&lt;span class=&quot;chip malzama&quot;&gt;Malzama&lt;/span&gt;">Confirm tube placement with <b>waveform capnography</b>.<span class="chip malzama">Malzama</span></li><li data-en="Document difficulty and plan extubation as carefully as intubation.&lt;span class=&quot;chip malzama&quot;&gt;Malzama&lt;/span&gt;" data-mix="وثّق الصعوبة وخطط لنزع الأنبوبة بحرص تركيبها.&lt;span class=&quot;chip malzama&quot;&gt;Malzama&lt;/span&gt;">Document difficulty and plan extubation as carefully as intubation.<span class="chip malzama">Malzama</span></li></ol>
+<p class="say-it" data-en="&lt;b&gt;Say it in one line:&lt;/b&gt; oxygen by any road — the tube is a route, not the destination." data-mix="&lt;b&gt;قولها في سطر:&lt;/b&gt; أكسجين بأي طريق — الأنبوبة وسيلة، مش الوجهة."><b>Say it in one line:</b> oxygen by any road — the tube is a route, not the destination.</p></div></section>
+<section class="card score-hero" id="finale" hidden><p class="dx" data-en="Now you can explain &lt;span&gt;the airway&lt;/span&gt; — tunnel, tank and roads." data-mix="دلوقتي تقدر تشرح &lt;span class=&#x27;term&#x27;&gt;airway&lt;/span&gt; — نفق وخزان وطرق.">Now you can explain <span>the airway</span> — tunnel, tank and roads.</p>
+<div class="btn-row" style="justify-content:center"><button class="btn ghost" type="button" onclick="location.reload()">Start again</button></div></section>
+<footer><p><a href="index.html">← MedVerse home</a> · <a href="anes-airway-mystery.html">Mystery</a> · <a href="anes-airway-osce.html">OSCE</a> · <a href="anes-airway-explain.html">Explain</a></p>
+<p><b>MedVerse · Explain the Impossible — Anesthesia: Airway.</b> An educational explainer, not medical advice. Oxygenation, not intubation, is the goal: every airway plan is a plan to keep oxygen moving.</p>
+<p>Sources: <span class="chip malzama">Malzama</span> topic from the Malzama / course material · <span class="chip standard">Standard external</span> standard reference beyond it. No invented numbers and no doses are given.</p></footer>
+</div><script>
+(function(){
+"use strict";var lang='en',answered={},correct=0,total=document.querySelectorAll('.predict').length;
+function shuffled(a){var o=a.slice();for(var i=o.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=o[i];o[i]=o[j];o[j]=t}return o}
+document.querySelectorAll('.predict .grid').forEach(function(g){shuffled([].slice.call(g.children)).forEach(function(c){g.appendChild(c)})});
+var STR={en:{listen:'Listen — the whole topic in about a minute',voice:'Audio narration: Aria voice — Vanessa was unavailable for this render.',good:'<b>Exactly right.</b> Now see it as an everyday picture, then as the real mechanism.',miss:'<b>Good guess — here is the twist.</b> The highlighted answer is the one that holds up. The analogy below shows why.'},
+mix:{listen:'اسمع — الموضوع كله في حوالي دقيقة',voice:'التعليق الصوتي: صوت Aria — صوت Vanessa ماكانش متاح في التسجيل ده.',good:'<b>صح بالظبط.</b> دلوقتي شوفها صورة من الحياة اليومية، وبعدين الميكانيزم الحقيقي.',miss:'<b>تخمين كويس — بس في لفة هنا.</b> الإجابة المتعلّمة هي اللي بتصمد. التشبيه اللي تحت بيوريك ليه.'}};
+function hud(){document.getElementById('hud-score').textContent=correct+' / '+total;
+ document.querySelectorAll('#hud-progress span').forEach(function(s,i){s.className=answered[i+1]?'done':(i===Object.keys(answered).length?'now':'')});
+ if(Object.keys(answered).length===total)document.getElementById('finale').hidden=false;}
+function verdict(card){var v=card.querySelector('.verdict');if(!card.dataset.verdict)return;
+ v.className='verdict '+card.dataset.verdict;v.innerHTML=STR[lang][card.dataset.verdict];}
+function setLang(l){lang=l;document.body.classList.toggle('mix',l==='mix');
+ document.documentElement.lang=l==='mix'?'ar':'en';
+ document.querySelectorAll('.lang-btn').forEach(function(b){var on=b.dataset.lang===l;b.setAttribute('aria-pressed',on?'true':'false')});
+ document.querySelectorAll('[data-en]').forEach(function(e){e.innerHTML=e.dataset[l];
+   if(l==='mix'){e.setAttribute('dir','rtl');e.setAttribute('lang','ar')}else{e.removeAttribute('dir');e.removeAttribute('lang')}});
+ document.querySelectorAll('.audio-label').forEach(function(e){e.textContent=STR[l].listen});
+ document.getElementById('voice-note').textContent=STR[l].voice;
+ document.querySelectorAll('.audio-box audio').forEach(function(a){var src=a.getAttribute('data-'+l);
+   if(a.getAttribute('src')!==src){var was=!a.paused;a.pause();a.setAttribute('src',src);a.load();if(was){var p=a.play();if(p&&p.catch)p.catch(function(){})}}});
+ document.querySelectorAll('.predict').forEach(verdict);
+ try{localStorage.setItem('medverse-lang',l)}catch(e){}}
+document.querySelectorAll('.lang-btn').forEach(function(b){b.onclick=function(){setLang(b.dataset.lang)}});
+document.querySelectorAll('.predict').forEach(function(card){
+ var ch=card.dataset.chapter;
+ card.querySelectorAll('.opt').forEach(function(opt){opt.onclick=function(){
+  if(answered[ch])return;answered[ch]=true;
+  var right=opt.dataset.correct==='true';if(right)correct++;
+  card.querySelectorAll('.opt').forEach(function(o){o.disabled=true;
+    if(o.dataset.correct==='true')o.classList.add('right');else if(o===opt)o.classList.add('wrong')});
+  card.dataset.verdict=right?'good':'miss';
+  var v=card.querySelector('.verdict');v.hidden=false;verdict(card);
+  card.querySelector('.reveal').classList.add('open');hud();
+  card.querySelector('.reveal').scrollIntoView({behavior:'smooth',block:'nearest'});
+ }});
+});
+try{if(localStorage.getItem('medverse-lang')==='mix')setLang('mix')}catch(e){}
+hud();
+})();
+</script></body></html>

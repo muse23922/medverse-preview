@@ -1,0 +1,187 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="dark"/><link rel="icon" href="data:,"/>
+<title>MedVerse Explain the Impossible — Psychiatry: Interview &amp;amp; MSE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c1116;--bg2:#10171f;--panel:#141d26;--panel2:#18232e;--line:#263442;--line-soft:#1d2936;--ink:#edf3f6;--muted:#a7b6c1;--faint:#8fa3b1;--teal:#4fb3a9;--teal-dim:#17332f;--amber:#d9a45b;--amber-dim:#352a18;--rose:#d97b7b;--rose-dim:#372022;--blue:#7fa8c9;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:radial-gradient(900px 480px at 85% -120px,rgba(79,179,169,.14),transparent 60%),radial-gradient(700px 420px at 0% 300px,rgba(127,168,201,.08),transparent 60%),var(--bg);font-family:"Manrope",system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.65}
+.wrap{max-width:1020px;margin:0 auto;padding:0 18px 56px}
+button{font:inherit;cursor:pointer;min-height:44px}button:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.chip{display:inline-flex;align-items:center;gap:5px;vertical-align:middle;font-size:.72rem;font-weight:700;line-height:1;padding:4px 8px;border-radius:999px;border:1px solid;white-space:nowrap;margin-inline-start:6px;direction:ltr}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.chip.malzama{color:var(--teal);background:var(--teal-dim);border-color:rgba(79,179,169,.4)}
+.chip.standard{color:var(--amber);background:var(--amber-dim);border-color:rgba(217,164,91,.4)}
+.hud{position:sticky;top:0;z-index:20;margin:0 -18px;padding:12px 18px 10px;background:rgba(12,17,22,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
+.hud-row{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
+.brand{color:var(--faint);font-size:.88rem;font-weight:600}.brand b{color:var(--teal)}
+.hud-stats{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.stat{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:.88rem;color:var(--muted);font-weight:600}
+.stat b{color:var(--ink)}.stat .dot{width:8px;height:8px;border-radius:50%;background:var(--teal)}
+.progress{display:flex;gap:6px;margin-top:10px}.progress span{flex:1;height:6px;border-radius:999px;background:var(--line-soft)}
+.progress span.done{background:var(--teal)}.progress span.now{background:var(--amber)}
+.hero{padding:30px 0 6px}.crumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--faint);font-size:.85rem;margin-bottom:12px}
+.crumb .dot{width:4px;height:4px;border-radius:50%;background:var(--faint)}.crumb .here{color:var(--teal);font-weight:700}
+h1{font-size:clamp(1.9rem,5.6vw,3rem);line-height:1.2;margin:0 0 8px;font-weight:800}h1 .accent{color:var(--teal)}
+.lede{color:var(--muted);max-width:46rem;margin:0;font-size:1.02rem}.lede b{color:var(--ink)}
+.trace{display:block;width:100%;height:52px;margin-top:16px}.trace path{stroke:var(--teal);stroke-width:2.5;fill:none;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 3s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:14px;padding:14px 16px;background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;font-size:.9rem;color:var(--muted)}
+.legend b{color:var(--ink)}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line-soft);border-radius:var(--radius);padding:18px;margin-top:16px}
+.card h3{margin:0 0 8px;font-size:1.08rem}.card p{margin:6px 0;color:var(--muted)}
+.tag{display:inline-block;font-size:.78rem;font-weight:800;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+.tag.rose{color:var(--rose);background:var(--rose-dim)}.tag.amber{color:var(--amber);background:var(--amber-dim)}
+.tag.teal{color:var(--teal);background:var(--teal-dim)}.tag.blue{color:var(--blue);background:rgba(127,168,201,.12)}
+.case-card{border-color:rgba(217,123,123,.35)}.present{font-size:1.1rem;color:var(--ink);line-height:1.65}
+.patient{display:flex;gap:12px;align-items:flex-start;margin-top:16px}
+.avatar{flex:0 0 auto;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--amber-dim);color:var(--amber);border:1px solid rgba(217,164,91,.4)}
+.patient.examiner .avatar{background:var(--teal-dim);color:var(--teal);border-color:rgba(79,179,169,.4)}
+.bubble{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line-soft);border-radius:16px;padding:14px 16px;color:var(--muted)}
+.bubble .who{display:block;font-size:.8rem;font-weight:800;color:var(--faint);margin-bottom:4px}
+.bubble [dir=rtl]{color:var(--ink);font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:14px;border:1px solid rgba(79,179,169,.5);background:var(--teal-dim);color:var(--ink);font-weight:800}
+.btn:disabled{opacity:.45;cursor:not-allowed}.btn.ghost{background:transparent;border-color:var(--line);color:var(--muted)}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}.pick-count{color:var(--faint);font-size:.92rem;font-weight:600}
+.stage-head{margin-top:28px}.stage-head .no{color:var(--teal);font-weight:800;font-size:.9rem}
+h2{font-size:1.45rem;margin:2px 0 4px;line-height:1.35}.stage-sub{color:var(--muted);margin:0;max-width:46rem}
+.diff{font-size:.85rem;color:var(--amber);font-weight:700}
+.grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px}
+.opt{text-align:start;width:100%;color:var(--ink);background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line-soft);border-radius:var(--radius);padding:16px 18px;display:flex;gap:12px;align-items:flex-start;line-height:1.55}
+.opt:hover:not(:disabled){border-color:var(--line)}
+.opt .box{flex:0 0 auto;width:26px;height:26px;border-radius:8px;margin-top:2px;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:.85rem;color:var(--teal);background:var(--bg2)}
+.opt .opt-title{font-weight:700;display:block}.opt .opt-hint{color:var(--faint);font-size:.92rem;display:block;margin-top:2px}
+.opt .ar-q{display:block;color:var(--ink);font-weight:700;margin-top:4px}.opt .en-q{display:block;color:var(--faint);font-size:.88rem;margin-top:2px}
+.opt[aria-pressed=true]{border-color:var(--teal);background:linear-gradient(180deg,#1a2b30,var(--panel))}
+.opt[aria-pressed=true] .box{background:var(--teal-dim);border-color:var(--teal)}
+.opt:disabled{cursor:default;opacity:1}
+.opt.revealed-clue{border-color:rgba(79,179,169,.55)}.opt.revealed-useful{border-color:rgba(127,168,201,.5)}
+.opt.revealed-low{border-color:rgba(217,164,91,.45)}.opt.revealed-wrong{border-color:rgba(217,123,123,.55)}
+.opt .result{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line-soft);color:var(--muted);display:block}
+.opt .result b{color:var(--ink)}
+.pts{font-weight:800;font-size:.85rem;padding:3px 10px;border-radius:999px;display:inline-block;margin-top:8px}
+.pts.good{color:var(--teal);background:var(--teal-dim)}.pts.mid{color:var(--blue);background:rgba(127,168,201,.12)}
+.pts.zero{color:var(--amber);background:var(--amber-dim)}.pts.neg{color:var(--rose);background:var(--rose-dim)}
+.stage-score{margin-top:16px;padding:14px 16px;background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;color:var(--muted)}
+.stage-score b{color:var(--ink)}
+.score-hero{text-align:center;padding:30px 18px;margin-top:24px;border-color:rgba(79,179,169,.4)}
+.score-big{font-size:clamp(3rem,10vw,4.6rem);font-weight:800;line-height:1;color:var(--teal)}
+.score-big small{font-size:1.3rem;color:var(--faint)}
+.dx{font-size:1.2rem;font-weight:800;line-height:1.55;margin-top:14px}.dx span{color:var(--teal)}
+.trap{display:flex;gap:12px;align-items:flex-start;margin-top:12px;color:var(--muted)}.trap b{color:var(--ink)}
+.trap .mark{flex:0 0 auto;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--rose-dim);color:var(--rose);font-weight:800}
+.lang-toggle{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang-toggle button{background:transparent;border:0;color:var(--muted);padding:6px 14px;font-weight:800;min-height:36px}
+.lang-toggle button[aria-pressed=true]{background:var(--teal-dim);color:var(--ink)}
+.audio-box{margin-top:16px;padding:14px 16px;border:1px solid rgba(79,179,169,.4);border-radius:14px;background:var(--panel)}
+.audio-label{display:block;font-size:.9rem;font-weight:700;color:var(--muted);margin-bottom:8px}
+.audio-box audio{width:100%;height:40px;display:block}.voice-note{color:var(--faint);font-size:.88rem}
+.term{direction:ltr;unicode-bidi:isolate;font-weight:700;color:var(--ink)}
+body.mix{font-family:"Manrope","Noto Naskh Arabic",system-ui,sans-serif}
+.chain{margin:10px 0 0;padding-inline-start:22px;color:var(--muted)}.chain li{margin:7px 0}.chain b{color:var(--ink)}
+.say-it{margin-top:14px;padding:14px 16px;border-inline-start:4px solid var(--teal);background:var(--bg2);border-radius:12px;color:var(--muted)}
+.say-it b{color:var(--ink)}
+.reveal{display:none}.reveal.open{display:block;animation:fade .5s ease}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.verdict{margin-top:14px;padding:13px 16px;border-radius:14px;color:var(--muted)}
+.verdict.good{background:var(--teal-dim)}.verdict.miss{background:var(--amber-dim)}.verdict b{color:var(--ink)}
+.opt.right{border-color:var(--teal)}.opt.wrong{border-color:var(--rose)}
+footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line-soft);color:var(--faint);font-size:.9rem}
+footer p{margin:4px 0}footer a{color:var(--teal);font-weight:700}
+@media(min-width:760px){.wrap{padding:0 28px 64px}.hud{margin-inline:-28px;padding-inline:28px}.grid.two{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.trace path{animation:none;stroke-dashoffset:0}.reveal.open{animation:none}}
+</style></head>
+<body><div class="wrap">
+<div class="hud" role="region" aria-label="Progress"><div class="hud-row">
+<span class="brand"><b>MedVerse</b> · Explain the Impossible · Psychiatry</span>
+<span class="hud-stats"><span class="lang-toggle" role="group" aria-label="Language"><button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button><button type="button" class="lang-btn" data-lang="mix" aria-pressed="false">Mix · عربي</button></span>
+<span class="stat"><span class="dot"></span>Predicted <b id="hud-score">0 / 3</b></span></span></div>
+<div class="progress" id="hud-progress" aria-hidden="true"><span></span><span></span><span></span></div></div>
+<header class="hero"><div class="crumb"><span>MedVerse</span><span class="dot"></span><span>Psychiatry</span><span class="dot"></span><span class="here">Explain the Impossible — Interview &amp; MSE</span></div>
+<h1 data-en="Explain it like I'm not a doctor." data-mix="اشرحها كأني مش دكتور.">Explain it like I'm not a doctor.</h1>
+<p class="lede" data-en="Three impossible-sounding things about &lt;b&gt;the psychiatric interview&lt;/b&gt;: silence that diagnoses, a snapshot that is not a photograph, and questions that heal. Predict, picture, mechanism." data-mix="تلات حاجات شكلها مستحيل في &lt;span class=&#x27;term&#x27;&gt;psychiatric interview&lt;/span&gt;: سكوت بيشخّص، ولقطة مش صورة، وأسئلة بتعالج. توقّع، صورة، ميكانيزم.">Three impossible-sounding things about <b>the psychiatric interview</b>: silence that diagnoses, a snapshot that is not a photograph, and questions that heal. Predict, picture, mechanism.</p><svg class="trace" viewBox="0 0 1000 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0,32 L60,32 Q90,2 120,32 Q150,62 180,32 L240,32 Q270,2 300,32 Q330,62 360,32 L420,32 Q450,2 480,32 Q510,62 540,32 L600,32 Q630,2 660,32 Q690,62 720,32 L780,32 Q810,2 840,32 Q870,62 900,32 L1000,32"/></svg><div class="legend"><span><b>Every claim carries its source:</b></span><span><span class="chip malzama">Malzama</span> topic from the Malzama / course material</span><span><span class="chip standard">Standard external</span> standard reference beyond it — no invented numbers, no doses</span></div>
+<div class="audio-box"><span class="audio-label">Listen — the whole topic in about a minute</span>
+<audio controls preload="metadata" src="audio/psych-interview-en.mp3" data-en="audio/psych-interview-en.mp3" data-mix="audio/psych-interview-mix.mp3" aria-label="Audio summary: Interview &amp; MSE"></audio>
+<p class="voice-note" id="voice-note">Audio narration: Aria voice — Vanessa was unavailable for this render.</p></div>
+<section class="card"><span class="tag teal" data-en="How this works" data-mix="إزاي ده بيشتغل">How this works</span>
+<ol class="chain"><li data-en="<b>Predict</b> — pick the explanation that makes sense. Guessing is the point; options shuffle." data-mix="<b>توقّع</b> — اختار التفسير اللي شايفه منطقي. التخمين هو المقصود، والاختيارات بتتخلط."><b>Predict</b> — pick the explanation that makes sense. Guessing is the point; options shuffle.</li>
+<li data-en="<b>Analogy</b> — the same idea as something from everyday life." data-mix="<b>التشبيه</b> — نفس الفكرة على شكل حاجة من الحياة اليومية."><b>Analogy</b> — the same idea as something from everyday life.</li>
+<li data-en="<b>Real mechanism</b> — step by step, medical terms in English once the idea lands." data-mix="<b>الميكانيزم الحقيقي</b> — خطوة خطوة، والمصطلحات الطبية بالإنجليزي بعد ما الفكرة توصلك."><b>Real mechanism</b> — step by step, medical terms in English once the idea lands.</li></ol></section>
+</header><section class="card predict" data-chapter="1" style="margin-top:28px">
+<span class="tag teal" data-en="Chapter 1 of 3" data-mix="الفصل 1 من 3">Chapter 1 of 3</span>
+<h2 data-en="How can silence be a diagnostic tool?" data-mix="إزاي السكوت يبقى أداة تشخيص؟">How can silence be a diagnostic tool?</h2>
+<p class="stage-sub" data-en="A guarded patient answers “fine” to twenty questions — then, after one open question and a pause, tells you everything. What did the silence do?" data-mix="مريضة متحفظة بترد «كويسة» على عشرين سؤال — وبعد سؤال مفتوح واحد وسكوت، بتحكي كل حاجة. السكوت عمل إيه؟">A guarded patient answers “fine” to twenty questions — then, after one open question and a pause, tells you everything. What did the silence do?</p>
+<h3 style="margin-top:18px" data-en="Predict: why do checklists fail guarded patients?" data-mix="توقّع: ليه القوائم بتفشل مع المتحفظين؟">Predict: why do checklists fail guarded patients?</h3>
+<div class="grid two"><button class="opt" type="button" data-correct="false"><span class="box" aria-hidden="true">?</span><span data-en="Patients lie to checklists on purpose." data-mix="المرضى بيكدبوا على القوائم قصدًا.">Patients lie to checklists on purpose.</span></button><button class="opt" type="button" data-correct="true"><span class="box" aria-hidden="true">?</span><span data-en="Closed questions invite short, safe answers; open questions plus silence give space and signal you can bear the answer." data-mix="الأسئلة المقفولة بتدعو لإجابات قصيرة آمنة؛ والأسئلة المفتوحة مع السكوت بيدّوا مساحة وبيوصّلوا إنك تقدر تستحمل الإجابة.">Closed questions invite short, safe answers; open questions plus silence give space and signal you can bear the answer.</span></button><button class="opt" type="button" data-correct="false"><span class="box" aria-hidden="true">?</span><span data-en="Silence frightens patients into confessing." data-mix="السكوت بيخوّف المرضى فيعترفوا.">Silence frightens patients into confessing.</span></button></div><div class="verdict" hidden></div>
+<div class="reveal"><h3 style="margin-top:20px" data-en="The analogy — a shy cat and an open door" data-mix="التشبيه — قطة خجولة وباب مفتوح">The analogy — a shy cat and an open door</h3>
+<p data-en="Chase a shy cat and it hides; sit still with the door open and it comes to you. Open questions open the door; silence is sitting still. The patient tests whether you flinch — and when you don&#x27;t, the real history walks in.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;" data-mix="طارد قطة خجولة هتستخبى؛ اقعد ساكت والباب مفتوح هتيجي لك. الأسئلة المفتوحة بتفتح الباب؛ والسكوت هو القعاد الساكت. المريض بيختبر هتتخض ولا لأ — ولما ما تتخضش، التاريخ الحقيقي بيدخل.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;">Chase a shy cat and it hides; sit still with the door open and it comes to you. Open questions open the door; silence is sitting still. The patient tests whether you flinch — and when you don't, the real history walks in.<span class="chip standard">Standard external</span></p>
+<h3 style="margin-top:18px" data-en="The real mechanism — interview technique" data-mix="الميكانيزم الحقيقي — تقنية المقابلة">The real mechanism — interview technique</h3>
+<ol class="chain"><li data-en="Start with &lt;b&gt;open questions&lt;/b&gt;, funnel to closed ones for specifics.&lt;span class=&quot;chip malzama&quot;&gt;Malzama&lt;/span&gt;" data-mix="ابدأ ب&lt;span class=&#x27;term&#x27;&gt;open questions&lt;/span&gt;، وبعدين ضيّق لأسئلة مقفولة للتفاصيل.&lt;span class=&quot;chip malzama&quot;&gt;Malzama&lt;/span&gt;">Start with <b>open questions</b>, funnel to closed ones for specifics.<span class="chip malzama">Malzama</span></li><li data-en="&lt;b&gt;Empathy and confidentiality limits&lt;/b&gt; stated early increase disclosure.&lt;span class=&quot;chip malzama&quot;&gt;Malzama&lt;/span&gt;" data-mix="&lt;b&gt;التعاطف وحدود السرية&lt;/b&gt; من الأول بيزوّدوا الإفصاح.&lt;span class=&quot;chip malzama&quot;&gt;Malzama&lt;/span&gt;"><b>Empathy and confidentiality limits</b> stated early increase disclosure.<span class="chip malzama">Malzama</span></li><li data-en="Leading and prematurely reassuring questions create false negatives.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;" data-mix="الأسئلة الموجهة والمطمئنة بدري بتعمل سلبيات كاذبة.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;">Leading and prematurely reassuring questions create false negatives.<span class="chip standard">Standard external</span></li><li data-en="Direct risk questions are safe: asking does not plant ideas.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;" data-mix="أسئلة الخطر المباشرة آمنة: السؤال ما بيزرعش أفكار.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;">Direct risk questions are safe: asking does not plant ideas.<span class="chip standard">Standard external</span></li></ol>
+<p class="say-it" data-en="&lt;b&gt;Say it in one line:&lt;/b&gt; open the door, sit still, and the history comes to you." data-mix="&lt;b&gt;قولها في سطر:&lt;/b&gt; افتح الباب، اقعد ساكت، والتاريخ هيجيلك."><b>Say it in one line:</b> open the door, sit still, and the history comes to you.</p></div></section><section class="card predict" data-chapter="2" style="margin-top:28px">
+<span class="tag teal" data-en="Chapter 2 of 3" data-mix="الفصل 2 من 3">Chapter 2 of 3</span>
+<h2 data-en="A snapshot that is not a photograph?" data-mix="لقطة مش صورة؟">A snapshot that is not a photograph?</h2>
+<p class="stage-sub" data-en="The history covers years; the &lt;b&gt;mental state examination&lt;/b&gt; covers minutes — yet examiners treat those minutes as gold. Why?" data-mix="التاريخ بيغطي سنين؛ والـ&lt;span class=&#x27;term&#x27;&gt;mental state examination&lt;/span&gt; بيغطي دقايق — ومع ذلك الممتحنين بيعتبروا الدقايق دي دهب. ليه؟">The history covers years; the <b>mental state examination</b> covers minutes — yet examiners treat those minutes as gold. Why?</p>
+<h3 style="margin-top:18px" data-en="Predict: what does MSE add that history cannot?" data-mix="توقّع: الـ&lt;span class=&#x27;term&#x27;&gt;MSE&lt;/span&gt; بيضيف إيه التاريخ ما يقدرش؟">Predict: what does MSE add that history cannot?</h3>
+<div class="grid two"><button class="opt" type="button" data-correct="false"><span class="box" aria-hidden="true">?</span><span data-en="It repeats the history in Latin." data-mix="بيكرر التاريخ باللاتيني.">It repeats the history in Latin.</span></button><button class="opt" type="button" data-correct="true"><span class="box" aria-hidden="true">?</span><span data-en="It records observed signs now — appearance, speech, affect, thought form — as a baseline to compare and to exclude mimics." data-mix="بيسجل العلامات الملحوظة دلوقتي — المظهر والكلام والوجدان وشكل التفكير — كأساس للمقارنة واستبعاد المشابهات.">It records observed signs now — appearance, speech, affect, thought form — as a baseline to compare and to exclude mimics.</span></button><button class="opt" type="button" data-correct="false"><span class="box" aria-hidden="true">?</span><span data-en="It is a formality for the file." data-mix="هو إجراء شكلي للملف.">It is a formality for the file.</span></button></div><div class="verdict" hidden></div>
+<div class="reveal"><h3 style="margin-top:20px" data-en="The analogy — film vs single frame" data-mix="التشبيه — فيلم ضد كادر واحد">The analogy — film vs single frame</h3>
+<p data-en="History is the film of a life; MSE is one frame, examined closely. The frame shows what the story cannot: slowed movements, flat affect, loosened associations — signs, not just symptoms. Next visit, a new frame shows change.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;" data-mix="التاريخ فيلم الحياة؛ والـ&lt;span class=&#x27;term&#x27;&gt;MSE&lt;/span&gt; كادر واحد بيتفحص عن قرب. الكادر بيوري اللي الحكاية ما تقدرش: حركة بطيئة، وجدان جامد، ترابط مفكك — علامات، مش بس أعراض. الزيارة الجاية، كادر جديد بيوري التغيير.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;">History is the film of a life; MSE is one frame, examined closely. The frame shows what the story cannot: slowed movements, flat affect, loosened associations — signs, not just symptoms. Next visit, a new frame shows change.<span class="chip standard">Standard external</span></p>
+<h3 style="margin-top:18px" data-en="The real mechanism — MSE domains" data-mix="الميكانيزم الحقيقي — مجالات الـ&lt;span class=&#x27;term&#x27;&gt;MSE&lt;/span&gt;">The real mechanism — MSE domains</h3>
+<ol class="chain"><li data-en="Domains: &lt;b&gt;appearance/behaviour, speech, mood/affect, thought content/form, perception, cognition, insight&lt;/b&gt;.&lt;span class=&quot;chip malzama&quot;&gt;Malzama&lt;/span&gt;" data-mix="المجالات: &lt;b&gt;المظهر والسلوك، الكلام، المزاج والوجدان، محتوى وشكل التفكير، الإدراك، المعرفة، الاستبصار&lt;/b&gt;.&lt;span class=&quot;chip malzama&quot;&gt;Malzama&lt;/span&gt;">Domains: <b>appearance/behaviour, speech, mood/affect, thought content/form, perception, cognition, insight</b>.<span class="chip malzama">Malzama</span></li><li data-en="&lt;b&gt;Mood&lt;/b&gt; is reported; &lt;b&gt;affect&lt;/b&gt; is observed — congruence is noted.&lt;span class=&quot;chip malzama&quot;&gt;Malzama&lt;/span&gt;" data-mix="الـ&lt;span class=&#x27;term&#x27;&gt;mood&lt;/span&gt; بيتقال؛ والـ&lt;span class=&#x27;term&#x27;&gt;affect&lt;/span&gt; بيتلاحظ — والتوافق بيتسجل.&lt;span class=&quot;chip malzama&quot;&gt;Malzama&lt;/span&gt;"><b>Mood</b> is reported; <b>affect</b> is observed — congruence is noted.<span class="chip malzama">Malzama</span></li><li data-en="Verbatim examples are evidence; labels alone prove nothing.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;" data-mix="الأمثلة الحرفية دليل؛ والعناوين لوحدها ما بتثبتش حاجة.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;">Verbatim examples are evidence; labels alone prove nothing.<span class="chip standard">Standard external</span></li><li data-en="Insight is graded: illness, symptoms, treatment need.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;" data-mix="الاستبصار متدرج: المرض، الأعراض، الحاجة للعلاج.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;">Insight is graded: illness, symptoms, treatment need.<span class="chip standard">Standard external</span></li></ol>
+<p class="say-it" data-en="&lt;b&gt;Say it in one line:&lt;/b&gt; history is the film; MSE is the frame you can measure change against." data-mix="&lt;b&gt;قولها في سطر:&lt;/b&gt; التاريخ هو الفيلم؛ والـ&lt;span class=&#x27;term&#x27;&gt;MSE&lt;/span&gt; هو الكادر اللي بتقيس التغيير عليه."><b>Say it in one line:</b> history is the film; MSE is the frame you can measure change against.</p></div></section><section class="card predict" data-chapter="3" style="margin-top:28px">
+<span class="tag teal" data-en="Chapter 3 of 3" data-mix="الفصل 3 من 3">Chapter 3 of 3</span>
+<h2 data-en="Can questions themselves be treatment?" data-mix="الأسئلة نفسها ممكن تبقى علاج؟">Can questions themselves be treatment?</h2>
+<p class="stage-sub" data-en="No drug was given, yet the patient leaves calmer, with a plan she helped build. Did the interview treat anything?" data-mix="ما اتاخدش دوا، ومع ذلك المريضة ماشية أهدى، بخطة شاركت في بناها. المقابلة عالجت حاجة؟">No drug was given, yet the patient leaves calmer, with a plan she helped build. Did the interview treat anything?</p>
+<h3 style="margin-top:18px" data-en="Predict: what made the difference?" data-mix="توقّع: إيه اللي عمل الفرق؟">Predict: what made the difference?</h3>
+<div class="grid two"><button class="opt" type="button" data-correct="false"><span class="box" aria-hidden="true">?</span><span data-en="Nothing — only medication treats." data-mix="ولا حاجة — الدوا بس بيعالج.">Nothing — only medication treats.</span></button><button class="opt" type="button" data-correct="true"><span class="box" aria-hidden="true">?</span><span data-en="Being heard, a shared formulation and a concrete safety plan restore agency and reduce risk." data-mix="إنها اتسمعت، وصياغة مشتركة، وخطة أمان ملموسة بيرجعوا الإحساس بالقدرة وبيقلّلوا الخطر.">Being heard, a shared formulation and a concrete safety plan restore agency and reduce risk.</span></button><button class="opt" type="button" data-correct="false"><span class="box" aria-hidden="true">?</span><span data-en="She was simply tired of talking." data-mix="هي بس تعبت من الكلام.">She was simply tired of talking.</span></button></div><div class="verdict" hidden></div>
+<div class="reveal"><h3 style="margin-top:20px" data-en="The analogy — a map drawn together" data-mix="التشبيه — خريطة بتترسم سوا">The analogy — a map drawn together</h3>
+<p data-en="A formulation is a map drawn with the patient, not handed to her: here is the terrain (predisposing), the storm (precipitating), the mud keeping you stuck (perpetuating), and the high ground (protective). People walk further with a map they helped draw.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;" data-mix="الصياغة خريطة بتترسم مع المريض، مش بتتسلم له: دي الأرض (الاستعداد)، والعاصفة (المحفز)، والطين اللي موقفك (المستمر)، والأرض العالية (الحماية). الناس بيمشوا أبعد بخريطة شاركوا في رسمها.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;">A formulation is a map drawn with the patient, not handed to her: here is the terrain (predisposing), the storm (precipitating), the mud keeping you stuck (perpetuating), and the high ground (protective). People walk further with a map they helped draw.<span class="chip standard">Standard external</span></p>
+<h3 style="margin-top:18px" data-en="The real mechanism — formulation and safety" data-mix="الميكانيزم الحقيقي — الصياغة والأمان">The real mechanism — formulation and safety</h3>
+<ol class="chain"><li data-en="The &lt;b&gt;4Ps&lt;/b&gt;: predisposing, precipitating, perpetuating, protective factors.&lt;span class=&quot;chip malzama&quot;&gt;Malzama&lt;/span&gt;" data-mix="الـ&lt;span class=&#x27;term&#x27;&gt;4Ps&lt;/span&gt;: عوامل استعداد ومحفزة ومستمرة وحماية.&lt;span class=&quot;chip malzama&quot;&gt;Malzama&lt;/span&gt;">The <b>4Ps</b>: predisposing, precipitating, perpetuating, protective factors.<span class="chip malzama">Malzama</span></li><li data-en="&lt;b&gt;Safety planning&lt;/b&gt; is collaborative: warning signs, coping, contacts, follow-up.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;" data-mix="&lt;b&gt;خطة الأمان&lt;/b&gt; تشاركية: علامات تحذير، تأقلم، جهات اتصال، متابعة.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;"><b>Safety planning</b> is collaborative: warning signs, coping, contacts, follow-up.<span class="chip standard">Standard external</span></li><li data-en="Summary-checking catches errors and builds alliance.&lt;span class=&quot;chip malzama&quot;&gt;Malzama&lt;/span&gt;" data-mix="مراجعة الملخص بتلقط الأخطاء وبتبني التحالف.&lt;span class=&quot;chip malzama&quot;&gt;Malzama&lt;/span&gt;">Summary-checking catches errors and builds alliance.<span class="chip malzama">Malzama</span></li><li data-en="Booked follow-up is risk management, because illness erodes initiative.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;" data-mix="المتابعة المحجوزة إدارة خطر، عشان المرض بياكل المبادرة.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;">Booked follow-up is risk management, because illness erodes initiative.<span class="chip standard">Standard external</span></li></ol>
+<p class="say-it" data-en="&lt;b&gt;Say it in one line:&lt;/b&gt; a shared map plus a concrete plan is treatment, not paperwork." data-mix="&lt;b&gt;قولها في سطر:&lt;/b&gt; خريطة مشتركة وخطة ملموسة علاج، مش ورق."><b>Say it in one line:</b> a shared map plus a concrete plan is treatment, not paperwork.</p></div></section>
+<section class="card score-hero" id="finale" hidden><p class="dx" data-en="Now you can explain &lt;span&gt;the interview and MSE&lt;/span&gt; to anyone." data-mix="دلوقتي تقدر تشرح &lt;span class=&#x27;term&#x27;&gt;interview&lt;/span&gt; والـ&lt;span class=&#x27;term&#x27;&gt;MSE&lt;/span&gt; لأي حد.">Now you can explain <span>the interview and MSE</span> to anyone.</p>
+<div class="btn-row" style="justify-content:center"><button class="btn ghost" type="button" onclick="location.reload()">Start again</button></div></section>
+<footer><p><a href="index.html">← MedVerse home</a> · <a href="psych-interview-mystery.html">Mystery</a> · <a href="psych-interview-osce.html">OSCE</a> · <a href="psych-interview-explain.html">Explain</a></p>
+<p><b>MedVerse · Explain the Impossible — Psychiatry: Interview &amp; MSE.</b> An educational explainer, not medical advice. A good interview is itself therapeutic: people disclose more, and risk becomes visible, when they feel heard and not judged.</p>
+<p>Sources: <span class="chip malzama">Malzama</span> topic from the Malzama / course material · <span class="chip standard">Standard external</span> standard reference beyond it. No invented numbers and no doses are given.</p></footer>
+</div><script>
+(function(){
+"use strict";var lang='en',answered={},correct=0,total=document.querySelectorAll('.predict').length;
+function shuffled(a){var o=a.slice();for(var i=o.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=o[i];o[i]=o[j];o[j]=t}return o}
+document.querySelectorAll('.predict .grid').forEach(function(g){shuffled([].slice.call(g.children)).forEach(function(c){g.appendChild(c)})});
+var STR={en:{listen:'Listen — the whole topic in about a minute',voice:'Audio narration: Aria voice — Vanessa was unavailable for this render.',good:'<b>Exactly right.</b> Now see it as an everyday picture, then as the real mechanism.',miss:'<b>Good guess — here is the twist.</b> The highlighted answer is the one that holds up. The analogy below shows why.'},
+mix:{listen:'اسمع — الموضوع كله في حوالي دقيقة',voice:'التعليق الصوتي: صوت Aria — صوت Vanessa ماكانش متاح في التسجيل ده.',good:'<b>صح بالظبط.</b> دلوقتي شوفها صورة من الحياة اليومية، وبعدين الميكانيزم الحقيقي.',miss:'<b>تخمين كويس — بس في لفة هنا.</b> الإجابة المتعلّمة هي اللي بتصمد. التشبيه اللي تحت بيوريك ليه.'}};
+function hud(){document.getElementById('hud-score').textContent=correct+' / '+total;
+ document.querySelectorAll('#hud-progress span').forEach(function(s,i){s.className=answered[i+1]?'done':(i===Object.keys(answered).length?'now':'')});
+ if(Object.keys(answered).length===total)document.getElementById('finale').hidden=false;}
+function verdict(card){var v=card.querySelector('.verdict');if(!card.dataset.verdict)return;
+ v.className='verdict '+card.dataset.verdict;v.innerHTML=STR[lang][card.dataset.verdict];}
+function setLang(l){lang=l;document.body.classList.toggle('mix',l==='mix');
+ document.documentElement.lang=l==='mix'?'ar':'en';
+ document.querySelectorAll('.lang-btn').forEach(function(b){var on=b.dataset.lang===l;b.setAttribute('aria-pressed',on?'true':'false')});
+ document.querySelectorAll('[data-en]').forEach(function(e){e.innerHTML=e.dataset[l];
+   if(l==='mix'){e.setAttribute('dir','rtl');e.setAttribute('lang','ar')}else{e.removeAttribute('dir');e.removeAttribute('lang')}});
+ document.querySelectorAll('.audio-label').forEach(function(e){e.textContent=STR[l].listen});
+ document.getElementById('voice-note').textContent=STR[l].voice;
+ document.querySelectorAll('.audio-box audio').forEach(function(a){var src=a.getAttribute('data-'+l);
+   if(a.getAttribute('src')!==src){var was=!a.paused;a.pause();a.setAttribute('src',src);a.load();if(was){var p=a.play();if(p&&p.catch)p.catch(function(){})}}});
+ document.querySelectorAll('.predict').forEach(verdict);
+ try{localStorage.setItem('medverse-lang',l)}catch(e){}}
+document.querySelectorAll('.lang-btn').forEach(function(b){b.onclick=function(){setLang(b.dataset.lang)}});
+document.querySelectorAll('.predict').forEach(function(card){
+ var ch=card.dataset.chapter;
+ card.querySelectorAll('.opt').forEach(function(opt){opt.onclick=function(){
+  if(answered[ch])return;answered[ch]=true;
+  var right=opt.dataset.correct==='true';if(right)correct++;
+  card.querySelectorAll('.opt').forEach(function(o){o.disabled=true;
+    if(o.dataset.correct==='true')o.classList.add('right');else if(o===opt)o.classList.add('wrong')});
+  card.dataset.verdict=right?'good':'miss';
+  var v=card.querySelector('.verdict');v.hidden=false;verdict(card);
+  card.querySelector('.reveal').classList.add('open');hud();
+  card.querySelector('.reveal').scrollIntoView({behavior:'smooth',block:'nearest'});
+ }});
+});
+try{if(localStorage.getItem('medverse-lang')==='mix')setLang('mix')}catch(e){}
+hud();
+})();
+</script></body></html>

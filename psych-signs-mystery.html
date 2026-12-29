@@ -1,0 +1,178 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="dark"/><link rel="icon" href="data:,"/>
+<title>MedVerse Clinical Mystery — Psychiatry: Signs &amp;amp; Symptoms</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c1116;--bg2:#10171f;--panel:#141d26;--panel2:#18232e;--line:#263442;--line-soft:#1d2936;--ink:#edf3f6;--muted:#a7b6c1;--faint:#8fa3b1;--teal:#4fb3a9;--teal-dim:#17332f;--amber:#d9a45b;--amber-dim:#352a18;--rose:#d97b7b;--rose-dim:#372022;--blue:#7fa8c9;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:radial-gradient(900px 480px at 85% -120px,rgba(79,179,169,.14),transparent 60%),radial-gradient(700px 420px at 0% 300px,rgba(127,168,201,.08),transparent 60%),var(--bg);font-family:"Manrope",system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.65}
+.wrap{max-width:1020px;margin:0 auto;padding:0 18px 56px}
+button{font:inherit;cursor:pointer;min-height:44px}button:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.chip{display:inline-flex;align-items:center;gap:5px;vertical-align:middle;font-size:.72rem;font-weight:700;line-height:1;padding:4px 8px;border-radius:999px;border:1px solid;white-space:nowrap;margin-inline-start:6px;direction:ltr}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.chip.malzama{color:var(--teal);background:var(--teal-dim);border-color:rgba(79,179,169,.4)}
+.chip.standard{color:var(--amber);background:var(--amber-dim);border-color:rgba(217,164,91,.4)}
+.hud{position:sticky;top:0;z-index:20;margin:0 -18px;padding:12px 18px 10px;background:rgba(12,17,22,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
+.hud-row{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
+.brand{color:var(--faint);font-size:.88rem;font-weight:600}.brand b{color:var(--teal)}
+.hud-stats{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.stat{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:.88rem;color:var(--muted);font-weight:600}
+.stat b{color:var(--ink)}.stat .dot{width:8px;height:8px;border-radius:50%;background:var(--teal)}
+.progress{display:flex;gap:6px;margin-top:10px}.progress span{flex:1;height:6px;border-radius:999px;background:var(--line-soft)}
+.progress span.done{background:var(--teal)}.progress span.now{background:var(--amber)}
+.hero{padding:30px 0 6px}.crumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--faint);font-size:.85rem;margin-bottom:12px}
+.crumb .dot{width:4px;height:4px;border-radius:50%;background:var(--faint)}.crumb .here{color:var(--teal);font-weight:700}
+h1{font-size:clamp(1.9rem,5.6vw,3rem);line-height:1.2;margin:0 0 8px;font-weight:800}h1 .accent{color:var(--teal)}
+.lede{color:var(--muted);max-width:46rem;margin:0;font-size:1.02rem}.lede b{color:var(--ink)}
+.trace{display:block;width:100%;height:52px;margin-top:16px}.trace path{stroke:var(--teal);stroke-width:2.5;fill:none;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 3s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:14px;padding:14px 16px;background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;font-size:.9rem;color:var(--muted)}
+.legend b{color:var(--ink)}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line-soft);border-radius:var(--radius);padding:18px;margin-top:16px}
+.card h3{margin:0 0 8px;font-size:1.08rem}.card p{margin:6px 0;color:var(--muted)}
+.tag{display:inline-block;font-size:.78rem;font-weight:800;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+.tag.rose{color:var(--rose);background:var(--rose-dim)}.tag.amber{color:var(--amber);background:var(--amber-dim)}
+.tag.teal{color:var(--teal);background:var(--teal-dim)}.tag.blue{color:var(--blue);background:rgba(127,168,201,.12)}
+.case-card{border-color:rgba(217,123,123,.35)}.present{font-size:1.1rem;color:var(--ink);line-height:1.65}
+.patient{display:flex;gap:12px;align-items:flex-start;margin-top:16px}
+.avatar{flex:0 0 auto;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--amber-dim);color:var(--amber);border:1px solid rgba(217,164,91,.4)}
+.patient.examiner .avatar{background:var(--teal-dim);color:var(--teal);border-color:rgba(79,179,169,.4)}
+.bubble{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line-soft);border-radius:16px;padding:14px 16px;color:var(--muted)}
+.bubble .who{display:block;font-size:.8rem;font-weight:800;color:var(--faint);margin-bottom:4px}
+.bubble [dir=rtl]{color:var(--ink);font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:14px;border:1px solid rgba(79,179,169,.5);background:var(--teal-dim);color:var(--ink);font-weight:800}
+.btn:disabled{opacity:.45;cursor:not-allowed}.btn.ghost{background:transparent;border-color:var(--line);color:var(--muted)}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}.pick-count{color:var(--faint);font-size:.92rem;font-weight:600}
+.stage-head{margin-top:28px}.stage-head .no{color:var(--teal);font-weight:800;font-size:.9rem}
+h2{font-size:1.45rem;margin:2px 0 4px;line-height:1.35}.stage-sub{color:var(--muted);margin:0;max-width:46rem}
+.diff{font-size:.85rem;color:var(--amber);font-weight:700}
+.grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px}
+.opt{text-align:start;width:100%;color:var(--ink);background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line-soft);border-radius:var(--radius);padding:16px 18px;display:flex;gap:12px;align-items:flex-start;line-height:1.55}
+.opt:hover:not(:disabled){border-color:var(--line)}
+.opt .box{flex:0 0 auto;width:26px;height:26px;border-radius:8px;margin-top:2px;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:.85rem;color:var(--teal);background:var(--bg2)}
+.opt .opt-title{font-weight:700;display:block}.opt .opt-hint{color:var(--faint);font-size:.92rem;display:block;margin-top:2px}
+.opt .ar-q{display:block;color:var(--ink);font-weight:700;margin-top:4px}.opt .en-q{display:block;color:var(--faint);font-size:.88rem;margin-top:2px}
+.opt[aria-pressed=true]{border-color:var(--teal);background:linear-gradient(180deg,#1a2b30,var(--panel))}
+.opt[aria-pressed=true] .box{background:var(--teal-dim);border-color:var(--teal)}
+.opt:disabled{cursor:default;opacity:1}
+.opt.revealed-clue{border-color:rgba(79,179,169,.55)}.opt.revealed-useful{border-color:rgba(127,168,201,.5)}
+.opt.revealed-low{border-color:rgba(217,164,91,.45)}.opt.revealed-wrong{border-color:rgba(217,123,123,.55)}
+.opt .result{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line-soft);color:var(--muted);display:block}
+.opt .result b{color:var(--ink)}
+.pts{font-weight:800;font-size:.85rem;padding:3px 10px;border-radius:999px;display:inline-block;margin-top:8px}
+.pts.good{color:var(--teal);background:var(--teal-dim)}.pts.mid{color:var(--blue);background:rgba(127,168,201,.12)}
+.pts.zero{color:var(--amber);background:var(--amber-dim)}.pts.neg{color:var(--rose);background:var(--rose-dim)}
+.stage-score{margin-top:16px;padding:14px 16px;background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;color:var(--muted)}
+.stage-score b{color:var(--ink)}
+.score-hero{text-align:center;padding:30px 18px;margin-top:24px;border-color:rgba(79,179,169,.4)}
+.score-big{font-size:clamp(3rem,10vw,4.6rem);font-weight:800;line-height:1;color:var(--teal)}
+.score-big small{font-size:1.3rem;color:var(--faint)}
+.dx{font-size:1.2rem;font-weight:800;line-height:1.55;margin-top:14px}.dx span{color:var(--teal)}
+.trap{display:flex;gap:12px;align-items:flex-start;margin-top:12px;color:var(--muted)}.trap b{color:var(--ink)}
+.trap .mark{flex:0 0 auto;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--rose-dim);color:var(--rose);font-weight:800}
+.lang-toggle{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang-toggle button{background:transparent;border:0;color:var(--muted);padding:6px 14px;font-weight:800;min-height:36px}
+.lang-toggle button[aria-pressed=true]{background:var(--teal-dim);color:var(--ink)}
+.audio-box{margin-top:16px;padding:14px 16px;border:1px solid rgba(79,179,169,.4);border-radius:14px;background:var(--panel)}
+.audio-label{display:block;font-size:.9rem;font-weight:700;color:var(--muted);margin-bottom:8px}
+.audio-box audio{width:100%;height:40px;display:block}.voice-note{color:var(--faint);font-size:.88rem}
+.term{direction:ltr;unicode-bidi:isolate;font-weight:700;color:var(--ink)}
+body.mix{font-family:"Manrope","Noto Naskh Arabic",system-ui,sans-serif}
+.chain{margin:10px 0 0;padding-inline-start:22px;color:var(--muted)}.chain li{margin:7px 0}.chain b{color:var(--ink)}
+.say-it{margin-top:14px;padding:14px 16px;border-inline-start:4px solid var(--teal);background:var(--bg2);border-radius:12px;color:var(--muted)}
+.say-it b{color:var(--ink)}
+.reveal{display:none}.reveal.open{display:block;animation:fade .5s ease}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.verdict{margin-top:14px;padding:13px 16px;border-radius:14px;color:var(--muted)}
+.verdict.good{background:var(--teal-dim)}.verdict.miss{background:var(--amber-dim)}.verdict b{color:var(--ink)}
+.opt.right{border-color:var(--teal)}.opt.wrong{border-color:var(--rose)}
+footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line-soft);color:var(--faint);font-size:.9rem}
+footer p{margin:4px 0}footer a{color:var(--teal);font-weight:700}
+@media(min-width:760px){.wrap{padding:0 28px 64px}.hud{margin-inline:-28px;padding-inline:28px}.grid.two{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.trace path{animation:none;stroke-dashoffset:0}.reveal.open{animation:none}}
+</style></head>
+<body><div class="wrap">
+<div class="hud" role="region" aria-label="Progress"><div class="hud-row">
+<span class="brand"><b>MedVerse</b> · Clinical Mystery · Psychiatry</span>
+<span class="hud-stats"><span class="stat"><span class="dot"></span>Score <b id="hud-score">0 / 100</b></span></span></div>
+<div class="progress" id="hud-progress" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<div class="hud-stage" id="hud-stage" style="color:var(--faint);font-size:.8rem;margin-top:6px;font-weight:600"></div></div>
+<main id="app"></main>
+<footer><p><a href="index.html">← MedVerse home</a> · <a href="psych-signs-mystery.html">Mystery</a> · <a href="psych-signs-osce.html">OSCE</a> · <a href="psych-signs-explain.html">Explain</a></p>
+<p><b>MedVerse · Clinical Mystery — Psychiatry: Signs &amp; Symptoms.</b> A fictional patient, built for education only — not medical advice. If you or someone you know is in crisis, seek urgent help from local emergency services or a trusted clinician — support works and you do not have to face it alone.</p>
+<p>Sources: <span class="chip malzama">Malzama</span> topic from the Malzama / course material · <span class="chip standard">Standard external</span> standard reference beyond it. No invented numbers and no doses are given.</p></footer>
+</div><script>var DATA={"hudStart": "The case file is open — name the phenomena before you name the disease.", "hudEnd": "Verdict time.", "h1": "The man who heard<br/>a <span class='accent'>commentary.</span>", "lede": "A young man is brought by his brother. Before any diagnosis, psychiatry asks a sharper question: <b>what exactly is the phenomenon?</b> Hallucination or illusion? Delusion or obsession? Get the words right and the diagnosis follows.", "caseTag": "The case — first presentation", "caseText": "Karim, 24, a former engineering student, has withdrawn over several months. He says neighbours <b>comment on everything he does</b> through the wall, that thoughts are being <b>put into his head</b> by a device, and that the TV presenter <b>sent him a personal message</b> last night. He has stopped studying, speaks little, and shows almost no facial expression. His brother asks: “Is he possessed, doctor — or is this an illness?”", "how": "<ol class='chain'><li><b>Investigate</b> — each stage, pick the 3 moves that matter most. Tricky options sound thorough.</li><li><b>Clues and costs</b> — sharp moves earn points; wasted or dangerous moves cost you.</li><li><b>Verdict</b> — the diagnosis, the traps, and the take-home, with every claim source-labelled.</li></ol>", "startLabel": "Open the case file", "stages": [{"no": "Stage 1 of 4", "title": "Pin down the perception", "sub": "He “hears” the neighbours. The exact phenomenology decides everything — pick the 3 questions that separate hallucination, illusion and normal perception.", "diff": "Difficulty: warm-up — but the traps use the right words for the wrong phenomenon.", "pick": 3, "options": [{"id": "voice-nature", "title": "Ask exactly what he hears, and whether others hear it", "hint": "“What do the voices say? Do they come through your ears, like my voice now?”", "pts": 10, "kind": "clue", "result": "<b>Clear voices, heard through his ears, commenting on his actions in the third person</b> — “now he is making tea, now he is lying.” Nobody else hears them.", "why": "A perception <b>without a stimulus</b>, experienced as real and external, is a <b>hallucination</b>. Third-person running commentary is a classic Schneiderian first-rank symptom.{MAL}"}, {"id": "illusion-check", "title": "Test whether a real sound is being misread", "hint": "“Is it worse when the fan or traffic is running? Could it be those sounds?”", "pts": 8, "kind": "clue", "result": "<b>No.</b> The voices are clearest in silence and have full sentences with his name in them.", "why": "Misinterpreting a <b>real</b> stimulus is an <b>illusion</b> — common in delirium and tiredness. Ruling it out sharpens the hallucination.{MAL}"}, {"id": "insight-voice", "title": "Ask whether he believes the voices are real", "hint": "“Do you think these could be your own thoughts, or an illness?”", "pts": 7, "kind": "clue", "result": "<b>“They are real, doctor. You just can't hear them because they target me.”</b> No doubt at all.", "why": "A hallucination held with <b>full conviction and no insight</b> points to psychosis; retained insight (“I know it isn't real”) suggests a different, often organic or dissociative, picture.{STD}"}, {"id": "possession", "title": "Agree it may be possession and refer to a sheikh first", "hint": "“Many families try that first — come back if it fails.”", "pts": -5, "kind": "wrong", "result": "<b>His brother looks relieved; Karim gets no assessment for months.</b>", "why": "Respecting beliefs matters, but <b>delaying assessment</b> of a first psychotic episode worsens outcomes. Explore the family's explanation <em>and</em> assess — both, not either/or.{STD}"}, {"id": "argue", "title": "Argue the voices cannot exist", "hint": "“Walls don't talk. Think logically.”", "pts": -5, "kind": "wrong", "result": "<b>Karim clams up and stops answering.</b>", "why": "Direct confrontation destroys rapport and never argues a delusion away. Curious, non-judgmental exploration gets the phenomenology.{MAL}"}, {"id": "volume", "title": "Ask only how loud the voices are", "hint": "“On a scale of loudness, where are they?”", "pts": 0, "kind": "low", "result": "“Normal speaking volume.” <b>True, and almost useless.</b>", "why": "Loudness does not classify the phenomenon. Content, person (second vs third), commands and insight do.{STD}"}]}, {"no": "Stage 2 of 4", "title": "Classify the beliefs", "sub": "Thoughts “put into his head”, a message from the TV. Pick the 3 moves that name these phenomena precisely.", "diff": "Difficulty: rising — delusion, obsession and overvalued idea all feel “fixed”. Only one fits.", "pick": 3, "options": [{"id": "insertion", "title": "Name the thought insertion", "hint": "“Do the thoughts feel like yours, or placed there from outside?”", "pts": 10, "kind": "clue", "result": "<b>“They arrive finished, like a file copied in. They are not mine.”</b>", "why": "<b>Thought insertion</b> — a passivity phenomenon and first-rank symptom: the boundary between self and world is breached.{MAL}"}, {"id": "reference", "title": "Name the idea of reference", "hint": "“Was the TV message meant for everyone, or specially for you?”", "pts": 8, "kind": "clue", "result": "<b>“The presenter looked at me and said my street's name. It was a warning for me.”</b>", "why": "Neutral events given <b>special personal meaning</b> = delusion of reference. Ask what exactly was said — vagueness hides it.{MAL}"}, {"id": "delusion-test", "title": "Test fixity, falsity and cultural fit", "hint": "“What would convince you otherwise? Do people around you share this belief?”", "pts": 7, "kind": "clue", "result": "<b>Nothing would convince him; nobody around him believes it; it dominates his day.</b>", "why": "A <b>delusion</b> is a fixed false belief, held despite evidence, out of keeping with culture and background. All three legs matter.{MAL}"}, {"id": "obsession", "title": "Call it an obsession because it repeats", "hint": "“The same thought keeps coming back, so it's obsessive.”", "pts": 0, "kind": "low", "result": "<b>It repeats — but he does not resist it or see it as his own unwanted thought.</b>", "why": "Obsessions are <b>ego-dystonic</b>: recognised as one's own, intrusive and resisted. Karim's belief is ego-syntonic and externally attributed — delusional, not obsessional.{STD}"}, {"id": "overvalued", "title": "Call it an overvalued idea", "hint": "“He just cares about this a lot.”", "pts": 0, "kind": "low", "result": "<b>It is not an understandable, culturally shared preoccupation — it is bizarre and self-referential.</b>", "why": "Overvalued ideas are understandable given personality and culture (e.g. a grievance pursued for years). Bizarre passivity phenomena are not.{STD}"}, {"id": "reassure-tv", "title": "Reassure him the TV cannot send messages", "hint": "“Broadcasts go to everyone, Karim.”", "pts": -5, "kind": "wrong", "result": "<b>“That's what they want you to think.”</b> The belief absorbs your reassurance.", "why": "Reassurance feeds delusional systems. Record the belief verbatim; do not debate it.{MAL}"}]}, {"no": "Stage 3 of 4", "title": "Read the rest of the examination", "sub": "He speaks little and shows no expression. Pick the 3 findings that complete the picture — and exclude mimics.", "diff": "Difficulty: the quiet symptoms are the ones students forget — and examiners love.", "pick": 3, "options": [{"id": "negative", "title": "Assess negative symptoms", "hint": "Avolition, alogia, anhedonia, affective flattening, asociality.", "pts": 10, "kind": "clue", "result": "<b>Flat affect, poverty of speech, no motivation, no pleasure, no friends.</b> Present for months, before the voices peaked.", "why": "<b>Negative symptoms</b> — things <em>subtracted</em> from normal function — predict disability more than voices do, and respond less to medication.{MAL}"}, {"id": "thought-form", "title": "Listen to the form of his speech", "hint": "Rate, rhythm, coherence — not just content.", "pts": 8, "kind": "clue", "result": "<b>Answers drift off the question and lose the thread</b> (loosening of associations), though grammar is intact.", "why": "<b>Formal thought disorder</b> is about <em>how</em> thoughts connect, not what they contain. Content = delusions; form = derailment, tangentiality, word salad.{MAL}"}, {"id": "organic", "title": "Screen for organic and substance causes", "hint": "Fever, confusion, head injury, cannabis or stimulant use, seizures.", "pts": 7, "kind": "clue", "result": "<b>Alert, oriented, afebrile, no substances, no seizures.</b> Onset was gradual over months.", "why": "First-episode psychosis still needs an <b>organic screen</b> — delirium, substances, thyroid and neurological disease can all mimic it. Clear consciousness argues against delirium.{STD}"}, {"id": "catatonia-label", "title": "Label his stillness catatonia", "hint": "“He barely moves — that's catatonia.”", "pts": 0, "kind": "low", "result": "<b>He moves normally when asked; no posturing, waxy flexibility or mutism.</b>", "why": "Catatonia is a specific motor syndrome (stupor, posturing, echophenomena), not simply being withdrawn. Naming it wrongly misdirects treatment.{STD}"}, {"id": "depression-only", "title": "Call the flatness depression and stop there", "hint": "“Low mood explains withdrawal.”", "pts": 0, "kind": "low", "result": "<b>He denies sadness or guilt; the flatness came with the voices and passivity phenomena.</b>", "why": "Depression can flatten affect, but stopping there misses first-rank symptoms. Mood and psychosis must both be examined, every time.{MAL}"}, {"id": "iq", "title": "Order an IQ test to explain the withdrawal", "hint": "“Maybe he just can't cope with engineering.”", "pts": -5, "kind": "wrong", "result": "<b>Weeks pass; the psychosis is untreated.</b>", "why": "A low-yield detour. Function <em>declined</em> from a previous level — that decline is the clue, not ability.{STD}"}]}, {"no": "Stage 4 of 4", "title": "Formulate and act", "sub": "You have the phenomena. Pick the 3 moves that turn description into safe management.", "diff": "Difficulty: final — the dangerous option sounds kind.", "pick": 3, "options": [{"id": "formulation", "title": "Formulate: first-episode psychosis, likely schizophrenia spectrum", "hint": "Summarise phenomena, duration, function, risks and unknowns for the team.", "pts": 10, "kind": "clue", "result": "<b>Months of negative symptoms + third-person hallucinations + thought insertion + delusions of reference, with functional decline.</b>", "why": "Phenomenology first, label second: the pattern fits a <b>schizophrenia-spectrum psychosis</b>; duration and exclusion of mood/organic causes confirm it over time.{MAL}"}, {"id": "risk", "title": "Assess risk to self and others, calmly and directly", "hint": "Voices' content and commands, intent, protective factors, vulnerability.", "pts": 8, "kind": "clue", "result": "<b>No command hallucinations, no intent to harm; he is frightened and neglecting meals.</b> Brother is supportive.", "why": "Risk assessment is part of every psychosis assessment — including <b>self-neglect and vulnerability</b>, not only violence. Ask directly; asking does not plant ideas.{STD}"}, {"id": "refer", "title": "Urgent psychiatric referral + family psychoeducation", "hint": "Explain illness model without mocking beliefs; agree a follow-up plan.", "pts": 7, "kind": "clue", "result": "<b>The family accepts referral when the explanation respects their faith and names the illness.</b>", "why": "Early intervention improves outcomes in first-episode psychosis; family engagement is treatment, not an extra.{STD}"}, {"id": "send-home", "title": "Send him home — he is quiet and not violent", "hint": "“Come back if it gets worse.”", "pts": -5, "kind": "wrong", "result": "<b>Quiet psychosis is still psychosis.</b> He stops eating properly within weeks.", "why": "Absence of violence is not absence of illness or risk. Self-neglect and deterioration are risks too.{STD}"}, {"id": "sedate", "title": "Sedate him heavily so the voices stop today", "hint": "A large calming dose, no assessment.", "pts": -5, "kind": "wrong", "result": "<b>He sleeps; nothing is assessed, and trust is lost.</b>", "why": "Sedation is not treatment of psychosis and obscures examination. Antipsychotic treatment follows assessment, with monitoring.{MAL}"}, {"id": "promise", "title": "Promise the voices will disappear within days", "hint": "“Take this and you'll be cured by Friday.”", "pts": 0, "kind": "low", "result": "<b>When they don't, the family concludes doctors lie.</b>", "why": "Honest timelines preserve alliance. Response is gradual and partial for many; negative symptoms especially so.{STD}"}]}], "verdictDx": "Diagnosis: <span>first-episode psychosis — schizophrenia spectrum</span>, built from named phenomena.", "verdictText": "Third-person auditory hallucinations, thought insertion and delusions of reference are positive symptoms; flat affect, alogia and avolition are negative symptoms; loosening of associations is formal thought disorder.{MAL} Naming each phenomenon correctly is what separates a description from a diagnosis.", "traps": ["<b>Illusion vs hallucination:</b> an illusion misreads a real stimulus; a hallucination has no stimulus at all.{MAL}", "<b>Obsession vs delusion:</b> obsessions are resisted and recognised as one's own; delusions are believed and often externally attributed.{STD}", "<b>Quiet ≠ well:</b> negative symptoms and self-neglect carry risk even without agitation or violence.{STD}"], "takeHome": "<ol class='chain'><li>Classify perception (hallucination / illusion), belief (delusion / obsession / overvalued idea), thought form, mood, cognition and insight — every time.{MAL}</li><li>First-rank symptoms (third-person voices, passivity, thought insertion) point strongly to schizophrenia-spectrum psychosis.{MAL}</li><li>Always screen organic/substance causes and assess risk, including self-neglect.{STD}</li></ol>", "subject": "Psychiatry", "title": "Signs &amp; Symptoms", "mode": "Clinical Mystery", "trace": "<svg class=\"trace\" viewBox=\"0 0 1000 64\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M0,32 L60,32 Q90,2 120,32 Q150,62 180,32 L240,32 Q270,2 300,32 Q330,62 360,32 L420,32 Q450,2 480,32 Q510,62 540,32 L600,32 Q630,2 660,32 Q690,62 720,32 L780,32 Q810,2 840,32 Q870,62 900,32 L1000,32\"/></svg>", "legend": "<div class=\"legend\"><span><b>Every claim carries its source:</b></span><span><span class=\"chip malzama\">Malzama</span> topic from the Malzama / course material</span><span><span class=\"chip standard\">Standard external</span> standard reference beyond it — no invented numbers, no doses</span></div>"};
+"use strict";
+var MAL='<span class="chip malzama">Malzama</span>',STD='<span class="chip standard">Standard external</span>';
+function chipify(s){return String(s).split("{MAL}").join(MAL).split("{STD}").join(STD)}
+var state={stage:-1,score:0,selected:{},revealed:false};
+function shuffled(a){var o=a.slice();for(var i=o.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=o[i];o[i]=o[j];o[j]=t}return o}
+function maxScore(){var m=0;DATA.stages.forEach(function(st){var p=st.options.map(function(o){return o.pts}).sort(function(a,b){return b-a});for(var i=0;i<st.pick;i++)m+=Math.max(0,p[i])});return m}
+function hud(){document.getElementById('hud-score').textContent=state.score+' / '+maxScore();
+ var seg=document.querySelectorAll('#hud-progress span');
+ seg.forEach(function(s,i){s.className=i<state.stage?'done':(i===state.stage?'now':'')});
+ document.getElementById('hud-stage').textContent=state.stage<0?DATA.hudStart:(state.stage>=DATA.stages.length?DATA.hudEnd:DATA.stages[state.stage].no+' — '+DATA.stages[state.stage].title)}
+function renderIntro(){
+ document.getElementById('app').innerHTML=
+ '<header class="hero"><div class="crumb"><span>MedVerse</span><span class="dot"></span><span>'+DATA.subject+'</span><span class="dot"></span><span class="here">'+DATA.mode+' — '+DATA.title+'</span></div>'+
+ '<h1>'+DATA.h1+'</h1><p class="lede">'+DATA.lede+'</p>'+DATA.trace+DATA.legend+'</header>'+
+ (DATA.patient?'<div class="patient"><div class="avatar" aria-hidden="true">'+DATA.patient.avatar+'</div><div class="bubble"><span class="who">'+DATA.patient.who+'</span><span dir="rtl" lang="ar">«'+DATA.patient.ar+'»</span><br>'+DATA.patient.en+'</div></div>':'')+
+ '<section class="card case-card"><span class="tag rose">'+DATA.caseTag+'</span><p class="present">'+chipify(DATA.caseText)+'</p></section>'+
+ '<section class="card"><span class="tag teal">How this works</span>'+DATA.how+'</section>'+
+ '<div class="btn-row"><button class="btn" id="start" type="button">'+DATA.startLabel+'</button><span class="pick-count">Options shuffle every playthrough — tricky options sound thorough.</span></div>';
+ document.getElementById('start').onclick=function(){state.stage=0;renderStage()};
+ hud();
+}
+function renderStage(){
+ var st=DATA.stages[state.stage];state.selected={};state.revealed=false;
+ var html='<div class="stage-head"><span class="no">'+st.no+'</span><h2>'+st.title+'</h2><p class="stage-sub">'+chipify(st.sub)+'</p><p class="diff">'+st.diff+'</p></div>';
+ if(st.bubble)html+='<div class="patient'+(st.bubble.examiner?' examiner':'')+'"><div class="avatar" aria-hidden="true">'+st.bubble.avatar+'</div><div class="bubble"><span class="who">'+st.bubble.who+'</span>'+(st.bubble.ar?'<span dir="rtl" lang="ar">«'+st.bubble.ar+'»</span><br>':'')+st.bubble.en+'</div></div>';
+ html+='<div class="grid two">';
+ shuffled(st.options).forEach(function(o){
+   var hint=o.ar?'<span class="ar-q" dir="rtl" lang="ar">«'+o.ar+'»</span><span class="en-q">Examiner (English): '+o.hint+'</span>':'<span class="opt-hint">'+o.hint+'</span>';
+   html+='<button class="opt" type="button" data-id="'+o.id+'" aria-pressed="false"><span class="box" aria-hidden="true"></span><span style="flex:1;min-width:0"><span class="opt-title">'+o.title+'</span>'+hint+'<span class="slot"></span></span></button>';
+ });
+ html+='</div><div class="btn-row"><button class="btn" id="submit" type="button" disabled>Lock in my '+st.pick+' choices</button><span class="pick-count" id="pick-count">Pick '+st.pick+' of '+st.options.length+'</span></div><div id="after"></div>';
+ document.getElementById('app').innerHTML=html;hud();window.scrollTo({top:0,behavior:'smooth'});
+ document.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){
+   if(state.revealed)return;var id=b.getAttribute('data-id');
+   if(state.selected[id]){delete state.selected[id];b.setAttribute('aria-pressed','false');b.querySelector('.box').textContent='';}
+   else{if(Object.keys(state.selected).length>=st.pick)return;state.selected[id]=true;b.setAttribute('aria-pressed','true');b.querySelector('.box').textContent='✓';}
+   var n=Object.keys(state.selected).length;
+   document.getElementById('submit').disabled=n!==st.pick;
+   document.getElementById('pick-count').textContent=n+' / '+st.pick+' picked';
+ }});
+ document.getElementById('submit').onclick=function(){reveal(st)};
+}
+function reveal(st){
+ state.revealed=true;var gained=0;
+ document.querySelectorAll('.opt').forEach(function(b){
+   var o=st.options.filter(function(x){return x.id===b.getAttribute('data-id')})[0];
+   var picked=!!state.selected[o.id];b.disabled=true;
+   b.classList.add('revealed-'+o.kind);
+   if(picked)gained+=o.pts;
+   var cls=o.pts>=7?'good':o.pts>0?'mid':o.pts<0?'neg':'zero';
+   b.querySelector('.slot').innerHTML='<span class="result">'+chipify(o.result)+'<br>'+chipify(o.why)+'</span><span class="pts '+cls+'">'+(picked?(o.pts>0?'+':'')+o.pts+' pts':'not picked · worth '+o.pts)+'</span>';
+ });
+ state.score+=gained;
+ var last=state.stage===DATA.stages.length-1;
+ document.getElementById('after').innerHTML='<div class="stage-score">This stage: <b>'+(gained>0?'+':'')+gained+' pts</b> · Running total <b>'+state.score+' / '+maxScore()+'</b></div>'+
+ '<div class="btn-row"><button class="btn" id="next" type="button">'+(last?'See the verdict':'Next stage')+'</button></div>';
+ document.getElementById('submit').disabled=true;hud();
+ document.getElementById('next').onclick=function(){state.stage++;if(state.stage>=DATA.stages.length)renderVerdict();else renderStage()};
+ document.getElementById('after').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function renderVerdict(){
+ var m=maxScore(),pct=Math.round(100*state.score/m);
+ var grade=pct>=85?'Consultant-level reasoning.':pct>=65?'Strong — the traps nearly had you.':pct>=45?'Getting there — review the traps below.':'The tricky options won this round — replay and hunt them.';
+ var html='<section class="card score-hero"><div class="score-big">'+state.score+'<small> / '+m+'</small></div><p class="dx">'+grade+'</p><p class="dx">'+chipify(DATA.verdictDx)+'</p><p style="color:var(--muted)">'+chipify(DATA.verdictText)+'</p></section>';
+ html+='<section class="card"><span class="tag rose">The traps that catch people</span>';
+ DATA.traps.forEach(function(t){html+='<div class="trap"><span class="mark" aria-hidden="true">!</span><span>'+chipify(t)+'</span></div>'});
+ html+='</section><section class="card"><span class="tag teal">Take-home</span>'+DATA.takeHome+'</section>';
+ html+='<div class="btn-row"><button class="btn" id="replay" type="button">Play again — options reshuffle</button><a class="btn ghost" href="index.html" style="text-decoration:none">MedVerse home</a></div>';
+ document.getElementById('app').innerHTML=html;hud();window.scrollTo({top:0,behavior:'smooth'});
+ document.getElementById('replay').onclick=function(){state={stage:-1,score:0,selected:{},revealed:false};renderIntro()};
+}
+renderIntro();
+</script></body></html>

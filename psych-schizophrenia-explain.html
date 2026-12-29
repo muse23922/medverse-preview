@@ -1,0 +1,187 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="dark"/><link rel="icon" href="data:,"/>
+<title>MedVerse Explain the Impossible — Psychiatry: Schizophrenia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c1116;--bg2:#10171f;--panel:#141d26;--panel2:#18232e;--line:#263442;--line-soft:#1d2936;--ink:#edf3f6;--muted:#a7b6c1;--faint:#8fa3b1;--teal:#4fb3a9;--teal-dim:#17332f;--amber:#d9a45b;--amber-dim:#352a18;--rose:#d97b7b;--rose-dim:#372022;--blue:#7fa8c9;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:radial-gradient(900px 480px at 85% -120px,rgba(79,179,169,.14),transparent 60%),radial-gradient(700px 420px at 0% 300px,rgba(127,168,201,.08),transparent 60%),var(--bg);font-family:"Manrope",system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.65}
+.wrap{max-width:1020px;margin:0 auto;padding:0 18px 56px}
+button{font:inherit;cursor:pointer;min-height:44px}button:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.chip{display:inline-flex;align-items:center;gap:5px;vertical-align:middle;font-size:.72rem;font-weight:700;line-height:1;padding:4px 8px;border-radius:999px;border:1px solid;white-space:nowrap;margin-inline-start:6px;direction:ltr}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.chip.malzama{color:var(--teal);background:var(--teal-dim);border-color:rgba(79,179,169,.4)}
+.chip.standard{color:var(--amber);background:var(--amber-dim);border-color:rgba(217,164,91,.4)}
+.hud{position:sticky;top:0;z-index:20;margin:0 -18px;padding:12px 18px 10px;background:rgba(12,17,22,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
+.hud-row{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
+.brand{color:var(--faint);font-size:.88rem;font-weight:600}.brand b{color:var(--teal)}
+.hud-stats{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.stat{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:.88rem;color:var(--muted);font-weight:600}
+.stat b{color:var(--ink)}.stat .dot{width:8px;height:8px;border-radius:50%;background:var(--teal)}
+.progress{display:flex;gap:6px;margin-top:10px}.progress span{flex:1;height:6px;border-radius:999px;background:var(--line-soft)}
+.progress span.done{background:var(--teal)}.progress span.now{background:var(--amber)}
+.hero{padding:30px 0 6px}.crumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--faint);font-size:.85rem;margin-bottom:12px}
+.crumb .dot{width:4px;height:4px;border-radius:50%;background:var(--faint)}.crumb .here{color:var(--teal);font-weight:700}
+h1{font-size:clamp(1.9rem,5.6vw,3rem);line-height:1.2;margin:0 0 8px;font-weight:800}h1 .accent{color:var(--teal)}
+.lede{color:var(--muted);max-width:46rem;margin:0;font-size:1.02rem}.lede b{color:var(--ink)}
+.trace{display:block;width:100%;height:52px;margin-top:16px}.trace path{stroke:var(--teal);stroke-width:2.5;fill:none;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 3s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:14px;padding:14px 16px;background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;font-size:.9rem;color:var(--muted)}
+.legend b{color:var(--ink)}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line-soft);border-radius:var(--radius);padding:18px;margin-top:16px}
+.card h3{margin:0 0 8px;font-size:1.08rem}.card p{margin:6px 0;color:var(--muted)}
+.tag{display:inline-block;font-size:.78rem;font-weight:800;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+.tag.rose{color:var(--rose);background:var(--rose-dim)}.tag.amber{color:var(--amber);background:var(--amber-dim)}
+.tag.teal{color:var(--teal);background:var(--teal-dim)}.tag.blue{color:var(--blue);background:rgba(127,168,201,.12)}
+.case-card{border-color:rgba(217,123,123,.35)}.present{font-size:1.1rem;color:var(--ink);line-height:1.65}
+.patient{display:flex;gap:12px;align-items:flex-start;margin-top:16px}
+.avatar{flex:0 0 auto;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--amber-dim);color:var(--amber);border:1px solid rgba(217,164,91,.4)}
+.patient.examiner .avatar{background:var(--teal-dim);color:var(--teal);border-color:rgba(79,179,169,.4)}
+.bubble{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line-soft);border-radius:16px;padding:14px 16px;color:var(--muted)}
+.bubble .who{display:block;font-size:.8rem;font-weight:800;color:var(--faint);margin-bottom:4px}
+.bubble [dir=rtl]{color:var(--ink);font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:14px;border:1px solid rgba(79,179,169,.5);background:var(--teal-dim);color:var(--ink);font-weight:800}
+.btn:disabled{opacity:.45;cursor:not-allowed}.btn.ghost{background:transparent;border-color:var(--line);color:var(--muted)}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}.pick-count{color:var(--faint);font-size:.92rem;font-weight:600}
+.stage-head{margin-top:28px}.stage-head .no{color:var(--teal);font-weight:800;font-size:.9rem}
+h2{font-size:1.45rem;margin:2px 0 4px;line-height:1.35}.stage-sub{color:var(--muted);margin:0;max-width:46rem}
+.diff{font-size:.85rem;color:var(--amber);font-weight:700}
+.grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px}
+.opt{text-align:start;width:100%;color:var(--ink);background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line-soft);border-radius:var(--radius);padding:16px 18px;display:flex;gap:12px;align-items:flex-start;line-height:1.55}
+.opt:hover:not(:disabled){border-color:var(--line)}
+.opt .box{flex:0 0 auto;width:26px;height:26px;border-radius:8px;margin-top:2px;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:.85rem;color:var(--teal);background:var(--bg2)}
+.opt .opt-title{font-weight:700;display:block}.opt .opt-hint{color:var(--faint);font-size:.92rem;display:block;margin-top:2px}
+.opt .ar-q{display:block;color:var(--ink);font-weight:700;margin-top:4px}.opt .en-q{display:block;color:var(--faint);font-size:.88rem;margin-top:2px}
+.opt[aria-pressed=true]{border-color:var(--teal);background:linear-gradient(180deg,#1a2b30,var(--panel))}
+.opt[aria-pressed=true] .box{background:var(--teal-dim);border-color:var(--teal)}
+.opt:disabled{cursor:default;opacity:1}
+.opt.revealed-clue{border-color:rgba(79,179,169,.55)}.opt.revealed-useful{border-color:rgba(127,168,201,.5)}
+.opt.revealed-low{border-color:rgba(217,164,91,.45)}.opt.revealed-wrong{border-color:rgba(217,123,123,.55)}
+.opt .result{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line-soft);color:var(--muted);display:block}
+.opt .result b{color:var(--ink)}
+.pts{font-weight:800;font-size:.85rem;padding:3px 10px;border-radius:999px;display:inline-block;margin-top:8px}
+.pts.good{color:var(--teal);background:var(--teal-dim)}.pts.mid{color:var(--blue);background:rgba(127,168,201,.12)}
+.pts.zero{color:var(--amber);background:var(--amber-dim)}.pts.neg{color:var(--rose);background:var(--rose-dim)}
+.stage-score{margin-top:16px;padding:14px 16px;background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;color:var(--muted)}
+.stage-score b{color:var(--ink)}
+.score-hero{text-align:center;padding:30px 18px;margin-top:24px;border-color:rgba(79,179,169,.4)}
+.score-big{font-size:clamp(3rem,10vw,4.6rem);font-weight:800;line-height:1;color:var(--teal)}
+.score-big small{font-size:1.3rem;color:var(--faint)}
+.dx{font-size:1.2rem;font-weight:800;line-height:1.55;margin-top:14px}.dx span{color:var(--teal)}
+.trap{display:flex;gap:12px;align-items:flex-start;margin-top:12px;color:var(--muted)}.trap b{color:var(--ink)}
+.trap .mark{flex:0 0 auto;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--rose-dim);color:var(--rose);font-weight:800}
+.lang-toggle{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang-toggle button{background:transparent;border:0;color:var(--muted);padding:6px 14px;font-weight:800;min-height:36px}
+.lang-toggle button[aria-pressed=true]{background:var(--teal-dim);color:var(--ink)}
+.audio-box{margin-top:16px;padding:14px 16px;border:1px solid rgba(79,179,169,.4);border-radius:14px;background:var(--panel)}
+.audio-label{display:block;font-size:.9rem;font-weight:700;color:var(--muted);margin-bottom:8px}
+.audio-box audio{width:100%;height:40px;display:block}.voice-note{color:var(--faint);font-size:.88rem}
+.term{direction:ltr;unicode-bidi:isolate;font-weight:700;color:var(--ink)}
+body.mix{font-family:"Manrope","Noto Naskh Arabic",system-ui,sans-serif}
+.chain{margin:10px 0 0;padding-inline-start:22px;color:var(--muted)}.chain li{margin:7px 0}.chain b{color:var(--ink)}
+.say-it{margin-top:14px;padding:14px 16px;border-inline-start:4px solid var(--teal);background:var(--bg2);border-radius:12px;color:var(--muted)}
+.say-it b{color:var(--ink)}
+.reveal{display:none}.reveal.open{display:block;animation:fade .5s ease}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.verdict{margin-top:14px;padding:13px 16px;border-radius:14px;color:var(--muted)}
+.verdict.good{background:var(--teal-dim)}.verdict.miss{background:var(--amber-dim)}.verdict b{color:var(--ink)}
+.opt.right{border-color:var(--teal)}.opt.wrong{border-color:var(--rose)}
+footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line-soft);color:var(--faint);font-size:.9rem}
+footer p{margin:4px 0}footer a{color:var(--teal);font-weight:700}
+@media(min-width:760px){.wrap{padding:0 28px 64px}.hud{margin-inline:-28px;padding-inline:28px}.grid.two{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.trace path{animation:none;stroke-dashoffset:0}.reveal.open{animation:none}}
+</style></head>
+<body><div class="wrap">
+<div class="hud" role="region" aria-label="Progress"><div class="hud-row">
+<span class="brand"><b>MedVerse</b> · Explain the Impossible · Psychiatry</span>
+<span class="hud-stats"><span class="lang-toggle" role="group" aria-label="Language"><button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button><button type="button" class="lang-btn" data-lang="mix" aria-pressed="false">Mix · عربي</button></span>
+<span class="stat"><span class="dot"></span>Predicted <b id="hud-score">0 / 3</b></span></span></div>
+<div class="progress" id="hud-progress" aria-hidden="true"><span></span><span></span><span></span></div></div>
+<header class="hero"><div class="crumb"><span>MedVerse</span><span class="dot"></span><span>Psychiatry</span><span class="dot"></span><span class="here">Explain the Impossible — Schizophrenia</span></div>
+<h1 data-en="Explain it like I'm not a doctor." data-mix="اشرحها كأني مش دكتور.">Explain it like I'm not a doctor.</h1>
+<p class="lede" data-en="Three impossible-sounding things about &lt;b&gt;schizophrenia&lt;/b&gt;: thoughts that feel broadcast, a volume knob turned up and down at once, and recovery that is real. Predict, picture, mechanism." data-mix="تلات حاجات شكلها مستحيل في &lt;span class=&#x27;term&#x27;&gt;schizophrenia&lt;/span&gt;: أفكار تتحس إنها بتتذاع، وزرار صوت يعلى ويوطى في نفس الوقت، وتعافي حقيقي. توقّع، صورة، ميكانيزم.">Three impossible-sounding things about <b>schizophrenia</b>: thoughts that feel broadcast, a volume knob turned up and down at once, and recovery that is real. Predict, picture, mechanism.</p><svg class="trace" viewBox="0 0 1000 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0,32 L60,32 Q90,2 120,32 Q150,62 180,32 L240,32 Q270,2 300,32 Q330,62 360,32 L420,32 Q450,2 480,32 Q510,62 540,32 L600,32 Q630,2 660,32 Q690,62 720,32 L780,32 Q810,2 840,32 Q870,62 900,32 L1000,32"/></svg><div class="legend"><span><b>Every claim carries its source:</b></span><span><span class="chip malzama">Malzama</span> topic from the Malzama / course material</span><span><span class="chip standard">Standard external</span> standard reference beyond it — no invented numbers, no doses</span></div>
+<div class="audio-box"><span class="audio-label">Listen — the whole topic in about a minute</span>
+<audio controls preload="metadata" src="audio/psych-schizophrenia-en.mp3" data-en="audio/psych-schizophrenia-en.mp3" data-mix="audio/psych-schizophrenia-mix.mp3" aria-label="Audio summary: Schizophrenia"></audio>
+<p class="voice-note" id="voice-note">Audio narration: Aria voice — Vanessa was unavailable for this render.</p></div>
+<section class="card"><span class="tag teal" data-en="How this works" data-mix="إزاي ده بيشتغل">How this works</span>
+<ol class="chain"><li data-en="<b>Predict</b> — pick the explanation that makes sense. Guessing is the point; options shuffle." data-mix="<b>توقّع</b> — اختار التفسير اللي شايفه منطقي. التخمين هو المقصود، والاختيارات بتتخلط."><b>Predict</b> — pick the explanation that makes sense. Guessing is the point; options shuffle.</li>
+<li data-en="<b>Analogy</b> — the same idea as something from everyday life." data-mix="<b>التشبيه</b> — نفس الفكرة على شكل حاجة من الحياة اليومية."><b>Analogy</b> — the same idea as something from everyday life.</li>
+<li data-en="<b>Real mechanism</b> — step by step, medical terms in English once the idea lands." data-mix="<b>الميكانيزم الحقيقي</b> — خطوة خطوة، والمصطلحات الطبية بالإنجليزي بعد ما الفكرة توصلك."><b>Real mechanism</b> — step by step, medical terms in English once the idea lands.</li></ol></section>
+</header><section class="card predict" data-chapter="1" style="margin-top:28px">
+<span class="tag teal" data-en="Chapter 1 of 3" data-mix="الفصل 1 من 3">Chapter 1 of 3</span>
+<h2 data-en="How can thoughts feel broadcast?" data-mix="إزاي الأفكار تتحس إنها بتتذاع؟">How can thoughts feel broadcast?</h2>
+<p class="stage-sub" data-en="“My classmates hear my thoughts as I think them.” He is certain. Nobody is transmitting — yet the experience is total. How?" data-mix="«زمايلي سامعين أفكاري وأنا بفكر فيها.» هو متأكد. محدش بيذيع — ومع ذلك التجربة كاملة. إزاي؟">“My classmates hear my thoughts as I think them.” He is certain. Nobody is transmitting — yet the experience is total. How?</p>
+<h3 style="margin-top:18px" data-en="Predict: what boundary has failed?" data-mix="توقّع: أنهي حد وقع؟">Predict: what boundary has failed?</h3>
+<div class="grid two"><button class="opt" type="button" data-correct="false"><span class="box" aria-hidden="true">?</span><span data-en="His skull is literally transmitting." data-mix="جمجمته بتذيع حرفيًا.">His skull is literally transmitting.</span></button><button class="opt" type="button" data-correct="true"><span class="box" aria-hidden="true">?</span><span data-en="The self–world boundary: thoughts lose their “private, mine” tag and feel public — thought broadcasting, a passivity phenomenon." data-mix="حد الذات والعالم: الأفكار بتفقد علامة «خاصة، بتاعتي» وبتتحس عامة — &lt;span class=&#x27;term&#x27;&gt;thought broadcasting&lt;/span&gt;، ظاهرة سلبية.">The self–world boundary: thoughts lose their “private, mine” tag and feel public — thought broadcasting, a passivity phenomenon.</span></button><button class="opt" type="button" data-correct="false"><span class="box" aria-hidden="true">?</span><span data-en="He wants attention from classmates." data-mix="هو عايز انتباه زمايله.">He wants attention from classmates.</span></button></div><div class="verdict" hidden></div>
+<div class="reveal"><h3 style="margin-top:20px" data-en="The analogy — a diary with the lock broken" data-mix="التشبيه — مذكرات قفلها اتكسر">The analogy — a diary with the lock broken</h3>
+<p data-en="Healthy thinking is a locked diary: you know which pages are private. In schizophrenia the lock breaks — pages feel read aloud to the room. The distress is real even though no one is reading; treatment aims to repair the lock, not to argue about the pages.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;" data-mix="التفكير السليم مذكرات مقفولة: عارف أنهي صفحات خاصة. في الفصام القفل بيتكسر — الصفحات تتحس بتتقرا بصوت عالي للأوضة. الضيق حقيقي حتى لو محدش بيقرا؛ والعلاج بيصلّح القفل، مش بيجادل عن الصفحات.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;">Healthy thinking is a locked diary: you know which pages are private. In schizophrenia the lock breaks — pages feel read aloud to the room. The distress is real even though no one is reading; treatment aims to repair the lock, not to argue about the pages.<span class="chip standard">Standard external</span></p>
+<h3 style="margin-top:18px" data-en="The real mechanism — first-rank symptoms" data-mix="الميكانيزم الحقيقي — أعراض المرتبة الأولى">The real mechanism — first-rank symptoms</h3>
+<ol class="chain"><li data-en="&lt;b&gt;Thought broadcasting, insertion, withdrawal&lt;/b&gt; and passivity are first-rank symptoms.&lt;span class=&quot;chip malzama&quot;&gt;Malzama&lt;/span&gt;" data-mix="الـ&lt;span class=&#x27;term&#x27;&gt;thought broadcasting&lt;/span&gt; والإدخال والسحب والسلبية أعراض مرتبة أولى.&lt;span class=&quot;chip malzama&quot;&gt;Malzama&lt;/span&gt;"><b>Thought broadcasting, insertion, withdrawal</b> and passivity are first-rank symptoms.<span class="chip malzama">Malzama</span></li><li data-en="Diagnosis also needs &lt;b&gt;sustained course and functional decline&lt;/b&gt;, with mimics excluded.&lt;span class=&quot;chip malzama&quot;&gt;Malzama&lt;/span&gt;" data-mix="التشخيص محتاج كمان &lt;b&gt;مسار مستمر وتدهور وظيفي&lt;/b&gt;، مع استبعاد المشابهات.&lt;span class=&quot;chip malzama&quot;&gt;Malzama&lt;/span&gt;">Diagnosis also needs <b>sustained course and functional decline</b>, with mimics excluded.<span class="chip malzama">Malzama</span></li><li data-en="It is &lt;b&gt;not&lt;/b&gt; split personality — that is a different disorder.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;" data-mix="هو &lt;b&gt;مش&lt;/b&gt; انقسام شخصية — ده اضطراب تاني.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;">It is <b>not</b> split personality — that is a different disorder.<span class="chip standard">Standard external</span></li><li data-en="Arguing never restores the boundary; treatment and support can.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;" data-mix="الجدال عمره ما بيرجّع الحد؛ العلاج والدعم يقدروا.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;">Arguing never restores the boundary; treatment and support can.<span class="chip standard">Standard external</span></li></ol>
+<p class="say-it" data-en="&lt;b&gt;Say it in one line:&lt;/b&gt; schizophrenia breaks the diary lock — private thoughts feel public." data-mix="&lt;b&gt;قولها في سطر:&lt;/b&gt; الفصام بيكسر قفل المذكرات — الأفكار الخاصة تتحس عامة."><b>Say it in one line:</b> schizophrenia breaks the diary lock — private thoughts feel public.</p></div></section><section class="card predict" data-chapter="2" style="margin-top:28px">
+<span class="tag teal" data-en="Chapter 2 of 3" data-mix="الفصل 2 من 3">Chapter 2 of 3</span>
+<h2 data-en="Volume up and volume down — at once?" data-mix="الصوت يعلى ويوطى — في نفس الوقت؟">Volume up and volume down — at once?</h2>
+<p class="stage-sub" data-en="The same illness adds voices and beliefs, yet subtracts motivation, speech and expression. How can one disease do both?" data-mix="نفس المرض بيضيف أصوات واعتقادات، وبيطرح الدافع والكلام والتعبير. إزاي مرض واحد يعمل الاتنين؟">The same illness adds voices and beliefs, yet subtracts motivation, speech and expression. How can one disease do both?</p>
+<h3 style="margin-top:18px" data-en="Predict: which side disables more over years?" data-mix="توقّع: أنهي ناحية بتعطّل أكتر على السنين؟">Predict: which side disables more over years?</h3>
+<div class="grid two"><button class="opt" type="button" data-correct="false"><span class="box" aria-hidden="true">?</span><span data-en="The added side — louder is worse." data-mix="الناحية المضافة — الأعلى أسوأ.">The added side — louder is worse.</span></button><button class="opt" type="button" data-correct="true"><span class="box" aria-hidden="true">?</span><span data-en="The subtracted side: negative symptoms drive long-term disability." data-mix="الناحية المطروحة: الأعراض السلبية بتدفع التعطيل طويل المدى.">The subtracted side: negative symptoms drive long-term disability.</span></button><button class="opt" type="button" data-correct="false"><span class="box" aria-hidden="true">?</span><span data-en="Neither — schizophrenia does not disable." data-mix="ولا واحدة — الفصام ما بيعطّلش.">Neither — schizophrenia does not disable.</span></button></div><div class="verdict" hidden></div>
+<div class="reveal"><h3 style="margin-top:20px" data-en="The analogy — an orchestra out of balance" data-mix="التشبيه — أوركسترا مش متوازنة">The analogy — an orchestra out of balance</h3>
+<p data-en="Imagine an orchestra where the brass blares (voices, delusions — positive symptoms) while the strings fade to silence (motivation, speech, pleasure — negative symptoms). Turning down the brass helps, but the music only returns when the strings are coaxed back — rehabilitation, family support, graded return to life.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;" data-mix="تخيّل أوركسترا النحاسيات فيها بتزعق (أصوات وضلالات — أعراض إيجابية) والوتريات بتختفي للسكوت (دافع وكلام ومتعة — أعراض سلبية). توطية النحاسيات بتساعد، بس الموسيقى بترجع بس لما الوتريات ترجع بالتدريج — تأهيل ودعم عيلة وعودة متدرجة للحياة.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;">Imagine an orchestra where the brass blares (voices, delusions — positive symptoms) while the strings fade to silence (motivation, speech, pleasure — negative symptoms). Turning down the brass helps, but the music only returns when the strings are coaxed back — rehabilitation, family support, graded return to life.<span class="chip standard">Standard external</span></p>
+<h3 style="margin-top:18px" data-en="The real mechanism — positive, negative, cognitive" data-mix="الميكانيزم الحقيقي — إيجابي وسلبي ومعرفي">The real mechanism — positive, negative, cognitive</h3>
+<ol class="chain"><li data-en="&lt;b&gt;Positive:&lt;/b&gt; hallucinations, delusions, thought disorder — added.&lt;span class=&quot;chip malzama&quot;&gt;Malzama&lt;/span&gt;" data-mix="&lt;b&gt;إيجابي:&lt;/b&gt; هلاوس وضلالات واضطراب تفكير — مضافة.&lt;span class=&quot;chip malzama&quot;&gt;Malzama&lt;/span&gt;"><b>Positive:</b> hallucinations, delusions, thought disorder — added.<span class="chip malzama">Malzama</span></li><li data-en="&lt;b&gt;Negative:&lt;/b&gt; avolition, alogia, anhedonia, flat affect, asociality — subtracted.&lt;span class=&quot;chip malzama&quot;&gt;Malzama&lt;/span&gt;" data-mix="&lt;b&gt;سلبي:&lt;/b&gt; فقدان دافع وكلام ومتعة، وش جامد، انعزال — مطروحة.&lt;span class=&quot;chip malzama&quot;&gt;Malzama&lt;/span&gt;"><b>Negative:</b> avolition, alogia, anhedonia, flat affect, asociality — subtracted.<span class="chip malzama">Malzama</span></li><li data-en="Antipsychotics mainly quiet positive symptoms; monitoring is essential.&lt;span class=&quot;chip malzama&quot;&gt;Malzama&lt;/span&gt;" data-mix="مضادات الذهان بتهدّي الأعراض الإيجابية أساسًا؛ والمتابعة ضرورية.&lt;span class=&quot;chip malzama&quot;&gt;Malzama&lt;/span&gt;">Antipsychotics mainly quiet positive symptoms; monitoring is essential.<span class="chip malzama">Malzama</span></li><li data-en="Psychosocial rehabilitation rebuilds function and strings.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;" data-mix="التأهيل النفسي الاجتماعي بيبني الوظيفة والوتريات.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;">Psychosocial rehabilitation rebuilds function and strings.<span class="chip standard">Standard external</span></li></ol>
+<p class="say-it" data-en="&lt;b&gt;Say it in one line:&lt;/b&gt; turn down the brass, coax back the strings — both are treatment." data-mix="&lt;b&gt;قولها في سطر:&lt;/b&gt; وطّي النحاسيات، ورجّع الوتريات — الاتنين علاج."><b>Say it in one line:</b> turn down the brass, coax back the strings — both are treatment.</p></div></section><section class="card predict" data-chapter="3" style="margin-top:28px">
+<span class="tag teal" data-en="Chapter 3 of 3" data-mix="الفصل 3 من 3">Chapter 3 of 3</span>
+<h2 data-en="Is recovery actually possible?" data-mix="التعافي ممكن فعلًا؟">Is recovery actually possible?</h2>
+<p class="stage-sub" data-en="The word schizophrenia sounds like a life sentence. Yet clinics know graduates, parents and workers with the diagnosis. Which is true?" data-mix="كلمة فصام شكلها حكم مؤبد. ومع ذلك العيادات تعرف خريجين وآباء وموظفين بالتشخيص ده. أنهي الصح؟">The word schizophrenia sounds like a life sentence. Yet clinics know graduates, parents and workers with the diagnosis. Which is true?</p>
+<h3 style="margin-top:18px" data-en="Predict: what most improves long-term outcome?" data-mix="توقّع: إيه أكتر حاجة بتحسّن النتيجة طويلة المدى؟">Predict: what most improves long-term outcome?</h3>
+<div class="grid two"><button class="opt" type="button" data-correct="false"><span class="box" aria-hidden="true">?</span><span data-en="Nothing — outcome is fixed at diagnosis." data-mix="ولا حاجة — النتيجة ثابتة عند التشخيص.">Nothing — outcome is fixed at diagnosis.</span></button><button class="opt" type="button" data-correct="true"><span class="box" aria-hidden="true">?</span><span data-en="Early treatment, maintenance, family support, rehabilitation and physical health care together." data-mix="العلاج البدري والاستمرار ودعم العيلة والتأهيل ورعاية الصحة الجسدية سوا.">Early treatment, maintenance, family support, rehabilitation and physical health care together.</span></button><button class="opt" type="button" data-correct="false"><span class="box" aria-hidden="true">?</span><span data-en="Stopping medication as soon as voices fade." data-mix="وقف الدوا أول ما الأصوات تهدى.">Stopping medication as soon as voices fade.</span></button></div><div class="verdict" hidden></div>
+<div class="reveal"><h3 style="margin-top:20px" data-en="The analogy — diabetes of the mind? Careful." data-mix="التشبيه — سكر العقل؟ بحذر.">The analogy — diabetes of the mind? Careful.</h3>
+<p data-en="Like diabetes, schizophrenia is often long-term, relapsing without treatment, and manageable with medication, monitoring and lifestyle — but the analogy ends there: brains are not pancreases, and stigma is heavier. The useful part is hope with structure: early help, relapse signature, crisis plan, physical health parity.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;" data-mix="زي السكر، الفصام غالبًا طويل المدى، بينتكس من غير علاج، وبيتدار بالدوا والمتابعة ونمط الحياة — بس التشبيه بيقف هنا: المخ مش بنكرياس، والوصمة أتقل. الجزء المفيد هو الأمل مع البنية: مساعدة بدري، بصمة انتكاس، خطة أزمة، ومساواة في الصحة الجسدية.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;">Like diabetes, schizophrenia is often long-term, relapsing without treatment, and manageable with medication, monitoring and lifestyle — but the analogy ends there: brains are not pancreases, and stigma is heavier. The useful part is hope with structure: early help, relapse signature, crisis plan, physical health parity.<span class="chip standard">Standard external</span></p>
+<h3 style="margin-top:18px" data-en="The real mechanism — course and care" data-mix="الميكانيزم الحقيقي — المسار والرعاية">The real mechanism — course and care</h3>
+<ol class="chain"><li data-en="Shorter &lt;b&gt;duration of untreated psychosis&lt;/b&gt; associates with better outcome.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;" data-mix="قصر &lt;b&gt;مدة الذهان غير المعالج&lt;/b&gt; مرتبط بنتيجة أحسن.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;">Shorter <b>duration of untreated psychosis</b> associates with better outcome.<span class="chip standard">Standard external</span></li><li data-en="&lt;b&gt;Maintenance treatment&lt;/b&gt; prevents relapse; stopping is gradual and shared.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;" data-mix="&lt;b&gt;علاج الاستمرار&lt;/b&gt; بيمنع الانتكاس؛ والوقف تدريجي ومشترك.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;"><b>Maintenance treatment</b> prevents relapse; stopping is gradual and shared.<span class="chip standard">Standard external</span></li><li data-en="Family psychoeducation and relapse-signature plans catch episodes early.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;" data-mix="تثقيف العيلة وخطط بصمة الانتكاس بيلقطوا النوبات بدري.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;">Family psychoeducation and relapse-signature plans catch episodes early.<span class="chip standard">Standard external</span></li><li data-en="Physical health care matters: cardiovascular disease drives early mortality.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;" data-mix="رعاية الصحة الجسدية مهمة: أمراض القلب بتدفع الوفاة المبكرة.&lt;span class=&quot;chip standard&quot;&gt;Standard external&lt;/span&gt;">Physical health care matters: cardiovascular disease drives early mortality.<span class="chip standard">Standard external</span></li></ol>
+<p class="say-it" data-en="&lt;b&gt;Say it in one line:&lt;/b&gt; schizophrenia is serious and treatable — early, sustained, whole-person care changes the ending." data-mix="&lt;b&gt;قولها في سطر:&lt;/b&gt; الفصام خطير وقابل للعلاج — رعاية بدري ومستمرة وشاملة بتغيّر النهاية."><b>Say it in one line:</b> schizophrenia is serious and treatable — early, sustained, whole-person care changes the ending.</p></div></section>
+<section class="card score-hero" id="finale" hidden><p class="dx" data-en="Now you can explain &lt;span&gt;schizophrenia&lt;/span&gt; without stigma or myths." data-mix="دلوقتي تقدر تشرح &lt;span class=&#x27;term&#x27;&gt;schizophrenia&lt;/span&gt; من غير وصمة أو خرافات.">Now you can explain <span>schizophrenia</span> without stigma or myths.</p>
+<div class="btn-row" style="justify-content:center"><button class="btn ghost" type="button" onclick="location.reload()">Start again</button></div></section>
+<footer><p><a href="index.html">← MedVerse home</a> · <a href="psych-schizophrenia-mystery.html">Mystery</a> · <a href="psych-schizophrenia-osce.html">OSCE</a> · <a href="psych-schizophrenia-explain.html">Explain</a></p>
+<p><b>MedVerse · Explain the Impossible — Psychiatry: Schizophrenia.</b> An educational explainer, not medical advice. Recovery is real and individual: many people with schizophrenia study, work and raise families with treatment and support.</p>
+<p>Sources: <span class="chip malzama">Malzama</span> topic from the Malzama / course material · <span class="chip standard">Standard external</span> standard reference beyond it. No invented numbers and no doses are given.</p></footer>
+</div><script>
+(function(){
+"use strict";var lang='en',answered={},correct=0,total=document.querySelectorAll('.predict').length;
+function shuffled(a){var o=a.slice();for(var i=o.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=o[i];o[i]=o[j];o[j]=t}return o}
+document.querySelectorAll('.predict .grid').forEach(function(g){shuffled([].slice.call(g.children)).forEach(function(c){g.appendChild(c)})});
+var STR={en:{listen:'Listen — the whole topic in about a minute',voice:'Audio narration: Aria voice — Vanessa was unavailable for this render.',good:'<b>Exactly right.</b> Now see it as an everyday picture, then as the real mechanism.',miss:'<b>Good guess — here is the twist.</b> The highlighted answer is the one that holds up. The analogy below shows why.'},
+mix:{listen:'اسمع — الموضوع كله في حوالي دقيقة',voice:'التعليق الصوتي: صوت Aria — صوت Vanessa ماكانش متاح في التسجيل ده.',good:'<b>صح بالظبط.</b> دلوقتي شوفها صورة من الحياة اليومية، وبعدين الميكانيزم الحقيقي.',miss:'<b>تخمين كويس — بس في لفة هنا.</b> الإجابة المتعلّمة هي اللي بتصمد. التشبيه اللي تحت بيوريك ليه.'}};
+function hud(){document.getElementById('hud-score').textContent=correct+' / '+total;
+ document.querySelectorAll('#hud-progress span').forEach(function(s,i){s.className=answered[i+1]?'done':(i===Object.keys(answered).length?'now':'')});
+ if(Object.keys(answered).length===total)document.getElementById('finale').hidden=false;}
+function verdict(card){var v=card.querySelector('.verdict');if(!card.dataset.verdict)return;
+ v.className='verdict '+card.dataset.verdict;v.innerHTML=STR[lang][card.dataset.verdict];}
+function setLang(l){lang=l;document.body.classList.toggle('mix',l==='mix');
+ document.documentElement.lang=l==='mix'?'ar':'en';
+ document.querySelectorAll('.lang-btn').forEach(function(b){var on=b.dataset.lang===l;b.setAttribute('aria-pressed',on?'true':'false')});
+ document.querySelectorAll('[data-en]').forEach(function(e){e.innerHTML=e.dataset[l];
+   if(l==='mix'){e.setAttribute('dir','rtl');e.setAttribute('lang','ar')}else{e.removeAttribute('dir');e.removeAttribute('lang')}});
+ document.querySelectorAll('.audio-label').forEach(function(e){e.textContent=STR[l].listen});
+ document.getElementById('voice-note').textContent=STR[l].voice;
+ document.querySelectorAll('.audio-box audio').forEach(function(a){var src=a.getAttribute('data-'+l);
+   if(a.getAttribute('src')!==src){var was=!a.paused;a.pause();a.setAttribute('src',src);a.load();if(was){var p=a.play();if(p&&p.catch)p.catch(function(){})}}});
+ document.querySelectorAll('.predict').forEach(verdict);
+ try{localStorage.setItem('medverse-lang',l)}catch(e){}}
+document.querySelectorAll('.lang-btn').forEach(function(b){b.onclick=function(){setLang(b.dataset.lang)}});
+document.querySelectorAll('.predict').forEach(function(card){
+ var ch=card.dataset.chapter;
+ card.querySelectorAll('.opt').forEach(function(opt){opt.onclick=function(){
+  if(answered[ch])return;answered[ch]=true;
+  var right=opt.dataset.correct==='true';if(right)correct++;
+  card.querySelectorAll('.opt').forEach(function(o){o.disabled=true;
+    if(o.dataset.correct==='true')o.classList.add('right');else if(o===opt)o.classList.add('wrong')});
+  card.dataset.verdict=right?'good':'miss';
+  var v=card.querySelector('.verdict');v.hidden=false;verdict(card);
+  card.querySelector('.reveal').classList.add('open');hud();
+  card.querySelector('.reveal').scrollIntoView({behavior:'smooth',block:'nearest'});
+ }});
+});
+try{if(localStorage.getItem('medverse-lang')==='mix')setLang('mix')}catch(e){}
+hud();
+})();
+</script></body></html>
