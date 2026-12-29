@@ -301,14 +301,14 @@
   <section class="card finale" id="finale" hidden>
     <div class="big" data-mix="finale_h">Now you can explain late pregnancy bleeding<br/>without a single <span>medical word</span>.</div>
     <p id="finale-text"></p>
-    <div class="audio-box"><span class="audio-label" data-mix="audiolabel">Listen — the whole topic in about a minute</span><audio controls preload="metadata" src="audio/ob-late-pregnancy-bleeding-en.mp3" data-en="audio/ob-late-pregnancy-bleeding-en.mp3" data-mix="audio/ob-late-pregnancy-bleeding-mix.mp3" aria-label="Audio explanation: Late Pregnancy Bleeding"></audio></div>
+    
     <div class="btn-row" style="justify-content:center"><button class="btn ghost" id="reset" type="button" data-mix="restart">Start again</button></div>
     <nav class="crosslinks" aria-label="Other modes for this topic"><a href="ob-late-pregnancy-bleeding-mystery.html">Clinical Mystery — Late Pregnancy Bleeding</a><a href="ob-late-pregnancy-bleeding-osce.html">AI OSCE — Late Pregnancy Bleeding</a><a href="index.html">MedVerse home</a></nav>
   </section>
   <footer>
     <p data-mix="foot1"><b>MedVerse · Explain the Impossible — OB/GYN: Late Pregnancy Bleeding.</b> An educational explainer, not medical advice. Bleeding in pregnancy is an emergency until assessed. Analogies simplify; the mechanism under each one is the part to trust.</p>
     <p data-mix="foot2">Sources: <span class="chip malzama">Malzama</span> OB/GYN course handouts — <i>Late pregnancy bleeding</i> and <i>Bleeding in late pregnancy</i> case scenarios (handouts-old archive). Every number below is from those handouts; the patients&rsquo; own readings are part of the fictional cases.</p>
-    <p class="voice-note" id="voice-note">Audio narration: Aria voice — Vanessa was unavailable for this render.</p>
+
   </footer>
 </div>
 <script>
@@ -370,7 +370,6 @@
        try{a.currentTime=Math.min(t,a.duration||t)}catch(e){} if(wasPlaying)a.play();});
    });
    var vn=document.getElementById("voice-note");
-   if(vn)vn.textContent=l==="mix"?"التعليق الصوتي: صوت Aria — صوت Vanessa ماكانش متاح في التسجيل ده.":"Audio narration: Aria voice — Vanessa was unavailable for this render.";
  }
  document.querySelectorAll(".lang-btn").forEach(function(b){
    b.addEventListener("click",function(){setLang(b.getAttribute("data-lang"))});});
