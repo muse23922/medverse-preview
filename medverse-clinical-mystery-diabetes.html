@@ -1,0 +1,785 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="dark"/>
+<link rel="icon" href="data:,"/>
+<title>MedVerse Clinical Mystery — Diabetes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c1116; --bg2:#10171f; --panel:#141d26; --panel2:#18232e;
+    --line:#263442; --line-soft:#1d2936;
+    --ink:#edf3f6; --muted:#a7b6c1; --faint:#7e919f;
+    --teal:#4fb3a9; --teal-dim:#17332f; --amber:#d9a45b; --amber-dim:#352a18;
+    --rose:#d97b7b; --rose-dim:#372022; --blue:#7fa8c9;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink);
+    background:
+      radial-gradient(900px 480px at 85% -120px, rgba(79,179,169,.14), transparent 60%),
+      radial-gradient(700px 420px at 0% 240px, rgba(127,168,201,.08), transparent 60%),
+      var(--bg);
+    font-family:"Manrope", system-ui, sans-serif;
+    font-size:16px; line-height:1.7;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  .wrap{max-width:1020px; margin:0 auto; padding:0 18px 56px}
+  button{font:inherit; cursor:pointer; min-height:44px}
+  button:focus-visible, a:focus-visible{outline:2px solid var(--teal); outline-offset:2px}
+  [tabindex="-1"]:focus{outline:none}
+
+  /* ---------- source chips ---------- */
+  .chip{display:inline-flex; align-items:center; gap:5px; vertical-align:middle;
+    font-size:.72rem; font-weight:700; line-height:1; padding:4px 8px; border-radius:999px;
+    border:1px solid; white-space:nowrap; margin-inline-start:6px}
+  .chip::before{content:""; width:6px; height:6px; border-radius:50%; background:currentColor}
+  .chip.malzama{color:var(--teal); background:var(--teal-dim); border-color:rgba(79,179,169,.4)}
+  .chip.standard{color:var(--amber); background:var(--amber-dim); border-color:rgba(217,164,91,.4)}
+  .val{font-weight:800; color:var(--ink); white-space:nowrap}
+  .unit{color:var(--faint); font-size:.85em}
+
+  /* ---------- HUD ---------- */
+  .hud{position:sticky; top:0; z-index:20; margin:0 -18px; padding:12px 18px 10px;
+    background:rgba(12,17,22,.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--line-soft)}
+  .hud-row{display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center; justify-content:space-between}
+  .hud .brand{color:var(--faint); font-size:.85rem; font-weight:600}
+  .hud .brand b{color:var(--teal)}
+  .hud-stats{display:flex; gap:8px; flex-wrap:wrap}
+  .stat{display:inline-flex; align-items:center; gap:7px; padding:5px 12px; border-radius:999px;
+    border:1px solid var(--line); background:var(--panel); font-size:.88rem; color:var(--muted); font-weight:600}
+  .stat b{color:var(--ink); font-weight:800}
+  .stat .dot{width:8px;height:8px;border-radius:50%;background:var(--amber)}
+  .stat.score .dot{background:var(--teal)}
+  .progress{display:flex; gap:6px; margin-top:10px}
+  .progress span{flex:1; height:6px; border-radius:999px; background:var(--line-soft)}
+  .progress span.done{background:var(--teal)}
+  .progress span.now{background:var(--amber)}
+  .hud-stage{color:var(--faint); font-size:.8rem; margin-top:6px; font-weight:600}
+
+  /* ---------- hero / intro ---------- */
+  .hero{padding:30px 0 6px}
+  .crumb{display:flex; flex-wrap:wrap; gap:8px; align-items:center; color:var(--faint); font-size:.85rem; margin-bottom:12px}
+  .crumb .dot{width:4px;height:4px;border-radius:50%;background:var(--faint)}
+  .crumb .here{color:var(--teal); font-weight:700}
+  h1{font-size:clamp(1.9rem,5.6vw,3.1rem); line-height:1.2; margin:0 0 8px; font-weight:800}
+  .lede{color:var(--muted); max-width:44rem; margin:0; font-size:1.02rem}
+  .trace{display:block; width:100%; height:64px; margin-top:18px}
+  .trace path{stroke:var(--teal); stroke-width:2.5; fill:none; stroke-linecap:round;
+    stroke-dasharray:1400; stroke-dashoffset:1400; animation:draw 3.2s ease forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .legend{display:flex; flex-wrap:wrap; gap:10px 22px; margin-top:14px; padding:14px 16px;
+    background:var(--panel); border:1px solid var(--line-soft); border-radius:14px; font-size:.9rem; color:var(--muted)}
+  .legend b{color:var(--ink)}
+
+  .card{background:linear-gradient(180deg,var(--panel2),var(--panel)); border:1px solid var(--line-soft);
+    border-radius:var(--radius); padding:18px}
+  .card h3{margin:0 0 8px; font-size:1.08rem}
+  .card p{margin:0; color:var(--muted)}
+  .tag{display:inline-block; font-size:.78rem; font-weight:800; padding:3px 10px; border-radius:999px; margin-bottom:10px}
+  .tag.rose{color:var(--rose); background:var(--rose-dim)}
+  .tag.amber{color:var(--amber); background:var(--amber-dim)}
+  .tag.teal{color:var(--teal); background:var(--teal-dim)}
+  .tag.blue{color:var(--blue); background:rgba(127,168,201,.12)}
+
+  .case-card{margin-top:22px; border-color:rgba(217,123,123,.35)}
+  .case-card .present{font-size:1.12rem; color:var(--ink); line-height:1.65}
+  .vitals-strip{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}
+  .vitals-strip span{border:1px solid var(--line); border-radius:999px; padding:5px 12px; font-size:.88rem; color:var(--muted)}
+  .how{margin-top:14px}
+  .how ol{margin:8px 0 0; padding-inline-start:22px; color:var(--muted)}
+  .how li{margin:5px 0}
+  .how b{color:var(--ink)}
+
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:12px 22px; border-radius:14px; border:1px solid rgba(79,179,169,.5);
+    background:var(--teal-dim); color:var(--ink); font-weight:800; font-size:1rem}
+  .btn:hover:not(:disabled){border-color:var(--teal)}
+  .btn:disabled{opacity:.45; cursor:not-allowed}
+  .btn.ghost{background:transparent; border-color:var(--line); color:var(--muted); font-weight:700}
+  .btn-row{display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; align-items:center}
+  .pick-count{color:var(--faint); font-size:.92rem; font-weight:600}
+
+  /* ---------- stage ---------- */
+  .stage-head{margin-top:28px}
+  .stage-head .no{color:var(--teal); font-weight:800; font-size:.9rem}
+  h2{font-size:1.5rem; margin:2px 0 4px; line-height:1.35}
+  .stage-sub{color:var(--muted); margin:0 0 6px; max-width:46rem}
+  .diff{font-size:.82rem; color:var(--amber); font-weight:700}
+  .grid{display:grid; grid-template-columns:1fr; gap:14px; margin-top:16px}
+  .opt{text-align:start; width:100%; color:var(--ink);
+    background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line-soft); border-radius:var(--radius); padding:16px 18px;
+    display:flex; gap:12px; align-items:flex-start; line-height:1.55}
+  .opt:hover:not(:disabled){border-color:var(--line)}
+  .opt .box{flex:0 0 auto; width:26px; height:26px; border-radius:8px; margin-top:2px;
+    border:1.5px solid var(--line); display:grid; place-items:center;
+    font-weight:800; font-size:.85rem; color:var(--teal); background:var(--bg2)}
+  .opt .opt-title{font-weight:700; display:block}
+  .opt .opt-hint{color:var(--faint); font-size:.9rem; display:block; margin-top:2px}
+  .opt[aria-pressed="true"]{border-color:var(--teal); background:linear-gradient(180deg,#1a2b30,var(--panel))}
+  .opt[aria-pressed="true"] .box{background:var(--teal-dim); border-color:var(--teal)}
+  .opt:disabled{cursor:default; opacity:1}
+  .opt.revealed-clue{border-color:rgba(79,179,169,.55)}
+  .opt.revealed-useful{border-color:rgba(127,168,201,.5)}
+  .opt.revealed-low{border-color:rgba(217,164,91,.45)}
+  .opt.revealed-wrong{border-color:rgba(217,123,123,.55)}
+  .opt .result{margin-top:10px; padding-top:10px; border-top:1px dashed var(--line-soft); color:var(--muted); display:block}
+  .opt .result b{color:var(--ink)}
+  .opt .verdict-line{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:10px}
+  .pts{font-weight:800; font-size:.85rem; padding:3px 10px; border-radius:999px}
+  .pts.good{color:var(--teal); background:var(--teal-dim)}
+  .pts.mid{color:var(--blue); background:rgba(127,168,201,.12)}
+  .pts.zero{color:var(--amber); background:var(--amber-dim)}
+  .clue-badge{font-weight:800; font-size:.8rem; color:var(--amber)}
+  .missed{margin-top:16px; border-color:rgba(217,164,91,.4)}
+  .missed ul{margin:8px 0 0; padding-inline-start:20px; color:var(--muted)}
+  .missed b{color:var(--ink)}
+  .stage-score{margin-top:16px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;
+    padding:14px 16px; background:var(--panel); border:1px solid var(--line-soft); border-radius:14px; color:var(--muted)}
+  .stage-score b{color:var(--ink)}
+
+  /* ranking */
+  .rank-list{display:grid; gap:10px; margin-top:16px}
+  .rank-slot{display:flex; gap:12px; align-items:center; padding:12px 16px; border-radius:14px;
+    border:1px dashed var(--line); color:var(--faint); min-height:52px; font-weight:600}
+  .rank-slot.filled{border-style:solid; border-color:rgba(79,179,169,.5); color:var(--ink); background:var(--panel)}
+  .rank-slot .rn{flex:0 0 auto; width:30px; height:30px; border-radius:9px; display:grid; place-items:center;
+    background:var(--teal-dim); color:var(--teal); font-weight:800}
+  .rank-slot .pts{margin-inline-start:auto}
+
+  /* verdict */
+  .score-hero{text-align:center; padding:30px 18px; margin-top:24px; border-color:rgba(79,179,169,.4)}
+  .score-big{font-size:clamp(3rem,10vw,4.6rem); font-weight:800; line-height:1; color:var(--teal)}
+  .score-big small{font-size:1.3rem; color:var(--faint); font-weight:700}
+  .grade{font-size:1.15rem; font-weight:800; margin-top:8px}
+  .dx{font-size:1.25rem; font-weight:800; line-height:1.5; margin-top:14px}
+  .dx span{color:var(--teal)}
+  .table-card{padding:6px 0; overflow:hidden; margin-top:14px}
+  table{width:100%; border-collapse:collapse; font-size:.96rem}
+  caption{text-align:start; padding:12px 18px 4px; color:var(--faint); font-size:.88rem}
+  th,td{padding:12px 14px; text-align:start; vertical-align:top; border-top:1px solid var(--line-soft)}
+  thead th{border-top:0; color:var(--muted); font-size:.88rem}
+  tbody th{color:var(--ink)}
+  td{color:var(--muted)}
+  td .cell{display:flex; flex-direction:column; align-items:flex-start; gap:4px}
+  .trap{display:flex; gap:12px; align-items:flex-start}
+  .trap .mark{flex:0 0 auto; width:30px; height:30px; border-radius:9px; display:grid; place-items:center;
+    background:var(--rose-dim); color:var(--rose); font-weight:800; margin-top:3px}
+  .review{margin-top:14px; display:grid; gap:0}
+  .review-item{display:flex; gap:12px; align-items:flex-start; padding:13px 2px; border-top:1px solid var(--line-soft)}
+  .review-item:first-child{border-top:0}
+  .review-item .body{flex:1; min-width:0}
+  .review-item .where{color:var(--faint); font-size:.8rem; font-weight:700}
+  .review-item .what{font-weight:700}
+  .review-item .why{color:var(--muted); font-size:.93rem}
+  .review-item .pts{flex:0 0 auto; margin-top:2px}
+  .section-title{margin-top:34px}
+  footer{margin-top:48px; padding-top:20px; border-top:1px solid var(--line-soft); color:var(--faint); font-size:.9rem}
+  footer p{margin:4px 0}
+
+  @media (min-width:760px){
+    .wrap{padding:0 28px 64px}
+    .hud{margin-inline:-28px; padding-inline:28px}
+    .grid.two{grid-template-columns:1fr 1fr}
+    td .cell{flex-direction:row; align-items:center; gap:8px; flex-wrap:wrap}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .trace path{animation:none; stroke-dashoffset:0}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hud" role="region" aria-label="Game progress">
+    <div class="hud-row">
+      <span class="brand"><b>MedVerse</b> · Clinical Mystery · Diabetes</span>
+      <span class="hud-stats">
+        <span class="stat"><span class="dot"></span>Clues <b id="hud-clues">0 / 10</b></span>
+        <span class="stat score"><span class="dot"></span>Score <b id="hud-score">0 / 100</b></span>
+      </span>
+    </div>
+    <div class="progress" id="hud-progress" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="hud-stage" id="hud-stage">The case file is open — diagnosis unknown.</div>
+  </div>
+
+  <main id="app"></main>
+
+  <footer>
+    <p>MedVerse · Clinical Mystery — Module 4, Diabetes. A fictional patient, built for education only; real treatment decisions follow the patient's case and current guidelines.</p>
+    <p>Every medical number is labelled with its source: <span class="chip malzama">Malzama</span> from our Malzama, built from the handout, or <span class="chip standard">Standard external</span> a standard value from an external reference. The patient's own readings are part of the fictional case.</p>
+  </footer>
+</div>
+
+<script>
+"use strict";
+var STD = '<span class="chip standard">Standard external</span>';
+var MAL = '<span class="chip malzama">Malzama</span>';
+
+/* ---------------- case data ----------------
+   Scoring, max 100:
+   Stage 1 history 18 · Stage 2 exam 18 · Stage 3 investigations 20
+   Stage 4 ranking 16 · Stage 5 diagnosis 10 + precipitant 6 · Stage 6 first move 12 */
+var STAGES = [
+{
+  no:"Stage 1 of 6", title:"History — ask the right questions",
+  diff:"Difficulty: warm-up — but every question you spend is one you cannot spend elsewhere.",
+  sub:"You may ask 4 of these 6 questions. Choose the ones that separate a metabolic emergency from a surgical abdomen and a simple infection.",
+  pick:4, pickLabel:"questions",
+  options:[
+    { id:"osmotic", title:"Thirst, urination and weight change",
+      hint:"“Have you been drinking or passing urine more than usual? Any weight loss?”",
+      pts:5, kind:"clue",
+      result:"<b>Yes to all three.</b> For about three weeks he has had polyuria and polydipsia, and he has lost <span class=\"val\">6 kg</span> without trying.",
+      why:"The osmotic triad — polyuria, polydipsia, weight loss — is the classic history of uncontrolled hyperglycemia, weeks before he ever reached the emergency department." },
+    { id:"urinary", title:"Urinary symptoms and fever",
+      hint:"“Any burning when you pass urine? Fever or shivering?”",
+      pts:5, kind:"clue",
+      result:"<b>Burning on urination and fever for three days</b> — it started before the vomiting did.",
+      why:"A precipitant clue. Infection is the commonest trigger that tips insulin deficiency into a full crisis, so this history points at what set the case off." },
+    { id:"background", title:"Past history, medications and family history",
+      hint:"“Any diabetes or other illness? Any regular medication? Diabetes in the family?”",
+      pts:5, kind:"clue",
+      result:"<b>No known diabetes, no medications at all.</b> His mother has Type 2 diabetes.",
+      why:"A first-presentation clue. Nothing to miss, nothing to blame on a drug — whatever this is, it is declaring itself for the first time, and the mother's Type 2 is a distractor, not the answer." },
+    { id:"pain", title:"Character of the pain and vomiting",
+      hint:"“Where exactly is the pain? Does it move? How often have you vomited?”",
+      pts:3, kind:"useful",
+      result:"Diffuse, crampy pain all over the abdomen for two days, with repeated vomiting. It does not localise, and it does not radiate.",
+      why:"Useful context: diffuse, non-localising pain fits a metabolic cause better than a single inflamed organ — but on its own it cannot make the diagnosis." },
+    { id:"travel", title:"Recent travel and food",
+      hint:"“Any travel, new foods, or anyone else ill at home?”",
+      pts:0, kind:"low",
+      result:"No travel, no suspect food, nobody else at home is ill.",
+      why:"Low yield here. Gastroenteritis does not explain fast, deep breathing in a dry patient — this question spent a move the osmotic triad needed." },
+    { id:"habits", title:"Smoking and alcohol",
+      hint:"“Do you smoke? How much alcohol do you drink?”",
+      pts:0, kind:"low",
+      result:"Non-smoker, no alcohol.",
+      why:"Low yield in this presentation. Worth knowing in general, but it does nothing to explain two days of vomiting with that breathing pattern." }
+  ]
+},
+{
+  no:"Stage 2 of 6", title:"Examination — hands, eyes, nose",
+  diff:"Difficulty: rising — three moves only, and one of them is a trap for the thorough.",
+  sub:"You may perform 3 of these 6 examinations. The patient is dry and breathing fast and deep — examine what changes your differential.",
+  pick:3, pickLabel:"examinations",
+  options:[
+    { id:"vitals", title:"Vital signs and hydration",
+      hint:"Respiratory rate and depth, pulse, blood pressure, temperature, mucous membranes.",
+      pts:6, kind:"clue",
+      result:"Respiratory rate <span class=\"val\">32/min</span> and <b>deep — Kussmaul breathing</b>. Pulse <span class=\"val\">124/min</span>, BP <span class=\"val\">96/60</span> <span class=\"unit\">mmHg</span>, temperature <span class=\"val\">38.1°C</span>. Mouth and skin are dry.",
+      why:"Kussmaul breathing is the lungs blowing off CO₂ to compensate for metabolic acidosis. Add tachycardia, borderline pressure, fever and dryness, and this is a dehydrated, acidotic, infected patient — not a simple abdomen." },
+    { id:"breath", title:"Smell the breath",
+      hint:"Lean in while he breathes out.",
+      pts:6, kind:"clue",
+      result:"<b>Sweet, fruity — acetone breath.</b>",
+      why:"Acetone on the breath means ketones are being produced in quantity. Combined with Kussmaul breathing, ketoacidosis moves to the top of the list before a single lab returns." },
+    { id:"abdomen", title:"Abdominal examination",
+      hint:"Inspection, palpation, guarding, rebound, bowel sounds.",
+      pts:6, kind:"clue",
+      result:"<b>Diffuse tenderness, but no guarding, no rebound — no peritonism.</b> Bowel sounds present.",
+      why:"Pain without peritonism argues against a surgical abdomen. Ketoacidosis itself causes diffuse abdominal pain and vomiting, and operating on it would be the classic error." },
+    { id:"chest", title:"Chest examination",
+      hint:"Auscultation and percussion.",
+      pts:2, kind:"useful",
+      result:"Chest is clear. No crackles, no wheeze — the fast breathing is not coming from the lungs.",
+      why:"A useful negative: it pushes the breathing problem back to compensation for acidosis rather than pneumonia or pulmonary edema." },
+    { id:"neuro", title:"Full neurological examination",
+      hint:"Cranial nerves, tone, power, reflexes, coordination.",
+      pts:0, kind:"low",
+      result:"Alert and oriented, no focal signs. The full examination adds nothing new.",
+      why:"Low yield as a full routine here. He is alert; a brief consciousness check matters, but a complete neuro exam spends a move this case needs elsewhere." },
+    { id:"fundus", title:"Fundoscopy",
+      hint:"Dilate the pupils and examine both fundi.",
+      pts:0, kind:"wrong",
+      result:"You spend several minutes on the fundi of a vomiting, acidotic patient. Nothing you see changes the next hour.",
+      why:"Wrong priority. Fundoscopy belongs to chronic diabetic follow-up, not to a patient who needs fluids, labs and a diagnosis now." }
+  ]
+},
+{
+  no:"Stage 3 of 6", title:"Investigations — four tests, no more",
+  diff:"Difficulty: harder — two of these are expensive detours dressed as thoroughness.",
+  sub:"Order 4 of these 6 investigations. Results come back immediately; choose the ones that confirm the mechanism and find the trigger.",
+  pick:4, pickLabel:"investigations",
+  options:[
+    { id:"glucose", title:"Capillary glucose and ketones",
+      hint:"Bedside, one minute.",
+      pts:5, kind:"clue",
+      result:"Glucose <span class=\"val\">486</span> <span class=\"unit\">mg/dL</span>" + STD + " and <b>ketones high</b>.",
+      why:"Hyperglycemia with high ketones is the core of diabetic ketoacidosis. A random glucose <span class=\"val\">≥200</span> <span class=\"unit\">mg/dL</span>" + MAL + " with classic symptoms already diagnoses diabetes — here it is far beyond that, with ketones on top." },
+    { id:"vbg", title:"Venous blood gas",
+      hint:"pH and bicarbonate.",
+      pts:5, kind:"clue",
+      result:"pH <span class=\"val\">7.12</span>" + STD + ", HCO₃⁻ <span class=\"val\">8</span> <span class=\"unit\">mEq/L</span>" + STD + ".",
+      why:"A severe metabolic acidosis, exactly what the Kussmaul breathing was compensating for. Acidosis plus ketones is what separates DKA from HHS." },
+    { id:"electrolytes", title:"Electrolytes and kidney function",
+      hint:"Sodium, potassium, creatinine.",
+      pts:5, kind:"clue",
+      result:"K⁺ <span class=\"val\">5.1</span> <span class=\"unit\">mmol/L</span>" + STD + ", Na⁺ <span class=\"val\">132</span> <span class=\"unit\">mmol/L</span>" + STD + ", creatinine raised.",
+      why:"You now know the potassium before anyone reaches for insulin — essential, because insulin drives K⁺ into cells. Total-body potassium is depleted in DKA even when the serum value looks normal or high, and the raised creatinine reflects dehydration." },
+    { id:"urine", title:"Urinalysis",
+      hint:"Dipstick: glucose, ketones, leukocytes, nitrites.",
+      pts:5, kind:"clue",
+      result:"<b>Glucose and ketones present — and leukocytes and nitrites too.</b>",
+      why:"Two stories in one dipstick: the metabolic crisis (glucose, ketones) and its trigger (leukocytes, nitrites point to a urinary tract infection, matching the burning and fever)." },
+    { id:"ct", title:"CT abdomen",
+      hint:"To “rule out” a surgical cause.",
+      pts:0, kind:"low",
+      result:"CT is normal. No appendicitis, no perforation, no collection — and the patient spent that time away from fluids and monitoring.",
+      why:"A detour. Diffuse tenderness without peritonism, acetone breath and Kussmaul breathing already pointed away from the abdomen; the scan only confirmed it, late." },
+    { id:"cxr", title:"Chest X-ray",
+      hint:"To look for a chest source of infection.",
+      pts:0, kind:"low",
+      result:"Chest X-ray is clear.",
+      why:"Low yield: the chest was clear on examination and the fever already has a urinary explanation. This slot belonged to a test that confirms the mechanism." }
+  ]
+}
+];
+
+var RANK_ITEMS = [
+  { id:"sepsis", label:"Sepsis alone (from a urinary infection)", correctPos:4, pts:3,
+    why:"Sepsis is present as the trigger, but alone it does not explain acetone breath, Kussmaul breathing or high ketones." },
+  { id:"surgical", label:"Acute surgical abdomen (e.g. appendicitis)", correctPos:3, pts:3,
+    why:"Diffuse tenderness with no peritonism argues against a surgical abdomen — and ketoacidosis itself causes abdominal pain." },
+  { id:"hhs", label:"Hyperosmolar hyperglycemic state (HHS)", correctPos:2, pts:4,
+    why:"HHS shares the hyperglycemia and dehydration, but ketones and acidosis separate DKA from HHS — in HHS there is no ketoacidosis." },
+  { id:"dka", label:"Diabetic ketoacidosis (DKA)", correctPos:1, pts:6,
+    why:"Hyperglycemia, high ketones, pH 7.12, Kussmaul breathing and acetone breath — every clue converges on DKA." }
+];
+
+var DIAGNOSIS = {
+  title:"Commit to a diagnosis",
+  sub:"No more tests. Name the diagnosis that explains the breathing, the pain, the dryness and the labs — all of it, not most of it.",
+  options:[
+    { id:"dka-t1", title:"DKA as the first presentation of Type 1 diabetes", pts:10, kind:"clue",
+      why:"Correct. Weeks of osmotic symptoms and weight loss, then vomiting, Kussmaul breathing, acetone, ketones and acidosis in a 19-year-old with no prior diagnosis — absolute insulin deficiency declaring itself as DKA." },
+    { id:"hhs-t2", title:"HHS in Type 2 diabetes", pts:0, kind:"wrong",
+      why:"HHS has no ketoacidosis: the high ketones, pH 7.12 and acetone breath rule it out, and the rapid weight loss in a teenager does not fit a silent Type 2 course." },
+    { id:"appendicitis", title:"Acute appendicitis", pts:0, kind:"wrong",
+      why:"Appendicitis does not cause acetone breath, Kussmaul breathing, glucose 486 mg/dL or ketones — and there was no peritonism. The pain was metabolic, not surgical." },
+    { id:"septic-shock", title:"Septic shock from a urinary infection alone", pts:0, kind:"wrong",
+      why:"The infection is real, but “alone” fails: sepsis does not produce high ketones, acetone breath or this depth of acidosis with hyperglycemia. It is the precipitant, not the whole diagnosis." }
+  ]
+};
+var PRECIPITANT = {
+  title:"And what precipitated it?",
+  sub:"DKA rarely arrives unprovoked. Pick the trigger the evidence actually supports.",
+  options:[
+    { id:"uti", title:"Urinary tract infection", pts:6, kind:"clue",
+      why:"Correct. Three days of burning and fever before the vomiting, leukocytes and nitrites on dipstick — infection is the classic precipitant, and here it is documented, not assumed." },
+    { id:"missed-insulin", title:"Missed insulin doses", pts:0, kind:"wrong",
+      why:"Impossible: he has never been on insulin — he had no diagnosis until today. A precipitant has to exist in this patient's history, not in the textbook list." },
+    { id:"sglt2", title:"An SGLT2 inhibitor", pts:0, kind:"wrong",
+      why:"He takes no medications at all. SGLT2-associated DKA is a real trap in treated patients, but there is no drug here to blame." },
+    { id:"pancreatitis", title:"Acute pancreatitis", pts:0, kind:"wrong",
+      why:"Unsupported: diffuse pain without peritonism, no alcohol, and nothing in the investigations points to the pancreas. The urinary evidence is far stronger." }
+  ]
+};
+var FIRST_MOVE = {
+  title:"The first move",
+  diff:"Difficulty: the sharpest stage — three of these four options actively harm him.",
+  sub:"He is dehydrated, acidotic, hyperglycemic and infected, and you know his potassium. What do you do first?",
+  options:[
+    { id:"fluids", title:"IV fluids first; with potassium known, then start insulin", pts:12, kind:"clue",
+      why:"Correct. Restore circulating volume first, confirm potassium, then insulin to switch off ketone production — while treating the urinary infection that triggered it. Order matters as much as the drugs." },
+    { id:"insulin-bolus", title:"Insulin bolus immediately, fluids after", pts:0, kind:"wrong",
+      why:"Wrong order. Insulin before fluids and before potassium is known drives K⁺ into cells and can drop serum potassium dangerously, and it does nothing for the empty circulation. Fluids first, K⁺ known, then insulin." },
+    { id:"bicarbonate", title:"IV bicarbonate first to correct the pH", pts:0, kind:"wrong",
+      why:"Not the first move. The acidosis is driven by ketone production; fluids and insulin switch that off and the pH follows. Bicarbonate does not treat the cause and is not first-line here." },
+    { id:"metformin", title:"Discharge on metformin with clinic follow-up", pts:0, kind:"danger",
+      why:"Dangerous. This is a life-threatening metabolic emergency in a dehydrated, acidotic patient — metformin has no place in DKA, and sending him home could kill him. He needs resuscitation, insulin and admission." }
+  ]
+};
+
+/* ---------------- state ---------------- */
+var state;
+function resetState(){
+  state = { stage:0, score:0, clues:0, review:[], selected:{}, revealed:false,
+            rankOrder:[], dxPick:null, precipPick:null, movePick:null, phase:"intro" };
+}
+resetState();
+
+var app = document.getElementById("app");
+function esc(s){ return s; }
+function updateHUD(){
+  document.getElementById("hud-clues").textContent = state.clues + " / 10";
+  document.getElementById("hud-score").textContent = state.score + " / 100";
+  var bars = document.getElementById("hud-progress").children;
+  var labels = ["The case file is open — diagnosis unknown.",
+    "Stage 1 of 6 · History", "Stage 2 of 6 · Examination", "Stage 3 of 6 · Investigations",
+    "Stage 4 of 6 · Rank the differential", "Stage 5 of 6 · Commit to a diagnosis",
+    "Stage 6 of 6 · The first move", "Verdict"];
+  var cur = state.phase === "intro" ? 0 : state.phase === "verdict" ? 7 : state.stage + 1;
+  for (var i = 0; i < 6; i++){
+    bars[i].className = i < cur - 1 || state.phase === "verdict" ? "done" : (i === cur - 1 ? "now" : "");
+  }
+  document.getElementById("hud-stage").textContent = labels[cur];
+}
+function scrollTop(){ window.scrollTo({top:0, behavior:"smooth"}); }
+function focusHead(){
+  var h = app.querySelector("[data-focus]");
+  if (h){ h.setAttribute("tabindex","-1"); h.focus({preventScroll:true}); }
+}
+function ptsBadge(pts, max){
+  var cls = pts === max ? "good" : (pts > 0 ? "mid" : "zero");
+  return '<span class="pts ' + cls + '">+' + pts + (max ? " / " + max : "") + ' pts</span>';
+}
+function kindTag(kind){
+  if (kind === "clue") return '<span class="clue-badge">★ Clue found</span>';
+  if (kind === "useful") return '<span class="clue-badge" style="color:var(--blue)">Useful, not decisive</span>';
+  if (kind === "danger") return '<span class="clue-badge" style="color:var(--rose)">Dangerous</span>';
+  if (kind === "wrong") return '<span class="clue-badge" style="color:var(--rose)">Wrong</span>';
+  return '<span class="clue-badge" style="color:var(--amber)">Low yield</span>';
+}
+
+/* ---------------- intro ---------------- */
+function renderIntro(){
+  state.phase = "intro"; updateHUD();
+  app.innerHTML =
+  '<header class="hero">' +
+    '<nav class="crumb"><span>MedVerse</span><span class="dot"></span><span>Clinical Mystery</span><span class="dot"></span><span class="here">Diabetes · Module 4</span></nav>' +
+    '<h1 data-focus>The Breathing That Wouldn’t Slow</h1>' +
+    '<p class="lede">One patient, one unknown diagnosis, six stages. You choose what to ask, what to examine and what to order — with limited moves, exactly like a real shift. Every choice is scored, and your reasoning is reviewed at the end.</p>' +
+    '<svg class="trace" viewBox="0 0 1000 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0,32 L60,32 Q90,2 120,32 Q150,62 180,32 L240,32 Q270,2 300,32 Q330,62 360,32 L420,32 Q450,2 480,32 Q510,62 540,32 L600,32 Q630,2 660,32 Q690,62 720,32 L780,32 Q810,2 840,32 Q870,62 900,32 L1000,32"/></svg>' +
+    '<div class="legend"><span><b>Every number carries its source:</b></span>' +
+    '<span><span class="chip malzama">Malzama</span> from our Malzama, built from the handout</span>' +
+    '<span><span class="chip standard">Standard external</span> a standard value from an external reference</span></div>' +
+  '</header>' +
+  '<article class="card case-card"><span class="tag rose">Emergency department · diagnosis unknown</span>' +
+    '<p class="present">A <b>19-year-old</b> is brought in after <b>two days of vomiting and abdominal pain</b>. He is <b>breathing fast and deep</b>, and he looks <b>dry</b>. No diagnosis, no chart, no prior visits — the case is yours.</p>' +
+    '<div class="vitals-strip"><span>Age 19</span><span>Vomiting · 2 days</span><span>Abdominal pain · 2 days</span><span>Fast, deep breathing</span><span>Looks dry</span></div>' +
+  '</article>' +
+  '<article class="card how"><h3>How the mystery runs</h3><ol>' +
+    '<li><b>History</b> — ask 4 of 6 questions.</li>' +
+    '<li><b>Examination</b> — perform 3 of 6 examinations.</li>' +
+    '<li><b>Investigations</b> — order 4 of 6 tests and read the results.</li>' +
+    '<li><b>Differential</b> — rank four diagnoses, most to least likely.</li>' +
+    '<li><b>Commit</b> — name the diagnosis and its precipitant.</li>' +
+    '<li><b>First move</b> — choose what you do before anything else.</li>' +
+  '</ol><p style="margin-top:10px">Ten clues are hidden in the first three stages. Score is out of 100, and difficulty rises as the case narrows. Wasted moves and dangerous moves cost you — the verdict explains every point.</p></article>' +
+  '<div class="btn-row"><button class="btn" id="start-btn" type="button">Open the case →</button></div>';
+  document.getElementById("start-btn").addEventListener("click", function(){
+    state.stage = 0; state.phase = "stage"; renderPickStage();
+  });
+  focusHead();
+}
+
+/* ---------------- stages 1–3: pick N of 6 ---------------- */
+function renderPickStage(){
+  var st = STAGES[state.stage];
+  state.selected = {}; state.revealed = false; state.phase = "stage"; updateHUD();
+  var html = '<div class="stage-head"><span class="no">' + st.no + '</span>' +
+    '<h2 data-focus>' + st.title + '</h2><p class="stage-sub">' + st.sub + '</p>' +
+    '<p class="diff">' + st.diff + '</p></div><div class="grid two" id="opts">';
+  st.options.forEach(function(o){
+    html += '<button class="opt" type="button" data-id="' + o.id + '" aria-pressed="false">' +
+      '<span class="box" aria-hidden="true"></span><span><span class="opt-title">' + o.title + '</span>' +
+      '<span class="opt-hint">' + o.hint + '</span><span class="slot"></span></span></button>';
+  });
+  html += '</div><div id="after"></div>' +
+    '<div class="btn-row"><button class="btn" id="reveal-btn" type="button" disabled>Reveal results</button>' +
+    '<span class="pick-count" id="pick-count">Choose ' + st.pick + ' ' + st.pickLabel + ' — 0 selected</span></div>';
+  app.innerHTML = html; scrollTop(); focusHead();
+
+  var btns = app.querySelectorAll(".opt");
+  btns.forEach(function(b){
+    b.addEventListener("click", function(){
+      if (state.revealed) return;
+      var id = b.getAttribute("data-id");
+      if (state.selected[id]){ delete state.selected[id]; b.setAttribute("aria-pressed","false"); b.querySelector(".box").textContent = ""; }
+      else {
+        if (Object.keys(state.selected).length >= st.pick) return;
+        state.selected[id] = true; b.setAttribute("aria-pressed","true"); b.querySelector(".box").textContent = "✓";
+      }
+      var n = Object.keys(state.selected).length;
+      document.getElementById("pick-count").textContent =
+        n === st.pick ? st.pick + " selected — ready to reveal." :
+        "Choose " + st.pick + " " + st.pickLabel + " — " + n + " selected";
+      document.getElementById("reveal-btn").disabled = n !== st.pick;
+    });
+  });
+  document.getElementById("reveal-btn").addEventListener("click", function(){ revealPickStage(st); });
+}
+
+function revealPickStage(st){
+  state.revealed = true;
+  var gained = 0, maxStage = 0, missed = [];
+  st.options.forEach(function(o){ if (o.kind === "clue" || o.kind === "useful") maxStage += 0; });
+  maxStage = state.stage === 2 ? 20 : 18;
+  st.options.forEach(function(o){
+    var b = app.querySelector('.opt[data-id="' + o.id + '"]');
+    b.disabled = true;
+    if (state.selected[o.id]){
+      gained += o.pts;
+      if (o.kind === "clue") state.clues += 1;
+      b.classList.add("revealed-" + (o.kind === "clue" ? "clue" : o.kind === "useful" ? "useful" : o.kind === "wrong" ? "wrong" : "low"));
+      b.querySelector(".slot").innerHTML =
+        '<span class="result">' + o.result + '<br>' + o.why + '</span>' +
+        '<span class="verdict-line">' + kindTag(o.kind) + ptsBadge(o.pts) + '</span>';
+      state.review.push({ where: st.no.split("·")[0].trim() + " — " + st.title.split("—")[0].trim(),
+        what: o.title, why: o.why.replace(/<[^>]+>/g,""), pts: o.pts, kind: o.kind });
+    } else if (o.kind === "clue"){
+      missed.push(o);
+      state.review.push({ where: st.no.split("·")[0].trim() + " — not chosen",
+        what: "Missed clue: " + o.title, why: o.why.replace(/<[^>]+>/g,""), pts: 0, kind: "missed" });
+    }
+  });
+  state.score += gained; updateHUD();
+  var after = '<div class="stage-score"><span>Stage score <b>+' + gained + ' / ' + maxStage + '</b></span>' +
+    '<span>Clues so far <b>' + state.clues + ' / 10</b></span><span>Total <b>' + state.score + ' / 100</b></span></div>';
+  if (missed.length){
+    after += '<article class="card missed"><span class="tag amber">Clue' + (missed.length > 1 ? "s" : "") + ' left behind</span>' +
+      '<p>You did not choose:</p><ul>' +
+      missed.map(function(o){ return '<li><b>' + o.title + '</b> — ' + o.result.replace(/<[^>]+>/g,"") + '</li>'; }).join("") +
+      '</ul><p style="margin-top:8px">The case moves on without ' + (missed.length > 1 ? "them" : "it") + ', as real cases do.</p></article>';
+  }
+  document.getElementById("after").innerHTML = after;
+  var row = app.querySelector(".btn-row");
+  row.innerHTML = '<button class="btn" id="next-btn" type="button">' +
+    (state.stage < 2 ? "Continue →" : "Rank the differential →") + '</button>';
+  document.getElementById("next-btn").addEventListener("click", function(){
+    state.stage += 1;
+    if (state.stage <= 2) renderPickStage(); else renderRank();
+  });
+  document.getElementById("next-btn").focus();
+}
+
+/* ---------------- stage 4: ranking ---------------- */
+function renderRank(){
+  state.phase = "stage"; state.rankOrder = []; updateHUD();
+  var html = '<div class="stage-head"><span class="no">Stage 4 of 6</span>' +
+    '<h2 data-focus>Rank the differential</h2>' +
+    '<p class="stage-sub">Tap the four diagnoses in order, most likely first. Tap a ranked diagnosis again to remove it, or reset and start over. Points are awarded for each diagnosis placed in its exact position.</p>' +
+    '<p class="diff">Difficulty: harder — three of these are partly true, and only one explains everything.</p></div>' +
+    '<div class="rank-list" id="rank-slots" aria-label="Your ranking"></div>' +
+    '<div class="grid two" id="rank-opts">';
+  RANK_ITEMS.forEach(function(it){
+    html += '<button class="opt" type="button" data-id="' + it.id + '" aria-pressed="false">' +
+      '<span class="box" aria-hidden="true"></span><span><span class="opt-title">' + it.label + '</span><span class="slot"></span></span></button>';
+  });
+  html += '</div><div id="after"></div>' +
+    '<div class="btn-row"><button class="btn" id="rank-submit" type="button" disabled>Lock in ranking</button>' +
+    '<button class="btn ghost" id="rank-reset" type="button">Reset order</button>' +
+    '<span class="pick-count" id="rank-count">Tap diagnoses in order — 0 of 4 ranked</span></div>';
+  app.innerHTML = html; scrollTop(); focusHead();
+
+  function drawSlots(){
+    var slots = document.getElementById("rank-slots"), s = "";
+    for (var i = 0; i < 4; i++){
+      var it = RANK_ITEMS.filter(function(x){ return x.id === state.rankOrder[i]; })[0];
+      s += '<div class="rank-slot' + (it ? " filled" : "") + '"><span class="rn">' + (i + 1) + '</span>' +
+        (it ? it.label : '<span>Tap a diagnosis below…</span>') + '</div>';
+    }
+    slots.innerHTML = s;
+    app.querySelectorAll("#rank-opts .opt").forEach(function(b){
+      var idx = state.rankOrder.indexOf(b.getAttribute("data-id"));
+      b.setAttribute("aria-pressed", idx >= 0 ? "true" : "false");
+      b.querySelector(".box").textContent = idx >= 0 ? String(idx + 1) : "";
+    });
+    document.getElementById("rank-count").textContent =
+      state.rankOrder.length === 4 ? "All four ranked — ready to lock in." :
+      "Tap diagnoses in order — " + state.rankOrder.length + " of 4 ranked";
+    document.getElementById("rank-submit").disabled = state.rankOrder.length !== 4;
+  }
+  app.querySelectorAll("#rank-opts .opt").forEach(function(b){
+    b.addEventListener("click", function(){
+      var id = b.getAttribute("data-id"), idx = state.rankOrder.indexOf(id);
+      if (idx >= 0) state.rankOrder.splice(idx, 1);
+      else if (state.rankOrder.length < 4) state.rankOrder.push(id);
+      drawSlots();
+    });
+  });
+  document.getElementById("rank-reset").addEventListener("click", function(){ state.rankOrder = []; drawSlots(); });
+  document.getElementById("rank-submit").addEventListener("click", revealRank);
+  drawSlots();
+}
+
+function revealRank(){
+  var gained = 0;
+  RANK_ITEMS.forEach(function(it){
+    var pos = state.rankOrder.indexOf(it.id) + 1;
+    var pts = pos === it.correctPos ? it.pts : 0;
+    gained += pts;
+    var b = app.querySelector('#rank-opts .opt[data-id="' + it.id + '"]');
+    b.disabled = true;
+    b.classList.add(pts > 0 ? "revealed-clue" : "revealed-low");
+    b.querySelector(".slot").innerHTML =
+      '<span class="result">You ranked it <b>#' + pos + '</b>; it belongs at <b>#' + it.correctPos + '</b>. ' + it.why + '</span>' +
+      '<span class="verdict-line">' + (pts > 0 ? '<span class="clue-badge">✓ Correct position</span>' : '<span class="clue-badge" style="color:var(--amber)">Wrong position</span>') + ptsBadge(pts, it.pts) + '</span>';
+    state.review.push({ where:"Stage 4 — Differential", what: it.label + " ranked #" + pos + " (belongs #" + it.correctPos + ")",
+      why: it.why, pts: pts, kind: pts > 0 ? "clue" : "low" });
+  });
+  state.score += gained; updateHUD();
+  document.getElementById("after").innerHTML =
+    '<div class="stage-score"><span>Stage score <b>+' + gained + ' / 16</b></span>' +
+    '<span>Correct order: <b>DKA → HHS → acute surgical abdomen → sepsis alone</b></span>' +
+    '<span>Total <b>' + state.score + ' / 100</b></span></div>';
+  var row = app.querySelector(".btn-row");
+  row.innerHTML = '<button class="btn" id="next-btn" type="button">Commit to a diagnosis →</button>';
+  document.getElementById("next-btn").addEventListener("click", function(){ state.stage = 4; renderCommit(); });
+  document.getElementById("next-btn").focus();
+}
+
+/* ---------------- stages 5–6: single choice blocks ---------------- */
+function choiceBlock(block, groupId){
+  var html = '<div class="stage-head"><h2' + (groupId === "dx" ? " data-focus" : "") + '>' + block.title + '</h2>' +
+    '<p class="stage-sub">' + block.sub + '</p>' +
+    (block.diff ? '<p class="diff">' + block.diff + '</p>' : '') + '</div>' +
+    '<div class="grid two" id="' + groupId + '-opts">';
+  block.options.forEach(function(o){
+    html += '<button class="opt" type="button" data-group="' + groupId + '" data-id="' + o.id + '" aria-pressed="false">' +
+      '<span class="box" aria-hidden="true"></span><span><span class="opt-title">' + o.title + '</span><span class="slot"></span></span></button>';
+  });
+  return html + '</div>';
+}
+function wireChoice(groupId, onPick){
+  app.querySelectorAll('[data-group="' + groupId + '"]').forEach(function(b){
+    b.addEventListener("click", function(){
+      app.querySelectorAll('[data-group="' + groupId + '"]').forEach(function(x){
+        x.setAttribute("aria-pressed","false"); x.querySelector(".box").textContent = "";
+      });
+      b.setAttribute("aria-pressed","true"); b.querySelector(".box").textContent = "✓";
+      onPick(b.getAttribute("data-id"));
+    });
+  });
+}
+function revealChoice(block, groupId, pickedId, where){
+  var gained = 0;
+  block.options.forEach(function(o){
+    var b = app.querySelector('[data-group="' + groupId + '"][data-id="' + o.id + '"]');
+    b.disabled = true;
+    if (o.id === pickedId){
+      gained = o.pts;
+      b.classList.add(o.kind === "clue" ? "revealed-clue" : "revealed-wrong");
+      b.querySelector(".slot").innerHTML = '<span class="result">' + o.why + '</span>' +
+        '<span class="verdict-line">' + kindTag(o.kind) + ptsBadge(o.pts) + '</span>';
+      state.review.push({ where: where, what: o.title, why: o.why.replace(/<[^>]+>/g,""), pts: o.pts, kind: o.kind });
+    } else if (o.kind === "clue"){
+      b.classList.add("revealed-useful");
+      b.querySelector(".slot").innerHTML = '<span class="result"><b>This was the answer.</b> ' + o.why + '</span>';
+    }
+  });
+  return gained;
+}
+
+function renderCommit(){
+  state.phase = "stage"; state.dxPick = null; state.precipPick = null; updateHUD();
+  app.innerHTML = '<div class="stage-head"><span class="no">Stage 5 of 6</span></div>' +
+    choiceBlock(DIAGNOSIS, "dx") + choiceBlock(PRECIPITANT, "precip") +
+    '<div id="after"></div>' +
+    '<div class="btn-row"><button class="btn" id="commit-btn" type="button" disabled>Commit</button>' +
+    '<span class="pick-count" id="commit-count">Choose a diagnosis and a precipitant.</span></div>';
+  scrollTop(); focusHead();
+  function check(){
+    var ready = state.dxPick && state.precipPick;
+    document.getElementById("commit-btn").disabled = !ready;
+    document.getElementById("commit-count").textContent = ready ? "Ready to commit — no changing after this." :
+      (!state.dxPick && !state.precipPick) ? "Choose a diagnosis and a precipitant." :
+      !state.dxPick ? "Now choose the diagnosis." : "Now choose the precipitant.";
+  }
+  wireChoice("dx", function(id){ state.dxPick = id; check(); });
+  wireChoice("precip", function(id){ state.precipPick = id; check(); });
+  document.getElementById("commit-btn").addEventListener("click", function(){
+    var gained = revealChoice(DIAGNOSIS, "dx", state.dxPick, "Stage 5 — Diagnosis") +
+                 revealChoice(PRECIPITANT, "precip", state.precipPick, "Stage 5 — Precipitant");
+    state.score += gained; updateHUD();
+    document.getElementById("after").innerHTML =
+      '<div class="stage-score"><span>Stage score <b>+' + gained + ' / 16</b></span><span>Total <b>' + state.score + ' / 100</b></span></div>';
+    var row = app.querySelector(".btn-row");
+    row.innerHTML = '<button class="btn" id="next-btn" type="button">The first move →</button>';
+    document.getElementById("next-btn").addEventListener("click", function(){ state.stage = 5; renderFirstMove(); });
+    document.getElementById("next-btn").focus();
+  });
+}
+
+function renderFirstMove(){
+  state.phase = "stage"; state.movePick = null; updateHUD();
+  app.innerHTML = '<div class="stage-head"><span class="no">Stage 6 of 6</span></div>' +
+    choiceBlock(FIRST_MOVE, "move") +
+    '<div id="after"></div>' +
+    '<div class="btn-row"><button class="btn" id="move-btn" type="button" disabled>Do it</button>' +
+    '<span class="pick-count" id="move-count">Choose your first move.</span></div>';
+  scrollTop();
+  var h = app.querySelector("h2"); h.setAttribute("tabindex","-1"); h.focus({preventScroll:true});
+  wireChoice("move", function(id){
+    state.movePick = id;
+    document.getElementById("move-btn").disabled = false;
+    document.getElementById("move-count").textContent = "Ready — the patient is waiting.";
+  });
+  document.getElementById("move-btn").addEventListener("click", function(){
+    var gained = revealChoice(FIRST_MOVE, "move", state.movePick, "Stage 6 — First move");
+    state.score += gained; updateHUD();
+    document.getElementById("after").innerHTML =
+      '<div class="stage-score"><span>Stage score <b>+' + gained + ' / 12</b></span><span>Total <b>' + state.score + ' / 100</b></span></div>';
+    var row = app.querySelector(".btn-row");
+    row.innerHTML = '<button class="btn" id="next-btn" type="button">See the verdict →</button>';
+    document.getElementById("next-btn").addEventListener("click", renderVerdict);
+    document.getElementById("next-btn").focus();
+  });
+}
+
+/* ---------------- verdict ---------------- */
+function renderVerdict(){
+  state.phase = "verdict"; updateHUD();
+  var s = state.score;
+  var grade = s >= 85 ? "Consultant-level reasoning" :
+              s >= 70 ? "Strong — the case was yours to lose" :
+              s >= 50 ? "Getting there — the clues were closer than they looked" :
+                        "Rebuild the approach — replay and spend moves on mechanism, not detours";
+  var reviewHtml = state.review.map(function(r){
+    var cls = r.pts > 0 ? (r.kind === "useful" ? "mid" : "good") : "zero";
+    return '<div class="review-item"><div class="body"><div class="where">' + r.where + '</div>' +
+      '<div class="what">' + r.what + '</div><div class="why">' + r.why + '</div></div>' +
+      '<span class="pts ' + cls + '">+' + r.pts + ' pts</span></div>';
+  }).join("");
+
+  app.innerHTML =
+  '<article class="card score-hero"><span class="tag teal">Verdict</span>' +
+    '<div class="score-big" data-focus>' + s + '<small> / 100</small></div>' +
+    '<div class="grade">' + grade + '</div>' +
+    '<p style="color:var(--muted);margin-top:6px">Clues found: <b style="color:var(--ink)">' + state.clues + ' / 10</b></p>' +
+    '<p class="dx">Diabetic ketoacidosis as the <span>first presentation of Type 1 diabetes</span>, precipitated by a <span>urinary tract infection</span>.</p>' +
+    '<p style="color:var(--muted);max-width:40rem;margin:10px auto 0">Weeks of osmotic symptoms and weight loss, then infection tipped absolute insulin deficiency into ketone production: acidosis drove the Kussmaul breathing, ketones scented the breath and caused the diffuse abdominal pain, and dehydration dried him out. Fluids first, potassium known, then insulin — and treat the infection.</p>' +
+  '</article>' +
+
+  '<h2 class="section-title">The numbers that made the diagnosis</h2>' +
+  '<div class="card table-card"><table><caption>DKA thresholds against this patient — every threshold with its source</caption>' +
+  '<thead><tr><th>Measure</th><th>DKA threshold</th><th>This patient</th></tr></thead><tbody>' +
+  '<tr><th>Glucose</th><td><span class="cell"><span><span class="val">&gt;250</span> <span class="unit">mg/dL</span></span>' + STD + '</span></td><td><span class="val">486</span> <span class="unit">mg/dL</span></td></tr>' +
+  '<tr><th>pH</th><td><span class="cell"><span class="val">&lt;7.3</span>' + STD + '</span></td><td><span class="val">7.12</span></td></tr>' +
+  '<tr><th>HCO₃⁻</th><td><span class="cell"><span><span class="val">&lt;18</span> <span class="unit">mEq/L</span></span>' + STD + '</span></td><td><span class="val">8</span> <span class="unit">mEq/L</span></td></tr>' +
+  '<tr><th>Ketones</th><td><b style="color:var(--ink)">Present</b> in blood and urine</td><td><b style="color:var(--ink)">High</b></td></tr>' +
+  '<tr><th>Diabetes itself</th><td><span class="cell"><span>Random glucose <span class="val">≥200</span> <span class="unit">mg/dL</span> + classic symptoms</span>' + MAL + '</span></td><td>Polyuria, polydipsia, weight loss — and far above the threshold</td></tr>' +
+  '</tbody></table></div>' +
+
+  '<h2 class="section-title">Traps this case was built on</h2><div class="grid two">' +
+  '<article class="card trap"><span class="mark">!</span><p><b>DKA is not only Type 1.</b> It also occurs in Type 2 diabetes with infection or severe stress — and may come with near-normal glucose on SGLT2 inhibitors. Here it happened to be a first presentation of Type 1; the ketones and acidosis, not the label, make the diagnosis.</p></article>' +
+  '<article class="card trap"><span class="mark">!</span><p><b>Abdominal pain is not automatically surgical.</b> Ketoacidosis causes diffuse pain and vomiting; tenderness without peritonism, plus acetone breath and Kussmaul breathing, should stop the CT-and-theatre pathway.</p></article>' +
+  '<article class="card trap"><span class="mark">!</span><p><b>Know the potassium before insulin.</b> Insulin drives K⁺ into cells, and total-body potassium is already depleted in DKA even when the serum value looks reassuring. Fluids first, K⁺ known, then insulin.</p></article>' +
+  '<article class="card trap"><span class="mark">!</span><p><b>A precipitant must exist in this patient.</b> Missed insulin and SGLT2 inhibitors are textbook triggers — but he had neither. The documented urinary infection was the trigger, and treating it is part of treating the DKA.</p></article>' +
+  '</div>' +
+
+  '<h2 class="section-title">Reasoning review — every choice, every point</h2>' +
+  '<article class="card"><div class="review">' + reviewHtml + '</div></article>' +
+
+  '<div class="btn-row"><button class="btn" id="again-btn" type="button">Play again</button>' +
+  '<span class="pick-count">Same patient, sharper moves — can you find all 10 clues?</span></div>';
+  scrollTop(); focusHead();
+  document.getElementById("again-btn").addEventListener("click", function(){
+    resetState(); renderIntro(); scrollTop();
+  });
+}
+
+renderIntro();
+</script>
+</body>
+</html>
