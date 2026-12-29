@@ -1,0 +1,234 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="dark"/><link rel="icon" href="data:,"/>
+<title>MedVerse Explain the Impossible — Pediatrics: Lower Respiratory Tract</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c1116; --bg2:#10171f; --panel:#141d26; --panel2:#18232e;
+    --line:#263442; --line-soft:#1d2936;
+    --ink:#edf3f6; --muted:#b4c2cc; --faint:#93a7b5;
+    --teal:#4fb3a9; --teal-dim:#17332f; --amber:#d9a45b; --amber-dim:#352a18;
+    --rose:#d97b7b; --rose-dim:#372022; --blue:#7fa8c9;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;color:var(--ink);
+    background:
+      radial-gradient(900px 480px at 85% -120px, rgba(79,179,169,.14), transparent 60%),
+      radial-gradient(700px 420px at 0% 240px, rgba(127,168,201,.08), transparent 60%),
+      var(--bg);
+    font-family:"Manrope",system-ui,sans-serif;font-size:16px;line-height:1.7;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),0px)}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 18px 56px}
+  button{font:inherit;cursor:pointer;min-height:44px}
+  button:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+
+  .chip{display:inline-flex;align-items:center;gap:5px;vertical-align:middle;
+    font-size:.72rem;font-weight:700;line-height:1;padding:4px 8px;border-radius:999px;
+    border:1px solid;white-space:nowrap;margin-inline-start:6px}
+  .chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+  .chip.malzama{color:var(--teal);background:var(--teal-dim);border-color:rgba(79,179,169,.4)}
+  .chip.standard{color:var(--amber);background:var(--amber-dim);border-color:rgba(217,164,91,.4)}
+
+  /* HUD — brand never wraps at 390 (Wabi seq507) */
+  .hud{position:sticky;top:0;z-index:20;margin:0 -18px;padding:12px 18px 10px;
+    background:rgba(12,17,22,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
+  .hud-row{display:flex;flex-wrap:nowrap;gap:10px;align-items:center;justify-content:space-between}
+  .hud .brand{color:var(--faint);font-size:.85rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hud .brand b{color:var(--teal)}
+  .hud-stats{display:flex;gap:8px;flex-wrap:nowrap;flex:0 0 auto}
+  .stat{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;
+    border:1px solid var(--line);background:var(--panel);font-size:.88rem;color:var(--muted);font-weight:600;white-space:nowrap}
+  .stat b{color:var(--ink);font-weight:800}
+  .stat .dot{width:8px;height:8px;border-radius:50%;background:var(--amber)}
+  .stat.score .dot{background:var(--teal)}
+  .progress{display:flex;gap:6px;margin-top:10px}
+  .progress span{flex:1;height:6px;border-radius:999px;background:var(--line)}
+  .progress span.done{background:var(--teal)}
+  .progress span.now{background:var(--amber)}
+  /* sticky one-line section index, horizontal scroll on mobile (Wabi seq498) */
+  .index{display:flex;gap:8px;margin-top:10px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .index::-webkit-scrollbar{display:none}
+  .index a{flex:0 0 auto;color:var(--muted);text-decoration:none;font-size:.84rem;font-weight:700;
+    border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--panel)}
+  .index a:hover{color:var(--ink);border-color:var(--teal)}
+
+  .hero{padding:30px 0 6px}
+  .crumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--faint);font-size:.85rem;margin-bottom:12px}
+  .crumb .dot{width:4px;height:4px;border-radius:50%;background:var(--faint)}
+  .crumb .here{color:var(--teal);font-weight:700}
+  h1{font-size:clamp(1.9rem,5.6vw,3.1rem);line-height:1.2;margin:0 0 8px;font-weight:800}
+  .lede{color:var(--muted);max-width:44rem;margin:0;font-size:1.02rem}
+  .legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:16px;padding:14px 16px;
+    background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;font-size:.9rem;color:var(--muted)}
+  .legend b{color:var(--ink)}
+
+  .card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line-soft);
+    border-radius:var(--radius);padding:18px}
+  .tag{display:inline-block;font-size:.78rem;font-weight:800;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+  .tag.rose{color:var(--rose);background:var(--rose-dim)}
+  .tag.amber{color:var(--amber);background:var(--amber-dim)}
+  .tag.teal{color:var(--teal);background:var(--teal-dim)}
+  .tag.blue{color:var(--blue);background:rgba(127,168,201,.12)}
+  .how{margin-top:16px}
+  .how ol{margin:8px 0 0;padding-inline-start:22px;color:var(--muted)}
+  .how li{margin:5px 0}.how b{color:var(--ink)}
+
+  .chapter{margin-top:34px;scroll-margin-top:162px}
+  .chapter-head .no{color:var(--teal);font-weight:800;font-size:.9rem}
+  h2{font-size:1.5rem;margin:2px 0 4px;line-height:1.35}
+  .impossible{color:var(--muted);margin:0;max-width:46rem}
+  .impossible b{color:var(--ink)}
+  .predict{margin-top:16px}
+  .predict h3{margin:0 0 4px;font-size:1.05rem}
+  .predict .sub{color:var(--faint);font-size:.9rem;margin:0}
+  .grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+  .opt{text-align:start;width:100%;color:var(--ink);
+    background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);border-radius:var(--radius);padding:15px 17px;
+    display:flex;gap:12px;align-items:flex-start;line-height:1.55}
+  .opt:hover:not(:disabled){border-color:var(--teal)}
+  .opt .box{flex:0 0 auto;width:26px;height:26px;border-radius:8px;margin-top:2px;
+    border:1.5px solid var(--faint);display:grid;place-items:center;
+    font-weight:800;font-size:.85rem;color:var(--teal);background:var(--bg2)}
+  .opt:disabled{cursor:default;opacity:1}
+  .opt.picked{border-color:var(--amber)}
+  .opt.right{border-color:rgba(79,179,169,.65);background:linear-gradient(180deg,#1a2b30,var(--panel))}
+  .opt.right .box{background:var(--teal-dim);border-color:var(--teal)}
+  .opt.wrong{border-color:rgba(217,123,123,.6)}
+  .opt.wrong .box{color:var(--rose);border-color:var(--rose)}
+  .verdict{margin-top:14px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);
+    background:var(--panel);color:var(--muted)}
+  .verdict b{color:var(--ink)}
+  .verdict .vtag{font-weight:800;font-size:.85rem}
+  .verdict.good .vtag{color:var(--teal)} .verdict.miss .vtag{color:var(--amber)}
+
+  .reveal{margin-top:14px;display:none}
+  .reveal.open{display:block;animation:fade .45s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .analogy{border-color:rgba(217,164,91,.4)}
+  .analogy h3,.mechanism h3{margin:0 0 8px;font-size:1.08rem}
+  .analogy p,.mechanism p{margin:0 0 10px;color:var(--muted)}
+  .analogy p:last-child,.mechanism p:last-child{margin-bottom:0}
+  .analogy b,.mechanism b{color:var(--ink)}
+  .mechanism{margin-top:14px;border-color:rgba(79,179,169,.4)}
+  .chain{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+  .chain li{display:flex;gap:12px;align-items:flex-start;color:var(--muted);
+    border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--panel)}
+  .chain .n{flex:0 0 auto;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+    background:var(--teal-dim);color:var(--teal);font-weight:800;border:1px solid rgba(79,179,169,.45)}
+  .chain b{color:var(--ink)}
+  .say-it{margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--bg2);
+    border:1px dashed var(--line);color:var(--muted)}
+  .say-it b{color:var(--teal)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:12px 22px;border-radius:14px;border:1px solid rgba(79,179,169,.5);
+    background:var(--teal-dim);color:var(--ink);font-weight:800;font-size:1rem}
+  .btn:hover{border-color:var(--teal)}
+  .btn.ghost{background:transparent;border-color:var(--line);color:var(--muted);font-weight:700}
+  .btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+
+  .finale{margin-top:38px;text-align:center;padding:28px 18px;border-color:rgba(79,179,169,.4)}
+  .finale .big{font-size:clamp(1.5rem,5vw,2.1rem);font-weight:800;line-height:1.35}
+  .finale .big span{color:var(--teal)}
+  .finale p{color:var(--muted);max-width:40rem;margin:12px auto 0}
+  footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line-soft);color:var(--faint);font-size:.9rem}
+  footer p{margin:4px 0}
+
+
+  /* EN/Mix toggle + per-concept audio */
+  .hud-tools{display:flex;gap:8px;align-items:center;margin-top:10px}
+  .hud-tools .index{margin-top:0;flex:1;min-width:0}
+  .lang-toggle{display:flex;flex:0 0 auto;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--panel)}
+  .lang-btn{min-height:38px;padding:6px 14px;background:transparent;border:0;color:var(--muted);font-weight:800;font-size:.88rem;white-space:nowrap}
+  .lang-btn.active{background:var(--teal-dim);color:var(--ink)}
+  .audio-box{margin-top:14px;padding:12px 14px;border:1px solid rgba(79,179,169,.4);border-radius:14px;background:var(--panel)}
+  .audio-label{display:block;font-size:.88rem;font-weight:700;color:var(--muted);margin-bottom:8px}
+  .audio-box audio{width:100%;height:40px;display:block}
+  .term{unicode-bidi:isolate;font-weight:700}
+  .voice-note{color:var(--faint)}
+  body.mix{font-family:"Manrope","Noto Naskh Arabic",system-ui,sans-serif}
+  body.mix .chip{direction:ltr}
+  body.mix .opt,body.mix .chain li{direction:rtl}
+  body.mix .audio-label{direction:rtl;text-align:right}
+  @media (min-width:760px){
+    .wrap{padding:0 28px 64px}
+    .hud{margin-inline:-28px;padding-inline:28px}
+    .grid{grid-template-columns:1fr 1fr} /* iPad: choice cards 2 columns from 760 (Wabi seq507) */
+    .grid .opt:last-child:nth-child(odd){grid-column:1/-1}
+    .chain{grid-template-columns:1fr 1fr}
+    .chapter{scroll-margin-top:140px}
+  }
+  @media (max-width:430px){
+    .hud .brand{font-size:.8rem}
+    .hud .brand .long{display:none}
+    .stat{padding:5px 9px;font-size:.82rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal.open{animation:none}
+  }
+
+
+.lang-toggle{display:inline-flex;gap:6px}.lang-toggle button{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:6px 14px;font-weight:800}
+.lang-toggle button[aria-pressed="true"]{background:var(--teal-dim);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(79,179,169,.55)}
+.opt.correct{border-color:var(--teal)!important;background:var(--teal-dim)!important}
+.opt.wrongpick{border-color:var(--rose)!important;background:var(--rose-dim)!important}
+.opt:disabled{opacity:.92;cursor:default}
+.feedback{margin-top:14px}.hidden{display:none!important}
+.ar{direction:rtl;text-align:right;font-family:"Noto Naskh Arabic",serif;font-size:1.08rem}
+audio{width:100%;margin-top:10px}
+details{margin-top:12px;color:var(--muted)}summary{cursor:pointer;font-weight:700;color:var(--ink)}
+@media(max-width:480px){.wrap{padding:0 14px 48px}.hud{margin:0 -14px;padding-left:14px;padding-right:14px}.hud .brand,.brand{overflow:hidden;text-overflow:ellipsis;min-width:0}.hud-row>*{min-width:0}.brand{flex:1 1 0}.hud-tools{flex:0 0 auto;margin-top:0}.lang-toggle{flex:0 0 auto}.lang-toggle button{padding:6px 10px}}
+</style></head>
+<body><div class="wrap">
+<div class="hud"><div class="hud-row"><div class="brand"><b>MedVerse</b> · Explain · Lower Respiratory Tract</div>
+<div class="hud-tools"><div class="lang-toggle" role="group" aria-label="Language / اللغة">
+<button type="button" id="lang-en" aria-pressed="true">EN</button><button type="button" id="lang-mix" aria-pressed="false">Mix · عربي</button></div></div></div>
+<div class="progress"><span class="done"></span><span></span><span></span></div></div>
+<header class="hero"><div class="crumb"><span>MedVerse</span><span class="dot"></span><span>Pediatrics</span><span class="dot"></span><span class="here">explain — Lower Respiratory Tract</span></div>
+<h1>Explain it like I&#x27;m not a doctor.</h1><p class="lede">Why do tiny airways wheeze, and why does pneumonia make breathing fast?</p>
+<svg class="trace" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 32 H120 L145 12 L170 52 L195 32 H330 L355 8 L380 56 L405 32 H600"/></svg>
+<div class="legend"><span><b>Sources:</b> every medical claim is labelled.</span><span><span class="chip malzama">Malzama</span> from our Malzama, built from the course handout (Diseases of lower respiratory tract handout)</span><span><span class="chip standard">Standard external</span> standard external knowledge</span><span>Uncertain numbers are omitted, not guessed.</span></div></header>
+<p class="voice-note card" style="margin-top:16px">🎧 <span data-en="Audio: one chapter summary, in both languages. English voice: Aria — a substitute for MAI_01, which was unavailable for this render. Mix uses an Egyptian Arabic voice." data-mix="الصوت: ملخص فصل واحد باللغتين. صوت الإنجليزي Aria — بديل عن MAI_01 اللي ماكانش متاح في التسجيل ده. والـ Mix بصوت عربي مصري.">Audio: one chapter summary, in both languages. English voice: Aria — a substitute for MAI_01, which was unavailable for this render. Mix uses an Egyptian Arabic voice.</span></p>
+<section class="card audio-box" style="margin-top:14px"><span class="tag amber" data-en="🎧 Listen · chapter summary" data-mix="🎧 اسمع · ملخص الفصل">🎧 Listen · chapter summary</span>
+<audio id="player" controls preload="none" src="audio/peds-lower-respiratory-en.mp3" data-src-en="audio/peds-lower-respiratory-en.mp3" data-src-mix="audio/peds-lower-respiratory-mix.mp3" aria-label="Audio summary: Lower Respiratory Tract"></audio>
+<details><summary data-en="Transcript" data-mix="النص المكتوب">Transcript</summary>
+<p id="transcript">Picture the lungs as a tree, branching into ever smaller twigs, ending in tiny air sacs where oxygen enters the blood. In a baby, those smallest twigs are hair thin. In bronchiolitis, a viral infection makes them swell and fill with mucus and debris. Air whistles in and struggles to get out, producing wheeze, fast breathing, and a chest that pulls in with each breath. Feeding becomes hard work, because the baby cannot breathe and suck at the same time. There is no medicine that cures it; care means oxygen if needed, help with feeding, and close watching. Pneumonia is different. Here the air sacs themselves fill with fluid and pus, like a sponge soaked with water. That part of lung turns stiff and heavy, and oxygen cannot cross it well. So the child breathes faster to compensate, fever is often high, and the doctor hears crackles over one area. Bacterial pneumonia needs antibiotics. In both illnesses, watch the work of breathing: ribs showing, nostrils flaring, blue lips, poor feeding, or drowsiness are danger signs that need urgent help.</p></details></section>
+<section class="chapter"><div class="chapter-head"><div class="no" data-en="Part 1 of 3" data-mix="الجزء 1 من 3">Part 1 of 3</div>
+<h2 data-en="Tiny twigs clogged with sap" data-mix="فروع صغيرة مسدودة بصمغ">Tiny twigs clogged with sap</h2></div>
+<div class="card analogy" style="margin-top:14px"><span class="tag blue" data-en="The analogy" data-mix="التشبيه">The analogy</span>
+<p data-en="The lungs branch like a tree into ever-smaller twigs. In a baby those twigs are hair-thin; viral swelling and mucus clog them, so air whistles in and struggles out — wheeze." data-mix="الرئة بتتفرع زي الشجرة لفروع أصغر وأصغر. عند الرضيع الفروع دي رفيعة زي الشعر؛ التورم الفيروسي والمخاط بيسدوها، فالهوا يصفر وهو داخل ويتعب وهو خارج — ده الـ wheeze.">The lungs branch like a tree into ever-smaller twigs. In a baby those twigs are hair-thin; viral swelling and mucus clog them, so air whistles in and struggles out — wheeze.</p></div>
+<div class="card mechanism" style="margin-top:12px"><span class="tag teal" data-en="What really happens" data-mix="اللي بيحصل فعلًا">What really happens</span>
+<p><span data-en="That is bronchiolitis: inflamed bronchioles with oedema, mucus and debris trap air and increase work of breathing. Care is supportive — oxygen, feeding help, watching closely." data-mix="ده التهاب الشعيبات: شعيبات ملتهبة فيها تورم ومخاط وحطام بيحبس الهوا ويزود مجهود النفس. العلاج داعم — أكسجين، مساعدة في الرضاعة، وملاحظة قريبة.">That is bronchiolitis: inflamed bronchioles with oedema, mucus and debris trap air and increase work of breathing. Care is supportive — oxygen, feeding help, watching closely.</span><span class="chip malzama">Malzama</span></p></div></section><section class="chapter"><div class="chapter-head"><div class="no" data-en="Part 2 of 3" data-mix="الجزء 2 من 3">Part 2 of 3</div>
+<h2 data-en="A sponge filled with water" data-mix="إسفنجة مليانة مية">A sponge filled with water</h2></div>
+<div class="card analogy" style="margin-top:14px"><span class="tag blue" data-en="The analogy" data-mix="التشبيه">The analogy</span>
+<p data-en="Healthy lung is a dry sponge full of air. In pneumonia, part of the sponge fills with fluid and pus; it turns stiff and heavy, and air cannot reach the blood through it." data-mix="الرئة السليمة إسفنجة ناشفة مليانة هوا. في الالتهاب الرئوي جزء من الإسفنجة بيتملي سوائل وصديد؛ بيبقى ناشف وتقيل، والهوا ميقدرش يوصل للدم من خلاله.">Healthy lung is a dry sponge full of air. In pneumonia, part of the sponge fills with fluid and pus; it turns stiff and heavy, and air cannot reach the blood through it.</p></div>
+<div class="card mechanism" style="margin-top:12px"><span class="tag teal" data-en="What really happens" data-mix="اللي بيحصل فعلًا">What really happens</span>
+<p><span data-en="The child breathes faster to compensate, may grunt or draw the chest in, and fever with focal crackles points to the filled segment. Bacterial pneumonia needs antibiotics." data-mix="الطفل بيتنفس أسرع عشان يعوض، وممكن يئن أو صدره يشد لجوه، والحرارة مع كركرة موضعية بتشاور على الجزء المليان. الالتهاب الرئوي البكتيري محتاج مضاد حيوي.">The child breathes faster to compensate, may grunt or draw the chest in, and fever with focal crackles points to the filled segment. Bacterial pneumonia needs antibiotics.</span><span class="chip malzama">Malzama</span></p></div></section><section class="chapter"><div class="chapter-head"><div class="no" data-en="Part 3 of 3" data-mix="الجزء 3 من 3">Part 3 of 3</div>
+<h2 data-en="Reading the work of breathing" data-mix="قراية مجهود النفس">Reading the work of breathing</h2></div>
+<div class="card analogy" style="margin-top:14px"><span class="tag blue" data-en="The analogy" data-mix="التشبيه">The analogy</span>
+<p data-en="Watch the bellows, not just the noise: ribs showing, nostrils flaring, head bobbing, or a baby too breathless to feed all say the bellows are struggling." data-mix="بص على المنفاخ مش الصوت بس: ضلوع باينة، مناخير بتوسع، راس بتتهز، أو رضيع مش قادر يرضع من ضيق النفس — كل دي بتقول إن المنفاخ بيتعب.">Watch the bellows, not just the noise: ribs showing, nostrils flaring, head bobbing, or a baby too breathless to feed all say the bellows are struggling.</p></div>
+<div class="card mechanism" style="margin-top:12px"><span class="tag teal" data-en="What really happens" data-mix="اللي بيحصل فعلًا">What really happens</span>
+<p><span data-en="Indrawing, nasal flaring, cyanosis, poor feeding and drowsiness are danger signs in lower respiratory illness and need urgent assessment." data-mix="شد الصدر، توسع المناخير، الزرقة، ضعف الرضاعة والنعاس علامات خطر في أمراض الجهاز التنفسي السفلي ومحتاجة تقييم عاجل.">Indrawing, nasal flaring, cyanosis, poor feeding and drowsiness are danger signs in lower respiratory illness and need urgent assessment.</span><span class="chip standard">Standard external</span></p></div></section>
+<section class="card finale" style="margin-top:34px"><p class="big" data-en="In one line: bronchiolitis clogs the tiny twigs; pneumonia fills the sponge — wheeze and indrawing versus fever and focal crackles." data-mix="في سطر واحد: التهاب الشعيبات بيسد الفروع الصغيرة؛ والالتهاب الرئوي بيملا الإسفنجة — تزييق وشد صدر قدام حرارة وكركرة موضعية.">In one line: bronchiolitis clogs the tiny twigs; pneumonia fills the sponge — wheeze and indrawing versus fever and focal crackles.</p></section>
+<footer class="card" style="margin-top:28px"><p><b>MedVerse · Explain the Impossible — Lower Respiratory Tract.</b> <span data-en="Educational explanation, not medical advice. Analogies simplify; the mechanism under each analogy is the part to trust." data-mix="شرح تعليمي، مش نصيحة طبية. التشبيهات بتبسّط؛ والميكانيزم اللي تحت كل تشبيه هو الجزء اللي تثق فيه.">Educational explanation, not medical advice. Analogies simplify; the mechanism under each analogy is the part to trust.</span> <span class="chip malzama">Malzama</span> · <span class="chip standard">Standard external</span></p></footer>
+</div><script>
+var TR={en:"Picture the lungs as a tree, branching into ever smaller twigs, ending in tiny air sacs where oxygen enters the blood. In a baby, those smallest twigs are hair thin. In bronchiolitis, a viral infection makes them swell and fill with mucus and debris. Air whistles in and struggles to get out, producing wheeze, fast breathing, and a chest that pulls in with each breath. Feeding becomes hard work, because the baby cannot breathe and suck at the same time. There is no medicine that cures it; care means oxygen if needed, help with feeding, and close watching. Pneumonia is different. Here the air sacs themselves fill with fluid and pus, like a sponge soaked with water. That part of lung turns stiff and heavy, and oxygen cannot cross it well. So the child breathes faster to compensate, fever is often high, and the doctor hears crackles over one area. Bacterial pneumonia needs antibiotics. In both illnesses, watch the work of breathing: ribs showing, nostrils flaring, blue lips, poor feeding, or drowsiness are danger signs that need urgent help.",mix:"تخيل الرئة شجرة بتتفرع لفروع أصغر وأصغر، وبتخلص بحويصلات هوا صغيرة الأكسجين بيدخل منها للدم. عند الرضيع أصغر الفروع دي رفيعة زي الشعر. في التهاب الشعيبات، أو الـ bronchiolitis، عدوى فيروسية بتورمها وتملىها مخاط وحطام. الهوا يصفر وهو داخل ويتعب وهو خارج، فيعمل تزييق ونفس سريع وصدر بيشد لجوه مع كل نفس. الرضاعة بتبقى مجهود، لأن الرضيع ميقدرش يتنفس ويرضع في نفس الوقت. مفيش دوا بيعالجه؛ العلاج أكسجين عند الحاجة ومساعدة في الرضاعة وملاحظة قريبة. الالتهاب الرئوي مختلف. هنا الحويصلات نفسها بتتملي سوائل وصديد، زي إسفنجة غرقانة مية. الجزء ده من الرئة بيبقى ناشف وتقيل، والأكسجين ميعديش منه كويس. فالطفل بيتنفس أسرع عشان يعوض، والحرارة غالبًا عالية، والدكتور يسمع كركرة فوق منطقة واحدة. الالتهاب الرئوي البكتيري محتاج مضاد حيوي. وفي المرضين بص على مجهود النفس: ضلوع باينة، مناخير بتوسع، شفايف زرقا، رضاعة ضعيفة أو نعاس — دي علامات خطر محتاجة مساعدة عاجلة."};
+function setLang(l){
+ document.getElementById('lang-en').setAttribute('aria-pressed',l==='en');
+ document.getElementById('lang-mix').setAttribute('aria-pressed',l==='mix');
+ document.body.classList.toggle('mix',l==='mix');
+ document.documentElement.lang=l==='mix'?'ar':'en';
+ document.querySelectorAll('[data-en]').forEach(function(el){el.innerHTML=el.getAttribute('data-'+l);});
+ var p=document.getElementById('player'); var wasPlaying=!p.paused; p.src=p.getAttribute('data-src-'+l);
+ document.getElementById('transcript').textContent=TR[l];
+ document.getElementById('transcript').className=l==='mix'?'ar':'';
+ if(wasPlaying)p.play();
+}
+document.getElementById('lang-en').onclick=function(){setLang('en');};
+document.getElementById('lang-mix').onclick=function(){setLang('mix');};
+</script></body></html>

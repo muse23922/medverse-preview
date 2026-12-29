@@ -1,0 +1,234 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="dark"/><link rel="icon" href="data:,"/>
+<title>MedVerse Explain the Impossible — Pediatrics: Upper Respiratory Tract</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c1116; --bg2:#10171f; --panel:#141d26; --panel2:#18232e;
+    --line:#263442; --line-soft:#1d2936;
+    --ink:#edf3f6; --muted:#b4c2cc; --faint:#93a7b5;
+    --teal:#4fb3a9; --teal-dim:#17332f; --amber:#d9a45b; --amber-dim:#352a18;
+    --rose:#d97b7b; --rose-dim:#372022; --blue:#7fa8c9;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;color:var(--ink);
+    background:
+      radial-gradient(900px 480px at 85% -120px, rgba(79,179,169,.14), transparent 60%),
+      radial-gradient(700px 420px at 0% 240px, rgba(127,168,201,.08), transparent 60%),
+      var(--bg);
+    font-family:"Manrope",system-ui,sans-serif;font-size:16px;line-height:1.7;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),0px)}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 18px 56px}
+  button{font:inherit;cursor:pointer;min-height:44px}
+  button:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+
+  .chip{display:inline-flex;align-items:center;gap:5px;vertical-align:middle;
+    font-size:.72rem;font-weight:700;line-height:1;padding:4px 8px;border-radius:999px;
+    border:1px solid;white-space:nowrap;margin-inline-start:6px}
+  .chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+  .chip.malzama{color:var(--teal);background:var(--teal-dim);border-color:rgba(79,179,169,.4)}
+  .chip.standard{color:var(--amber);background:var(--amber-dim);border-color:rgba(217,164,91,.4)}
+
+  /* HUD — brand never wraps at 390 (Wabi seq507) */
+  .hud{position:sticky;top:0;z-index:20;margin:0 -18px;padding:12px 18px 10px;
+    background:rgba(12,17,22,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
+  .hud-row{display:flex;flex-wrap:nowrap;gap:10px;align-items:center;justify-content:space-between}
+  .hud .brand{color:var(--faint);font-size:.85rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hud .brand b{color:var(--teal)}
+  .hud-stats{display:flex;gap:8px;flex-wrap:nowrap;flex:0 0 auto}
+  .stat{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;
+    border:1px solid var(--line);background:var(--panel);font-size:.88rem;color:var(--muted);font-weight:600;white-space:nowrap}
+  .stat b{color:var(--ink);font-weight:800}
+  .stat .dot{width:8px;height:8px;border-radius:50%;background:var(--amber)}
+  .stat.score .dot{background:var(--teal)}
+  .progress{display:flex;gap:6px;margin-top:10px}
+  .progress span{flex:1;height:6px;border-radius:999px;background:var(--line)}
+  .progress span.done{background:var(--teal)}
+  .progress span.now{background:var(--amber)}
+  /* sticky one-line section index, horizontal scroll on mobile (Wabi seq498) */
+  .index{display:flex;gap:8px;margin-top:10px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .index::-webkit-scrollbar{display:none}
+  .index a{flex:0 0 auto;color:var(--muted);text-decoration:none;font-size:.84rem;font-weight:700;
+    border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--panel)}
+  .index a:hover{color:var(--ink);border-color:var(--teal)}
+
+  .hero{padding:30px 0 6px}
+  .crumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--faint);font-size:.85rem;margin-bottom:12px}
+  .crumb .dot{width:4px;height:4px;border-radius:50%;background:var(--faint)}
+  .crumb .here{color:var(--teal);font-weight:700}
+  h1{font-size:clamp(1.9rem,5.6vw,3.1rem);line-height:1.2;margin:0 0 8px;font-weight:800}
+  .lede{color:var(--muted);max-width:44rem;margin:0;font-size:1.02rem}
+  .legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:16px;padding:14px 16px;
+    background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;font-size:.9rem;color:var(--muted)}
+  .legend b{color:var(--ink)}
+
+  .card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line-soft);
+    border-radius:var(--radius);padding:18px}
+  .tag{display:inline-block;font-size:.78rem;font-weight:800;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+  .tag.rose{color:var(--rose);background:var(--rose-dim)}
+  .tag.amber{color:var(--amber);background:var(--amber-dim)}
+  .tag.teal{color:var(--teal);background:var(--teal-dim)}
+  .tag.blue{color:var(--blue);background:rgba(127,168,201,.12)}
+  .how{margin-top:16px}
+  .how ol{margin:8px 0 0;padding-inline-start:22px;color:var(--muted)}
+  .how li{margin:5px 0}.how b{color:var(--ink)}
+
+  .chapter{margin-top:34px;scroll-margin-top:162px}
+  .chapter-head .no{color:var(--teal);font-weight:800;font-size:.9rem}
+  h2{font-size:1.5rem;margin:2px 0 4px;line-height:1.35}
+  .impossible{color:var(--muted);margin:0;max-width:46rem}
+  .impossible b{color:var(--ink)}
+  .predict{margin-top:16px}
+  .predict h3{margin:0 0 4px;font-size:1.05rem}
+  .predict .sub{color:var(--faint);font-size:.9rem;margin:0}
+  .grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+  .opt{text-align:start;width:100%;color:var(--ink);
+    background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);border-radius:var(--radius);padding:15px 17px;
+    display:flex;gap:12px;align-items:flex-start;line-height:1.55}
+  .opt:hover:not(:disabled){border-color:var(--teal)}
+  .opt .box{flex:0 0 auto;width:26px;height:26px;border-radius:8px;margin-top:2px;
+    border:1.5px solid var(--faint);display:grid;place-items:center;
+    font-weight:800;font-size:.85rem;color:var(--teal);background:var(--bg2)}
+  .opt:disabled{cursor:default;opacity:1}
+  .opt.picked{border-color:var(--amber)}
+  .opt.right{border-color:rgba(79,179,169,.65);background:linear-gradient(180deg,#1a2b30,var(--panel))}
+  .opt.right .box{background:var(--teal-dim);border-color:var(--teal)}
+  .opt.wrong{border-color:rgba(217,123,123,.6)}
+  .opt.wrong .box{color:var(--rose);border-color:var(--rose)}
+  .verdict{margin-top:14px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);
+    background:var(--panel);color:var(--muted)}
+  .verdict b{color:var(--ink)}
+  .verdict .vtag{font-weight:800;font-size:.85rem}
+  .verdict.good .vtag{color:var(--teal)} .verdict.miss .vtag{color:var(--amber)}
+
+  .reveal{margin-top:14px;display:none}
+  .reveal.open{display:block;animation:fade .45s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .analogy{border-color:rgba(217,164,91,.4)}
+  .analogy h3,.mechanism h3{margin:0 0 8px;font-size:1.08rem}
+  .analogy p,.mechanism p{margin:0 0 10px;color:var(--muted)}
+  .analogy p:last-child,.mechanism p:last-child{margin-bottom:0}
+  .analogy b,.mechanism b{color:var(--ink)}
+  .mechanism{margin-top:14px;border-color:rgba(79,179,169,.4)}
+  .chain{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+  .chain li{display:flex;gap:12px;align-items:flex-start;color:var(--muted);
+    border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--panel)}
+  .chain .n{flex:0 0 auto;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+    background:var(--teal-dim);color:var(--teal);font-weight:800;border:1px solid rgba(79,179,169,.45)}
+  .chain b{color:var(--ink)}
+  .say-it{margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--bg2);
+    border:1px dashed var(--line);color:var(--muted)}
+  .say-it b{color:var(--teal)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:12px 22px;border-radius:14px;border:1px solid rgba(79,179,169,.5);
+    background:var(--teal-dim);color:var(--ink);font-weight:800;font-size:1rem}
+  .btn:hover{border-color:var(--teal)}
+  .btn.ghost{background:transparent;border-color:var(--line);color:var(--muted);font-weight:700}
+  .btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+
+  .finale{margin-top:38px;text-align:center;padding:28px 18px;border-color:rgba(79,179,169,.4)}
+  .finale .big{font-size:clamp(1.5rem,5vw,2.1rem);font-weight:800;line-height:1.35}
+  .finale .big span{color:var(--teal)}
+  .finale p{color:var(--muted);max-width:40rem;margin:12px auto 0}
+  footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line-soft);color:var(--faint);font-size:.9rem}
+  footer p{margin:4px 0}
+
+
+  /* EN/Mix toggle + per-concept audio */
+  .hud-tools{display:flex;gap:8px;align-items:center;margin-top:10px}
+  .hud-tools .index{margin-top:0;flex:1;min-width:0}
+  .lang-toggle{display:flex;flex:0 0 auto;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--panel)}
+  .lang-btn{min-height:38px;padding:6px 14px;background:transparent;border:0;color:var(--muted);font-weight:800;font-size:.88rem;white-space:nowrap}
+  .lang-btn.active{background:var(--teal-dim);color:var(--ink)}
+  .audio-box{margin-top:14px;padding:12px 14px;border:1px solid rgba(79,179,169,.4);border-radius:14px;background:var(--panel)}
+  .audio-label{display:block;font-size:.88rem;font-weight:700;color:var(--muted);margin-bottom:8px}
+  .audio-box audio{width:100%;height:40px;display:block}
+  .term{unicode-bidi:isolate;font-weight:700}
+  .voice-note{color:var(--faint)}
+  body.mix{font-family:"Manrope","Noto Naskh Arabic",system-ui,sans-serif}
+  body.mix .chip{direction:ltr}
+  body.mix .opt,body.mix .chain li{direction:rtl}
+  body.mix .audio-label{direction:rtl;text-align:right}
+  @media (min-width:760px){
+    .wrap{padding:0 28px 64px}
+    .hud{margin-inline:-28px;padding-inline:28px}
+    .grid{grid-template-columns:1fr 1fr} /* iPad: choice cards 2 columns from 760 (Wabi seq507) */
+    .grid .opt:last-child:nth-child(odd){grid-column:1/-1}
+    .chain{grid-template-columns:1fr 1fr}
+    .chapter{scroll-margin-top:140px}
+  }
+  @media (max-width:430px){
+    .hud .brand{font-size:.8rem}
+    .hud .brand .long{display:none}
+    .stat{padding:5px 9px;font-size:.82rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal.open{animation:none}
+  }
+
+
+.lang-toggle{display:inline-flex;gap:6px}.lang-toggle button{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:6px 14px;font-weight:800}
+.lang-toggle button[aria-pressed="true"]{background:var(--teal-dim);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(79,179,169,.55)}
+.opt.correct{border-color:var(--teal)!important;background:var(--teal-dim)!important}
+.opt.wrongpick{border-color:var(--rose)!important;background:var(--rose-dim)!important}
+.opt:disabled{opacity:.92;cursor:default}
+.feedback{margin-top:14px}.hidden{display:none!important}
+.ar{direction:rtl;text-align:right;font-family:"Noto Naskh Arabic",serif;font-size:1.08rem}
+audio{width:100%;margin-top:10px}
+details{margin-top:12px;color:var(--muted)}summary{cursor:pointer;font-weight:700;color:var(--ink)}
+@media(max-width:480px){.wrap{padding:0 14px 48px}.hud{margin:0 -14px;padding-left:14px;padding-right:14px}.hud .brand,.brand{overflow:hidden;text-overflow:ellipsis;min-width:0}.hud-row>*{min-width:0}.brand{flex:1 1 0}.hud-tools{flex:0 0 auto;margin-top:0}.lang-toggle{flex:0 0 auto}.lang-toggle button{padding:6px 10px}}
+</style></head>
+<body><div class="wrap">
+<div class="hud"><div class="hud-row"><div class="brand"><b>MedVerse</b> · Explain · Upper Respiratory Tract</div>
+<div class="hud-tools"><div class="lang-toggle" role="group" aria-label="Language / اللغة">
+<button type="button" id="lang-en" aria-pressed="true">EN</button><button type="button" id="lang-mix" aria-pressed="false">Mix · عربي</button></div></div></div>
+<div class="progress"><span class="done"></span><span></span><span></span></div></div>
+<header class="hero"><div class="crumb"><span>MedVerse</span><span class="dot"></span><span>Pediatrics</span><span class="dot"></span><span class="here">explain — Upper Respiratory Tract</span></div>
+<h1>Explain it like I&#x27;m not a doctor.</h1><p class="lede">Why does a swollen airway make a child bark like a seal — and when is drooling the real alarm?</p>
+<svg class="trace" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 32 H120 L145 12 L170 52 L195 32 H330 L355 8 L380 56 L405 32 H600"/></svg>
+<div class="legend"><span><b>Sources:</b> every medical claim is labelled.</span><span><span class="chip malzama">Malzama</span> from our Malzama, built from the course handout (Diseases of upper respiratory tract handout)</span><span><span class="chip standard">Standard external</span> standard external knowledge</span><span>Uncertain numbers are omitted, not guessed.</span></div></header>
+<p class="voice-note card" style="margin-top:16px">🎧 <span data-en="Audio: one chapter summary, in both languages. English voice: Aria — a substitute for MAI_01, which was unavailable for this render. Mix uses an Egyptian Arabic voice." data-mix="الصوت: ملخص فصل واحد باللغتين. صوت الإنجليزي Aria — بديل عن MAI_01 اللي ماكانش متاح في التسجيل ده. والـ Mix بصوت عربي مصري.">Audio: one chapter summary, in both languages. English voice: Aria — a substitute for MAI_01, which was unavailable for this render. Mix uses an Egyptian Arabic voice.</span></p>
+<section class="card audio-box" style="margin-top:14px"><span class="tag amber" data-en="🎧 Listen · chapter summary" data-mix="🎧 اسمع · ملخص الفصل">🎧 Listen · chapter summary</span>
+<audio id="player" controls preload="none" src="audio/peds-upper-respiratory-en.mp3" data-src-en="audio/peds-upper-respiratory-en.mp3" data-src-mix="audio/peds-upper-respiratory-mix.mp3" aria-label="Audio summary: Upper Respiratory Tract"></audio>
+<details><summary data-en="Transcript" data-mix="النص المكتوب">Transcript</summary>
+<p id="transcript">A child&#x27;s airway is like a narrow straw. A little swelling inside a narrow straw matters far more than the same swelling inside a wide pipe, because air must squeeze through a much smaller opening. That single idea explains most upper airway emergencies in children. In croup, a viral infection swells the airway just below the vocal cords. Air rushing in makes a harsh noise called stridor, the voice turns hoarse, and the cough barks like a seal. It often strikes at night, and the child usually looks fairly well between coughs. Contrast that with epiglottitis, where the flap guarding the airway entrance swells suddenly. Swallowing hurts so much that saliva drools out, the voice sounds muffled, fever is high, and the child leans forward to keep the passage open. That is a true airway emergency: never inspect the throat or upset the child, because that can close the airway completely. Experts secure the airway first. And remember, ear, sinuses, throat, and voice box are connected rooms in one small house, which is why ear infections and sore throats so often arrive together with a cold.</p></details></section>
+<section class="chapter"><div class="chapter-head"><div class="no" data-en="Part 1 of 3" data-mix="الجزء 1 من 3">Part 1 of 3</div>
+<h2 data-en="Breathing through a narrowing straw" data-mix="النفس من شفاطة بتضيق">Breathing through a narrowing straw</h2></div>
+<div class="card analogy" style="margin-top:14px"><span class="tag blue" data-en="The analogy" data-mix="التشبيه">The analogy</span>
+<p data-en="A child&#x27;s airway is a narrow straw. A little swelling inside a narrow straw matters far more than the same swelling in a wide pipe — air squeezes through with a harsh noise." data-mix="مجرى الهوا عند الطفل شفاطة ضيقة. تورم صغير جوه شفاطة ضيقة بيفرق أكتر بكتير من نفس التورم في ماسورة واسعة — الهوا بيعدي بالعافية وبصوت خشن.">A child&#x27;s airway is a narrow straw. A little swelling inside a narrow straw matters far more than the same swelling in a wide pipe — air squeezes through with a harsh noise.</p></div>
+<div class="card mechanism" style="margin-top:12px"><span class="tag teal" data-en="What really happens" data-mix="اللي بيحصل فعلًا">What really happens</span>
+<p><span data-en="In croup, viral inflammation swells the area just below the vocal cords. Air rushing in makes stridor, and the cough barks because the swollen airway vibrates like a reed." data-mix="في الـ croup الالتهاب الفيروسي بيورم المنطقة تحت الأحبال الصوتية. الهوا وهو داخل يعمل stridor، والكحة تنبح لأن مجرى الهوا المتورم بيهتز زي الريشة.">In croup, viral inflammation swells the area just below the vocal cords. Air rushing in makes stridor, and the cough barks because the swollen airway vibrates like a reed.</span><span class="chip malzama">Malzama</span></p></div></section><section class="chapter"><div class="chapter-head"><div class="no" data-en="Part 2 of 3" data-mix="الجزء 2 من 3">Part 2 of 3</div>
+<h2 data-en="Why drooling is the alarm bell" data-mix="ليه نزول الريق هو جرس الإنذار">Why drooling is the alarm bell</h2></div>
+<div class="card analogy" style="margin-top:14px"><span class="tag blue" data-en="The analogy" data-mix="التشبيه">The analogy</span>
+<p data-en="If the flap guarding the airway entrance swells like a cherry, swallowing hurts so much that saliva spills out instead — the child drools and leans forward to keep the passage open." data-mix="لو الغطا اللي بيحمي مدخل مجرى الهوا ورم زي الكرزة، البلع بيوجع لدرجة إن الريق ينزل بره — الطفل يريل ويميل لقدام عشان يخلي الممر مفتوح.">If the flap guarding the airway entrance swells like a cherry, swallowing hurts so much that saliva spills out instead — the child drools and leans forward to keep the passage open.</p></div>
+<div class="card mechanism" style="margin-top:12px"><span class="tag teal" data-en="What really happens" data-mix="اللي بيحصل فعلًا">What really happens</span>
+<p><span data-en="That is epiglottitis: abrupt high fever, drooling, muffled voice and tripod posture. It is an airway emergency — do not inspect the throat or upset the child; expert help secures the airway." data-mix="ده التهاب لسان المزمار: حرارة عالية فجأة، ريق، صوت مكتوم، وميل لقدام. دي طارئة مجرى هوا — متبصش في الزور ومتزعجش الطفل؛ الخبراء بيأمنوا مجرى الهوا.">That is epiglottitis: abrupt high fever, drooling, muffled voice and tripod posture. It is an airway emergency — do not inspect the throat or upset the child; expert help secures the airway.</span><span class="chip malzama">Malzama</span></p></div></section><section class="chapter"><div class="chapter-head"><div class="no" data-en="Part 3 of 3" data-mix="الجزء 3 من 3">Part 3 of 3</div>
+<h2 data-en="Same neighbourhood, different rooms" data-mix="نفس الحي، أوض مختلفة">Same neighbourhood, different rooms</h2></div>
+<div class="card analogy" style="margin-top:14px"><span class="tag blue" data-en="The analogy" data-mix="التشبيه">The analogy</span>
+<p data-en="Ear, sinuses, throat and voice box are connected rooms in one small house. Infection in one room often echoes in the others — earache with a cold, sore throat with blocked nose." data-mix="الودن والجيوب والزور والحنجرة أوض متوصلة في بيت صغير واحد. العدوى في أوضة بتصدى في الباقي — وجع ودن مع رشح، والتهاب زور مع مناخير مسدودة.">Ear, sinuses, throat and voice box are connected rooms in one small house. Infection in one room often echoes in the others — earache with a cold, sore throat with blocked nose.</p></div>
+<div class="card mechanism" style="margin-top:12px"><span class="tag teal" data-en="What really happens" data-mix="اللي بيحصل فعلًا">What really happens</span>
+<p><span data-en="That is why upper respiratory assessment checks ears, nose, throat and neck together: otitis media, sinusitis and pharyngitis frequently travel with the common cold." data-mix="عشان كده فحص الجهاز التنفسي العلوي بيشوف الودن والمناخير والزور والرقبة مع بعض: التهاب الودن الوسطى والجيوب والزور غالبًا بييجوا مع الرشح.">That is why upper respiratory assessment checks ears, nose, throat and neck together: otitis media, sinusitis and pharyngitis frequently travel with the common cold.</span><span class="chip standard">Standard external</span></p></div></section>
+<section class="card finale" style="margin-top:34px"><p class="big" data-en="In one line: a barking cough is a swollen narrow straw; drooling with high fever is the flap closing — the second is the emergency." data-mix="في سطر واحد: الكحة النابحة شفاطة ضيقة وارمة؛ والريق مع حرارة عالية هو الغطا اللي بيقفل — والتاني هو الطارئة.">In one line: a barking cough is a swollen narrow straw; drooling with high fever is the flap closing — the second is the emergency.</p></section>
+<footer class="card" style="margin-top:28px"><p><b>MedVerse · Explain the Impossible — Upper Respiratory Tract.</b> <span data-en="Educational explanation, not medical advice. Analogies simplify; the mechanism under each analogy is the part to trust." data-mix="شرح تعليمي، مش نصيحة طبية. التشبيهات بتبسّط؛ والميكانيزم اللي تحت كل تشبيه هو الجزء اللي تثق فيه.">Educational explanation, not medical advice. Analogies simplify; the mechanism under each analogy is the part to trust.</span> <span class="chip malzama">Malzama</span> · <span class="chip standard">Standard external</span></p></footer>
+</div><script>
+var TR={en:"A child's airway is like a narrow straw. A little swelling inside a narrow straw matters far more than the same swelling inside a wide pipe, because air must squeeze through a much smaller opening. That single idea explains most upper airway emergencies in children. In croup, a viral infection swells the airway just below the vocal cords. Air rushing in makes a harsh noise called stridor, the voice turns hoarse, and the cough barks like a seal. It often strikes at night, and the child usually looks fairly well between coughs. Contrast that with epiglottitis, where the flap guarding the airway entrance swells suddenly. Swallowing hurts so much that saliva drools out, the voice sounds muffled, fever is high, and the child leans forward to keep the passage open. That is a true airway emergency: never inspect the throat or upset the child, because that can close the airway completely. Experts secure the airway first. And remember, ear, sinuses, throat, and voice box are connected rooms in one small house, which is why ear infections and sore throats so often arrive together with a cold.",mix:"مجرى الهوا عند الطفل زي شفاطة ضيقة. تورم صغير جوه شفاطة ضيقة بيفرق أكتر بكتير من نفس التورم في ماسورة واسعة، لأن الهوا لازم يعدي من فتحة أصغر بكتير. الفكرة دي لوحدها بتفسر أغلب طوارئ مجرى الهوا العلوي عند الأطفال. في الـ croup عدوى فيروسية بتورم مجرى الهوا تحت الأحبال الصوتية. الهوا وهو داخل يعمل صوت خشن اسمه stridor، والصوت يبقى مبحوح، والكحة تنبح زي الفقمة. غالبًا بتيجي بالليل، والطفل شكله كويس بين الكحات. قارن ده بالتهاب لسان المزمار، اللي فيه الغطا اللي بيحمي مدخل مجرى الهوا بيورم فجأة. البلع بيوجع لدرجة إن الريق ينزل، والصوت يبقى مكتوم، والحرارة عالية، والطفل يميل لقدام عشان يخلي الممر مفتوح. دي طارئة مجرى هوا حقيقية: أوعى تبص في الزور أو تزعج الطفل، لأن ده ممكن يقفل مجرى الهوا خالص. الخبراء بيأمنوا مجرى الهوا الأول. وافتكر إن الودن والجيوب والزور والحنجرة أوض متوصلة في بيت صغير واحد، عشان كده التهاب الودن والزور بييجوا غالبًا مع الرشح."};
+function setLang(l){
+ document.getElementById('lang-en').setAttribute('aria-pressed',l==='en');
+ document.getElementById('lang-mix').setAttribute('aria-pressed',l==='mix');
+ document.body.classList.toggle('mix',l==='mix');
+ document.documentElement.lang=l==='mix'?'ar':'en';
+ document.querySelectorAll('[data-en]').forEach(function(el){el.innerHTML=el.getAttribute('data-'+l);});
+ var p=document.getElementById('player'); var wasPlaying=!p.paused; p.src=p.getAttribute('data-src-'+l);
+ document.getElementById('transcript').textContent=TR[l];
+ document.getElementById('transcript').className=l==='mix'?'ar':'';
+ if(wasPlaying)p.play();
+}
+document.getElementById('lang-en').onclick=function(){setLang('en');};
+document.getElementById('lang-mix').onclick=function(){setLang('mix');};
+</script></body></html>

@@ -1,0 +1,259 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="dark"/><link rel="icon" href="data:,"/>
+<title>MedVerse Clinical Mystery — Pediatrics: Lower Respiratory Tract</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c1116; --bg2:#10171f; --panel:#141d26; --panel2:#18232e;
+    --line:#263442; --line-soft:#1d2936;
+    --ink:#edf3f6; --muted:#a7b6c1; --faint:#7e919f;
+    --teal:#4fb3a9; --teal-dim:#17332f; --amber:#d9a45b; --amber-dim:#352a18;
+    --rose:#d97b7b; --rose-dim:#372022; --blue:#7fa8c9;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink);
+    background:
+      radial-gradient(900px 480px at 85% -120px, rgba(79,179,169,.14), transparent 60%),
+      radial-gradient(700px 420px at 0% 240px, rgba(127,168,201,.08), transparent 60%),
+      var(--bg);
+    font-family:"Manrope", system-ui, sans-serif;
+    font-size:16px; line-height:1.7;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  .wrap{max-width:1020px; margin:0 auto; padding:0 18px 56px}
+  button{font:inherit; cursor:pointer; min-height:44px}
+  button:focus-visible, a:focus-visible{outline:2px solid var(--teal); outline-offset:2px}
+  [tabindex="-1"]:focus{outline:none}
+
+  /* ---------- source chips ---------- */
+  .chip{display:inline-flex; align-items:center; gap:5px; vertical-align:middle;
+    font-size:.72rem; font-weight:700; line-height:1; padding:4px 8px; border-radius:999px;
+    border:1px solid; white-space:nowrap; margin-inline-start:6px}
+  .chip::before{content:""; width:6px; height:6px; border-radius:50%; background:currentColor}
+  .chip.malzama{color:var(--teal); background:var(--teal-dim); border-color:rgba(79,179,169,.4)}
+  .chip.standard{color:var(--amber); background:var(--amber-dim); border-color:rgba(217,164,91,.4)}
+  .val{font-weight:800; color:var(--ink); white-space:nowrap}
+  .unit{color:var(--faint); font-size:.85em}
+
+  /* ---------- HUD ---------- */
+  .hud{position:sticky; top:0; z-index:20; margin:0 -18px; padding:12px 18px 10px;
+    background:rgba(12,17,22,.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--line-soft)}
+  .hud-row{display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center; justify-content:space-between}
+  .hud .brand{color:var(--faint); font-size:.85rem; font-weight:600; white-space:nowrap}
+  .hud .brand .brand-long{display:none}
+  @media (min-width:560px){ .hud .brand .brand-long{display:inline} .hud .brand .brand-short{display:none} }
+  .hud .brand b{color:var(--teal)}
+  .hud-stats{display:flex; gap:8px; flex-wrap:wrap}
+  .stat{display:inline-flex; align-items:center; gap:7px; padding:5px 12px; border-radius:999px;
+    border:1px solid var(--line); background:var(--panel); font-size:.88rem; color:var(--muted); font-weight:600}
+  .stat b{color:var(--ink); font-weight:800}
+  .stat .dot{width:8px;height:8px;border-radius:50%;background:var(--amber)}
+  .stat.score .dot{background:var(--teal)}
+  .progress{display:flex; gap:6px; margin-top:10px}
+  .progress span{flex:1; height:6px; border-radius:999px; background:var(--line-soft)}
+  .progress span.done{background:var(--teal)}
+  .progress span.now{background:var(--amber)}
+  .hud-stage{color:var(--faint); font-size:.8rem; margin-top:6px; font-weight:600}
+
+  /* ---------- hero / intro ---------- */
+  .hero{padding:30px 0 6px}
+  .crumb{display:flex; flex-wrap:wrap; gap:8px; align-items:center; color:var(--faint); font-size:.85rem; margin-bottom:12px}
+  .crumb .dot{width:4px;height:4px;border-radius:50%;background:var(--faint)}
+  .crumb .here{color:var(--teal); font-weight:700}
+  h1{font-size:clamp(1.9rem,5.6vw,3.1rem); line-height:1.2; margin:0 0 8px; font-weight:800}
+  .lede{color:var(--muted); max-width:44rem; margin:0; font-size:1.02rem}
+  .trace{display:block; width:100%; height:64px; margin-top:18px}
+  .trace path{stroke:var(--teal); stroke-width:2.5; fill:none; stroke-linecap:round;
+    stroke-dasharray:1400; stroke-dashoffset:1400; animation:draw 3.2s ease forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .legend{display:flex; flex-wrap:wrap; gap:10px 22px; margin-top:14px; padding:14px 16px;
+    background:var(--panel); border:1px solid var(--line-soft); border-radius:14px; font-size:.9rem; color:var(--muted)}
+  .legend b{color:var(--ink)}
+
+  .card{background:linear-gradient(180deg,var(--panel2),var(--panel)); border:1px solid var(--line-soft);
+    border-radius:var(--radius); padding:18px}
+  .card h3{margin:0 0 8px; font-size:1.08rem}
+  .card p{margin:0; color:var(--muted)}
+  .tag{display:inline-block; font-size:.78rem; font-weight:800; padding:3px 10px; border-radius:999px; margin-bottom:10px}
+  .tag.rose{color:var(--rose); background:var(--rose-dim)}
+  .tag.amber{color:var(--amber); background:var(--amber-dim)}
+  .tag.teal{color:var(--teal); background:var(--teal-dim)}
+  .tag.blue{color:var(--blue); background:rgba(127,168,201,.12)}
+
+  .case-card{margin-top:22px; border-color:rgba(217,123,123,.35)}
+  .case-card .present{font-size:1.12rem; color:var(--ink); line-height:1.65}
+  .vitals-strip{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}
+  .vitals-strip span{border:1px solid var(--line); border-radius:999px; padding:5px 12px; font-size:.88rem; color:var(--muted)}
+  .how{margin-top:14px}
+  .how ol{margin:8px 0 0; padding-inline-start:22px; color:var(--muted)}
+  .how li{margin:5px 0}
+  .how b{color:var(--ink)}
+
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:12px 22px; border-radius:14px; border:1px solid rgba(79,179,169,.5);
+    background:var(--teal-dim); color:var(--ink); font-weight:800; font-size:1rem}
+  .btn:hover:not(:disabled){border-color:var(--teal)}
+  .btn:disabled{opacity:.45; cursor:not-allowed}
+  .btn.ghost{background:transparent; border-color:var(--line); color:var(--muted); font-weight:700}
+  .btn-row{display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; align-items:center}
+  .pick-count{color:var(--faint); font-size:.92rem; font-weight:600}
+
+  /* ---------- stage ---------- */
+  .stage-head{margin-top:28px}
+  .stage-head .no{color:var(--teal); font-weight:800; font-size:.9rem}
+  h2{font-size:1.5rem; margin:2px 0 4px; line-height:1.35}
+  .stage-sub{color:var(--muted); margin:0 0 6px; max-width:46rem}
+  .diff{font-size:.82rem; color:var(--amber); font-weight:700}
+  .grid{display:grid; grid-template-columns:1fr; gap:14px; margin-top:16px}
+  .opt{text-align:start; width:100%; color:var(--ink);
+    background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line-soft); border-radius:var(--radius); padding:16px 18px;
+    display:flex; gap:12px; align-items:flex-start; line-height:1.55}
+  .opt:hover:not(:disabled){border-color:var(--line)}
+  .opt .box{flex:0 0 auto; width:26px; height:26px; border-radius:8px; margin-top:2px;
+    border:1.5px solid var(--line); display:grid; place-items:center;
+    font-weight:800; font-size:.85rem; color:var(--teal); background:var(--bg2)}
+  .opt .opt-title{font-weight:700; display:block}
+  .opt .opt-hint{color:var(--faint); font-size:.9rem; display:block; margin-top:2px}
+  .opt[aria-pressed="true"]{border-color:var(--teal); background:linear-gradient(180deg,#1a2b30,var(--panel))}
+  .opt[aria-pressed="true"] .box{background:var(--teal-dim); border-color:var(--teal)}
+  .opt:disabled{cursor:default; opacity:1}
+  .opt.revealed-clue{border-color:rgba(79,179,169,.55)}
+  .opt.revealed-useful{border-color:rgba(127,168,201,.5)}
+  .opt.revealed-low{border-color:rgba(217,164,91,.45)}
+  .opt.revealed-wrong{border-color:rgba(217,123,123,.55)}
+  .opt .result{margin-top:10px; padding-top:10px; border-top:1px dashed var(--line-soft); color:var(--muted); display:block}
+  .opt .result b{color:var(--ink)}
+  .opt .verdict-line{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:10px}
+  .pts{font-weight:800; font-size:.85rem; padding:3px 10px; border-radius:999px}
+  .pts.good{color:var(--teal); background:var(--teal-dim)}
+  .pts.mid{color:var(--blue); background:rgba(127,168,201,.12)}
+  .pts.zero{color:var(--amber); background:var(--amber-dim)}
+  .clue-badge{font-weight:800; font-size:.8rem; color:var(--amber)}
+  .missed{margin-top:16px; border-color:rgba(217,164,91,.4)}
+  .missed ul{margin:8px 0 0; padding-inline-start:20px; color:var(--muted)}
+  .missed b{color:var(--ink)}
+  .stage-score{margin-top:16px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;
+    padding:14px 16px; background:var(--panel); border:1px solid var(--line-soft); border-radius:14px; color:var(--muted)}
+  .stage-score b{color:var(--ink)}
+
+  /* ranking */
+  .rank-list{display:grid; gap:10px; margin-top:16px}
+  .rank-slot{display:flex; gap:12px; align-items:center; padding:12px 16px; border-radius:14px;
+    border:1.5px dashed #3d556b; color:var(--muted); background:rgba(127,168,201,.05);
+    min-height:52px; font-weight:700}
+  .rank-slot.filled{border-style:solid; border-color:rgba(79,179,169,.5); color:var(--ink); background:var(--panel)}
+  .rank-slot .rn{flex:0 0 auto; width:30px; height:30px; border-radius:9px; display:grid; place-items:center;
+    background:var(--teal-dim); color:var(--teal); font-weight:800}
+  .rank-slot .pts{margin-inline-start:auto}
+
+  /* verdict */
+  .score-hero{text-align:center; padding:30px 18px; margin-top:24px; border-color:rgba(79,179,169,.4)}
+  .score-big{font-size:clamp(3rem,10vw,4.6rem); font-weight:800; line-height:1; color:var(--teal)}
+  .score-big small{font-size:1.3rem; color:var(--faint); font-weight:700}
+  .grade{font-size:1.15rem; font-weight:800; margin-top:8px}
+  .dx{font-size:1.25rem; font-weight:800; line-height:1.5; margin-top:14px}
+  .dx span{color:var(--teal)}
+  .table-card{padding:6px 0; overflow:hidden; margin-top:14px}
+  table{width:100%; border-collapse:collapse; font-size:.96rem}
+  caption{text-align:start; padding:12px 18px 4px; color:var(--faint); font-size:.88rem}
+  th,td{padding:12px 14px; text-align:start; vertical-align:top; border-top:1px solid var(--line-soft)}
+  thead th{border-top:0; color:var(--muted); font-size:.88rem}
+  tbody th{color:var(--ink)}
+  td{color:var(--muted)}
+  td .cell{display:flex; flex-direction:column; align-items:flex-start; gap:4px}
+  .trap{display:flex; gap:12px; align-items:flex-start}
+  .trap .mark{flex:0 0 auto; width:30px; height:30px; border-radius:9px; display:grid; place-items:center;
+    background:var(--rose-dim); color:var(--rose); font-weight:800; margin-top:3px}
+  .review{margin-top:14px; display:grid; gap:0}
+  .review-item{display:flex; gap:12px; align-items:flex-start; padding:13px 2px; border-top:1px solid var(--line-soft)}
+  .review-item:first-child{border-top:0}
+  .review-item .body{flex:1; min-width:0}
+  .review-item .where{color:var(--faint); font-size:.8rem; font-weight:700}
+  .review-item .what{font-weight:700}
+  .review-item .why{color:var(--muted); font-size:.93rem}
+  .review-item .pts{flex:0 0 auto; margin-top:2px}
+  .section-title{margin-top:34px}
+  footer{margin-top:48px; padding-top:20px; border-top:1px solid var(--line-soft); color:var(--faint); font-size:.9rem}
+  footer p{margin:4px 0}
+
+  @media (min-width:760px){
+    .wrap{padding:0 28px 64px}
+    .hud{margin-inline:-28px; padding-inline:28px}
+    .grid.two{grid-template-columns:1fr 1fr}
+    td .cell{flex-direction:row; align-items:center; gap:8px; flex-wrap:wrap}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .trace path{animation:none; stroke-dashoffset:0}
+  }
+
+  @media (max-width:560px){
+    table{font-size:.86rem; table-layout:fixed}
+    th,td{padding:10px 8px; overflow-wrap:break-word}
+    caption{padding:12px 12px 4px}
+    td .val{white-space:normal}
+    td .chip{margin-inline-start:0}
+  }
+
+
+.lang-toggle{display:inline-flex;gap:6px}.lang-toggle button{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:6px 14px;font-weight:800}
+.lang-toggle button[aria-pressed="true"]{background:var(--teal-dim);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(79,179,169,.55)}
+.opt.correct{border-color:var(--teal)!important;background:var(--teal-dim)!important}
+.opt.wrongpick{border-color:var(--rose)!important;background:var(--rose-dim)!important}
+.opt:disabled{opacity:.92;cursor:default}
+.feedback{margin-top:14px}.hidden{display:none!important}
+.ar{direction:rtl;text-align:right;font-family:"Noto Naskh Arabic",serif;font-size:1.08rem}
+audio{width:100%;margin-top:10px}
+details{margin-top:12px;color:var(--muted)}summary{cursor:pointer;font-weight:700;color:var(--ink)}
+@media(max-width:480px){.wrap{padding:0 14px 48px}.hud{margin:0 -14px;padding-left:14px;padding-right:14px}.hud .brand,.brand{overflow:hidden;text-overflow:ellipsis;min-width:0}.hud-row>*{min-width:0}.brand{flex:1 1 0}.hud-tools{flex:0 0 auto;margin-top:0}.lang-toggle{flex:0 0 auto}.lang-toggle button{padding:6px 10px}}
+</style></head>
+<body><div class="wrap"><div class="hud"><div class="hud-row"><div class="brand"><b>MedVerse</b> · Clinical Mystery · Lower Respiratory Tract</div>
+<div class="hud-stats"><span class="stat score"><span class="dot"></span>Score <b id="score">0</b>/6</span></div></div>
+<div class="progress"><span id="p0"></span><span id="p1"></span><span id="p2"></span><span id="p3"></span><span id="p4"></span><span id="p5"></span></div><div class="hud-stage" id="stage-label">Read the case, then commit — options shuffle every run</div></div>
+<header class="hero"><div class="crumb"><span>MedVerse</span><span class="dot"></span><span>Pediatrics</span><span class="dot"></span><span class="here">mystery — Lower Respiratory Tract</span></div>
+<h1>Wheeze, Crackle, or Both?</h1><p class="lede">A wheezing infant and a febrile child with focal crackles walk in together. Six tricky questions to separate them.</p>
+<svg class="trace" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 32 H120 L145 12 L170 52 L195 32 H330 L355 8 L380 56 L405 32 H600"/></svg>
+<div class="legend"><span><b>Sources:</b> every medical claim is labelled.</span><span><span class="chip malzama">Malzama</span> from our Malzama, built from the course handout (Diseases of lower respiratory tract handout)</span><span><span class="chip standard">Standard external</span> standard external knowledge</span><span>Uncertain numbers are omitted, not guessed.</span></div></header>
+<section class="card case-card"><span class="tag rose">The case</span><p class="present">An infant with two days of coryza now breathes fast with wheeze, chest indrawing and poor feeding. In the next bed, an older child has high fever, cough, fast breathing and focal crackles with reduced air entry on one side.</p>
+<div class="vitals-strip"><span>Infant: wheeze + indrawing</span><span>Poor feeding</span><span>Older child: high fever</span><span>Focal crackles, one side</span></div></section>
+<section class="card how"><span class="tag teal">How it works</span><ol>
+<li><b>Commit first.</b> Each question locks when you answer — no changing your mind.</li>
+<li><b>Tricky by design.</b> Distractors are real neighbours of the answer, not jokes. Options shuffle on every load.</li>
+<li><b>Score:</b> one point per question. A perfect run is possible — the explanations teach the traps.</li></ol></section>
+<main id="stage"></main>
+<footer class="card" style="margin-top:28px"><p><b>MedVerse · Clinical Mystery — Lower Respiratory Tract.</b> Educational case, not medical advice. <span class="chip malzama">Malzama</span> course handout material · <span class="chip standard">Standard external</span> standard external knowledge.</p></footer>
+</div><script>
+var Q=[{"q": "Wheeze, indrawing and poor feeding in an infant after coryza most likely indicate…", "trap": "Trap: age + diffuse wheeze tells the story.", "opts": ["Bronchiolitis — viral small-airway inflammation", "Lobar pneumonia", "Croup", "Epiglottitis"], "ans": 0, "chip": "mal", "why": "Bronchiolitis inflames the small airways (bronchioles): oedema, mucus and debris obstruct them, causing wheeze, indrawing and feeding difficulty in infants."}, {"q": "Focal crackles, reduced air entry on one side, high fever and tachypnoea in an older child suggest…", "trap": "Trap: focal signs separate pneumonia from diffuse wheeze.", "opts": ["Bacterial pneumonia with consolidation", "Bronchiolitis", "Simple viral cold", "Asthma with no infection ever"], "ans": 0, "chip": "mal", "why": "Pneumonia is inflammation of lung parenchyma; focal signs plus fever and fast breathing point to consolidation rather than diffuse small-airway disease."}, {"q": "The mainstay of bronchiolitis treatment is…", "trap": "Trap: the tempting drugs are not the mainstay.", "opts": ["Supportive care — oxygen if needed, feeding support, monitoring", "Routine antibiotics for every infant", "Routine bronchodilators and steroids for all", "Immediate intubation for any wheeze"], "ans": 0, "chip": "mal", "why": "Bronchiolitis care is mainly supportive: oxygen, hydration/feeding support and observation for apnoea or fatigue. Antibiotics do not treat the virus."}, {"q": "Which sign in a breathless child most demands urgent escalation?", "trap": "Trap: grade by danger signs, not by noise.", "opts": ["Cyanosis, severe indrawing, inability to feed, or altered consciousness", "A loud cough", "Mild runny nose", "Wheeze audible only with a stethoscope"], "ans": 0, "chip": "std", "why": "Danger signs — cyanosis, severe work of breathing, poor feeding, drowsiness — mark severe disease needing urgent oxygen and senior help."}, {"q": "Why does pneumonia cause fast breathing?", "trap": "Trap: it is compensation, not just fever.", "opts": ["Consolidated lung exchanges gas poorly, so rate rises to compensate", "The lungs become larger and need more air", "Fever directly paralyses the diaphragm", "Children breathe fast only when anxious"], "ans": 0, "chip": "std", "why": "Fluid-filled alveoli cannot oxygenate blood well; tachypnoea (and indrawing in young children) compensates for stiff, poorly aerated lung."}, {"q": "An atypical pneumonia picture — insidious onset, dry cough, prominent constitutional symptoms in a school-age child — classically suggests…", "trap": "Trap: 'walking' pneumonia has different culprits.", "opts": ["Mycoplasma pneumoniae", "Streptococcus pneumoniae lobar consolidation only", "RSV bronchiolitis", "Croup"], "ans": 0, "chip": "mal", "why": "Mycoplasma (and Chlamydophila) cause atypical, insidious pneumonia in older children, unlike the abrupt focal picture of pneumococcal disease."}]; var MAL='<span class="chip malzama">Malzama</span>', STD='<span class="chip standard">Standard external</span>';
+var score=0, idx=0, answered=[];
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=a[i];a[i]=a[j];a[j]=x;}return a;}
+function upd(){document.getElementById('score').textContent=score;
+ for(var i=0;i<Q.length;i++){var el=document.getElementById('p'+i);el.className=i<idx?'done':(i===idx?'now':'');}
+ document.getElementById('stage-label').textContent=idx<Q.length?('Question '+(idx+1)+' of '+Q.length):'Verdict';}
+function render(){
+ var st=document.getElementById('stage'); upd();
+ if(idx>=Q.length){ var perfect=score===Q.length;
+  st.innerHTML='<section class="card score-hero" style="margin-top:28px"><span class="tag '+(perfect?'teal':'amber')+'">Verdict</span>'+
+  '<div class="score-big">'+score+' / '+Q.length+'</div><p class="verdict-line">'+(perfect?'Perfect run — every trap avoided.':score>=Q.length-2?'Strong. Review the misses below and the case is yours.':'The traps did their job. Read the review, then run it again — options will shuffle.')+'</p>'+
+  '<div class="btn-row"><button class="btn" onclick="location.reload()">Run it again (reshuffled)</button></div></section>'+
+  '<section style="margin-top:28px"><h2>Reasoning review</h2>'+Q.map(function(q,i){return '<div class="card review-item" style="margin-top:12px"><b>'+(i+1)+'. '+q.q+'</b><p>'+(answered[i]?'✓ ':'✗ ')+q.why+' '+(q.chip==='mal'?MAL:STD)+'</p></div>';}).join('')+'</section>';
+  window.scrollTo(0,0); return; }
+ var q=Q[idx]; var opts=shuffle(q.opts.map(function(o,i){return {t:o,ok:i===q.ans};}));
+ st.innerHTML='<section style="margin-top:28px"><div class="stage-head"><div class="no">Question '+(idx+1)+' of '+Q.length+'</div><h2>'+q.q+'</h2><p class="diff">⚠ '+q.trap+'</p></div>'+
+ '<div class="grid">'+opts.map(function(o,i){return '<button class="opt" data-ok="'+(o.ok?1:0)+'"><span class="opt-title">'+o.t+'</span></button>';}).join('')+'</div>'+
+ '<div id="fb"></div></section>';
+ st.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){
+   var ok=b.dataset.ok==='1'; if(ok)score++; answered[idx]=ok;
+   st.querySelectorAll('.opt').forEach(function(x){x.disabled=true; if(x.dataset.ok==='1')x.classList.add('correct');});
+   if(!ok)b.classList.add('wrongpick');
+   document.getElementById('fb').innerHTML='<div class="card feedback"><span class="tag '+(ok?'teal':'rose')+'">'+(ok?'Correct +1':'Not quite')+'</span><p>'+q.why+' '+(q.chip==='mal'?MAL:STD)+'</p><div class="btn-row"><button class="btn" id="next">'+(idx+1<Q.length?'Next question':'See verdict')+'</button></div></div>';
+   upd(); document.getElementById('next').onclick=function(){idx++;render();window.scrollTo(0,0);};
+ };});
+}
+render();
+</script></body></html>

@@ -1,0 +1,234 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="dark"/><link rel="icon" href="data:,"/>
+<title>MedVerse Explain the Impossible — Internal Medicine: Pituitary Disorders</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c1116; --bg2:#10171f; --panel:#141d26; --panel2:#18232e;
+    --line:#263442; --line-soft:#1d2936;
+    --ink:#edf3f6; --muted:#b4c2cc; --faint:#93a7b5;
+    --teal:#4fb3a9; --teal-dim:#17332f; --amber:#d9a45b; --amber-dim:#352a18;
+    --rose:#d97b7b; --rose-dim:#372022; --blue:#7fa8c9;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;color:var(--ink);
+    background:
+      radial-gradient(900px 480px at 85% -120px, rgba(79,179,169,.14), transparent 60%),
+      radial-gradient(700px 420px at 0% 240px, rgba(127,168,201,.08), transparent 60%),
+      var(--bg);
+    font-family:"Manrope",system-ui,sans-serif;font-size:16px;line-height:1.7;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),0px)}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 18px 56px}
+  button{font:inherit;cursor:pointer;min-height:44px}
+  button:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+
+  .chip{display:inline-flex;align-items:center;gap:5px;vertical-align:middle;
+    font-size:.72rem;font-weight:700;line-height:1;padding:4px 8px;border-radius:999px;
+    border:1px solid;white-space:nowrap;margin-inline-start:6px}
+  .chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+  .chip.malzama{color:var(--teal);background:var(--teal-dim);border-color:rgba(79,179,169,.4)}
+  .chip.standard{color:var(--amber);background:var(--amber-dim);border-color:rgba(217,164,91,.4)}
+
+  /* HUD — brand never wraps at 390 (Wabi seq507) */
+  .hud{position:sticky;top:0;z-index:20;margin:0 -18px;padding:12px 18px 10px;
+    background:rgba(12,17,22,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
+  .hud-row{display:flex;flex-wrap:nowrap;gap:10px;align-items:center;justify-content:space-between}
+  .hud .brand{color:var(--faint);font-size:.85rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hud .brand b{color:var(--teal)}
+  .hud-stats{display:flex;gap:8px;flex-wrap:nowrap;flex:0 0 auto}
+  .stat{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;
+    border:1px solid var(--line);background:var(--panel);font-size:.88rem;color:var(--muted);font-weight:600;white-space:nowrap}
+  .stat b{color:var(--ink);font-weight:800}
+  .stat .dot{width:8px;height:8px;border-radius:50%;background:var(--amber)}
+  .stat.score .dot{background:var(--teal)}
+  .progress{display:flex;gap:6px;margin-top:10px}
+  .progress span{flex:1;height:6px;border-radius:999px;background:var(--line)}
+  .progress span.done{background:var(--teal)}
+  .progress span.now{background:var(--amber)}
+  /* sticky one-line section index, horizontal scroll on mobile (Wabi seq498) */
+  .index{display:flex;gap:8px;margin-top:10px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .index::-webkit-scrollbar{display:none}
+  .index a{flex:0 0 auto;color:var(--muted);text-decoration:none;font-size:.84rem;font-weight:700;
+    border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--panel)}
+  .index a:hover{color:var(--ink);border-color:var(--teal)}
+
+  .hero{padding:30px 0 6px}
+  .crumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--faint);font-size:.85rem;margin-bottom:12px}
+  .crumb .dot{width:4px;height:4px;border-radius:50%;background:var(--faint)}
+  .crumb .here{color:var(--teal);font-weight:700}
+  h1{font-size:clamp(1.9rem,5.6vw,3.1rem);line-height:1.2;margin:0 0 8px;font-weight:800}
+  .lede{color:var(--muted);max-width:44rem;margin:0;font-size:1.02rem}
+  .legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:16px;padding:14px 16px;
+    background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;font-size:.9rem;color:var(--muted)}
+  .legend b{color:var(--ink)}
+
+  .card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line-soft);
+    border-radius:var(--radius);padding:18px}
+  .tag{display:inline-block;font-size:.78rem;font-weight:800;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+  .tag.rose{color:var(--rose);background:var(--rose-dim)}
+  .tag.amber{color:var(--amber);background:var(--amber-dim)}
+  .tag.teal{color:var(--teal);background:var(--teal-dim)}
+  .tag.blue{color:var(--blue);background:rgba(127,168,201,.12)}
+  .how{margin-top:16px}
+  .how ol{margin:8px 0 0;padding-inline-start:22px;color:var(--muted)}
+  .how li{margin:5px 0}.how b{color:var(--ink)}
+
+  .chapter{margin-top:34px;scroll-margin-top:162px}
+  .chapter-head .no{color:var(--teal);font-weight:800;font-size:.9rem}
+  h2{font-size:1.5rem;margin:2px 0 4px;line-height:1.35}
+  .impossible{color:var(--muted);margin:0;max-width:46rem}
+  .impossible b{color:var(--ink)}
+  .predict{margin-top:16px}
+  .predict h3{margin:0 0 4px;font-size:1.05rem}
+  .predict .sub{color:var(--faint);font-size:.9rem;margin:0}
+  .grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+  .opt{text-align:start;width:100%;color:var(--ink);
+    background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);border-radius:var(--radius);padding:15px 17px;
+    display:flex;gap:12px;align-items:flex-start;line-height:1.55}
+  .opt:hover:not(:disabled){border-color:var(--teal)}
+  .opt .box{flex:0 0 auto;width:26px;height:26px;border-radius:8px;margin-top:2px;
+    border:1.5px solid var(--faint);display:grid;place-items:center;
+    font-weight:800;font-size:.85rem;color:var(--teal);background:var(--bg2)}
+  .opt:disabled{cursor:default;opacity:1}
+  .opt.picked{border-color:var(--amber)}
+  .opt.right{border-color:rgba(79,179,169,.65);background:linear-gradient(180deg,#1a2b30,var(--panel))}
+  .opt.right .box{background:var(--teal-dim);border-color:var(--teal)}
+  .opt.wrong{border-color:rgba(217,123,123,.6)}
+  .opt.wrong .box{color:var(--rose);border-color:var(--rose)}
+  .verdict{margin-top:14px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);
+    background:var(--panel);color:var(--muted)}
+  .verdict b{color:var(--ink)}
+  .verdict .vtag{font-weight:800;font-size:.85rem}
+  .verdict.good .vtag{color:var(--teal)} .verdict.miss .vtag{color:var(--amber)}
+
+  .reveal{margin-top:14px;display:none}
+  .reveal.open{display:block;animation:fade .45s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .analogy{border-color:rgba(217,164,91,.4)}
+  .analogy h3,.mechanism h3{margin:0 0 8px;font-size:1.08rem}
+  .analogy p,.mechanism p{margin:0 0 10px;color:var(--muted)}
+  .analogy p:last-child,.mechanism p:last-child{margin-bottom:0}
+  .analogy b,.mechanism b{color:var(--ink)}
+  .mechanism{margin-top:14px;border-color:rgba(79,179,169,.4)}
+  .chain{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+  .chain li{display:flex;gap:12px;align-items:flex-start;color:var(--muted);
+    border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--panel)}
+  .chain .n{flex:0 0 auto;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+    background:var(--teal-dim);color:var(--teal);font-weight:800;border:1px solid rgba(79,179,169,.45)}
+  .chain b{color:var(--ink)}
+  .say-it{margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--bg2);
+    border:1px dashed var(--line);color:var(--muted)}
+  .say-it b{color:var(--teal)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:12px 22px;border-radius:14px;border:1px solid rgba(79,179,169,.5);
+    background:var(--teal-dim);color:var(--ink);font-weight:800;font-size:1rem}
+  .btn:hover{border-color:var(--teal)}
+  .btn.ghost{background:transparent;border-color:var(--line);color:var(--muted);font-weight:700}
+  .btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+
+  .finale{margin-top:38px;text-align:center;padding:28px 18px;border-color:rgba(79,179,169,.4)}
+  .finale .big{font-size:clamp(1.5rem,5vw,2.1rem);font-weight:800;line-height:1.35}
+  .finale .big span{color:var(--teal)}
+  .finale p{color:var(--muted);max-width:40rem;margin:12px auto 0}
+  footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line-soft);color:var(--faint);font-size:.9rem}
+  footer p{margin:4px 0}
+
+
+  /* EN/Mix toggle + per-concept audio */
+  .hud-tools{display:flex;gap:8px;align-items:center;margin-top:10px}
+  .hud-tools .index{margin-top:0;flex:1;min-width:0}
+  .lang-toggle{display:flex;flex:0 0 auto;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--panel)}
+  .lang-btn{min-height:38px;padding:6px 14px;background:transparent;border:0;color:var(--muted);font-weight:800;font-size:.88rem;white-space:nowrap}
+  .lang-btn.active{background:var(--teal-dim);color:var(--ink)}
+  .audio-box{margin-top:14px;padding:12px 14px;border:1px solid rgba(79,179,169,.4);border-radius:14px;background:var(--panel)}
+  .audio-label{display:block;font-size:.88rem;font-weight:700;color:var(--muted);margin-bottom:8px}
+  .audio-box audio{width:100%;height:40px;display:block}
+  .term{unicode-bidi:isolate;font-weight:700}
+  .voice-note{color:var(--faint)}
+  body.mix{font-family:"Manrope","Noto Naskh Arabic",system-ui,sans-serif}
+  body.mix .chip{direction:ltr}
+  body.mix .opt,body.mix .chain li{direction:rtl}
+  body.mix .audio-label{direction:rtl;text-align:right}
+  @media (min-width:760px){
+    .wrap{padding:0 28px 64px}
+    .hud{margin-inline:-28px;padding-inline:28px}
+    .grid{grid-template-columns:1fr 1fr} /* iPad: choice cards 2 columns from 760 (Wabi seq507) */
+    .grid .opt:last-child:nth-child(odd){grid-column:1/-1}
+    .chain{grid-template-columns:1fr 1fr}
+    .chapter{scroll-margin-top:140px}
+  }
+  @media (max-width:430px){
+    .hud .brand{font-size:.8rem}
+    .hud .brand .long{display:none}
+    .stat{padding:5px 9px;font-size:.82rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal.open{animation:none}
+  }
+
+
+.lang-toggle{display:inline-flex;gap:6px}.lang-toggle button{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:6px 14px;font-weight:800}
+.lang-toggle button[aria-pressed="true"]{background:var(--teal-dim);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(79,179,169,.55)}
+.opt.correct{border-color:var(--teal)!important;background:var(--teal-dim)!important}
+.opt.wrongpick{border-color:var(--rose)!important;background:var(--rose-dim)!important}
+.opt:disabled{opacity:.92;cursor:default}
+.feedback{margin-top:14px}.hidden{display:none!important}
+.ar{direction:rtl;text-align:right;font-family:"Noto Naskh Arabic",serif;font-size:1.08rem}
+audio{width:100%;margin-top:10px}
+details{margin-top:12px;color:var(--muted)}summary{cursor:pointer;font-weight:700;color:var(--ink)}
+@media(max-width:480px){.wrap{padding:0 14px 48px}.hud{margin:0 -14px;padding-left:14px;padding-right:14px}.hud .brand,.brand{overflow:hidden;text-overflow:ellipsis;min-width:0}.hud-row>*{min-width:0}.brand{flex:1 1 0}.hud-tools{flex:0 0 auto;margin-top:0}.lang-toggle{flex:0 0 auto}.lang-toggle button{padding:6px 10px}}
+</style></head>
+<body><div class="wrap">
+<div class="hud"><div class="hud-row"><div class="brand"><b>MedVerse</b> · Explain · Pituitary Disorders</div>
+<div class="hud-tools"><div class="lang-toggle" role="group" aria-label="Language / اللغة">
+<button type="button" id="lang-en" aria-pressed="true">EN</button><button type="button" id="lang-mix" aria-pressed="false">Mix · عربي</button></div></div></div>
+<div class="progress"><span class="done"></span><span></span><span></span></div></div>
+<header class="hero"><div class="crumb"><span>MedVerse</span><span class="dot"></span><span>Internal Medicine</span><span class="dot"></span><span class="here">explain — Pituitary Disorders</span></div>
+<h1>Explain it like I&#x27;m not a doctor.</h1><p class="lede">How can a pea-sized gland control growth, milk, thyroid, adrenals — and vision?</p>
+<svg class="trace" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 32 H120 L145 12 L170 52 L195 32 H330 L355 8 L380 56 L405 32 H600"/></svg>
+<div class="legend"><span><b>Sources:</b> every medical claim is labelled.</span><span><span class="chip malzama">Malzama</span> from our Malzama, built from the course handout (Pituitary Disorders handout)</span><span><span class="chip standard">Standard external</span> standard external knowledge</span><span>Uncertain numbers are omitted, not guessed.</span></div></header>
+<p class="voice-note card" style="margin-top:16px">🎧 <span data-en="Audio: one chapter summary, in both languages. English voice: Aria — a substitute for MAI_01, which was unavailable for this render. Mix uses an Egyptian Arabic voice." data-mix="الصوت: ملخص فصل واحد باللغتين. صوت الإنجليزي Aria — بديل عن MAI_01 اللي ماكانش متاح في التسجيل ده. والـ Mix بصوت عربي مصري.">Audio: one chapter summary, in both languages. English voice: Aria — a substitute for MAI_01, which was unavailable for this render. Mix uses an Egyptian Arabic voice.</span></p>
+<section class="card audio-box" style="margin-top:14px"><span class="tag amber" data-en="🎧 Listen · chapter summary" data-mix="🎧 اسمع · ملخص الفصل">🎧 Listen · chapter summary</span>
+<audio id="player" controls preload="none" src="audio/im-pituitary-en.mp3" data-src-en="audio/im-pituitary-en.mp3" data-src-mix="audio/im-pituitary-mix.mp3" aria-label="Audio summary: Pituitary Disorders"></audio>
+<details><summary data-en="Transcript" data-mix="النص المكتوب">Transcript</summary>
+<p id="transcript">Imagine an orchestra with one small conductor who cues every section: strings, brass, and drums. If the conductor waves one section too hard, it drowns out the rest. If the cues stop, sections fall silent. That conductor is the pituitary gland, a pea-sized structure at the base of the brain. It signals the thyroid, the adrenal glands, and the ovaries or testes, and it also makes growth hormone and prolactin, the milk hormone. Problems come in three ways. First, a benign tumour can overproduce one hormone: prolactin, causing milk discharge and fertility problems, or growth hormone, causing acromegaly, where an adult&#x27;s hands, jaw, and organs slowly enlarge because they can no longer grow taller. Second, a large tumour can silence the other hormones, so the thyroid or adrenals underperform. Third, because the gland sits just below the crossing point of the vision cables, a growing tumour presses on that crossing and steals the outer half of vision in both eyes, so people bump into door frames. Doctors therefore check every hormone axis, test the visual fields, and image the gland, before deciding on medicines or surgery.</p></details></section>
+<section class="chapter"><div class="chapter-head"><div class="no" data-en="Part 1 of 3" data-mix="الجزء 1 من 3">Part 1 of 3</div>
+<h2 data-en="The conductor of the hormone orchestra" data-mix="مايسترو أوركسترا الهرمونات">The conductor of the hormone orchestra</h2></div>
+<div class="card analogy" style="margin-top:14px"><span class="tag blue" data-en="The analogy" data-mix="التشبيه">The analogy</span>
+<p data-en="Imagine an orchestra where one small conductor cues every section: strings, brass, drums. If the conductor waves one section too hard, it drowns the rest; if cues stop, sections fall silent." data-mix="تخيل أوركسترا فيها مايسترو صغير بيدي إشارة لكل قسم: وتريات ونحاسيات وطبول. لو زود إشارة قسم، يغطي على الباقي؛ ولو الإشارات وقفت، الأقسام تسكت.">Imagine an orchestra where one small conductor cues every section: strings, brass, drums. If the conductor waves one section too hard, it drowns the rest; if cues stop, sections fall silent.</p></div>
+<div class="card mechanism" style="margin-top:12px"><span class="tag teal" data-en="What really happens" data-mix="اللي بيحصل فعلًا">What really happens</span>
+<p><span data-en="The pituitary, in the sella at the skull base, signals the thyroid, adrenals and gonads, and makes growth hormone and prolactin. A tumour can overproduce one hormone, silence others, or press on nearby structures." data-mix="الغدة النخامية، في قاعدة الجمجمة، بتبعت إشارات للغدة الدرقية والكظرية والتناسلية، وبتعمل هرمون النمو والبرولاكتين. الورم ممكن يزود هرمون، يسكت غيره، أو يضغط على اللي حواليه.">The pituitary, in the sella at the skull base, signals the thyroid, adrenals and gonads, and makes growth hormone and prolactin. A tumour can overproduce one hormone, silence others, or press on nearby structures.</span><span class="chip malzama">Malzama</span></p></div></section><section class="chapter"><div class="chapter-head"><div class="no" data-en="Part 2 of 3" data-mix="الجزء 2 من 3">Part 2 of 3</div>
+<h2 data-en="Why side vision disappears" data-mix="ليه النظر الجانبي بيختفي">Why side vision disappears</h2></div>
+<div class="card analogy" style="margin-top:14px"><span class="tag blue" data-en="The analogy" data-mix="التشبيه">The analogy</span>
+<p data-en="The conductor sits right under the cable crossing that carries vision from both eyes. A growing lump presses the crossing cables first — the outer edges of the picture fade." data-mix="المايسترو قاعد تحت تقاطع الكابلات اللي شايلة النظر من العينين. أي كتلة بتكبر بتضغط على كابلات التقاطع الأول — فأطراف الصورة الخارجية تختفي.">The conductor sits right under the cable crossing that carries vision from both eyes. A growing lump presses the crossing cables first — the outer edges of the picture fade.</p></div>
+<div class="card mechanism" style="margin-top:12px"><span class="tag teal" data-en="What really happens" data-mix="اللي بيحصل فعلًا">What really happens</span>
+<p><span data-en="That crossing is the optic chiasm. Compression causes bitemporal hemianopia: loss of the outer visual field in both eyes, so patients bump into door frames." data-mix="التقاطع ده هو الـ optic chiasm. الضغط عليه يعمل فقدان النصف الخارجي من مجال النظر في العينين، فالمريض يخبط في إطارات الباب.">That crossing is the optic chiasm. Compression causes bitemporal hemianopia: loss of the outer visual field in both eyes, so patients bump into door frames.</span><span class="chip malzama">Malzama</span></p></div></section><section class="chapter"><div class="chapter-head"><div class="no" data-en="Part 3 of 3" data-mix="الجزء 3 من 3">Part 3 of 3</div>
+<h2 data-en="Too much growth signal in adults" data-mix="إشارة نمو زيادة عند الكبار">Too much growth signal in adults</h2></div>
+<div class="card analogy" style="margin-top:14px"><span class="tag blue" data-en="The analogy" data-mix="التشبيه">The analogy</span>
+<p data-en="Growth hormone in a child makes them taller. In an adult who cannot grow taller, the same signal thickens hands, jaw and organs instead — like turning up volume on a finished recording." data-mix="هرمون النمو عند الطفل بيطوله. عند الكبير اللي مش هيطول، نفس الإشارة بتكبر الإيدين والفك والأعضاء — زي ما تعلي الصوت على تسجيل خلصان.">Growth hormone in a child makes them taller. In an adult who cannot grow taller, the same signal thickens hands, jaw and organs instead — like turning up volume on a finished recording.</p></div>
+<div class="card mechanism" style="margin-top:12px"><span class="tag teal" data-en="What really happens" data-mix="اللي بيحصل فعلًا">What really happens</span>
+<p><span data-en="That is acromegaly: enlarging hands and jaw, sweating, snoring, diabetes and joint problems, evolving so slowly that old photographs reveal it. IGF-1 is the screening test." data-mix="ده الـ acromegaly: إيدين وفك بيكبروا، عرق، شخير، سكر ومشاكل مفاصل، وبيتطور ببطء لدرجة إن الصور القديمة هي اللي بتكشفه. والـ IGF-1 هو تحليل الكشف.">That is acromegaly: enlarging hands and jaw, sweating, snoring, diabetes and joint problems, evolving so slowly that old photographs reveal it. IGF-1 is the screening test.</span><span class="chip malzama">Malzama</span></p></div></section>
+<section class="card finale" style="margin-top:34px"><p class="big" data-en="In one line: the pituitary conducts the hormone orchestra — a tumour can make one section too loud, silence others, and press on vision." data-mix="في سطر واحد: النخامية هي مايسترو الهرمونات — الورم ممكن يعلي قسم، يسكت غيره، ويضغط على النظر.">In one line: the pituitary conducts the hormone orchestra — a tumour can make one section too loud, silence others, and press on vision.</p></section>
+<footer class="card" style="margin-top:28px"><p><b>MedVerse · Explain the Impossible — Pituitary Disorders.</b> <span data-en="Educational explanation, not medical advice. Analogies simplify; the mechanism under each analogy is the part to trust." data-mix="شرح تعليمي، مش نصيحة طبية. التشبيهات بتبسّط؛ والميكانيزم اللي تحت كل تشبيه هو الجزء اللي تثق فيه.">Educational explanation, not medical advice. Analogies simplify; the mechanism under each analogy is the part to trust.</span> <span class="chip malzama">Malzama</span> · <span class="chip standard">Standard external</span></p></footer>
+</div><script>
+var TR={en:"Imagine an orchestra with one small conductor who cues every section: strings, brass, and drums. If the conductor waves one section too hard, it drowns out the rest. If the cues stop, sections fall silent. That conductor is the pituitary gland, a pea-sized structure at the base of the brain. It signals the thyroid, the adrenal glands, and the ovaries or testes, and it also makes growth hormone and prolactin, the milk hormone. Problems come in three ways. First, a benign tumour can overproduce one hormone: prolactin, causing milk discharge and fertility problems, or growth hormone, causing acromegaly, where an adult's hands, jaw, and organs slowly enlarge because they can no longer grow taller. Second, a large tumour can silence the other hormones, so the thyroid or adrenals underperform. Third, because the gland sits just below the crossing point of the vision cables, a growing tumour presses on that crossing and steals the outer half of vision in both eyes, so people bump into door frames. Doctors therefore check every hormone axis, test the visual fields, and image the gland, before deciding on medicines or surgery.",mix:"تخيل أوركسترا فيها مايسترو صغير بيدي إشارة لكل قسم: الوتريات والنحاسيات والطبول. لو زود إشارة قسم، يغطي على الباقي. ولو الإشارات وقفت، الأقسام تسكت. المايسترو ده هو الغدة النخامية، غدة صغيرة قد حبة البسلة في قاعدة المخ. هي بتبعت إشارات للغدة الدرقية والغدد الكظرية والمبيض أو الخصية، وبتعمل كمان هرمون النمو والبرولاكتين، هرمون اللبن. المشاكل بتيجي بتلات طرق. أولًا، ورم حميد ممكن يزود هرمون واحد: البرولاكتين فيعمل إفراز لبن ومشاكل خصوبة، أو هرمون النمو فيعمل acromegaly، يعني إيدين وفك وأعضاء الكبير تكبر ببطء لأنه مش هيطول. ثانيًا، الورم الكبير ممكن يسكت باقي الهرمونات، فالغدة الدرقية أو الكظرية تشتغل أقل. ثالثًا، لأن الغدة قاعدة تحت تقاطع كابلات النظر، الورم اللي بيكبر بيضغط على التقاطع ويسرق النصف الخارجي من النظر في العينين، فالناس تخبط في إطارات الباب. عشان كده الدكاترة بيحللوا كل محاور الهرمونات، ويفحصوا مجال النظر، ويصوروا الغدة، قبل ما يقرروا علاج دوائي أو جراحة."};
+function setLang(l){
+ document.getElementById('lang-en').setAttribute('aria-pressed',l==='en');
+ document.getElementById('lang-mix').setAttribute('aria-pressed',l==='mix');
+ document.body.classList.toggle('mix',l==='mix');
+ document.documentElement.lang=l==='mix'?'ar':'en';
+ document.querySelectorAll('[data-en]').forEach(function(el){el.innerHTML=el.getAttribute('data-'+l);});
+ var p=document.getElementById('player'); var wasPlaying=!p.paused; p.src=p.getAttribute('data-src-'+l);
+ document.getElementById('transcript').textContent=TR[l];
+ document.getElementById('transcript').className=l==='mix'?'ar':'';
+ if(wasPlaying)p.play();
+}
+document.getElementById('lang-en').onclick=function(){setLang('en');};
+document.getElementById('lang-mix').onclick=function(){setLang('mix');};
+</script></body></html>

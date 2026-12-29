@@ -1,0 +1,199 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="dark"/><link rel="icon" href="data:,"/>
+<title>MedVerse AI OSCE Examiner — Pediatrics: Nutrition &amp; Growth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c1116;--bg2:#10171f;--panel:#141d26;--panel2:#18232e;--line:#263442;--line-soft:#1d2936;--ink:#edf3f6;--muted:#a7b6c1;--faint:#7e919f;--teal:#4fb3a9;--teal-dim:#17332f;--amber:#d9a45b;--amber-dim:#352a18;--rose:#d97b7b;--rose-dim:#372022;--blue:#7fa8c9;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:radial-gradient(900px 480px at 85% -120px,rgba(79,179,169,.14),transparent 60%),radial-gradient(700px 420px at 0% 240px,rgba(127,168,201,.08),transparent 60%),var(--bg);font-family:"Manrope",system-ui,sans-serif;font-size:16px;line-height:1.65;padding-bottom:max(env(safe-area-inset-bottom,0px),0px)}
+.wrap{max-width:1020px;margin:0 auto;padding:0 18px 56px}
+button{font:inherit;cursor:pointer;min-height:44px}button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.chip{display:inline-flex;align-items:center;gap:5px;vertical-align:middle;font-size:.72rem;font-weight:700;line-height:1;padding:4px 8px;border-radius:999px;border:1px solid;white-space:nowrap;margin-inline-start:6px}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.chip.malzama{color:var(--teal);background:var(--teal-dim);border-color:rgba(79,179,169,.4)}
+.chip.standard{color:var(--amber);background:var(--amber-dim);border-color:rgba(217,164,91,.4)}
+.val{font-weight:800;white-space:nowrap}.unit{color:var(--faint);font-size:.85em}
+/* HUD — Wabi tweak 1: short brand on mobile so the sticky bar never wraps to two rows */
+.hud{position:sticky;top:0;z-index:20;margin:0 -18px;padding:12px 18px 10px;background:rgba(12,17,22,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
+.hud-row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:nowrap}
+.brand{color:var(--faint);font-size:.85rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand b{color:var(--teal)}.brand .long{display:none}
+.hud-stats{display:flex;gap:8px;flex-wrap:nowrap}
+.stat{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:.88rem;color:var(--muted);font-weight:600;white-space:nowrap}
+.stat b{color:var(--ink)}.stat .dot{width:8px;height:8px;border-radius:50%;background:var(--amber)}
+.progress{display:flex;gap:6px;margin-top:10px}.progress span{flex:1;height:6px;border-radius:999px;background:var(--line-soft)}
+.progress span.done{background:var(--teal)}.progress span.now{background:var(--amber)}
+.hud-stage{color:var(--faint);font-size:.8rem;margin-top:6px;font-weight:600}
+.hero{padding:30px 0 6px}.crumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--faint);font-size:.85rem;margin-bottom:12px}
+.crumb .dot{width:4px;height:4px;border-radius:50%;background:var(--faint)}.crumb .here{color:var(--teal);font-weight:700}
+h1{font-size:clamp(1.9rem,5.6vw,3.1rem);line-height:1.2;margin:0 0 8px;font-weight:800}
+.lede{color:var(--muted);max-width:44rem;margin:0}
+.trace{display:block;width:100%;height:64px;margin-top:18px}.trace path{stroke:var(--teal);stroke-width:2.5;fill:none;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 3.2s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:14px;padding:14px 16px;background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;font-size:.9rem;color:var(--muted)}
+.legend b{color:var(--ink)}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line-soft);border-radius:var(--radius);padding:18px}
+.card h3{margin:0 0 8px}.card p{margin:0;color:var(--muted)}
+.tag{display:inline-block;font-size:.78rem;font-weight:800;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+.tag.rose{color:var(--rose);background:var(--rose-dim)}.tag.amber{color:var(--amber);background:var(--amber-dim)}
+.tag.teal{color:var(--teal);background:var(--teal-dim)}.tag.blue{color:var(--blue);background:rgba(127,168,201,.12)}
+.case-card{margin-top:22px;border-color:rgba(79,179,169,.35)}
+.present{font-size:1.12rem;line-height:1.65}
+.vitals-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.vitals-strip span{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.88rem;color:var(--muted)}
+.how{margin-top:14px}.how ol{margin:8px 0 0;padding-inline-start:22px;color:var(--muted)}.how li{margin:5px 0}.how b{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:14px;border:1px solid rgba(79,179,169,.5);background:var(--teal-dim);color:var(--ink);font-weight:800}
+.btn:hover:not(:disabled){border-color:var(--teal)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--muted);font-weight:700}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
+.pick-count{color:var(--faint);font-size:.92rem;font-weight:600}
+.stage-head{margin-top:28px}.stage-head .no{color:var(--teal);font-weight:800;font-size:.9rem}
+h2{font-size:1.5rem;margin:2px 0 4px;line-height:1.35}.stage-sub{color:var(--muted);margin:0 0 6px;max-width:46rem}
+.diff{font-size:.82rem;color:var(--amber);font-weight:700}
+/* Wabi tweak 3: two-column option cards on iPad from 760px */
+.grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px}
+.opt{text-align:start;width:100%;color:var(--ink);background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line-soft);border-radius:var(--radius);padding:16px 18px;display:flex;gap:12px;align-items:flex-start;line-height:1.55}
+.opt:hover:not(:disabled){border-color:var(--line)}
+.opt .box{flex:0 0 auto;width:26px;height:26px;border-radius:8px;margin-top:2px;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:.85rem;color:var(--teal);background:var(--bg2)}
+.opt-title{font-weight:700;display:block}.opt-hint{color:var(--faint);font-size:.9rem;display:block;margin-top:2px}
+.opt[aria-pressed="true"]{border-color:var(--teal);background:linear-gradient(180deg,#1a2b30,var(--panel))}
+.opt[aria-pressed="true"] .box{background:var(--teal-dim);border-color:var(--teal)}
+.opt:disabled{cursor:default;opacity:1}
+.opt.revealed-clue{border-color:rgba(79,179,169,.55)}.opt.revealed-useful{border-color:rgba(127,168,201,.5)}
+.opt.revealed-low{border-color:rgba(217,164,91,.45)}.opt.revealed-wrong{border-color:rgba(217,123,123,.55)}
+.opt .result{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line-soft);color:var(--muted);display:block}
+.opt .result b{color:var(--ink)}
+.verdict-line{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.pts{font-weight:800;font-size:.85rem;padding:3px 10px;border-radius:999px}
+.pts.good{color:var(--teal);background:var(--teal-dim)}.pts.mid{color:var(--blue);background:rgba(127,168,201,.12)}.pts.zero{color:var(--amber);background:var(--amber-dim)}
+.clue-badge{font-weight:800;font-size:.8rem;color:var(--amber)}
+/* virtual patient */
+.patient{display:flex;gap:14px;align-items:flex-start;margin-top:16px}
+.avatar{flex:0 0 auto;width:52px;height:52px;border-radius:16px;background:var(--teal-dim);border:1px solid rgba(79,179,169,.45);display:grid;place-items:center;font-weight:800;color:var(--teal);font-size:1.05rem}
+.bubble{flex:1;background:var(--panel);border:1px solid var(--line-soft);border-radius:4px 16px 16px 16px;padding:14px 16px;color:var(--muted)}
+.bubble b{color:var(--ink)}.bubble .who{color:var(--teal);font-weight:800;font-size:.8rem;display:block;margin-bottom:2px}
+.examiner{border-color:rgba(217,164,91,.4)}.examiner .avatar{background:var(--amber-dim);border-color:rgba(217,164,91,.45);color:var(--amber)}
+.examiner .who{color:var(--amber)}
+.missed{margin-top:16px;border-color:rgba(217,164,91,.4)}.missed ul{margin:8px 0 0;padding-inline-start:20px;color:var(--muted)}.missed b{color:var(--ink)}
+.stage-score{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:14px 16px;background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;color:var(--muted)}
+.stage-score b{color:var(--ink)}
+/* ranking — Wabi tweak 2: empty slots clearly visible, not faint */
+.rank-list{display:grid;gap:10px;margin-top:16px}
+.rank-slot{display:flex;gap:12px;align-items:center;padding:12px 16px;border-radius:14px;border:1.5px dashed #3d5468;color:var(--muted);min-height:52px;font-weight:600;background:rgba(24,35,46,.55)}
+.rank-slot .empty-label{color:var(--muted)}
+.rank-slot.filled{border-style:solid;border-color:rgba(79,179,169,.55);color:var(--ink);background:var(--panel)}
+.rank-slot .rn{flex:0 0 auto;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--teal-dim);color:var(--teal);font-weight:800}
+/* verdict */
+.score-hero{text-align:center;padding:30px 18px;margin-top:24px;border-color:rgba(79,179,169,.4)}
+.score-big{font-size:clamp(3rem,10vw,4.6rem);font-weight:800;line-height:1;color:var(--teal)}
+.score-big small{font-size:1.3rem;color:var(--faint)}
+.grade{font-size:1.15rem;font-weight:800;margin-top:8px}
+.dx{font-size:1.15rem;font-weight:800;line-height:1.5;margin-top:14px}.dx span{color:var(--teal)}
+.domains{margin-top:16px;display:grid;gap:12px}
+.domain{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center}
+.domain .dname{font-weight:700}.domain .dscore{color:var(--muted);font-weight:700}
+.domain .bar{grid-column:1/-1;height:8px;border-radius:999px;background:var(--line-soft);overflow:hidden}
+.domain .bar i{display:block;height:100%;background:var(--teal);border-radius:999px}
+.domain.weak .bar i{background:var(--amber)}.domain.poor .bar i{background:var(--rose)}
+.review{margin-top:14px}
+.review-item{display:flex;gap:12px;align-items:flex-start;padding:13px 2px;border-top:1px solid var(--line-soft)}
+.review-item:first-child{border-top:0}.review-item .body{flex:1;min-width:0}
+.review-item .where{color:var(--faint);font-size:.8rem;font-weight:700}
+.review-item .what{font-weight:700}.review-item .why{color:var(--muted);font-size:.93rem}
+.review-item .pts{flex:0 0 auto;margin-top:2px}
+.section-title{margin-top:34px}
+footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line-soft);color:var(--faint);font-size:.9rem}
+footer p{margin:4px 0}
+@media(min-width:760px){
+ .wrap{padding:0 28px 64px}.hud{margin-inline:-28px;padding-inline:28px}
+ .brand .long{display:inline}.brand .short{display:none}
+ .grid.two{grid-template-columns:1fr 1fr}
+ .domains{grid-template-columns:1fr 1fr}
+}
+
+.lang-toggle{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--panel)}
+.lang-toggle button{min-height:36px;padding:5px 12px;border:0;background:transparent;color:var(--muted);font-weight:800;font-size:.85rem}
+.lang-toggle button[aria-pressed="true"]{background:var(--teal-dim);color:var(--ink)}
+.ar-q{display:block;direction:rtl;text-align:right;font-size:1.05rem;font-weight:800;color:var(--ink);margin-top:6px;line-height:1.7}
+.en-q{display:block;color:var(--faint);font-size:.88rem;margin-top:2px}
+.lang-note{margin-top:12px;padding:12px 14px;border:1px solid rgba(79,179,169,.35);border-radius:14px;background:var(--teal-dim);color:var(--muted)}
+.lang-note b{color:var(--ink)} .lang-note [dir="rtl"]{font-weight:700;color:var(--ink);unicode-bidi:isolate}
+@media(max-width:560px){.brand{display:none}.stat{padding:5px 9px}.lang-toggle button{padding:5px 9px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.trace path{animation:none;stroke-dashoffset:0}}
+[tabindex="-1"]:focus{outline:none}
+
+
+.lang-toggle{display:inline-flex;gap:6px}.lang-toggle button{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:6px 14px;font-weight:800}
+.lang-toggle button[aria-pressed="true"]{background:var(--teal-dim);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(79,179,169,.55)}
+.opt.correct{border-color:var(--teal)!important;background:var(--teal-dim)!important}
+.opt.wrongpick{border-color:var(--rose)!important;background:var(--rose-dim)!important}
+.opt:disabled{opacity:.92;cursor:default}
+.feedback{margin-top:14px}.hidden{display:none!important}
+.ar{direction:rtl;text-align:right;font-family:"Noto Naskh Arabic",serif;font-size:1.08rem}
+audio{width:100%;margin-top:10px}
+details{margin-top:12px;color:var(--muted)}summary{cursor:pointer;font-weight:700;color:var(--ink)}
+@media(max-width:480px){.wrap{padding:0 14px 48px}.hud{margin:0 -14px;padding-left:14px;padding-right:14px}.hud .brand,.brand{overflow:hidden;text-overflow:ellipsis;min-width:0}.hud-row>*{min-width:0}.brand{flex:1 1 0}.hud-tools{flex:0 0 auto;margin-top:0}.lang-toggle{flex:0 0 auto}.lang-toggle button{padding:6px 10px}}
+</style></head>
+<body><div class="wrap"><div class="hud"><div class="hud-row"><div class="brand"><b>MedVerse</b> · AI OSCE · Nutrition &amp; Growth</div>
+<div class="hud-stats"><span class="stat score"><span class="dot"></span>Score <b id="score">0</b>/10</span></div></div>
+<div class="progress"><span id="p0"></span><span id="p1"></span><span id="p2"></span><span id="p3"></span><span id="p4"></span><span id="p5"></span><span id="p6"></span><span id="p7"></span><span id="p8"></span><span id="p9"></span></div><div class="hud-stage" id="stage-label">Station 1 · History — ask the patient (Arabic), then face the examiner (English)</div></div>
+<header class="hero"><div class="crumb"><span>MedVerse</span><span class="dot"></span><span>Pediatrics</span><span class="dot"></span><span class="here">osce — Nutrition &amp; Growth</span></div>
+<h1>OSCE: The Child Who Isn&#x27;t Growing</h1><p class="lede">Dietary history in Egyptian Arabic from the mother; examiner viva in English on malnutrition patterns.</p>
+<svg class="trace" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 32 H120 L145 12 L170 52 L195 32 H330 L355 8 L380 56 L405 32 H600"/></svg>
+<div class="legend"><span><b>Sources:</b> every medical claim is labelled.</span><span><span class="chip malzama">Malzama</span> from our Malzama, built from the course handout (Childhood Malnutrition / growth handouts)</span><span><span class="chip standard">Standard external</span> standard external knowledge</span><span>Uncertain numbers are omitted, not guessed.</span></div></header>
+<section class="card case-card"><span class="tag teal">The station</span><p class="present">Nutrition clinic. A mother is worried her child is not growing. Take a focused history, then answer the examiner.</p>
+<div class="vitals-strip"><span>Severe wasting, no oedema</span><span>&#x27;Little old man&#x27; look</span><span>Child 2: bilateral foot oedema</span><span>Skin + hair changes</span></div></section>
+<section class="card how"><span class="tag amber">How it works</span><ol>
+<li><b>Ask the patient in Egyptian Arabic.</b> Tap a question to ask it; the patient answers. Essential questions score — unfocused ones don't, and you cannot un-ask.</li>
+<li><b>Toggle</b> to see each question in English while you learn the phrasing.</li>
+<li><b>Then the examiner viva</b> — in English, options shuffled, one point each.</li></ol></section>
+<main id="stage"></main>
+<footer class="card" style="margin-top:28px"><p><b>MedVerse · AI OSCE — Nutrition &amp; Growth.</b> Practice station, not medical advice. <span class="chip malzama">Malzama</span> course handout material · <span class="chip standard">Standard external</span> standard external knowledge.</p></footer>
+</div><script>
+var D={"qs": [{"ar": "إيه اللي قلقك؟ ووزنه وطوله بيزيدوا ولا واقفين؟", "en": "What worries you? Is weight/height increasing or stalled?", "ess": true, "ans_ar": "مش بيكبر زي اللي في سنه من شهور.", "ans_en": "He hasn't grown like his peers for months."}, {"ar": "بيرضع طبيعي؟ وبدأ أكل إمتى وبياكل إيه في اليوم؟", "en": "Breastfeeding? When did complementary food start, and what does he eat daily?", "ess": true, "ans_ar": "رضع شوية وبدأ أكل بدري، بياكل عيش وشاي غالبًا.", "ans_en": "Breastfed briefly, started food early; mostly bread and tea."}, {"ar": "في إسهال أو ترجيع أو حرارة متكررة؟", "en": "Repeated diarrhoea, vomiting or fever?", "ess": true, "ans_ar": "إسهال بييجي ويروح.", "ans_en": "Diarrhoea comes and goes."}, {"ar": "رجليه ورمت؟ جلده أو شعره اتغير؟", "en": "Foot swelling? Skin or hair changes?", "ess": true, "ans_ar": "لأ، بس بقى نحيف أوي.", "ans_en": "No, but he became very thin."}, {"ar": "نشاطه ولعبه وتطوره عاملين إيه؟", "en": "Activity, play and development?", "ess": true, "ans_ar": "هادي ومش بيلعب زي الأول.", "ans_en": "Quiet, doesn't play like before."}, {"ar": "تطعيماته كاملة؟ وفي أمراض مزمنة أو حساسية أكل؟", "en": "Immunisations complete? Chronic disease or food allergy?", "ess": true, "ans_ar": "تطعيماته ناقصة شوية.", "ans_en": "His immunisations are incomplete."}, {"ar": "بيحب الكرتون؟", "en": "Does he like cartoons?", "ess": false, "ans_ar": "أيوه.", "ans_en": "Yes."}, {"ar": "لون هدومه المفضل إيه؟", "en": "His favourite clothing colour?", "ess": false, "ans_ar": "أزرق.", "ans_en": "Blue."}], "viva": [{"q": "Severe wasting without oedema — your label?", "opts": ["Marasmus", "Kwashiorkor", "Stunting only", "Obesity"], "ans": 0, "chip": "mal", "why": "Marasmus is starvation wasting of fat and muscle without oedema."}, {"q": "Oedema plus skin/hair changes — your label?", "opts": ["Kwashiorkor", "Marasmus", "Rickets", "Simple dehydration"], "ans": 0, "chip": "mal", "why": "Oedematous malnutrition with skin and hair changes is kwashiorkor."}, {"q": "Wasting vs stunting, in one line?", "opts": ["Wasting: low weight-for-height, acute. Stunting: low height-for-age, chronic", "The reverse", "Both mean low weight-for-age only", "Neither relates to nutrition"], "ans": 0, "chip": "mal", "why": "Acute vs chronic undernutrition, judged against WHO standards."}, {"q": "Why stage the refeeding in complicated severe malnutrition?", "opts": ["Rapid aggressive feeding risks dangerous electrolyte/metabolic shifts (refeeding syndrome)", "Children dislike hospital food", "Protein is harmful in all malnutrition", "Oedema must be diuresed first"], "ans": 0, "chip": "std", "why": "Staged therapeutic feeding with monitoring prevents refeeding complications while treating infection/deficiencies."}]}; var MAL='<span class="chip malzama">Malzama</span>', STD='<span class="chip standard">Standard external</span>';
+var score=0, asked={}, lang='ar', vivaIdx=0, vivaDone=false, total=10;
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=a[i];a[i]=a[j];a[j]=x;}return a;}
+function progress(){return Object.keys(asked).filter(function(k){return D.qs[k].ess;}).length+vivaIdx;}
+function upd(){document.getElementById('score').textContent=score; var p=progress();
+ for(var i=0;i<total;i++){var el=document.getElementById('p'+i); if(el)el.className=i<p?'done':(i===p?'now':'');}}
+function renderHistory(){
+ var st=document.getElementById('stage');
+ st.innerHTML='<section style="margin-top:28px"><div class="stage-head"><div class="no">Station 1 · History</div><h2>Ask the patient</h2>'+
+ '<p class="stage-sub">Egyptian Arabic to the patient — as in the real station. Toggle for the English meaning.</p></div>'+
+ '<div class="lang-toggle" role="group" aria-label="Question language"><button id="lg-ar" aria-pressed="'+(lang==='ar')+'">عربي · Patient</button><button id="lg-en" aria-pressed="'+(lang==='en')+'">English</button></div>'+
+ '<div class="grid">'+D.qs.map(function(q,i){var done=i in asked;
+   return '<button class="opt'+(done?(q.ess?' correct':' wrongpick'):'')+'" data-i="'+i+'" '+(done?'disabled':'')+'><span class="'+(lang==='ar'?'ar':'')+'">'+(lang==='ar'?q.ar:q.en)+'</span></button>';}).join('')+'</div>'+
+ '<div id="answers">'+Object.keys(asked).map(function(k){var q=D.qs[k];return '<div class="card feedback"><span class="tag '+(q.ess?'teal':'amber')+'">'+(q.ess?'Essential ✓ +1':'Unfocused — no mark')+'</span><p class="ar">'+q.ans_ar+'</p><p>'+q.ans_en+'</p></div>';}).join('')+'</div>'+
+ '<div class="btn-row"><button class="btn" id="to-viva">Finish history → examiner viva</button><span class="pick-count">Essential questions found: '+Object.keys(asked).filter(function(k){return D.qs[k].ess;}).length+' / '+D.qs.filter(function(q){return q.ess;}).length+'</span></div></section>';
+ document.getElementById('lg-ar').onclick=function(){lang='ar';renderHistory();};
+ document.getElementById('lg-en').onclick=function(){lang='en';renderHistory();};
+ st.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){var i=+b.dataset.i; asked[i]=true; if(D.qs[i].ess)score++; upd(); renderHistory();};});
+ document.getElementById('to-viva').onclick=function(){renderViva();window.scrollTo(0,0);};
+ upd();
+}
+function renderViva(){
+ var st=document.getElementById('stage');
+ document.getElementById('stage-label').textContent='Station 2 · Examiner viva (English)';
+ if(vivaIdx>=D.viva.length){ var perfect=score===total;
+  st.innerHTML='<section class="card score-hero" style="margin-top:28px"><span class="tag '+(perfect?'teal':'amber')+'">Examiner verdict</span><div class="score-big">'+score+' / '+total+'</div>'+
+  '<p class="verdict-line">'+(perfect?'Perfect station — focused history, clean viva.':score>=total-2?'Pass with style. Check the missed steps below.':'Not yet. The review below is your fix list — then re-run the station.')+'</p>'+
+  '<div class="btn-row"><button class="btn" onclick="location.reload()">Re-run station</button></div></section>'+
+  '<section style="margin-top:28px"><h2>What earned marks — and what to fix</h2>'+
+  D.qs.map(function(q,i){return '<div class="card review-item" style="margin-top:12px"><b>'+(q.ess?'Essential':'Distractor')+':</b> '+q.en+'<p>'+((i in asked)?(q.ess?'✓ Asked.':'✗ Asked — cost you focus, no mark.'):(q.ess?'✗ Missed — this one carried a mark.':'✓ Correctly skipped.'))+'</p></div>';}).join('')+
+  D.viva.map(function(q,i){return '<div class="card review-item" style="margin-top:12px"><b>Viva '+(i+1)+':</b> '+q.q+'<p>'+q.why+' '+(q.chip==='mal'?MAL:STD)+'</p></div>';}).join('')+'</section>';
+  upd(); window.scrollTo(0,0); return; }
+ var q=D.viva[vivaIdx]; var opts=shuffle(q.opts.map(function(o,i){return {t:o,ok:i===q.ans};}));
+ st.innerHTML='<section style="margin-top:28px"><div class="stage-head"><div class="no">Examiner viva · '+(vivaIdx+1)+' of '+D.viva.length+'</div><h2>'+q.q+'</h2></div>'+
+ '<div class="grid">'+opts.map(function(o){return '<button class="opt" data-ok="'+(o.ok?1:0)+'"><span class="opt-title">'+o.t+'</span></button>';}).join('')+'</div><div id="fb"></div></section>';
+ st.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){var ok=b.dataset.ok==='1'; if(ok)score++;
+  st.querySelectorAll('.opt').forEach(function(x){x.disabled=true; if(x.dataset.ok==='1')x.classList.add('correct');});
+  if(!ok)b.classList.add('wrongpick');
+  document.getElementById('fb').innerHTML='<div class="card feedback"><span class="tag '+(ok?'teal':'rose')+'">'+(ok?'Correct +1':'Examiner shakes head')+'</span><p>'+q.why+' '+(q.chip==='mal'?MAL:STD)+'</p><div class="btn-row"><button class="btn" id="next">'+(vivaIdx+1<D.viva.length?'Next viva question':'See verdict')+'</button></div></div>';
+  upd(); document.getElementById('next').onclick=function(){vivaIdx++;renderViva();window.scrollTo(0,0);};
+ };});
+ upd();
+}
+renderHistory();
+</script></body></html>
