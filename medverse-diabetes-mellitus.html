@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>MedVerse — Diabetes Mellitus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c1116; --bg2:#10171f; --panel:#141d26; --panel2:#18232e;
+    --line:#263442; --line-soft:#1d2936;
+    --ink:#edf3f6; --muted:#a7b6c1; --faint:#7e919f;
+    --teal:#4fb3a9; --teal-dim:#17332f; --amber:#d9a45b; --amber-dim:#352a18;
+    --rose:#d97b7b; --rose-dim:#372022; --blue:#7fa8c9;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:
+      radial-gradient(900px 480px at 85% -120px, rgba(79,179,169,.14), transparent 60%),
+      radial-gradient(700px 420px at 0% 240px, rgba(127,168,201,.08), transparent 60%),
+      var(--bg);
+    color:var(--ink);
+    font-family:"IBM Plex Sans Arabic", system-ui, sans-serif;
+    font-size:16px; line-height:1.75;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  .en{font-family:"Manrope","IBM Plex Sans Arabic",sans-serif; direction:ltr; unicode-bidi:isolate; letter-spacing:.01em}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 18px 56px}
+  a{color:inherit}
+  button,summary{min-height:2.25rem}
+
+  /* ---------- hero ---------- */
+  .hero{padding:34px 0 8px; position:relative}
+  .crumb{display:flex; flex-wrap:wrap; gap:8px; align-items:center; color:var(--faint); font-size:.85rem; margin-bottom:14px}
+  .crumb .dot{width:4px;height:4px;border-radius:50%;background:var(--faint)}
+  .crumb .here{color:var(--teal); font-weight:600}
+  h1{font-size:clamp(2rem,6vw,3.4rem); line-height:1.25; margin:0 0 6px; font-weight:700}
+  h1 .en{display:block; text-align:right; font-size:clamp(1.15rem,3.4vw,1.7rem); color:var(--muted); font-weight:700; margin-top:2px}
+  .lede{color:var(--muted); max-width:44rem; margin:10px 0 0; font-size:1.02rem}
+  .curve{display:block; width:100%; height:74px; margin-top:22px}
+  .legend{display:flex; flex-wrap:wrap; gap:10px 22px; margin-top:14px; padding:14px 16px;
+    background:var(--panel); border:1px solid var(--line-soft); border-radius:14px; font-size:.9rem; color:var(--muted)}
+  .legend b{color:var(--ink); font-weight:600}
+
+  /* ---------- source chips ---------- */
+  .chip{display:inline-flex; align-items:center; gap:5px; vertical-align:middle;
+    font-size:.72rem; font-weight:600; line-height:1; padding:4px 8px; border-radius:999px;
+    border:1px solid; white-space:nowrap; margin-inline-start:6px}
+  .chip::before{content:""; width:6px; height:6px; border-radius:50%; background:currentColor}
+  .chip.malzama{color:var(--teal); background:var(--teal-dim); border-color:rgba(79,179,169,.4)}
+  .chip.standard{color:var(--amber); background:var(--amber-dim); border-color:rgba(217,164,91,.4)}
+  .val{font-family:"Manrope",sans-serif; direction:ltr; unicode-bidi:isolate; font-weight:700; color:var(--ink); white-space:nowrap}
+  .unit{color:var(--faint); font-size:.82em}
+
+  /* ---------- nav ---------- */
+  .toc{position:sticky; top:0; z-index:10; margin:22px -18px 0; padding:10px 18px;
+    background:rgba(12,17,22,.88); backdrop-filter:blur(10px); border-block:1px solid var(--line-soft)}
+  .toc ul{display:flex; flex-wrap:wrap; gap:8px; list-style:none; margin:0; padding:0}
+  .toc a{display:inline-flex; align-items:center; min-height:36px; padding:6px 14px; border-radius:999px;
+    border:1px solid var(--line); color:var(--muted); text-decoration:none; font-size:.9rem; font-weight:500}
+  .toc a:hover,.toc a:focus-visible{color:var(--ink); border-color:var(--teal)}
+
+  /* ---------- sections ---------- */
+  section{margin-top:38px; scroll-margin-top:76px}
+  .sec-head{display:flex; align-items:baseline; gap:12px; margin-bottom:6px}
+  .sec-head .no{font-family:"Manrope",sans-serif; color:var(--teal); font-weight:800; font-size:.9rem; direction:ltr}
+  h2{font-size:1.45rem; margin:0; font-weight:700; line-height:1.4}
+  h2 .en{color:var(--faint); font-size:1rem; font-weight:600}
+  .sec-sub{color:var(--muted); margin:2px 0 16px; max-width:46rem}
+  .grid{display:grid; grid-template-columns:1fr; gap:14px}
+  .card{background:linear-gradient(180deg,var(--panel2),var(--panel)); border:1px solid var(--line-soft);
+    border-radius:var(--radius); padding:18px}
+  .card h3{margin:0 0 8px; font-size:1.08rem; font-weight:700}
+  .card p{margin:0; color:var(--muted)}
+  .card p + p{margin-top:8px}
+  ul.tight{margin:8px 0 0; padding-inline-start:20px; color:var(--muted)}
+  ul.tight li{margin:4px 0}
+  ul.tight b, .card b{color:var(--ink); font-weight:600}
+
+  /* summary steps */
+  .steps{counter-reset:step}
+  .step{display:flex; gap:14px; align-items:flex-start}
+  .step .n{flex:0 0 auto; width:38px; height:38px; border-radius:12px; display:grid; place-items:center;
+    background:var(--teal-dim); color:var(--teal); font-family:"Manrope",sans-serif; font-weight:800; border:1px solid rgba(79,179,169,.35)}
+  .step h3{margin:2px 0 4px}
+
+  /* tables */
+  .table-card{padding:6px 0; overflow:hidden}
+  table{width:100%; border-collapse:collapse; font-size:.96rem}
+  caption{text-align:start; padding:12px 18px 4px; color:var(--faint); font-size:.88rem}
+  th,td{padding:12px 14px; text-align:start; vertical-align:top; border-top:1px solid var(--line-soft)}
+  thead th{border-top:0; color:var(--muted); font-weight:600; font-size:.88rem}
+  tbody th{font-weight:600; color:var(--ink)}
+  td .chip{margin-inline-start:0; margin-top:5px}
+  td .cell{display:flex; flex-direction:column; align-items:flex-start; gap:2px}
+  .dash{color:var(--faint)}
+
+  /* acute */
+  .acute-dka{border-color:rgba(217,123,123,.35)}
+  .acute-hhs{border-color:rgba(217,164,91,.35)}
+  .tag{display:inline-block; font-size:.78rem; font-weight:700; padding:3px 10px; border-radius:999px; margin-bottom:10px}
+  .tag.rose{color:var(--rose); background:var(--rose-dim)}
+  .tag.amber{color:var(--amber); background:var(--amber-dim)}
+  .tag.teal{color:var(--teal); background:var(--teal-dim)}
+  .kv{display:grid; grid-template-columns:1fr; gap:0; margin-top:10px}
+  .kv div{display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; padding:9px 0; border-top:1px dashed var(--line-soft)}
+  .kv dt{color:var(--muted); min-width:9.5rem}
+  .kv dd{margin:0; display:flex; flex-wrap:wrap; align-items:center}
+  .hypo{display:flex; flex-wrap:wrap; gap:14px 28px; align-items:center}
+  .hypo .big{font-size:1.5rem}
+
+  /* management flow */
+  .flow{display:grid; grid-template-columns:1fr; gap:0}
+  .flow .node{position:relative; padding:16px 18px 16px; background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line-soft); border-radius:var(--radius)}
+  .flow .arrow{justify-self:center; color:var(--teal); font-size:1.2rem; line-height:1; padding:6px 0}
+  .classes{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+  .classes span{border:1px solid var(--line); border-radius:999px; padding:5px 12px; font-size:.88rem; color:var(--muted);
+    font-family:"Manrope",sans-serif; direction:ltr}
+  .dose-line{margin-top:12px; padding-top:12px; border-top:1px dashed var(--line-soft); color:var(--muted)}
+
+  /* topic map */
+  .map-card{display:flex; gap:14px; align-items:flex-start}
+  .map-card .badge{flex:0 0 auto; font-family:"Manrope",sans-serif; direction:ltr; font-weight:800; font-size:.8rem;
+    color:var(--blue); border:1px solid rgba(127,168,201,.4); background:rgba(127,168,201,.1);
+    border-radius:10px; padding:6px 9px; margin-top:3px}
+  .map-card.practical .badge{color:var(--amber); border-color:rgba(217,164,91,.4); background:var(--amber-dim)}
+  .map-card h3{margin-bottom:2px}
+  .map-card h3 .en{color:var(--faint); font-size:.92rem; font-weight:600}
+
+  /* traps */
+  .trap{display:flex; gap:12px; align-items:flex-start}
+  .trap .mark{flex:0 0 auto; width:30px; height:30px; border-radius:9px; display:grid; place-items:center;
+    background:var(--rose-dim); color:var(--rose); font-weight:800; font-family:"Manrope",sans-serif; margin-top:3px}
+  .trap p{color:var(--muted); margin:0}
+  .trap b{color:var(--ink)}
+
+  footer{margin-top:48px; padding-top:20px; border-top:1px solid var(--line-soft); color:var(--faint); font-size:.9rem}
+  footer p{margin:4px 0}
+
+  /* ---------- iPad / wide: two columns ---------- */
+  @media (min-width:760px){
+    .wrap{padding:0 28px 64px}
+    .toc{margin-inline:-28px; padding-inline:28px}
+    .grid.two{grid-template-columns:1fr 1fr}
+    .grid.three{grid-template-columns:1fr 1fr 1fr}
+    .kv{grid-template-columns:1fr 1fr; column-gap:26px}
+    .kv dt{min-width:0}
+    td .cell{flex-direction:row; align-items:center; gap:8px}
+    td .chip{margin-top:0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <nav class="crumb" aria-label="مسار الصفحة">
+      <span class="en">MedVerse</span><span class="dot"></span>
+      <span>الباطنة <span class="en">Internal Medicine</span></span><span class="dot"></span>
+      <span class="here">السكري</span>
+    </nav>
+    <h1>مرض السكري
+      <span class="en">Diabetes Mellitus</span>
+    </h1>
+    <p class="lede">موضوع واحد من أوله لآخره: إزاي تشخّصه وتصنّفه، تفرّق بين مضاعفاته الحادة،
+      تعرف مضاعفاته المزمنة، وتمشي بخطة العلاج — زي ما اتقسم في محاضراتنا الأربع وعمليّتين.</p>
+
+    <svg class="curve" viewBox="0 0 1000 90" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="fade" x1="0" x2="1">
+          <stop offset="0" stop-color="#4fb3a9" stop-opacity="0"/>
+          <stop offset=".25" stop-color="#4fb3a9"/>
+          <stop offset=".62" stop-color="#d9a45b"/>
+          <stop offset="1" stop-color="#d97b7b" stop-opacity=".15"/>
+        </linearGradient>
+      </defs>
+      <path d="M0,72 C120,70 180,66 260,58 C340,50 400,26 480,30 C560,34 620,58 700,52 C800,44 900,22 1000,16"
+            fill="none" stroke="url(#fade)" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="480" cy="30" r="5" fill="#4fb3a9"/>
+      <circle cx="700" cy="52" r="5" fill="#d9a45b"/>
+    </svg>
+
+    <div class="legend" aria-label="مفتاح مصادر الأرقام">
+      <span><b>مصدر كل رقم مكتوب جنبه:</b></span>
+      <span><span class="chip malzama">ملزمة</span> من ملزمتنا المبنية على الهاندأوت</span>
+      <span><span class="chip standard">ستاندرد خارجي</span> قيمة قياسية من مرجع خارجي</span>
+    </div>
+
+    <nav class="toc" aria-label="أقسام الموضوع">
+      <ul>
+        <li><a href="#summary">الخلاصة</a></li>
+        <li><a href="#diagnosis">التشخيص</a></li>
+        <li><a href="#acute">المضاعفات الحادة</a></li>
+        <li><a href="#chronic">المضاعفات المزمنة</a></li>
+        <li><a href="#management">العلاج</a></li>
+        <li><a href="#map">خريطة الموضوع</a></li>
+        <li><a href="#traps">فخاخ الامتحان</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ================= SUMMARY ================= -->
+  <section id="summary">
+    <div class="sec-head"><span class="no">01</span><h2>الخلاصة في ٣٠ ثانية</h2></div>
+    <p class="sec-sub">أي حالة سكري بتعدي على ثلاث أسئلة بالترتيب ده، قبل أي تفاصيل.</p>
+    <div class="grid three steps">
+      <article class="card step">
+        <span class="n">1</span>
+        <div>
+          <h3>أكّد التشخيص</h3>
+          <p>رقم واحد عالي مش كفاية لوحده من غير أعراض؛ أكّد بإعادة التحليل أو بتحليل تاني مختلف،
+            إلا لو فيه أعراض كلاسيكية مع <span class="en">random glucose</span> عالي.</p>
+        </div>
+      </article>
+      <article class="card step">
+        <span class="n">2</span>
+        <div>
+          <h3>صنّف النوع</h3>
+          <p><span class="en">Type 1</span> نقص مطلق في الإنسولين، و<span class="en">Type 2</span> مقاومة إنسولين مع نقص نسبي —
+            التصنيف بيغيّر العلاج من أول يوم.</p>
+        </div>
+      </article>
+      <article class="card step">
+        <span class="n">3</span>
+        <div>
+          <h3>دوّر على الخطر الحاد</h3>
+          <p>قبل ما تظبط الخطة الطويلة: فيه <span class="en">DKA</span> أو <span class="en">HHS</span> أو هبوط سكر؟
+            الخطر الحاد يتلحق الأول.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= DIAGNOSIS ================= -->
+  <section id="diagnosis">
+    <div class="sec-head"><span class="no">02</span><h2>التشخيص والتصنيف <span class="en">Diagnosis &amp; Classification</span></h2></div>
+    <p class="sec-sub">أربعة تحاليل بتشخّص السكري، وبين الطبيعي والسكري فيه منطقة <span class="en">prediabetes</span>
+      اللي التدخل فيها بيفرق.</p>
+
+    <div class="card table-card">
+      <table>
+        <caption>حدود التشخيص — كل قيمة بمصدرها</caption>
+        <thead>
+          <tr><th scope="col">التحليل</th><th scope="col"><span class="en">Diabetes</span></th><th scope="col"><span class="en">Prediabetes</span></th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">صايم <span class="en">Fasting glucose</span></th>
+            <td><span class="cell"><span><span class="val">≥126</span> <span class="unit en">mg/dL</span></span><span class="chip malzama">ملزمة</span></span></td>
+            <td><span class="cell"><span><span class="val">100–125</span> <span class="unit en">mg/dL</span></span><span class="chip standard">ستاندرد خارجي</span></span></td>
+          </tr>
+          <tr>
+            <th scope="row">بعد ساعتين <span class="en">2h OGTT</span></th>
+            <td><span class="cell"><span><span class="val">≥200</span> <span class="unit en">mg/dL</span></span><span class="chip malzama">ملزمة</span></span></td>
+            <td><span class="cell"><span><span class="val">140–199</span> <span class="unit en">mg/dL</span></span><span class="chip standard">ستاندرد خارجي</span></span></td>
+          </tr>
+          <tr>
+            <th scope="row">التراكمي <span class="en">HbA1c</span></th>
+            <td><span class="cell"><span class="val">≥6.5%</span><span class="chip malzama">ملزمة</span></span></td>
+            <td><span class="cell"><span class="val">5.7–6.4%</span><span class="chip standard">ستاندرد خارجي</span></span></td>
+          </tr>
+          <tr>
+            <th scope="row">عشوائي + أعراض <span class="en">Random + symptoms</span></th>
+            <td><span class="cell"><span><span class="val">≥200</span> <span class="unit en">mg/dL</span></span><span class="chip malzama">ملزمة</span></span></td>
+            <td><span class="dash">—</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid two" style="margin-top:14px">
+      <article class="card">
+        <span class="tag teal en">Type 1</span>
+        <h3>نقص مطلق في الإنسولين</h3>
+        <p>تدمير مناعي لخلايا <span class="en">beta</span>، بداية غالباً أصغر سناً وأسرع، والمريض معتمد على الإنسولين
+          من البداية ومعرّض للـ<span class="en">DKA</span>.</p>
+      </article>
+      <article class="card">
+        <span class="tag amber en">Type 2</span>
+        <h3>مقاومة إنسولين + نقص نسبي</h3>
+        <p>الأشيع، مرتبط بالسمنة والتاريخ العائلي، وبدايته تدريجية — ممكن يفضل صامت سنين
+          والمضاعفات هي اللي تكشفه.</p>
+      </article>
+      <article class="card">
+        <span class="tag teal en">Gestational</span>
+        <h3>سكري الحمل</h3>
+        <p>بيظهر أثناء الحمل وغالباً بيختفي بعده، لكنه علامة خطر على الأم والجنين
+          وبيزوّد احتمال <span class="en">Type 2</span> بعدين.</p>
+      </article>
+      <article class="card">
+        <span class="tag amber en">Specific types</span>
+        <h3>أنواع خاصة</h3>
+        <p>أسباب محددة زي أمراض البنكرياس، أو أدوية بترفع السكر، أو عيوب جينية في إفراز الإنسولين.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= ACUTE ================= -->
+  <section id="acute">
+    <div class="sec-head"><span class="no">03</span><h2>المضاعفات الحادة <span class="en">Acute Complications</span></h2></div>
+    <p class="sec-sub">الفرق الجوهري بين <span class="en">DKA</span> والـ<span class="en">HHS</span> هو وجود الحموضة والكيتونات
+      من عدمه — والهبوط قصة تالتة خالص.</p>
+
+    <div class="grid two">
+      <article class="card acute-dka">
+        <span class="tag rose en">DKA</span>
+        <h3>حموضة كيتونية <span class="en">Diabetic Ketoacidosis</span></h3>
+        <p>نقص الإنسولين الشديد بيخلي الجسم يكسّر دهون وينتج <span class="en">ketones</span>،
+          فتظهر حموضة مع جفاف وتنفس سريع عميق <span class="en">Kussmaul</span> وريحة أسيتون.</p>
+        <dl class="kv">
+          <div><dt>السكر <span class="en">Glucose</span></dt>
+            <dd><span><span class="val">&gt;250</span> <span class="unit en">mg/dL</span></span><span class="chip standard">ستاندرد خارجي</span></dd></div>
+          <div><dt>الحموضة <span class="en">pH</span></dt>
+            <dd><span class="val">&lt;7.3</span><span class="chip standard">ستاندرد خارجي</span></dd></div>
+          <div><dt>البيكربونات <span class="en">HCO₃⁻</span></dt>
+            <dd><span><span class="val">&lt;18</span> <span class="unit en">mEq/L</span></span><span class="chip standard">ستاندرد خارجي</span></dd></div>
+          <div><dt>الكيتونات <span class="en">Ketones</span></dt>
+            <dd><b>موجودة</b> في الدم والبول</dd></div>
+        </dl>
+      </article>
+
+      <article class="card acute-hhs">
+        <span class="tag amber en">HHS</span>
+        <h3>غيبوبة فرط الأسمولية <span class="en">Hyperosmolar Hyperglycemic State</span></h3>
+        <p>سكر عالي جداً وجفاف شديد من غير كيتونات تُذكر — غالباً في <span class="en">Type 2</span>،
+          والوعي بيتأثر مع ارتفاع الأسمولية.</p>
+        <dl class="kv">
+          <div><dt>السكر <span class="en">Glucose</span></dt>
+            <dd><span><span class="val">&gt;600</span> <span class="unit en">mg/dL</span></span><span class="chip standard">ستاندرد خارجي</span></dd></div>
+          <div><dt>الأسمولية <span class="en">Osmolality</span></dt>
+            <dd><span><span class="val">&gt;320</span> <span class="unit en">mOsm/kg</span></span><span class="chip standard">ستاندرد خارجي</span></dd></div>
+          <div><dt>الحموضة <span class="en">pH</span></dt>
+            <dd><span class="val">&gt;7.3</span><span class="chip standard">ستاندرد خارجي</span></dd></div>
+          <div><dt>الكيتونات <span class="en">Ketones</span></dt>
+            <dd><b>غائبة أو بسيطة</b> — مفيش حموضة كيتونية</dd></div>
+        </dl>
+      </article>
+    </div>
+
+    <article class="card" style="margin-top:14px">
+      <span class="tag teal en">Hypoglycemia</span>
+      <h3>هبوط السكر</h3>
+      <div class="hypo">
+        <span><span class="val big">&lt;70</span> <span class="unit en">mg/dL</span><span class="chip standard">ستاندرد خارجي</span>
+          <br><span style="color:var(--muted)">حد التنبيه — عالجه فوراً</span></span>
+        <span><span class="val big">&lt;54</span> <span class="unit en">mg/dL</span><span class="chip standard">ستاندرد خارجي</span>
+          <br><span style="color:var(--muted)">هبوط شديد وخطير سريرياً</span></span>
+      </div>
+      <p style="margin-top:12px">رعشة وعرق وخفقان وجوع، وبعدها تشوش وتصرفات غريبة لو نزل أكتر.
+        اللي يقدر يبلع ياخد كربوهيدرات سريعة، واللي مش قادر يبلع أو فاقد الوعي محتاج
+        <span class="en">glucagon</span> أو جلوكوز وريدي — ودايماً اسأل: <b>الهبوط حصل ليه؟</b></p>
+    </article>
+  </section>
+
+  <!-- ================= CHRONIC ================= -->
+  <section id="chronic">
+    <div class="sec-head"><span class="no">04</span><h2>المضاعفات المزمنة <span class="en">Chronic Complications</span></h2></div>
+    <p class="sec-sub">أوعية صغيرة وأوعية كبيرة — والقدم السكرية هي نقطة التقاطع بين الاتنين مع الأعصاب.</p>
+
+    <div class="grid two">
+      <article class="card">
+        <span class="tag teal en">Microvascular</span>
+        <h3>الأوعية الدقيقة</h3>
+        <ul class="tight">
+          <li><b>العين</b> <span class="en">Retinopathy</span> — فحص قاع عين دوري قبل ما النظر يشتكي.</li>
+          <li><b>الكلى</b> <span class="en">Nephropathy</span> — زلال في البول هو الإنذار المبكر.</li>
+          <li><b>الأعصاب</b> <span class="en">Neuropathy</span> — تنميل وحرقان بيبدأ من أطراف الرجلين.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <span class="tag amber en">Macrovascular</span>
+        <h3>الأوعية الكبيرة</h3>
+        <ul class="tight">
+          <li><b>القلب</b> <span class="en">Coronary artery disease</span> — السبب الأول للوفاة في مرضى السكري.</li>
+          <li><b>المخ</b> <span class="en">Stroke</span> — خطر أعلى مع الضغط والدهون.</li>
+          <li><b>الشرايين الطرفية</b> <span class="en">Peripheral arterial disease</span> — ألم الساق مع المشي وجروح ما بتلمش.</li>
+        </ul>
+      </article>
+    </div>
+
+    <article class="card" style="margin-top:14px">
+      <h3>أهداف المتابعة</h3>
+      <dl class="kv">
+        <div><dt>التراكمي <span class="en">HbA1c target</span></dt>
+          <dd><span class="val">&lt;7%</span><span class="chip standard">ستاندرد خارجي</span>
+            <span style="color:var(--muted)">لأغلب البالغين، ويتفصّل حسب الحالة</span></dd></div>
+        <div><dt>ضغط الدم <span class="en">Blood pressure</span></dt>
+          <dd><span><span class="val">&lt;130/80</span> <span class="unit en">mmHg</span></span><span class="chip malzama">ملزمة</span></dd></div>
+        <div><dt>الكوليسترول الضار <span class="en">LDL</span></dt>
+          <dd><span><span class="val">&lt;100</span> <span class="unit en">mg/dL</span></span><span class="chip malzama">ملزمة</span></dd></div>
+      </dl>
+    </article>
+  </section>
+
+  <!-- ================= MANAGEMENT ================= -->
+  <section id="management">
+    <div class="sec-head"><span class="no">05</span><h2>العلاج <span class="en">Management</span></h2></div>
+    <p class="sec-sub">الخطة بتتبني على النوع والحالة المصاحبة، مش على رقم السكر لوحده.</p>
+
+    <div class="flow">
+      <article class="node">
+        <h3>الأساس لكل مريض</h3>
+        <p style="color:var(--muted); margin:0">أكل متوازن، حركة منتظمة، نزول وزن لو فيه سمنة،
+          وإقلاع عن التدخين — دي مش نصيحة جانبية، دي جزء من العلاج نفسه.</p>
+      </article>
+      <span class="arrow" aria-hidden="true">↓</span>
+      <article class="node">
+        <h3>البداية الدوائية في <span class="en">Type 2</span></h3>
+        <p style="color:var(--muted); margin:0"><span class="en">Metformin</span> هو الاختيار الأول غالباً
+          لو مفيش مانع، وبعدها الإضافة بتتحدد حسب القلب والكلى والوزن وخطر الهبوط.</p>
+        <div class="classes" aria-label="مجموعات الأدوية الفموية">
+          <span>Metformin</span><span>SGLT2 inhibitors</span><span>DPP-4 inhibitors</span><span>Sulfonylureas</span>
+        </div>
+        <p class="dose-line">جرعة <span class="en">metformin</span> المعتادة:
+          <span><span class="val">500–2000</span> <span class="unit en">mg/day</span></span><span class="chip standard">ستاندرد خارجي</span></p>
+      </article>
+      <span class="arrow" aria-hidden="true">↓</span>
+      <article class="node">
+        <h3>الحقن لما تحتاجها الحالة</h3>
+        <p style="color:var(--muted); margin:0"><span class="en">GLP-1 receptor agonists</span> بتساعد في الوزن
+          ومن غير هبوط يُذكر، والإنسولين أساسي في <span class="en">Type 1</span> وفي أي مريض عنده
+          أعراض شديدة أو هدم <span class="en">catabolic</span> أو سكر عالي جداً.</p>
+        <div class="classes" aria-label="العلاجات بالحقن">
+          <span>GLP-1 receptor agonists</span><span>Insulin</span>
+        </div>
+        <p class="dose-line">بداية الإنسولين القاعدي غالباً:
+          <span><span class="val">10</span> <span class="unit en">units/day</span></span><span class="chip standard">ستاندرد خارجي</span>
+          أو <span><span class="val">0.1–0.2</span> <span class="unit en">unit/kg</span></span><span class="chip standard">ستاندرد خارجي</span></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= TOPIC MAP ================= -->
+  <section id="map">
+    <div class="sec-head"><span class="no">06</span><h2>خريطة الموضوع <span class="en">Topic Map</span></h2></div>
+    <p class="sec-sub">السكري عندنا أربع محاضرات وعمليّتين — دي الشاشة اللي بتجمعهم في مكان واحد.</p>
+    <div class="grid two">
+      <article class="card map-card">
+        <span class="badge">Lec 1</span>
+        <div><h3>التشخيص والتصنيف <span class="en">Diagnosis &amp; Classification</span></h3>
+        <p>حدود التشخيص، <span class="en">prediabetes</span>، والفرق بين الأنواع.</p></div>
+      </article>
+      <article class="card map-card">
+        <span class="badge">Lec 2</span>
+        <div><h3>المضاعفات الحادة <span class="en">Acute Complications</span></h3>
+        <p><span class="en">DKA</span> والـ<span class="en">HHS</span> وهبوط السكر — تشخيص وعلاج طارئ.</p></div>
+      </article>
+      <article class="card map-card">
+        <span class="badge">Lec 3</span>
+        <div><h3>المضاعفات المزمنة <span class="en">Chronic Complications</span></h3>
+        <p><span class="en">Microvascular</span> و<span class="en">macrovascular</span> وأهداف المتابعة.</p></div>
+      </article>
+      <article class="card map-card">
+        <span class="badge">Lec 4</span>
+        <div><h3>العلاج <span class="en">Management</span></h3>
+        <p>الأدوية الفموية والحقن وخوارزمية اختيار العلاج <span class="en">algorithm</span>.</p></div>
+      </article>
+      <article class="card map-card practical">
+        <span class="badge">Practical</span>
+        <div><h3>دراسة حالة <span class="en">Case Study</span></h3>
+        <p>تطبيق الخطوات على حالة كاملة: تشخيص، تصنيف، وخطة.</p></div>
+      </article>
+      <article class="card map-card practical">
+        <span class="badge">Practical</span>
+        <div><h3>القدم السكرية الصامتة <span class="en">The Silent Diabetic Foot</span></h3>
+        <p>فحص القدم واكتشاف الخطر قبل ما الجرح يظهر.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= EXAM TRAPS ================= -->
+  <section id="traps">
+    <div class="sec-head"><span class="no">07</span><h2>فخاخ الامتحان <span class="en">Exam Traps</span></h2></div>
+    <p class="sec-sub">النقط اللي بتوقع ناس كتير وهي فاكرة إنها مذاكرة.</p>
+    <div class="grid two">
+      <article class="card trap"><span class="mark">!</span>
+        <p><b>عشوائي عالي من غير أعراض</b> ما يشخّصش لوحده — لازم تأكيد بتحليل تاني.</p></article>
+      <article class="card trap"><span class="mark">!</span>
+        <p><b><span class="en">HbA1c</span> ممكن يكذب</b> مع الأنيميا وأمراض الهيموجلوبين والحمل ونقل الدم الحديث.</p></article>
+      <article class="card trap"><span class="mark">!</span>
+        <p><b><span class="en">DKA</span> مش حكر على <span class="en">Type 1</span></b> — بيحصل في <span class="en">Type 2</span> مع عدوى أو ضغط شديد،
+          وممكن ييجي وسكر الدم مش عالي قوي مع أدوية <span class="en">SGLT2 inhibitors</span>.</p></article>
+      <article class="card trap"><span class="mark">!</span>
+        <p><b>في <span class="en">HHS</span> مفيش حموضة كيتونية</b> — لو لقيت كيتونات وحموضة واضحة، فكّر في <span class="en">DKA</span> أو صورة مختلطة.</p></article>
+      <article class="card trap"><span class="mark">!</span>
+        <p><b>الهبوط بييجي من العلاج</b> غالباً: إنسولين أو <span class="en">sulfonylureas</span> مع وجبة فاتت أو مجهود زيادة أو قصور كلى.</p></article>
+      <article class="card trap"><span class="mark">!</span>
+        <p><b>القدم اللي مش حاسة</b> أخطر من القدم اللي بتوجع — فقدان الإحساس بيخبي الجرح لحد ما يكبر.</p></article>
+    </div>
+  </section>
+
+  <footer>
+    <p><span class="en">MedVerse · Phase 0</span> — شاشة موضوع ثابتة للتجربة والحكم قبل البناء الكامل.</p>
+    <p>كل رقم في الصفحة متعلّم بمصدره: <span class="chip malzama">ملزمة</span> أو <span class="chip standard">ستاندرد خارجي</span>.
+      الصفحة للمراجعة التعليمية، وقرار علاج أي مريض بيتبني على حالته والإرشادات المعمول بها.</p>
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/><meta name="color-scheme" content="dark"/><link rel="icon" href="data:,"/><title>MedVerse — Diabetes Mellitus</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet"><style>
+  :root{
+    --bg:#0c1116; --bg2:#10171f; --panel:#141d26; --panel2:#18232e;
+    --line:#263442; --line-soft:#1d2936;
+    --ink:#edf3f6; --muted:#a7b6c1; --faint:#7e919f;
+    --teal:#4fb3a9; --teal-dim:#17332f; --amber:#d9a45b; --amber-dim:#352a18;
+    --rose:#d97b7b; --rose-dim:#372022; --blue:#7fa8c9;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:
+      radial-gradient(900px 480px at 85% -120px, rgba(79,179,169,.14), transparent 60%),
+      radial-gradient(700px 420px at 0% 240px, rgba(127,168,201,.08), transparent 60%),
+      var(--bg);
+    color:var(--ink);
+    font-family:"Manrope", system-ui, sans-serif;
+    font-size:16px; line-height:1.75;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  .en{font-family:"Manrope","IBM Plex Sans Arabic",sans-serif; direction:ltr; unicode-bidi:isolate; letter-spacing:.01em}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 18px 56px}
+  a{color:inherit}
+  button,summary{min-height:2.25rem}
+
+  /* ---------- hero ---------- */
+  .hero{padding:34px 0 8px; position:relative}
+  .crumb{display:flex; flex-wrap:wrap; gap:8px; align-items:center; color:var(--faint); font-size:.85rem; margin-bottom:14px}
+  .crumb .dot{width:4px;height:4px;border-radius:50%;background:var(--faint)}
+  .crumb .here{color:var(--teal); font-weight:600}
+  h1{font-size:clamp(2rem,6vw,3.4rem); line-height:1.25; margin:0 0 6px; font-weight:700}
+  h1 .en{display:block; text-align:left; font-size:clamp(1.15rem,3.4vw,1.7rem); color:var(--muted); font-weight:700; margin-top:2px}
+  .lede{color:var(--muted); max-width:44rem; margin:10px 0 0; font-size:1.02rem}
+  .curve{display:block; width:100%; height:74px; margin-top:22px}
+  .legend{display:flex; flex-wrap:wrap; gap:10px 22px; margin-top:14px; padding:14px 16px;
+    background:var(--panel); border:1px solid var(--line-soft); border-radius:14px; font-size:.9rem; color:var(--muted)}
+  .legend b{color:var(--ink); font-weight:600}
+
+  /* ---------- source chips ---------- */
+  .chip{display:inline-flex; align-items:center; gap:5px; vertical-align:middle;
+    font-size:.72rem; font-weight:600; line-height:1; padding:4px 8px; border-radius:999px;
+    border:1px solid; white-space:nowrap; margin-inline-start:6px}
+  .chip::before{content:""; width:6px; height:6px; border-radius:50%; background:currentColor}
+  .chip.malzama{color:var(--teal); background:var(--teal-dim); border-color:rgba(79,179,169,.4)}
+  .chip.standard{color:var(--amber); background:var(--amber-dim); border-color:rgba(217,164,91,.4)}
+  .val{font-family:"Manrope",sans-serif; direction:ltr; unicode-bidi:isolate; font-weight:700; color:var(--ink); white-space:nowrap}
+  .unit{color:var(--faint); font-size:.82em}
+
+  /* ---------- nav ---------- */
+  .toc{position:sticky; top:0; z-index:10; margin:22px -18px 0; padding:10px 18px;
+    background:rgba(12,17,22,.88); backdrop-filter:blur(10px); border-block:1px solid var(--line-soft)}
+  .toc ul{display:flex; flex-wrap:wrap; gap:8px; list-style:none; margin:0; padding:0}
+  .toc a{display:inline-flex; align-items:center; min-height:36px; padding:6px 14px; border-radius:999px;
+    border:1px solid var(--line); color:var(--muted); text-decoration:none; font-size:.9rem; font-weight:500}
+  .toc a:hover,.toc a:focus-visible{color:var(--ink); border-color:var(--teal)}
+
+  /* ---------- sections ---------- */
+  section{margin-top:38px; scroll-margin-top:76px}
+  .sec-head{display:flex; align-items:baseline; gap:12px; margin-bottom:6px}
+  .sec-head .no{font-family:"Manrope",sans-serif; color:var(--teal); font-weight:800; font-size:.9rem; direction:ltr}
+  h2{font-size:1.45rem; margin:0; font-weight:700; line-height:1.4}
+  h2 .en{color:var(--faint); font-size:1rem; font-weight:600}
+  .sec-sub{color:var(--muted); margin:2px 0 16px; max-width:46rem}
+  .grid{display:grid; grid-template-columns:1fr; gap:14px}
+  .card{background:linear-gradient(180deg,var(--panel2),var(--panel)); border:1px solid var(--line-soft);
+    border-radius:var(--radius); padding:18px}
+  .card h3{margin:0 0 8px; font-size:1.08rem; font-weight:700}
+  .card p{margin:0; color:var(--muted)}
+  .card p + p{margin-top:8px}
+  ul.tight{margin:8px 0 0; padding-inline-start:20px; color:var(--muted)}
+  ul.tight li{margin:4px 0}
+  ul.tight b, .card b{color:var(--ink); font-weight:600}
+
+  /* summary steps */
+  .steps{counter-reset:step}
+  .step{display:flex; gap:14px; align-items:flex-start}
+  .step .n{flex:0 0 auto; width:38px; height:38px; border-radius:12px; display:grid; place-items:center;
+    background:var(--teal-dim); color:var(--teal); font-family:"Manrope",sans-serif; font-weight:800; border:1px solid rgba(79,179,169,.35)}
+  .step h3{margin:2px 0 4px}
+
+  /* tables */
+  .table-card{padding:6px 0; overflow:hidden}
+  table{width:100%; border-collapse:collapse; font-size:.96rem}
+  caption{text-align:start; padding:12px 18px 4px; color:var(--faint); font-size:.88rem}
+  th,td{padding:12px 14px; text-align:start; vertical-align:top; border-top:1px solid var(--line-soft)}
+  thead th{border-top:0; color:var(--muted); font-weight:600; font-size:.88rem}
+  tbody th{font-weight:600; color:var(--ink)}
+  td .chip{margin-inline-start:0; margin-top:5px}
+  td .cell{display:flex; flex-direction:column; align-items:flex-start; gap:2px}
+  .dash{color:var(--faint)}
+
+  /* acute */
+  .acute-dka{border-color:rgba(217,123,123,.35)}
+  .acute-hhs{border-color:rgba(217,164,91,.35)}
+  .tag{display:inline-block; font-size:.78rem; font-weight:700; padding:3px 10px; border-radius:999px; margin-bottom:10px}
+  .tag.rose{color:var(--rose); background:var(--rose-dim)}
+  .tag.amber{color:var(--amber); background:var(--amber-dim)}
+  .tag.teal{color:var(--teal); background:var(--teal-dim)}
+  .kv{display:grid; grid-template-columns:1fr; gap:0; margin-top:10px}
+  .kv div{display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; padding:9px 0; border-top:1px dashed var(--line-soft)}
+  .kv dt{color:var(--muted); min-width:9.5rem}
+  .kv dd{margin:0; display:flex; flex-wrap:wrap; align-items:center}
+  .hypo{display:flex; flex-wrap:wrap; gap:14px 28px; align-items:center}
+  .hypo .big{font-size:1.5rem}
+
+  /* management flow */
+  .flow{display:grid; grid-template-columns:1fr; gap:0}
+  .flow .node{position:relative; padding:16px 18px 16px; background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line-soft); border-radius:var(--radius)}
+  .flow .arrow{justify-self:center; color:var(--teal); font-size:1.2rem; line-height:1; padding:6px 0}
+  .classes{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+  .classes span{border:1px solid var(--line); border-radius:999px; padding:5px 12px; font-size:.88rem; color:var(--muted);
+    font-family:"Manrope",sans-serif; direction:ltr}
+  .dose-line{margin-top:12px; padding-top:12px; border-top:1px dashed var(--line-soft); color:var(--muted)}
+
+  /* topic map */
+  .map-card{display:flex; gap:14px; align-items:flex-start}
+  .map-card .badge{flex:0 0 auto; font-family:"Manrope",sans-serif; direction:ltr; font-weight:800; font-size:.8rem;
+    color:var(--blue); border:1px solid rgba(127,168,201,.4); background:rgba(127,168,201,.1);
+    border-radius:10px; padding:6px 9px; margin-top:3px}
+  .map-card.practical .badge{color:var(--amber); border-color:rgba(217,164,91,.4); background:var(--amber-dim)}
+  .map-card h3{margin-bottom:2px}
+  .map-card h3 .en{color:var(--faint); font-size:.92rem; font-weight:600}
+
+  /* traps */
+  .trap{display:flex; gap:12px; align-items:flex-start}
+  .trap .mark{flex:0 0 auto; width:30px; height:30px; border-radius:9px; display:grid; place-items:center;
+    background:var(--rose-dim); color:var(--rose); font-weight:800; font-family:"Manrope",sans-serif; margin-top:3px}
+  .trap p{color:var(--muted); margin:0}
+  .trap b{color:var(--ink)}
+
+  footer{margin-top:48px; padding-top:20px; border-top:1px solid var(--line-soft); color:var(--faint); font-size:.9rem}
+  footer p{margin:4px 0}
+
+  /* ---------- iPad / wide: two columns ---------- */
+  @media (min-width:760px){
+    .wrap{padding:0 28px 64px}
+    .toc{margin-inline:-28px; padding-inline:28px}
+    .grid.two{grid-template-columns:1fr 1fr}
+    .grid.three{grid-template-columns:1fr 1fr 1fr}
+    .kv{grid-template-columns:1fr 1fr; column-gap:26px}
+    .kv dt{min-width:0}
+    td .cell{flex-direction:row; align-items:center; gap:8px}
+    td .chip{margin-top:0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+  }
+</style></head><body><div class="wrap">
+<header class="hero"><nav class="crumb"><span class="en">MedVerse</span><span class="dot"></span><span>Internal Medicine</span><span class="dot"></span><span class="here">Diabetes</span></nav>
+<h1>Diabetes Mellitus</h1><p class="lede">One topic from start to finish: how to diagnose and classify it, tell its acute complications apart, know its chronic complications, and follow the management plan — as divided in our four lectures and two practicals.</p>
+<div class="legend"><span><b>Every number carries its source:</b></span><span><span class="chip malzama">Malzama</span> from our Malzama, built from the handout</span><span><span class="chip standard">Standard external</span> a standard value from an external reference</span></div>
+<nav class="toc"><ul><li><a href="#summary">Summary</a></li><li><a href="#diagnosis">Diagnosis</a></li><li><a href="#acute">Acute complications</a></li><li><a href="#chronic">Chronic complications</a></li><li><a href="#management">Management</a></li><li><a href="#map">Topic map</a></li><li><a href="#traps">Exam traps</a></li></ul></nav></header>
+
+<section id="summary"><div class="sec-head"><span class="no">01</span><h2>Summary in 30 seconds</h2></div><p class="sec-sub">Every diabetes case passes through three questions in this order, before any details.</p><div class="grid three steps">
+<article class="card step"><span class="n">1</span><div><h3>Confirm the diagnosis</h3><p>One high number alone is not enough without symptoms; confirm by repeating the test or with a different test, unless classic symptoms accompany a high random glucose.</p></div></article>
+<article class="card step"><span class="n">2</span><div><h3>Classify the type</h3><p>Type 1 is absolute insulin deficiency, and Type 2 is insulin resistance with relative deficiency — classification changes treatment from day one.</p></div></article>
+<article class="card step"><span class="n">3</span><div><h3>Look for acute danger</h3><p>Before setting the long-term plan: is there DKA, HHS, or hypoglycemia? Acute danger is handled first.</p></div></article></div></section>
+
+<section id="diagnosis"><div class="sec-head"><span class="no">02</span><h2>Diagnosis &amp; Classification</h2></div><p class="sec-sub">Four tests diagnose diabetes, and between normal and diabetes lies prediabetes, where intervention matters.</p>
+<div class="card table-card"><table><caption>Diagnostic thresholds — every value with its source</caption><thead><tr><th>Test</th><th>Diabetes</th><th>Prediabetes</th></tr></thead><tbody>
+<tr><th>Fasting glucose</th><td><span class="cell"><span><span class="val">≥126</span> <span class="unit">mg/dL</span></span><span class="chip malzama">Malzama</span></span></td><td><span class="cell"><span><span class="val">100–125</span> <span class="unit">mg/dL</span></span><span class="chip standard">Standard external</span></span></td></tr>
+<tr><th>2h OGTT</th><td><span class="cell"><span><span class="val">≥200</span> <span class="unit">mg/dL</span></span><span class="chip malzama">Malzama</span></span></td><td><span class="cell"><span><span class="val">140–199</span> <span class="unit">mg/dL</span></span><span class="chip standard">Standard external</span></span></td></tr>
+<tr><th>HbA1c</th><td><span class="cell"><span class="val">≥6.5%</span><span class="chip malzama">Malzama</span></span></td><td><span class="cell"><span class="val">5.7–6.4%</span><span class="chip standard">Standard external</span></span></td></tr>
+<tr><th>Random + symptoms</th><td><span class="cell"><span><span class="val">≥200</span> <span class="unit">mg/dL</span></span><span class="chip malzama">Malzama</span></span></td><td>—</td></tr>
+</tbody></table></div>
+<div class="grid two" style="margin-top:14px">
+<article class="card"><span class="tag teal">Type 1</span><h3>Absolute insulin deficiency</h3><p>Autoimmune destruction of beta cells, usually younger and faster onset, insulin-dependent from the start and prone to DKA.</p></article>
+<article class="card"><span class="tag amber">Type 2</span><h3>Insulin resistance + relative deficiency</h3><p>The commonest, linked to obesity and family history, gradual onset — may stay silent for years and be revealed by complications.</p></article>
+<article class="card"><span class="tag teal">Gestational</span><h3>Gestational diabetes</h3><p>Appears in pregnancy and usually resolves after, but is a danger sign for mother and fetus and raises later Type 2 risk.</p></article>
+<article class="card"><span class="tag amber">Specific types</span><h3>Specific types</h3><p>Defined causes such as pancreatic disease, glucose-raising drugs, or genetic defects in insulin secretion.</p></article></div></section>
+
+<section id="acute"><div class="sec-head"><span class="no">03</span><h2>Acute Complications</h2></div><p class="sec-sub">The essential difference between DKA and HHS is the presence of acidosis and ketones — and hypoglycemia is a third story entirely.</p>
+<div class="grid two">
+<article class="card acute-dka"><span class="tag rose">DKA</span><h3>Diabetic Ketoacidosis</h3><p>Severe insulin deficiency makes the body break down fat and produce ketones, causing acidosis with dehydration, deep rapid Kussmaul breathing, and acetone breath.</p><dl class="kv">
+<div><dt>Glucose</dt><dd><span><span class="val">&gt;250</span> <span class="unit">mg/dL</span></span><span class="chip standard">Standard external</span></dd></div>
+<div><dt>pH</dt><dd><span class="val">&lt;7.3</span><span class="chip standard">Standard external</span></dd></div>
+<div><dt>HCO₃⁻</dt><dd><span><span class="val">&lt;18</span> <span class="unit">mEq/L</span></span><span class="chip standard">Standard external</span></dd></div>
+<div><dt>Ketones</dt><dd><b>Present</b> in blood and urine</dd></div></dl></article>
+<article class="card acute-hhs"><span class="tag amber">HHS</span><h3>Hyperosmolar Hyperglycemic State</h3><p>Very high glucose and severe dehydration without appreciable ketones — usually in Type 2, consciousness affected as osmolality rises.</p><dl class="kv">
+<div><dt>Glucose</dt><dd><span><span class="val">&gt;600</span> <span class="unit">mg/dL</span></span><span class="chip standard">Standard external</span></dd></div>
+<div><dt>Osmolality</dt><dd><span><span class="val">&gt;320</span> <span class="unit">mOsm/kg</span></span><span class="chip standard">Standard external</span></dd></div>
+<div><dt>pH</dt><dd><span class="val">&gt;7.3</span><span class="chip standard">Standard external</span></dd></div>
+<div><dt>Ketones</dt><dd><b>Absent or minimal</b> — no ketoacidosis</dd></div></dl></article></div>
+<article class="card" style="margin-top:14px"><span class="tag teal">Hypoglycemia</span><h3>Low blood sugar</h3><div class="hypo">
+<span><span class="val big">&lt;70</span> <span class="unit">mg/dL</span><span class="chip standard">Standard external</span><br><span style="color:var(--muted)">Alert threshold — treat immediately</span></span>
+<span><span class="val big">&lt;54</span> <span class="unit">mg/dL</span><span class="chip standard">Standard external</span><br><span style="color:var(--muted)">Serious, clinically important low</span></span></div>
+<p style="margin-top:12px">Tremor, sweating, palpitations and hunger, then confusion and odd behaviour if it falls further. Whoever can swallow takes fast carbohydrate; whoever cannot swallow or is unconscious needs glucagon or IV glucose — and always ask: <b>why did the low happen?</b></p></article></section>
+
+<section id="chronic"><div class="sec-head"><span class="no">04</span><h2>Chronic Complications</h2></div><p class="sec-sub">Small vessels and large vessels — and the diabetic foot is where both meet the nerves.</p>
+<div class="grid two">
+<article class="card"><span class="tag teal">Microvascular</span><h3>Small vessels</h3><ul class="tight"><li><b>Eye</b> Retinopathy — periodic fundus exam before vision complains.</li><li><b>Kidney</b> Nephropathy — albumin in urine is the early warning.</li><li><b>Nerves</b> Neuropathy — tingling and burning starting in the feet.</li></ul></article>
+<article class="card"><span class="tag amber">Macrovascular</span><h3>Large vessels</h3><ul class="tight"><li><b>Heart</b> Coronary artery disease — the leading cause of death in diabetes.</li><li><b>Brain</b> Stroke — higher risk with hypertension and lipids.</li><li><b>Peripheral arteries</b> Peripheral arterial disease — leg pain on walking and non-healing wounds.</li></ul></article></div>
+<article class="card" style="margin-top:14px"><h3>Follow-up targets</h3><dl class="kv">
+<div><dt>HbA1c target</dt><dd><span class="val">&lt;7%</span><span class="chip standard">Standard external</span><span style="color:var(--muted)">for most adults, individualised</span></dd></div>
+<div><dt>Blood pressure</dt><dd><span><span class="val">&lt;130/80</span> <span class="unit">mmHg</span></span><span class="chip malzama">Malzama</span></dd></div>
+<div><dt>LDL cholesterol</dt><dd><span><span class="val">&lt;100</span> <span class="unit">mg/dL</span></span><span class="chip malzama">Malzama</span></dd></div></dl></article></section>
+
+<section id="management"><div class="sec-head"><span class="no">05</span><h2>Management</h2></div><p class="sec-sub">The plan is built on type and comorbidity, not on the glucose number alone.</p>
+<div class="flow">
+<article class="node"><h3>The foundation for every patient</h3><p style="color:var(--muted);margin:0">Balanced diet, regular activity, weight loss if obese, and smoking cessation — not side advice, part of treatment itself.</p></article><span class="arrow">↓</span>
+<article class="node"><h3>Starting drugs in Type 2</h3><p style="color:var(--muted);margin:0">Metformin is usually first choice if no contraindication, then additions are chosen by heart, kidney, weight, and hypoglycemia risk.</p><div class="classes"><span>Metformin</span><span>SGLT2 inhibitors</span><span>DPP-4 inhibitors</span><span>Sulfonylureas</span></div>
+<p class="dose-line">Usual metformin dose: <span><span class="val">500–2000</span> <span class="unit">mg/day</span></span><span class="chip standard">Standard external</span></p></article><span class="arrow">↓</span>
+<article class="node"><h3>Injections when the case needs them</h3><p style="color:var(--muted);margin:0">GLP-1 receptor agonists help weight with negligible hypoglycemia, and insulin is essential in Type 1 and in any patient with severe symptoms, catabolic state, or very high glucose.</p><div class="classes"><span>GLP-1 receptor agonists</span><span>Insulin</span></div>
+<p class="dose-line">Basal insulin usually starts at <span><span class="val">10</span> <span class="unit">units/day</span></span><span class="chip standard">Standard external</span> or <span><span class="val">0.1–0.2</span> <span class="unit">unit/kg</span></span><span class="chip standard">Standard external</span></p></article></div></section>
+
+<section id="map"><div class="sec-head"><span class="no">06</span><h2>Topic Map</h2></div><p class="sec-sub">Diabetes for us is four lectures and two practicals — this screen gathers them in one place.</p><div class="grid two">
+<article class="card map-card"><span class="badge">Lec 1</span><div><h3>Diagnosis &amp; Classification</h3><p>Diagnostic thresholds, prediabetes, and differences between types.</p></div></article>
+<article class="card map-card"><span class="badge">Lec 2</span><div><h3>Acute Complications</h3><p>DKA, HHS and hypoglycemia — diagnosis and emergency treatment.</p></div></article>
+<article class="card map-card"><span class="badge">Lec 3</span><div><h3>Chronic Complications</h3><p>Microvascular and macrovascular, and follow-up targets.</p></div></article>
+<article class="card map-card"><span class="badge">Lec 4</span><div><h3>Management</h3><p>Oral drugs, injections, and the treatment-choice algorithm.</p></div></article>
+<article class="card map-card practical"><span class="badge">Practical</span><div><h3>Case Study</h3><p>Applying the steps to a full case: diagnosis, classification, and plan.</p></div></article>
+<article class="card map-card practical"><span class="badge">Practical</span><div><h3>The Silent Diabetic Foot</h3><p>Foot examination and detecting risk before a wound appears.</p></div></article></div></section>
+
+<section id="traps"><div class="sec-head"><span class="no">07</span><h2>Exam Traps</h2></div><p class="sec-sub">Points that trip many who think they have studied.</p><div class="grid two">
+<article class="card trap"><span class="mark">!</span><p><b>High random glucose without symptoms</b> does not diagnose alone — confirmation with another test is required.</p></article>
+<article class="card trap"><span class="mark">!</span><p><b>HbA1c can lie</b> with anemia, hemoglobin disorders, pregnancy, and recent transfusion.</p></article>
+<article class="card trap"><span class="mark">!</span><p><b>DKA is not exclusive to Type 1</b> — it occurs in Type 2 with infection or severe stress, and may come with near-normal glucose on SGLT2 inhibitors.</p></article>
+<article class="card trap"><span class="mark">!</span><p><b>In HHS there is no ketoacidosis</b> — clear ketones and acidosis point to DKA or a mixed picture.</p></article>
+<article class="card trap"><span class="mark">!</span><p><b>Hypoglycemia usually comes from treatment</b>: insulin or sulfonylureas with a missed meal, extra exertion, or renal impairment.</p></article>
+<article class="card trap"><span class="mark">!</span><p><b>The foot that cannot feel</b> is more dangerous than the foot that hurts — loss of sensation hides the wound until it grows.</p></article></div></section>
+
+<footer><p>MedVerse · Phase 0 — a static topic screen for trial and verdict before the full build.</p><p>Every number is labelled with its source: <span class="chip malzama">Malzama</span> or <span class="chip standard">Standard external</span>. For educational review; any patient's treatment decision is built on their case and current guidelines.</p></footer>
+</div></body></html>
