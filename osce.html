@@ -116,6 +116,15 @@ footer p{margin:4px 0}
  .grid.two{grid-template-columns:1fr 1fr}
  .domains{grid-template-columns:1fr 1fr}
 }
+
+.lang-toggle{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--panel)}
+.lang-toggle button{min-height:36px;padding:5px 12px;border:0;background:transparent;color:var(--muted);font-weight:800;font-size:.85rem}
+.lang-toggle button[aria-pressed="true"]{background:var(--teal-dim);color:var(--ink)}
+.ar-q{display:block;direction:rtl;text-align:right;font-size:1.05rem;font-weight:800;color:var(--ink);margin-top:6px;line-height:1.7}
+.en-q{display:block;color:var(--faint);font-size:.88rem;margin-top:2px}
+.lang-note{margin-top:12px;padding:12px 14px;border:1px solid rgba(79,179,169,.35);border-radius:14px;background:var(--teal-dim);color:var(--muted)}
+.lang-note b{color:var(--ink)} .lang-note [dir="rtl"]{font-weight:700;color:var(--ink);unicode-bidi:isolate}
+@media(max-width:560px){.brand{display:none}.stat{padding:5px 9px}.lang-toggle button{padding:5px 9px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.trace path{animation:none;stroke-dashoffset:0}}
 </style>
 </head>
@@ -124,7 +133,7 @@ footer p{margin:4px 0}
  <div class="hud" role="region" aria-label="Station progress">
   <div class="hud-row">
    <span class="brand"><b>MedVerse</b><span class="short"> · OSCE</span><span class="long"> · AI OSCE Examiner · Diabetes</span></span>
-   <span class="hud-stats"><span class="stat"><span class="dot"></span>Score <b id="hud-score">0 / 100</b></span></span>
+   <span class="hud-stats"><span class="lang-toggle" role="group" aria-label="Patient question language"><button type="button" id="lang-en" aria-pressed="true">English</button><button type="button" id="lang-ar" aria-pressed="false">أسئلة بالعربي</button></span><span class="stat"><span class="dot"></span>Score <b id="hud-score">0 / 100</b></span></span>
   </div>
   <div class="progress" id="hud-progress" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
   <div class="hud-stage" id="hud-stage">Station door closed — read the stem.</div>
@@ -139,6 +148,11 @@ footer p{margin:4px 0}
 "use strict";
 var STD='<span class="chip standard">Standard external</span>';
 var MAL='<span class="chip malzama">Malzama</span>';
+var AR_QUESTIONS={"osmotic": "حضرتك بتعطشي أكتر من الطبيعي؟ وبتدخلي الحمام تبولي كتير؟ ووزنك زاد ولا قل الفترة اللي فاتت؟", "infections": "بيجيلك التهابات متكررة في البول أو إفرازات وحكة؟ وأي جرح بياخد وقت طويل عشان يلم؟", "neurovisual": "نظر حضرتك بقى مش واضح؟ وبتحسي بتنميل أو حرقان في رجليكي، خصوصاً بالليل؟", "risk": "عند حضرتك ضغط أو كوليسترول؟ وحد في العيلة عنده سكر؟ وبتدخني أو حركتك قليلة؟ وأكلك عامل إزاي؟", "meds": "بتاخدي أدوية إيه كل يوم؟ وخدتي كورتيزون أو أي دوا جديد قريب؟ وعندك حساسية من أي دوا؟", "chestpain": "بيجيلك وجع في صدرك أو ضربات قلبك بتزيد أو نهجان؟ احكيلي بالتفصيل.", "travel": "سافرتي قريب؟ أو حد تعبان عندكم في البيت؟", "menstrual": "الدورة كانت منتظمة؟ وحملتي كام مرة؟ والأولاد اتولدوا وزنهم قد إيه؟ وجالك سكر حمل قبل كده؟", "dietdetail": "احكيلي أكلتي وشربتي إيه إمبارح بالظبط، وجبة وجبة.", "mood": "مزاجك ونومك عاملين إيه؟ وبتحسي بتوتر أو ضغط نفسي؟ احكيلي بالتفصيل."};
+var patientLang='en';
+function isAr(){return patientLang==='ar'}
+function setPatientLang(l){patientLang=l;document.getElementById('lang-en').setAttribute('aria-pressed',l==='en');document.getElementById('lang-ar').setAttribute('aria-pressed',l==='ar');try{localStorage.setItem('medverse-osce-lang',l)}catch(e){} if(state.phase==='intro')renderIntro();else if(state.phase==='stage'&&state.stage<=2)renderPickStage();}
+
 
 /* Scoring /100: History 20 · Examination 15 · Investigations 15 ·
    Differential ranking 15 · Management 15 · Examiner viva 20 (4 x 5) */
@@ -302,6 +316,10 @@ function resetState(){var seed=(Date.now()^Math.floor(Math.random()*0xFFFFFFFF))
  state={stage:0,score:0,domains:{},review:[],missed:[],selected:{},rankOrder:[],vivaIndex:0,phase:"intro",rng:mulberry32(seed)}}
 resetState();
 var app=document.getElementById("app");
+try{var q=new URLSearchParams(location.search).get("lang");patientLang=q==="ar"?"ar":q==="en"?"en":(localStorage.getItem("medverse-osce-lang")==="ar"?"ar":"en")}catch(e){}
+document.getElementById("lang-en").addEventListener("click",function(){setPatientLang("en")});
+document.getElementById("lang-ar").addEventListener("click",function(){setPatientLang("ar")});
+document.getElementById("lang-en").setAttribute("aria-pressed",patientLang==="en");document.getElementById("lang-ar").setAttribute("aria-pressed",patientLang==="ar");
 var STAGE_LABELS=["Station door closed — read the stem.","Part 1 of 6 · History","Part 2 of 6 · Examination","Part 3 of 6 · Investigations","Part 4 of 6 · Rank the differential","Part 5 of 6 · Management decision","Part 6 of 6 · Examiner viva","Structured evaluation"];
 function updateHUD(){
  document.getElementById("hud-score").textContent=state.score+" / 100";
@@ -332,6 +350,7 @@ function renderIntro(){
  '<article class="card case-card"><span class="tag teal">OSCE stem · read before you enter</span>'+
  '<p class="present">Mrs Salma, <b>54 years old</b>, attends clinic feeling <b>tired all the time</b>. The referral says only: <b>“?diabetes — please assess.”</b> Take a focused history, examine her, request investigations, and present your differential and management to the examiner.</p>'+
  '<div class="vitals-strip"><span>Age 54</span><span>Fatigue</span><span>Referral: ?diabetes</span><span>Examiner present</span></div></article>'+
+ '<div class="lang-note"><b>Patient language:</b> tap <b>أسئلة بالعربي</b> above to ask Mrs Salma in Egyptian Arabic — <span dir="rtl" lang="ar">«حضرتك بتعطشي أكتر؟»</span> — while your presentation, differential, management, viva and feedback stay in English for the examiner.</div>'+
  '<article class="card how"><h3>How the station runs — 100 marks</h3><ol>'+
  '<li><b>History (20)</b> — ask 5 of 10 questions; the virtual patient answers.</li>'+
  '<li><b>Examination (15)</b> — perform 4 of 8 examinations.</li>'+
@@ -346,6 +365,7 @@ function renderIntro(){
 }
 
 function patientBubble(){
+  if(isAr()&&state.stage===0)return '<div class="patient"><div class="avatar" aria-hidden="true">س</div><div class="bubble"><span class="who">Mrs Salma · المريضة</span><span dir="rtl" lang="ar">«يا دكتور، أنا تعبانة على طول. جارتي قالتلي يمكن يكون سكر. مش عارفة أبدأ منين.»</span></div></div>';
  if(state.stage===0)return '<div class="patient"><div class="avatar" aria-hidden="true">S</div><div class="bubble"><span class="who">Mrs Salma · virtual patient</span>“Doctor, I’m tired all the time. My neighbour said it might be sugar. I don’t know where to start.”</div></div>';
  if(state.stage===1)return '<div class="patient"><div class="avatar" aria-hidden="true">S</div><div class="bubble"><span class="who">Mrs Salma</span>“Examine whatever you need, doctor. My feet burn at night, if that helps.”</div></div>';
  return '<div class="patient examiner"><div class="avatar" aria-hidden="true">E</div><div class="bubble"><span class="who">Examiner</span>“Request your investigations. I will give you results as you order them — choose as you would in clinic.”</div></div>';
@@ -355,9 +375,10 @@ function renderPickStage(){
  var st=PICK_STAGES[state.stage];
  state.selected={};state.phase="stage";updateHUD();
  var html='<div class="stage-head"><span class="no">'+st.no+' · '+st.max+' marks</span><h2 data-focus>'+st.title+'</h2>'+
-  '<p class="stage-sub">'+st.sub+'</p><p class="diff">'+st.diff+'</p></div>'+patientBubble()+'<div class="grid two" id="opts">';
+  '<p class="stage-sub">'+st.sub+(isAr()&&state.stage===0?' <b>Ask the patient in Egyptian Arabic below; present to the examiner in English.</b>':'')+'</p><p class="diff">'+st.diff+'</p></div>'+patientBubble()+'<div class="grid two" id="opts">';
  shuffled(st.options).forEach(function(o){
-  html+='<button class="opt" type="button" data-id="'+o.id+'" aria-pressed="false"><span class="box" aria-hidden="true"></span><span><span class="opt-title">'+o.title+'</span><span class="opt-hint">'+o.hint+'</span><span class="slot"></span></span></button>';
+  var hint=(isAr()&&state.stage===0&&AR_QUESTIONS[o.id])?'<span class="ar-q" dir="rtl" lang="ar">«'+AR_QUESTIONS[o.id]+'»</span><span class="en-q">Examiner (English): '+o.hint+'</span>':'<span class="opt-hint">'+o.hint+'</span>';
+  html+='<button class="opt" type="button" data-id="'+o.id+'" aria-pressed="false"><span class="box" aria-hidden="true"></span><span><span class="opt-title">'+o.title+'</span>'+hint+'<span class="slot"></span></span></button>';
  });
  html+='</div><div id="after"></div><div class="btn-row"><button class="btn" id="reveal-btn" type="button" disabled>Reveal</button><span class="pick-count" id="pick-count">Choose '+st.pick+' '+st.pickLabel+' — 0 selected</span></div>';
  app.innerHTML=html;scrollTop();focusHead();
